@@ -640,6 +640,9 @@ private struct HomePlayedLatelySection: View {
         self.measures = measures
     }
 
+    /// The row under the pointer, wide.
+    @State private var hovered: String?
+
     /// Six on the iPhone; on a wide page twelve, as Linux shows, in two or
     /// three columns.
     private var limit: Int { measures.isWide ? 12 : 6 }
@@ -651,9 +654,16 @@ private struct HomePlayedLatelySection: View {
                 HomeSectionTitle("Played lately", measures: measures)
                 if measures.isWide {
                     let column = GridItem(.flexible(), spacing: Theme.Space.xl, alignment: .top)
-                    LazyVGrid(columns: Array(repeating: column, count: measures.columns), spacing: 0) {
-                        ForEach(items) { item in
-                            HomePlayedRow(item: item, isWide: true)
+                    let columns = measures.columns
+                    LazyVGrid(columns: Array(repeating: column, count: columns), spacing: 0) {
+                        ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                            // A lit row hides the hairlines over and under
+                            // it, its own and the row above's, as on Linux.
+                            let below = index + columns < items.count ? items[index + columns].id : nil
+                            HomePlayedRow(item: item, isWide: true,
+                                          lineHidden: hovered != nil && (hovered == item.id || hovered == below)) { inside in
+                                if inside { hovered = item.id } else if hovered == item.id { hovered = nil }
+                            }
                         }
                     }
                     .padding(.horizontal, measures.margin)
@@ -701,6 +711,8 @@ private struct HomePlayedRow: View {
     /// In a wide page's column: the hairline the column's width; the grid
     /// gives the margin.
     var isWide = false
+    var lineHidden = false
+    var hovering: (Bool) -> Void = { _ in }
 
     var body: some View {
         switch item.kind {
@@ -712,6 +724,7 @@ private struct HomePlayedRow: View {
                 // Wide, a tile under the pointer, as Linux's row is one
                 // (Pages.latelyRows).
                 .modifier(LatelyHover(isWide: isWide))
+                .onHover(perform: hovering)
             }
             .buttonStyle(.plain)
             .contextMenu {
@@ -763,6 +776,7 @@ private struct HomePlayedRow: View {
         .padding(.trailing, isWide ? 0 : Theme.margin)
         .overlay(alignment: .bottom) {
             Hairline(inset: isWide ? 0 : Self.artSide + Theme.Space.m)
+                .opacity(lineHidden ? 0 : 1)
         }
         .padding(.leading, isWide ? 0 : Theme.margin)
         .contentShape(.rect)

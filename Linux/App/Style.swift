@@ -198,6 +198,7 @@ enum Style {
            corners concentric with the art's: 6 and 8. */
         button.tile { padding: 8px; margin: -8px; border-radius: \(Int(Tokens.Radius.tileHover))px; background: none; box-shadow: none; font-weight: inherit; }
         button.tile:hover { background-color: alpha(currentColor, 0.07); }
+        separator.unlit { opacity: 0; }
         overlay.shelf { margin: -8px 0 -8px -8px; }
         /* A shelf's ‹ and ›: 32 round on the raised ground, fading in
            under the pointer while there is more that way. */

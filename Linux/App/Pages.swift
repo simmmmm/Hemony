@@ -101,6 +101,9 @@ enum HomePage {
         gtk_grid_set_column_spacing(ptr(grid), 24)
         gtk_grid_set_column_homogeneous(ptr(grid), 1)
         let columns = PageMeasure.shared.columns
+        // A lit row hides the hairlines over and under it, so its tile
+        // stands clear: its own, and the one of the row above.
+        let lines = lately.map { _ in hairline() }
         for (index, (album, date)) in lately.enumerated() {
             let art = Art(48)
             art.show(album.artwork, sleeve: TitleSleeve.Words(album: album))
@@ -111,7 +114,12 @@ enum HomePage {
             keep(art, on: raw(row), as: "art")
             let button = tileButton(row) { Pages.open(album) }.align(horizontal: GTK_ALIGN_FILL)
             contextMenu(on: button) { albumMenu(album) }
-            gtk_grid_attach(ptr(grid), vbox([button, hairline()]), Int32(index % columns), Int32(index / columns), 1, 1)
+            let edges = [lines[index]] + (index >= columns ? [lines[index - columns]] : [])
+            let pointer = gtk_event_controller_motion_new()!
+            on(raw(pointer), "enter") { edges.forEach { gtk_widget_add_css_class($0, "unlit") } }
+            on(raw(pointer), "leave") { edges.forEach { gtk_widget_remove_css_class($0, "unlit") } }
+            gtk_widget_add_controller(button, pointer)
+            gtk_grid_attach(ptr(grid), vbox([button, lines[index]]), Int32(index % columns), Int32(index / columns), 1, 1)
         }
         return grid
     }
