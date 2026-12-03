@@ -1,0 +1,341 @@
+// A Sonos, and any UPnP (DLNA) renderer, in Play On on every client, as
+// Spotify lists them. The app speaks UPnP AV to it
+// itself (JukeboxKit's UPnP.swift), as it speaks castv2 to a Chromecast.
+//
+// This is what every client shares: from a speaker's description to the
+// rows of Play On, and the player. Each platform finds the descriptions its
+// own way: Linux by Avahi and SSDP (Linux/App/UPnP.swift), Apple's by
+// Bonjour (Player/SonosNetwork.swift; SSDP there would need Apple's
+// multicast entitlement). Foundation only: Linux compiles this file as it is.
+
+import Foundation
+import JukeboxKit
+
+/// What one look learnt from the descriptions it was given. One row a Sonos
+/// group (rooms playing together), played through its coordinator; a bonded
+/// surround or Sub is no row.
+final class UPnPRooms {
+    private var found: (([PlayOnDevice]) -> Void)?
+    /// Each start's own: an answer to an earlier look is dropped.
+    private var generation = 0
+    private var asked: Set<URL> = []
+    private var descriptions: [URL: UPnPDescription] = [:]
+    private var sonosAnswered = false
+    private var sonos: [PlayOnDevice] = []
+    private var renderers: [String: PlayOnDevice] = [:]
+    /// Where each renderer's row was read, by its udn.
+    private var locations: [String: URL] = [:]
+
+    func start(_ found: @escaping ([PlayOnDevice]) -> Void) {
+        stop()
+        self.found = found
+    }
+
+    func stop() {
+        generation += 1
+        found = nil
+        asked = []
+        descriptions = [:]
+        sonosAnswered = false
+        sonos = []
+        renderers = [:]
+        locations = [:]
+    }
+
+    /// A description to read, once a look.
+    func consider(_ location: URL) {
+        guard found != nil, asked.insert(location).inserted else { return }
+        let generation = generation
+        Task {
+            guard let description = try? await UPnPRenderer.description(at: location),
+                  generation == self.generation else { return }
+            descriptions[location] = description
+            if description.isSonos {
+                await askSonos(location, generation)
+            } else if let control = description.avTransport {
+                // A second address naming a renderer already listed: it
+                // stays where it was while it still answers there as
+                // itself, so another machine cannot take its row.
+                if let known = locations[description.udn], known != location {
+                    let again = try? await UPnPRenderer.description(at: known)
+                    guard generation == self.generation, again?.udn != description.udn else { return }
+                }
+                locations[description.udn] = location
+                renderers[description.udn] = PlayOnDevice(
+                    id: "upnp-" + description.udn, name: description.name, kind: .upnp,
+                    address: Self.address(control, description.renderingControl),
+                    detail: description.modelName ?? description.manufacturer)
+                tell()
+            }
+        }
+    }
+
+    /// Every Sonos knows all the rooms: the first that answers says them.
+    private func askSonos(_ location: URL, _ generation: Int) async {
+        guard !sonosAnswered, let groups = try? await UPnPRenderer.sonosGroups(at: location),
+              generation == self.generation, !sonosAnswered else { return }
+        sonosAnswered = true
+        var rows: [PlayOnDevice] = []
+        for group in groups {
+            // The coordinator's own description says where it is played on:
+            // the one this look read already where it has one, else the
+            // topology's, and only when it is that speaker's.
+            let known = descriptions.first { $0.value.udn == group.coordinator }
+            var description = known?.value ?? descriptions[group.location]
+            if description == nil { description = try? await UPnPRenderer.description(at: group.location) }
+            guard generation == self.generation else { return }
+            guard let description, description.udn == group.coordinator,
+                  let control = description.avTransport else { continue }
+            descriptions[known?.key ?? group.location] = description
+            rows.append(PlayOnDevice(id: "sonos-" + group.coordinator, name: group.name, kind: .upnp,
+                                     address: Self.address(control, description.renderingControl), detail: "Sonos"))
+        }
+        sonos = rows
+        tell()
+    }
+
+    private func tell() {
+        let others = renderers.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        found?(sonos + others)
+    }
+
+    /// The two control addresses in the device's one string.
+    static func address(_ transport: URL, _ rendering: URL?) -> String {
+        [transport.absoluteString, rendering?.absoluteString].compactMap { $0 }.joined(separator: " ")
+    }
+
+    static func renderer(for device: PlayOnDevice) -> UPnPRenderer? {
+        let parts = device.address.split(separator: " ").map(String.init)
+        guard let transport = parts.first.flatMap(URL.init(string:)) else { return nil }
+        return UPnPRenderer(avTransport: transport, renderingControl: parts.dropFirst().first.flatMap(URL.init(string:)))
+    }
+}
+
+/// A renderer the queue plays on, so it goes on by itself while this
+/// device sleeps. Before, when another app took over the media controls,
+/// the Sonos stopped after one song until it was started again.
+///
+/// A Sonos is given the queue itself, up to `capacity` songs, in its own
+/// queue (Q:0), and plays it from there (x-rincon-queue); Up Next's changes
+/// are made in it, and GetPositionInfo's Track says where it is. Its queue
+/// mirrors `held` one to one, the played songs kept, so Track 1 is held[0].
+/// Any other renderer gets the song playing and the next ahead
+/// (SetNextAVTransportURI), which one plays read off GetPositionInfo's
+/// TrackURI; one with no SetNext plays one song at a time, the queue giving
+/// it the next at the end. Every rule and report stays the queue's.
+// ponytail: a group's volume is its coordinator's (Sonos's
+// GroupRenderingControl sets the whole group's).
+final class UPnPPlayer: RemotePlayer {
+    let device: PlayOnDevice
+    let reportsItself = false
+    var capacity: Int { sonos == nil ? 2 : 100 }
+    let replacesNext = true
+    private let renderer: UPnPRenderer
+    /// The coordinator's id (RINCON_…) while its own queue plays: a Sonos
+    /// row's (UPnPRooms). Nil for another renderer, or a Sonos whose queue
+    /// faulted at a load: it plays on with the next ahead.
+    private var sonos: String?
+    private var wantsToPlay = false
+    /// It played the song it holds: STOPPED is its end, not its start.
+    private var sawPlaying = false
+    private var loadFailed = false
+    private var loadedAt = Date.distantPast
+    /// Counted at every load, and set while one is under way: what the
+    /// speaker says then may be of the song before (still PLAYING, then
+    /// STOPPED by the new address), which would end the new one unheard.
+    private var loads = 0
+    private var loading: TimeInterval?
+    /// The addresses given since the last load, in order, and which of them
+    /// it plays: `RemoteStatus.index`.
+    private var held: [URL] = []
+    private var index = 0
+    /// It faulted on SetNextAVTransportURI: not asked again until the next
+    /// load, and the queue gives it each song at the end.
+    private var takesNoNext = false
+
+    init?(device: PlayOnDevice) {
+        guard let renderer = UPnPRooms.renderer(for: device) else { return nil }
+        self.device = device
+        self.renderer = renderer
+        if device.id.hasPrefix("sonos-") { sonos = String(device.id.dropFirst("sonos-".count)) }
+    }
+
+    private static func metadata(_ entry: RemoteEntry) -> String {
+        let track = entry.track
+        return DIDLLite.metadata(url: entry.stream.url, contentType: entry.stream.contentType, title: track.name,
+                                 artist: track.artistLine, album: track.albumName, artworkURL: entry.artworkURL,
+                                 duration: track.duration > 0 ? track.duration : nil)
+    }
+
+    private static func songs(_ entries: some Sequence<RemoteEntry>) -> [(url: URL, metadata: String)] {
+        entries.map { ($0.stream.url, metadata($0)) }
+    }
+
+    func load(_ entries: [RemoteEntry], at position: TimeInterval, play: Bool) async throws {
+        guard let entry = entries.first else { return }
+        wantsToPlay = play
+        sawPlaying = false
+        loadFailed = false
+        takesNoNext = false
+        held = [entry.stream.url]
+        index = 0
+        loads += 1
+        loading = position
+        defer {
+            loading = nil
+            loadedAt = Date()
+        }
+        if let sonos {
+            do {
+                // The first song alone, so it starts at once; the rest after.
+                // Empty already, it faults (804): no matter.
+                try? await renderer.clearQueue()
+                try await renderer.enqueue(Self.songs([entry]))
+                try await renderer.playQueue(of: sonos, at: 1)
+            } catch {
+                // Not measured on every Sonos: one whose queue faults plays
+                // on with the next ahead, as before.
+                self.sonos = nil
+            }
+        }
+        do {
+            if sonos == nil { try await renderer.load(entry.stream.url, metadata: Self.metadata(entry)) }
+            if play { try await renderer.play() }
+        } catch {
+            loadFailed = true
+            throw error
+        }
+        // Not every renderer seeks before it plays; where it will not, the
+        // song starts from its start.
+        if position > 1 { try? await renderer.seek(to: position) }
+        let rest = Array(entries.dropFirst().prefix(capacity - 1))
+        guard !rest.isEmpty else { return }
+        // Held once the speaker has them: its queue and `held` stay one to
+        // one, so a song it never got is never skipped to.
+        if sonos != nil { try await renderer.enqueue(Self.songs(rest)) }
+        held += rest.map(\.stream.url)
+        if sonos == nil { await giveNext(rest[0]) }
+    }
+
+    func append(_ entries: [RemoteEntry]) async throws {
+        guard sonos != nil else {
+            guard let next = entries.first else { return }
+            held.append(next.stream.url)
+            await giveNext(next)
+            return
+        }
+        try await renderer.enqueue(Self.songs(entries))
+        held += entries.map(\.stream.url)
+    }
+
+    func replaceNext(_ entries: [RemoteEntry]) async throws {
+        guard sonos != nil else {
+            held = Array(held.prefix(index + 1)) + entries.prefix(1).map(\.stream.url)
+            await giveNext(entries.first)
+            return
+        }
+        // What already follows in the same order stays; from the first
+        // difference on, out, and the new songs in at the end.
+        let after = Array(held.dropFirst(index + 1))
+        let same = zip(after, entries).prefix { $0.0 == $0.1.stream.url }.count
+        let keep = index + 1 + same
+        try await renderer.dequeue(from: keep + 1, count: held.count - keep)
+        held = Array(held.prefix(keep))
+        try await renderer.enqueue(Self.songs(entries.dropFirst(same)))
+        held += entries.dropFirst(same).map(\.stream.url)
+    }
+
+    /// Never a throw: a renderer without SetNext is no lost speaker.
+    private func giveNext(_ entry: RemoteEntry?) async {
+        guard !takesNoNext else { return }
+        do {
+            try await renderer.setNext(entry?.stream.url, metadata: entry.map(Self.metadata) ?? "")
+        } catch {
+            takesNoNext = true
+        }
+    }
+
+    func resume() async throws {
+        wantsToPlay = true
+        try await renderer.play()
+    }
+
+    func pause() async throws {
+        wantsToPlay = false
+        try await renderer.pause()
+    }
+
+    func seek(to position: TimeInterval) async throws { try await renderer.seek(to: position) }
+    func setVolume(_ level: Double) async throws { try await renderer.setVolume(Int((level * 100).rounded())) }
+
+    func stop() async {
+        wantsToPlay = false
+        try? await renderer.stop()
+        // The songs' addresses, the account's token in each, do not stay
+        // on the speaker.
+        if sonos != nil { try? await renderer.clearQueue() }
+    }
+
+    func status() async throws -> RemoteStatus {
+        let load = loads
+        let state = try await renderer.state()
+        let position = try await renderer.position()
+        let volume = try? await renderer.volume()
+        var status = RemoteStatus(volume: volume.map { Double($0) / 100 })
+        // A load under way, or one begun while it was asked: nothing it said
+        // is of the song it is given.
+        if let starting = loading ?? (load == loads ? nil : 0) {
+            status.index = 0
+            status.position = starting
+            status.isBuffering = wantsToPlay
+            return status
+        }
+        if loadFailed {
+            status.failed = true
+            return status
+        }
+        let stopped = state == .stopped || state == .noMedia
+        if sonos != nil, !stopped, let track = position.track, held.indices.contains(track - 1),
+           position.trackURI == nil || position.trackURI == held[track - 1].absoluteString {
+            // In its queue: the place says it, the same song twice too.
+            index = track - 1
+        } else if sonos == nil || !stopped, let uri = position.trackURI, index < held.count,
+                  let found = held[index...].firstIndex(where: { $0.absoluteString == uri }) {
+            // On to the next by itself: which one, by its address. An
+            // address not given (another app's) leaves the index where it was.
+            index = found
+        }
+        status.index = index
+        status.position = position.elapsed
+        switch state {
+        case .playing:
+            status.isPlaying = true
+            sawPlaying = true
+        case .transitioning:
+            status.isBuffering = true
+        case .stopped, .noMedia:
+            if wantsToPlay, sawPlaying {
+                // Once: the queue loads the next, or stops. A Sonos at its
+                // queue's end stops at the last song or back at Track 1 (not
+                // measured): the end of the last song it holds. Stopped
+                // anywhere else (a song it could not fetch), the queue goes
+                // on from the one it was at.
+                if sonos != nil, let track = position.track,
+                   track == held.count || (track == 1 && index > 0) {
+                    index = held.count - 1
+                    status.index = index
+                }
+                status.hasEnded = true
+                sawPlaying = false
+                wantsToPlay = false
+            } else if wantsToPlay, Date().timeIntervalSince(loadedAt) > 20 {
+                // Asked to play and never did: it could not fetch the song.
+                status.failed = true
+                wantsToPlay = false
+            }
+        case .paused, nil:
+            break
+        }
+        return status
+    }
+}

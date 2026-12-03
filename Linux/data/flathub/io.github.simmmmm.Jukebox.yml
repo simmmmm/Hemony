@@ -1,0 +1,49 @@
+# Jukebox on Flathub: built from its source, as Flathub asks, with
+# Flathub's own Swift (org.freedesktop.Sdk.Extension.swift6, 6.3 on the
+# 25.08 base under GNOME 50). The local Flatpak (../io.github.simmmmm.Jukebox.yml)
+# puts in the binary dev/linux-build.sh makes with Swift 6.2; this one is
+# what goes to github.com/flathub as the app's repository, with the release
+# tag and its commit. dev/flathub-build.sh builds it from the checkout.
+app-id: io.github.simmmmm.Jukebox
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.swift6
+command: jukebox
+# The same permissions as the local Flatpak; why each, there.
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --share=network
+  - --system-talk-name=org.freedesktop.Avahi
+  - --own-name=org.mpris.MediaPlayer2.Jukebox
+build-options:
+  append-path: /usr/lib/sdk/swift6/bin
+  prepend-ld-library-path: /usr/lib/sdk/swift6/lib
+modules:
+  - name: jukebox
+    buildsystem: simple
+    build-commands:
+      # Kept out of git (dev/linux-build.sh writes it from .env): empty,
+      # Better Radio's Last.fm off, as in any build without a key.
+      - printf 'let lastFMAppKey = ""\nlet appBuild = ""\n' > Linux/App/AppKeys.swift
+      # JukeboxKit is a path in the package and nothing is fetched, so
+      # SwiftPM builds offline. Swift's own libraries linked in: the
+      # runtime has none.
+      - swift build -c release --static-swift-stdlib
+      - install -Dm755 .build/release/Jukebox /app/bin/jukebox
+      - install -Dm644 -t /app/share/applications Linux/data/io.github.simmmmm.Jukebox.desktop
+      - install -Dm644 -t /app/share/icons/hicolor/scalable/apps Linux/data/io.github.simmmmm.Jukebox.svg
+      - install -Dm644 -t /app/share/metainfo Linux/data/io.github.simmmmm.Jukebox.metainfo.xml
+      # The servers' own marks on the sign-in page (SignInPage.serverMarks).
+      - install -Dm644 -t /app/share/jukebox/servers docs/brand/servers/*
+      - install -Dm644 -t /app/share/licenses/io.github.simmmmm.Jukebox LICENSE
+    sources:
+      # The release's tag and its commit (git rev-parse v<version>).
+      - type: git
+        url: https://github.com/simmmmm/Jukebox.git
+        tag: v1.4

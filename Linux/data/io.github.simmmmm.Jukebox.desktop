@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Jukebox
+GenericName=Music Player
+Comment=Music from your Jellyfin, Navidrome or other Subsonic server
+Exec=jukebox
+Icon=io.github.simmmmm.Jukebox
+Terminal=false
+Categories=GNOME;GTK;AudioVideo;Audio;Player;
+Keywords=music;radio;jellyfin;emby;plex;navidrome;subsonic;
+StartupNotify=true
+Actions=play-station;
+
+[Desktop Action play-station]
+Name=Play Your Station
+Exec=jukebox --play-station

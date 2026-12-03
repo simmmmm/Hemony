@@ -1,0 +1,52 @@
+# Jukebox as a Flatpak (dev/linux-flatpak.sh builds it), attached to each
+# release.
+#
+# The binary is the one dev/linux-build.sh makes, put in as it is, not built
+# again here: Flathub's Swift (6.3) is not the one the app is built and tried
+# with (6.2, dev/linux/Dockerfile), and one toolchain means a release is what
+# was run here. GNOME's runtime has the rest: GTK 4, libadwaita, GStreamer
+# with MP3, FLAC, AAC and HLS, libsecret, libcurl.
+app-id: io.github.simmmmm.Jukebox
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: jukebox
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  # The listener's own server, and LRCLIB for lyrics.
+  - --share=network
+  # The signed-in session needs no name of its own: libsecret keeps it in
+  # the app's own keyring file (~/.var/app/io.github.simmmmm.Jukebox/data/keyrings),
+  # its key from the desktop's Secret portal (Platform.swift's Keychain,
+  # CGlue/glue.c). The whole keyring (org.freedesktop.secrets) stays shut.
+  # Chromecasts on the network, found by the system's Avahi (CGlue/cast.c):
+  # Jukebox sends no mDNS of its own, so the sandbox needs Avahi's bus name.
+  - --system-talk-name=org.freedesktop.Avahi
+  # The desktop's media controls (CGlue/mpris.c).
+  - --own-name=org.mpris.MediaPlayer2.Jukebox
+modules:
+  - name: jukebox
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 Jukebox /app/bin/jukebox
+      - install -Dm644 -t /app/share/applications io.github.simmmmm.Jukebox.desktop
+      - install -Dm644 -t /app/share/icons/hicolor/scalable/apps io.github.simmmmm.Jukebox.svg
+      - install -Dm644 -t /app/share/metainfo io.github.simmmmm.Jukebox.metainfo.xml
+      # The servers' own marks on the sign-in page (SignInPage.serverMarks).
+      - install -Dm644 -t /app/share/jukebox/servers servers/*
+    sources:
+      - type: file
+        path: ../../.build-linux/release/Jukebox
+      - type: file
+        path: io.github.simmmmm.Jukebox.desktop
+      - type: file
+        path: io.github.simmmmm.Jukebox.svg
+      - type: file
+        path: io.github.simmmmm.Jukebox.metainfo.xml
+      - type: dir
+        path: ../../docs/brand/servers
+        dest: servers

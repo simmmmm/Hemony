@@ -1,0 +1,63 @@
+# Jukebox
+
+A music app for your own music server: Jellyfin, Emby, Plex, Navidrome and
+other Subsonic servers. It runs on the iPhone, the iPad and the Mac
+(SwiftUI) and on Linux (GTK 4 and libadwaita), from one Swift codebase.
+
+You get your artists, albums, songs and playlists, mixes made from your
+library on Home, and a radio that plays on from any song, artist, album,
+genre or decade and learns from what you skip. Playback carries over
+between devices, and you can keep several accounts side by side. On Apple
+devices it also works with CarPlay, Siri and Shortcuts.
+
+<p align="center">
+  <img src="docs/screenshots/linux-album.png" width="100%" alt="Jukebox on Linux, dark: an album open, the Now Playing panel with what plays next beside it, and the bar below with the song and its artist">
+</p>
+<p align="center">
+  <img src="docs/screenshots/linux-radio.png" width="74%" alt="Jukebox on Linux: Radio, with Your Station on air under its arch and the other stations below">
+  <img src="docs/screenshots/iphone-now-playing.jpg" width="21%" alt="Jukebox on the iPhone: Now Playing, the sleeve with its record half out, playing from Your Station">
+</p>
+
+## Requirements
+
+- iPhone and iPad: iOS 18 or later.
+- Mac: macOS 15 Sequoia or later.
+- Linux: GTK 4, libadwaita, GStreamer, libsecret, libsoup 3 and libcurl.
+  It is built for GNOME and also runs on KDE, Xfce and Hyprland.
+
+## Install on Linux
+
+The Flatpak and the AppImage are on the
+[Releases](https://github.com/simmmmm/Jukebox/releases) page:
+
+    flatpak install --user --reinstall Jukebox-*-x86_64.flatpak
+    chmod +x Jukebox-*-x86_64.AppImage && ./Jukebox-*-x86_64.AppImage
+
+To build from source and install into `~/.local` (needs Docker, not Swift):
+
+    dev/linux-install.sh
+
+## Build and test
+
+- `dev/linux-build.sh` builds the Linux client in Docker; run it with
+  `.build-linux/debug/Jukebox`.
+- `dev/jellyfin-test-server.sh` starts a Jellyfin with a test library in
+  Docker, and `dev/kit-test.sh` builds and tests `JukeboxKit` against it.
+- The Apple app builds on GitHub's macOS runners through `ci/app.sh`. A
+  commit message containing `[testflight]` uploads the build to TestFlight.
+
+## Documentation
+
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is organised.
+- [LINUX.md](docs/LINUX.md): the Linux client.
+- [RADIO.md](docs/RADIO.md): how the radio picks songs.
+- [SERVERS.md](docs/SERVERS.md) and [MULTI-SERVER.md](docs/MULTI-SERVER.md): supported servers and multiple accounts.
+- [OFFLINE.md](docs/OFFLINE.md): downloads.
+- [RELEASE.md](docs/RELEASE.md): App Store, TestFlight and Linux releases.
+- [PRIVACY.md](docs/PRIVACY.md): what leaves the device. With Enhance Radio
+  on, the radio asks Last.fm, ListenBrainz and AcousticBrainz about artists
+  and songs; Settings › Radio › Enhance Radio turns that off.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

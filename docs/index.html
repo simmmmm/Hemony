@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- tijmen.me/jukebox is this page through a rewrite, with no trailing slash:
+     the pictures come from where Pages serves them. -->
+<base href="https://simmmmm.github.io/Jukebox/">
+<title>Jukebox</title>
+<meta name="description" content="Music from your Jellyfin, Emby, Plex, Navidrome or Subsonic server, on iPhone, iPad, Mac and Linux.">
+<meta property="og:title" content="Jukebox">
+<meta property="og:description" content="The music on your own server, with a radio that plays on and learns from what you skip.">
+<meta property="og:image" content="https://simmmmm.github.io/Jukebox/screenshots/linux-album.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tijmen.me/jukebox">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="brand/mark.svg">
+<style>
+  /* The Arch, from docs/BRAND.md: flat grounds, Paper by day and Night by
+     night; Copper by day and Glow by night; titles in a serif, as on sleeves. */
+  :root {
+    --ground: #F6F3EE; --raised: #ECE7DF; --ink: #2A1505; --soft: #6B5A4C;
+    --accent: #A84A17; --core: #F7A136; --on-accent: #F6F3EE;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #121110; --raised: #1B1918; --ink: #F6F3EE; --soft: #A69B90;
+      --accent: #FFB54D; --core: #FFB54D; --on-accent: #2A1505;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Adwaita Sans", Inter, "Segoe UI", sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 20px 96px; }
+  h1, h2 { font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif; font-weight: 400; }
+  h1 { font-size: clamp(48px, 9vw, 88px); line-height: 1; margin: 24px 0 16px; }
+  h2 { font-size: 28px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+
+  header { text-align: center; padding: 72px 0 56px; }
+  header p { max-width: 34em; margin: 0 auto 28px; color: var(--soft); font-size: 20px; }
+
+  /* The app's own icon, in the Home Screen's shape for one. */
+  .icon { width: 120px; height: 120px; margin: 0 auto; border-radius: 22.37%; }
+
+  .button {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600;
+  }
+  .badge { display: inline-block; vertical-align: middle; }
+  .badge img { border-radius: 0; }
+  .quiet { margin-left: 18px; }
+
+  img { max-width: 100%; height: auto; display: block; border-radius: 12px; }
+  /* The iPad and the iPhone together, the phone standing before the iPad's
+     corner, as one collage at the top. The bezels are drawn, flat. */
+  .collage { position: relative; max-width: 860px; margin: 40px auto 0; padding: 0 5% 5% 0; }
+  .collage img { background: #0B0A0A; border: solid #0B0A0A; box-shadow: 0 0 0 1px rgb(128 128 128 / .35); }
+  .collage .ipad { width: 100%; border-width: clamp(5px, 1.1vw, 10px); border-radius: clamp(10px, 2.4vw, 22px); }
+  .collage .iphone { position: absolute; right: 0; bottom: 0; width: 24%; border-width: clamp(3px, .7vw, 6px); border-radius: clamp(12px, 3.4vw, 32px); }
+  .second { margin-top: 20px; }
+
+  .servers { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 36px; margin: 8px 0 72px; padding: 0; color: var(--soft); }
+  .servers a { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+  .servers img { border-radius: 0; filter: grayscale(1) opacity(.65); transition: filter .3s; }
+  .servers a:hover, .servers a:focus-visible { color: var(--ink); }
+  .servers a:hover img, .servers a:focus-visible img { filter: none; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 48px; margin: 16px 0 72px; }
+  .facts p { color: var(--soft); }
+
+  .get { border-top: 1px solid var(--raised); padding-top: 48px; margin-top: 80px; }
+  pre { background: var(--raised); padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
+  footer { margin-top: 72px; color: var(--soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="icon" src="brand/icon.png" width="120" height="120" alt="Jukebox's icon: the Arch on its cabinet">
+    <h1>Jukebox</h1>
+    <p>The music on your own server, on the iPhone, the iPad, the Mac and Linux. With a radio that plays on and learns from what you skip.</p>
+    <!-- Apple's own badge, from its marketing tools, as its embed code links it. -->
+    <a class="badge" href="https://apps.apple.com/app/id6832197407"><img src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="150" height="50" alt="Download on the App Store"></a>
+    <a class="quiet" href="https://github.com/simmmmm/Jukebox/releases">Get it for Linux</a>
+    <div class="collage">
+      <img class="ipad" src="screenshots/ipad-radio.jpg" width="1600" height="1200" alt="Jukebox on the iPad: Radio with Your Station on air, its stations each under an arch, and what plays next beside them">
+      <img class="iphone" src="screenshots/iphone-now-playing.jpg" width="600" height="1304" alt="Jukebox on the iPhone: Now Playing, the sleeve with its record half out, playing from Your Station">
+    </div>
+  </header>
+
+  <!-- The servers it plays from, each in its own mark: grey until hovered,
+       so the page stays quiet. -->
+  <ul class="servers">
+    <li><a href="https://jellyfin.org"><img src="brand/servers/jellyfin.svg" width="28" height="28" alt="">Jellyfin</a></li>
+    <li><a href="https://emby.media"><img src="brand/servers/emby.svg" width="28" height="28" alt="">Emby</a></li>
+    <li><a href="https://www.plex.tv"><img src="brand/servers/plex.svg" width="28" height="28" alt="">Plex</a></li>
+    <li><a href="https://www.navidrome.org"><img src="brand/servers/navidrome.svg" width="28" height="28" alt="">Navidrome</a></li>
+    <li><a href="https://www.subsonic.org"><img src="brand/servers/subsonic.png" width="34" height="27" alt="">Subsonic</a></li>
+  </ul>
+
+  <section class="facts">
+    <div>
+      <h2>Your server, your records</h2>
+      <p>Jellyfin, Emby, Plex, Navidrome and the other Subsonic servers. Type the address once; Jukebox finds out which server it is. Keep a home server and a shared one, each with its own library, downloads and radio.</p>
+    </div>
+    <div>
+      <h2>A radio that plays on</h2>
+      <p>From any song, artist, album, genre or decade. Turn the dial from Familiar to Adventurous. It learns from what you skip, and from when you listen: the jazz of your weekday mornings comes back on weekday mornings.</p>
+    </div>
+    <div>
+      <h2>Mixes made for you</h2>
+      <p>Home makes up playlists from your own library, new every morning.</p>
+    </div>
+    <div>
+      <h2>Play On</h2>
+      <p>Send the music to a Chromecast, AirPlay on Apple's devices, another Jellyfin or Emby player, or a Subsonic server's jukebox. What plays on one device shows on the other: leave the computer, and the phone carries on.</p>
+    </div>
+    <div>
+      <h2>On Your Jukebox</h2>
+      <p>What you played most this week, this month or this year, from Jellyfin's Playback Reporting plugin when it is installed, or else from what this device played.</p>
+    </div>
+    <div>
+      <h2>Private Listening</h2>
+      <p>Turn it on, or mark a song, album or playlist Don't Count Plays. Those plays stay out of the server's counts, the radio, the mixes and On Your Jukebox.</p>
+    </div>
+    <div>
+      <h2>In the car and on the desk</h2>
+      <p>CarPlay with Home, Radio and the Library. Siri plays any album, artist, playlist or station by name. A widget with Your Station and Home's mixes on the iPhone, the iPad and the Mac, and a mini player on the Mac and Linux.</p>
+    </div>
+    <div>
+      <h2>At home on each</h2>
+      <p>SwiftUI on the iPhone and the iPad from iOS 18, and on the Mac from macOS 15. GTK 4 and libadwaita on Linux. One Swift codebase under both.</p>
+    </div>
+  </section>
+
+  <img src="screenshots/mac-now-playing.jpg" width="1440" height="900" loading="lazy" alt="Jukebox on the Mac: Now Playing, the sleeve with its record half out, and the album's songs beside it">
+  <img class="second" src="screenshots/linux-album.png" width="1430" height="890" alt="Jukebox on Linux, dark: an album open, the Now Playing panel with what plays next beside it, and the bar below with the song and its artist">
+  <img class="second" src="screenshots/linux-radio.png" width="1430" height="890" loading="lazy" alt="Jukebox on Linux, light: Radio, with Your Station on air under its arch and the other stations below">
+
+  <section class="get">
+    <h2>Get it</h2>
+    <p>Linux: the Flatpak or the AppImage from <a href="https://github.com/simmmmm/Jukebox/releases">Releases</a>, or build it yourself:</p>
+    <pre>git clone https://github.com/simmmmm/Jukebox && cd Jukebox && dev/linux-install.sh</pre>
+    <p>iPhone, iPad and Mac: free on the <a href="https://apps.apple.com/app/id6832197407">App Store</a>.</p>
+    <p>The source is on <a href="https://github.com/simmmmm/Jukebox">GitHub</a>.</p>
+  </section>
+
+  <footer>Open source. <a href="help.html">Help</a>. <a href="https://github.com/simmmmm/Jukebox/blob/main/docs/PRIVACY.md">Privacy</a>.</footer>
+</main>
+<script>
+  // Visits, counted on the site's own OpenPanel (project "Jukebox site") with the
+  // names tijmen.me's track.js gives its events, and only under tijmen.me:
+  // a local copy and github.io's count nothing.
+  (function () {
+    if (!/(^|\.)tijmen\.me$/.test(location.hostname)) return;
+    var send = function (name, props) {
+      fetch("https://stats.numa.photo/api/track", {
+        method: "POST", keepalive: true, credentials: "omit",
+        headers: { "Content-Type": "application/json", "openpanel-client-id": "f51bb101-7668-4766-989c-479200ef7d01" },
+        body: JSON.stringify({ type: "track", payload: { name: name, properties: props } })
+      }).catch(function () {});
+    };
+    var host = function (u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+    var ref = host(document.referrer), w = innerWidth;
+    send("screen_view", {
+      __path: location.origin + location.pathname,
+      __title: document.title,
+      __referrer: ref && ref !== "tijmen.me" ? "https://" + ref : "",
+      path: location.pathname,
+      referrer: ref || "direct",
+      source: new URLSearchParams(location.search).get("utm_source") || "",
+      viewport: w < 640 ? "mobile" : w < 1024 ? "tablet" : "desktop"
+    });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (a) send("outbound_click", { host: host(a.href), path: location.pathname });
+    }, true);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What GNOME Software and Flathub show of Jukebox, in the README's words.
+     A release adds its line under <releases>, with the version of
+     Linux/App/Version.swift. -->
+<component type="desktop-application">
+  <id>io.github.simmmmm.Jukebox</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Jukebox</name>
+  <summary>The music on your Jellyfin, Emby, Plex, Navidrome or other Subsonic server</summary>
+  <developer id="io.github.simmmmm">
+    <name>simmmmm</name>
+  </developer>
+  <description>
+    <p>
+      Artists, albums, songs and playlists; playlists Jukebox makes up for you on Home;
+      and a radio that plays on from any song, artist, album, genre or decade and learns
+      from what you skip.
+    </p>
+    <p>
+      What plays on one device shows on the other: leave the computer, and the phone goes
+      on where it was.
+    </p>
+    <p>
+      Keep more than one account, a home server and a shared one, and switch between them
+      in Settings or the menu; each keeps its own library, downloads and radio.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.simmmmm.Jukebox.desktop</launchable>
+  <provides>
+    <binary>jukebox</binary>
+  </provides>
+  <url type="homepage">https://github.com/simmmmm/Jukebox</url>
+  <url type="bugtracker">https://github.com/simmmmm/Jukebox/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>An album open, with Now Playing and what plays next beside it</caption>
+      <image>https://raw.githubusercontent.com/simmmmm/Jukebox/main/docs/screenshots/linux-album.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Radio, with Your Station on air under its arch</caption>
+      <image>https://raw.githubusercontent.com/simmmmm/Jukebox/main/docs/screenshots/linux-radio.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.4" date="2026-11-25"/>
+    <release version="1.3" date="2026-11-22"/>
+    <release version="1.1" date="2026-11-17"/>
+    <release version="1.0" date="2026-11-16"/>
+  </releases>
+</component>

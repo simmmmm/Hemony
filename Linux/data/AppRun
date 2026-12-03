@@ -1,0 +1,39 @@
+#!/bin/sh
+# The AppImage's door (dev/linux-appimage.sh): Jukebox with the libraries,
+# plugins, icons and settings it carries, never the computer's own of
+# another version.
+here=$(dirname "$(readlink -f "$0")")
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/jukebox
+mkdir -p "$cache"
+
+export GST_PLUGIN_SYSTEM_PATH_1_0="$here/usr/lib/gstreamer-1.0"
+export GST_PLUGIN_SCANNER_1_0="$here/usr/libexec/gst-plugin-scanner"
+export GST_REGISTRY_1_0="$cache/gstreamer-appimage.bin"
+unset GST_PLUGIN_PATH GST_PLUGIN_PATH_1_0
+export GIO_MODULE_DIR="$here/usr/lib/gio/modules"
+export GSETTINGS_SCHEMA_DIR="$here/usr/share/glib-2.0/schemas"
+# GTK's own modules (input methods, the media and print backends) are not
+# carried: GTK looks where Ubuntu keeps them, so on Debian and Ubuntu it may
+# find the computer's. Jukebox uses no media or print backend, and on
+# Wayland GTK's own input method serves.
+export XDG_DATA_DIRS="$here/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+loaders="$here/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache.in"
+export GDK_PIXBUF_MODULE_FILE="$cache/gdk-pixbuf-loaders.cache"
+sed "s|@APPDIR@|$here|g" "$loaders" > "$GDK_PIXBUF_MODULE_FILE"
+
+# The libraries the graphics drivers share with GTK (X11, Wayland, libdrm):
+# the computer's own, which its drivers need; ours only where it has none.
+lent="$cache/libs"
+rm -rf "$lent"; mkdir -p "$lent"
+for lib in "$here"/usr/lib/fallback/*; do
+  name=${lib##*/} found=
+  for dir in /usr/lib64 /usr/lib/x86_64-linux-gnu /lib64 /lib/x86_64-linux-gnu /usr/lib; do
+    [ -e "$dir/$name" ] && found=1 && break
+  done
+  [ -n "$found" ] || ln -s "$lib" "$lent/$name"
+done
+# Lent through links, they look for their own needs beside the link, so
+# the image's library folder comes along.
+[ -z "$(ls -A "$lent")" ] || export LD_LIBRARY_PATH="$lent:$here/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+exec "$here/usr/bin/jukebox" "$@"

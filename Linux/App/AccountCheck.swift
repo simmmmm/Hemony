@@ -1,0 +1,497 @@
+// A check of what keeps two accounts apart on one device (Jukebox/App/
+// Accounts.swift), run without a server but for its last part, two
+// accounts on at once against the test servers: dev/linux-errors.sh runs it after
+// every build (JUKEBOX_CHECK=accounts), as the queue's. The migration of an
+// install from before the list (its history and recent stations become its
+// one account's, and a second run moves nothing), each account's history
+// and stations read back after a switch, every saved account's songs kept
+// when another opens, and a sign-out of one taking only its own files.
+//
+// It runs in a folder of its own: XDG_DATA_HOME and XDG_CACHE_HOME are set
+// to a fresh one before anything asks where to write, and the check stops
+// if Foundation would still write elsewhere. The keyring is never asked
+// (Accounts.restore is the kit's SavedAccounts, tested in JukeboxKit).
+
+import CAdw
+import CGlue
+import Foundation
+import JukeboxKit
+
+enum AccountCheck {
+    static func run() -> Int32 {
+        let root = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
+            .appendingPathComponent("jukebox-account-check-\(UUID().uuidString)", isDirectory: true)
+        setenv("XDG_DATA_HOME", root.appendingPathComponent("data").path, 1)
+        setenv("XDG_CACHE_HOME", root.appendingPathComponent("cache").path, 1)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let files = FileManager.default
+        guard files.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?.path.hasPrefix(root.path) == true,
+              files.urls(for: .cachesDirectory, in: .userDomainMask).first?.path.hasPrefix(root.path) == true else {
+            print("account check: Foundation does not follow XDG_DATA_HOME here; nothing was run")
+            return 1
+        }
+
+        var failed: [String] = []
+        var checks = 0
+        func expect(_ ok: Bool, _ what: String) {
+            checks += 1
+            if !ok { failed.append(what) }
+        }
+        func account(_ server: String, _ user: String) -> ServerCredentials {
+            ServerCredentials(kind: .jellyfin, serverURL: URL(string: "http://\(server).local:8096")!, serverID: server,
+                              serverName: server, userID: user, userName: user, secret: .jellyfinToken("t"))
+        }
+        let home = account("home0123", "anna"), shared = account("shared45", "anna")
+        // The stations are kept in the machine's own defaults
+        // (AccountFiles): what the check writes there goes back as it was
+        // after, as the queue's check does; the folders above do not move
+        // UserDefaults. The settings are a suite of the check's own, so
+        // the accounts opened here never take the machine's Last.fm name.
+        let machineKeys = [Stats.key, "volumeIsCubic", "recentStations", AccountFiles.recentStationsKey(home),
+                           AccountFiles.recentStationsKey(shared)]
+        let machine = machineKeys.map { UserDefaults.standard.object(forKey: $0) }
+        let suiteName = "jukebox-account-check-settings"
+        defer {
+            for (key, value) in zip(machineKeys, machine) {
+                if let value { UserDefaults.standard.set(value, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
+            }
+            UserDefaults.standard.removePersistentDomain(forName: suiteName)
+        }
+        UserDefaults.standard.set(false, forKey: Stats.key)
+        let support = files.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Jukebox", isDirectory: true)
+        let caches = files.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Jukebox", isDirectory: true)
+
+        // The device as a build from before the list left it.
+        let heard = PlayEvent(trackID: "song-1", date: Date(), listened: 200, duration: 200, outcome: .completed)
+        var old = ListeningHistory()
+        old.append(heard)
+        try? old.save(to: support.appendingPathComponent("history.json"))
+        try? files.createDirectory(at: caches.appendingPathComponent("similarity"), withIntermediateDirectories: true)
+        let station = Station(seed: .personal, snapshot: .empty)
+        UserDefaults.standard.set(try? JSONEncoder().encode([station]), forKey: "recentStations")
+
+        AccountFiles.adoptLegacy(for: home)
+        expect(ListeningHistory.load(from: AccountFiles.history(home)).events == [heard], "the history becomes the account's")
+        expect(!files.fileExists(atPath: support.appendingPathComponent("history.json").path), "the old history is moved, not copied")
+        expect(files.fileExists(atPath: AccountFiles.similarity(home).path), "Last.fm's answers become the account's")
+        expect(UserDefaults.standard.data(forKey: "recentStations") == nil
+               && UserDefaults.standard.data(forKey: AccountFiles.recentStationsKey(home)) != nil,
+               "the recent stations become the account's")
+        // Again, with a history the old build wrote since: it is not taken.
+        try? ListeningHistory().save(to: support.appendingPathComponent("history.json"))
+        AccountFiles.adoptLegacy(for: home)
+        expect(ListeningHistory.load(from: AccountFiles.history(home)).events == [heard], "a second migration moves nothing")
+
+        // Each account's history and stations, read back after a switch.
+        let history = HistoryStore()
+        // The history is read on its writer and comes back on the main
+        // actor: GLib's loop is turned until it has (main.swift watches the
+        // main queue before this check).
+        func open(_ file: URL) {
+            var done = false
+            Task { @MainActor in
+                await history.open(file)
+                done = true
+            }
+            while !done {
+                if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+            }
+        }
+        open(AccountFiles.history(home))
+        expect(history.history.events == [heard], "the history opens with its account")
+        open(AccountFiles.history(shared))
+        expect(history.history.events.isEmpty, "another account starts with its own, empty")
+        history.record(PlayEvent(trackID: "song-2", date: Date(), listened: 10, duration: 200, outcome: .skipped))
+        history.close()
+        history.flush()
+        open(AccountFiles.history(home))
+        expect(history.history.events == [heard], "switched back, the first account's is as it was")
+        open(AccountFiles.history(shared))
+        expect(history.history.events.map(\.trackID) == ["song-2"], "a play written as its account was put away is kept")
+        // A play recorded while the file is read comes after the file's.
+        var during = false
+        Task { @MainActor in
+            let opening = Task { @MainActor in await history.open(AccountFiles.history(home)) }
+            await Task.yield() // the open has begun and waits on its read
+            history.record(PlayEvent(trackID: "song-3", date: Date(), listened: 200, duration: 200, outcome: .completed))
+            _ = await opening.value
+            during = true
+        }
+        while !during {
+            if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+        }
+        expect(history.history.events.map(\.trackID) == ["song-1", "song-3"], "a play recorded while the history is read is kept")
+        history.close()
+        history.flush()
+
+        let settings = AppSettings(defaults: UserDefaults(suiteName: suiteName) ?? .standard)
+        // An engine that plays nothing, and nothing is played.
+        setenv("JUKEBOX_AUDIO_SINK", "fakesink", 1)
+        let player = AudioPlayer(settings: settings, history: history)
+        let radio = RadioController(player: player, library: LibraryStore(), history: history, settings: settings)
+        // The radio opens a server now (one account's, or several merged);
+        // these are only opened, never asked.
+        let identity = ClientIdentity(clientName: "Jukebox", clientVersion: "check", deviceName: "Account check",
+                                      deviceID: "jukebox-account-check")
+        func server(_ account: ServerCredentials) -> any MusicServer { MusicServers.open(account, identity: identity) }
+        radio.open(server(home))
+        expect(radio.recentStations.map { $0.id } == [station.id], "the account's recent stations")
+        radio.open(server(shared))
+        expect(radio.recentStations.isEmpty, "another account has none of them")
+        radio.reset()
+        radio.open(server(home))
+        expect(radio.recentStations.count == 1, "a sign-out of another leaves them")
+
+        // Songs on the device: one folder an account, each kept while
+        // another opens; a sign-out of one takes its folder alone.
+        for (who, file) in [(home, "song-1.mp3"), (shared, "song-9.mp3")] {
+            let name = OfflinePaths.account(for: who)
+            try? files.createDirectory(at: OfflinePaths.files(name), withIntermediateDirectories: true)
+            _ = files.createFile(atPath: OfflinePaths.files(name).appendingPathComponent(file).path, contents: Data([1]))
+        }
+        let play = PendingPlay(trackID: "song-9", playSessionID: "p", startPosition: 0, stopPosition: 10)
+        try? JSONEncoder().encode([play]).write(to: OfflinePaths.reports(OfflinePaths.account(for: shared)))
+        _ = OfflineDisk.load(OfflinePaths.account(for: home))
+        expect(OfflineDisk.hasSongs(OfflinePaths.account(for: shared)), "opening one account keeps another's songs")
+        let offline = OfflineStore(settings: settings, library: LibraryStore(), history: history)
+        expect(offline.hasSongs(of: shared), "an account not open has its songs, for a switch offline")
+        expect(offline.forget(shared) == [play], "signed out of, an account's plays heard offline are handed over")
+        offline.flush() // forget takes the folder away on the writer, after it returns
+        expect(!files.fileExists(atPath: OfflinePaths.folder(OfflinePaths.account(for: shared)).path), "and its songs go")
+        // (Its stray file, wanted by nothing, went at its own load, as before.)
+        expect(files.fileExists(atPath: OfflinePaths.folder(OfflinePaths.account(for: home)).path), "the other's folder stays")
+
+        // The library cache stays at a switch, goes at a sign-out.
+        // In Application Support's Libraries now (LibraryStore.cacheFolder), not Caches.
+        try? files.createDirectory(at: LibraryStore.cacheURL(for: shared).deletingLastPathComponent(), withIntermediateDirectories: true)
+        _ = files.createFile(atPath: LibraryStore.cacheURL(for: shared).path, contents: Data([1]))
+        AccountFiles.forget(shared)
+        expect(!files.fileExists(atPath: LibraryStore.cacheURL(for: shared).path), "a sign-out of an account takes its library cache")
+        expect(files.fileExists(atPath: AccountFiles.history(shared).path), "and leaves its history, for a sign-in again")
+
+        // Copy Diagnostic Info (Support.swift) says the kind of server and
+        // never whose: no address, name, user or token.
+        let secretive = ServerCredentials(kind: .jellyfin, serverURL: URL(string: "https://music.hidden.example:8920")!,
+                                          serverID: "id-hidden", serverName: "Hidden Music", serverVersion: "10.11.0",
+                                          userID: "uid-hidden", userName: "hidden-user", secret: .jellyfinToken("hidden-token"))
+        let info = Support.diagnostics(version: "1.3", client: "Linux", account: secretive, lastFM: true)
+        expect(info.contains("Jellyfin 10.11.0") && info.contains("Last.fm: on"), "diagnostic info names the server's kind and Last.fm")
+        expect(!info.lowercased().contains("hidden"), "diagnostic info holds no address, name, user or token")
+        expect(!info.contains(ProcessInfo.processInfo.hostName), "nor the machine's name")
+        expect(Support.contactURL("") == nil && Support.contactURL("a@b.example")?.scheme == "mailto", "no contact while empty; an address is a mailto")
+
+        // Enhance Radio is on by default, yet asks nothing of Last.fm,
+        // ListenBrainz or AcousticBrainz before it is answered.
+        let fresh = UserDefaults(suiteName: "jukebox-account-check")!
+        fresh.removePersistentDomain(forName: "jukebox-account-check")
+        defer { fresh.removePersistentDomain(forName: "jukebox-account-check") }
+        let unasked = AppSettings(defaults: fresh)
+        expect(unasked.enhanceRadio && !unasked.radioChoiceMade && !unasked.enhancesRadio,
+               "Enhance Radio waits for its answer")
+        unasked.enhanceRadio = true
+        expect(unasked.radioChoiceMade && unasked.enhancesRadio == !AppSettings.appLastFMKey.isEmpty,
+               "and once answered, it is on")
+
+        twoAccounts(root: root, expect)
+
+        print("account check: \(checks - failed.count) of \(checks) passed")
+        for what in failed { print("  failed: \(what)") }
+        return failed.isEmpty ? 0 : 1
+    }
+
+    /// Two accounts on at once, one library (docs/MULTI-SERVER.md step 4),
+    /// through the app's own AppModel, against the test servers of
+    /// dev/jellyfin-test-server.sh and dev/navidrome-test-server.sh (user
+    /// test/test): JELLYFIN_URL and NAVIDROME_URL, else their ports here.
+    /// Jellyfin and Navidrome, not two users of one Jellyfin: the same
+    /// server twice cannot both be on. Both on are kept for the next
+    /// launch; the library is both servers' songs, every id tagged; one
+    /// turned off gives the ids back bare; and nothing written, on disk or
+    /// in the defaults, holds a tagged id: what is kept is each account's
+    /// own, bare (section 3). Skipped, and said, when a server does not
+    /// answer, or a keyring would be asked: every file must land in the
+    /// check's own folder.
+    private static func twoAccounts(root: URL, _ expect: (Bool, String) -> Void) {
+        let environment = ProcessInfo.processInfo.environment
+        let jellyfinURL = environment["JELLYFIN_URL"] ?? "http://localhost:8096"
+        let navidromeURL = environment["NAVIDROME_URL"] ?? "http://localhost:4533"
+        guard jb_secret_available() == 0 else {
+            print("account check: two accounts skipped, a keyring is there (DBUS_SESSION_BUS_ADDRESS=disabled: runs it)")
+            return
+        }
+        // The main actor's work, with GLib's loop turned until it is done
+        // (as `open` above), for two minutes at most: a first load of a
+        // library takes a while.
+        func wait<T>(_ body: @escaping @MainActor () async -> T) -> T? {
+            var result: T?
+            var done = false
+            Task { @MainActor in
+                result = await body()
+                done = true
+            }
+            let deadline = Date().addingTimeInterval(120)
+            while !done, Date() < deadline {
+                if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+            }
+            return result
+        }
+        let identity = app.identity
+        func signIn(_ typed: String) async -> ServerCredentials? {
+            guard let found = try? await MusicServers.detect(typed, identity: identity) else { return nil }
+            return try? await MusicServers.signIn(to: found, identity: identity).signIn(username: "test", password: "test")
+        }
+        guard let jellyfin = wait({ await signIn(jellyfinURL) }) ?? nil,
+              let signedIn = wait({ await signIn(navidromeURL) }) ?? nil else {
+            print("account check: two accounts skipped, no test servers at \(jellyfinURL) and \(navidromeURL)")
+            return
+        }
+        // What the defaults held before: what the run adds or changes is
+        // read for tags, then put back as it was, whatever happens (the
+        // app's own model writes the machine's defaults).
+        let defaultsBefore = UserDefaults.standard.dictionaryRepresentation()
+        defer {
+            let defaultsLast = UserDefaults.standard.dictionaryRepresentation()
+            for (key, _) in defaultsLast where defaultsBefore[key] == nil { UserDefaults.standard.removeObject(forKey: key) }
+            for (key, value) in defaultsBefore where defaultsLast[key].map({ "\($0)" }) != "\(value)" {
+                UserDefaults.standard.set(value, forKey: key)
+            }
+        }
+
+        _ = wait { await app.signIn(jellyfin) }
+        // Its server asked what it can do (AppModel.refreshServer) before
+        // the second comes: that answer, come after the merge, put the one
+        // server back in its place.
+        _ = wait { try? await Task.sleep(for: .seconds(3)) }
+        _ = wait { await app.signIn(signedIn) }
+        // As the list keeps it: with a folder name of its own, perhaps.
+        let navidrome = app.accounts.saved.first { $0.isSameAccount(as: signedIn) } ?? signedIn
+        expect(app.accounts.on.count == 2, "two accounts: both on")
+        let kept = Accounts()
+        _ = kept.restore()
+        expect(kept.on.count == 2, "two accounts: both on are kept for the next launch")
+        let tags = [AccountTag(jellyfin), AccountTag(navidrome)]
+        // The caches first, the servers behind them (LibraryStore.open):
+        // until both servers' songs are in, for a minute at most.
+        func both() -> Bool {
+            let held = Set((app.library.tracks.map(\.id) + app.library.copies.values.joined()).compactMap { AccountTag.split($0)?.tag })
+            return tags.allSatisfy(held.contains)
+        }
+        let loading = Date().addingTimeInterval(60)
+        while !both(), Date() < loading {
+            if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+        }
+        let merged = app.library.tracks
+        expect(!merged.isEmpty && merged.allSatisfy { AccountTag.split($0.id) != nil },
+               "two accounts: the library is merged, every id tagged")
+        // The test servers hold the same songs: one shows, Jellyfin's (the
+        // first on), and Navidrome's is its copy.
+        let ids = merged.map(\.id) + app.library.copies.values.joined()
+        let first = tags.map { tag in ids.first { AccountTag.split($0)?.tag == tag } }
+        expect(first.allSatisfy { $0 != nil }, "two accounts: both servers' songs are in it")
+
+        // A song on both: its menu's last line names both servers.
+        let shared = app.library.copies.keys.first
+        expect(shared.map { app.library.accountNames(of: $0).count } == 2,
+               "two accounts: a song on both servers is said to be on both")
+
+        // GLib's loop turned until `done`, for `seconds` at most.
+        func until(_ seconds: Double, _ done: () -> Bool) {
+            let deadline = Date().addingTimeInterval(seconds)
+            while !done(), Date() < deadline {
+                if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+            }
+        }
+        let jellyfinPort = jellyfin.serverURL.port, navidromePort = navidrome.serverURL.port
+        // Which copy plays (section 4): both answer and both are at home,
+        // so the first in order, Jellyfin's; with Jellyfin silent,
+        // Navidrome's, and the song still plays. A TV is handed Jellyfin's
+        // song alone while the next would come from Navidrome: a mixed
+        // queue goes one song at a time (section 6).
+        let songs = app.library.copies.keys.prefix(2).compactMap { app.library.track(id: $0) }
+        if songs.count == 2 {
+            func port(_ track: Track) -> Int? {
+                app.player.address(of: QueueEntry(track: track), playSessionID: "check")?.port
+            }
+            expect(port(songs[0]) == jellyfinPort, "copies: the first account's copy plays")
+            let remote = CaptureRemote()
+            app.player.play(songs, context: QueueContext(.songs, title: "Check"), paused: true)
+            app.player.play(on: remote)
+            until(10) { remote.loaded.count == 2 }
+            expect(remote.loaded.map { $0.stream.url.port } == [jellyfinPort, jellyfinPort],
+                   "play on: one server's songs go together, each from its server")
+            app.offline.presumeSilent(songs[0].id)
+            expect(app.offline.isNotAnswering(jellyfin) && !app.offline.isNotAnswering(navidrome),
+                   "copies: a silent account says it is not answering")
+            expect(port(songs[1]) == navidromePort && app.offline.canPlay(songs[1].id),
+                   "copies: with the first silent, the other's copy plays")
+            remote.loaded = []
+            app.player.remoteLoad(from: 0, at: 0, play: false)
+            until(10) { !remote.loaded.isEmpty }
+            expect(remote.loaded.map { $0.stream.url.port } == [jellyfinPort],
+                   "play on: a queue of two servers goes one song at a time")
+            app.player.endRemote()
+            app.player.stop()
+            app.offline.checkServer()
+            until(20) { !app.offline.isNotAnswering(jellyfin) }
+            expect(!app.offline.isNotAnswering(jellyfin), "copies: answering again, it is heard")
+
+            // A server's own player (section 6): Navidrome's jukebox is
+            // handed Navidrome's copies, by Navidrome's own ids, and the
+            // play is reported to Navidrome. A song Navidrome lacks is
+            // passed over, and said.
+            let navidromeIDs = AccountIDs(tags[1])
+            let fake = tags[0].wrap("not-on-navidrome")
+            let lacking = songs[0].retagged { $0 == songs[0].id ? fake : $0 }
+            let jukebox = CaptureRemote(PlayOnDevice(id: "check-jukebox", name: "Jukebox", kind: .subsonicJukebox,
+                                                     address: "", ids: navidromeIDs))
+            app.player.play([lacking, songs[1]], context: QueueContext(.songs, title: "Check"), paused: true)
+            app.player.play(on: jukebox)
+            until(10) { !jukebox.loaded.isEmpty }
+            let sent = jukebox.loaded.map(jukebox.device.serverID)
+            expect(sent.count == 1 && tags[1].wrap(sent[0]) == app.player.playing?.reportID
+                   && app.library.copyIDs(of: songs[1].id).contains(tags[1].wrap(sent[0])),
+                   "play on, a server's own player: its own copy, by its own id, reported to it")
+            expect(app.player.currentIndex == 1 && app.player.errorMessage?.contains("isn’t on") == true,
+                   "play on, a server's own player: a song its server lacks is passed over, and said")
+            app.player.endRemote()
+            app.player.stop()
+        }
+
+        // Dragged first, Navidrome's copy is the one shown; and back.
+        func shownTag() -> AccountTag? { app.library.copies.keys.first.flatMap { AccountTag.split($0)?.tag } }
+        _ = wait { await app.moveAccount(navidrome, to: 0) }
+        until(60) { both() && shownTag() == tags[1] }
+        expect(app.accounts.on.first?.isSameAccount(as: navidrome) == true && shownTag() == tags[1],
+               "order: dragged first, its copies are shown")
+        _ = wait { await app.moveAccount(jellyfin, to: 0) }
+        until(60) { both() && shownTag() == tags[0] }
+        expect(shownTag() == tags[0], "order: and back")
+
+        // Handoff of a mixed queue (section 6): kept whole on Jellyfin, its
+        // own song bare and Navidrome's tagged, and read back as saved.
+        if let server = app.server as? MergedServer, let j = first[0], let n = first[1] {
+            let state = PlayState(deviceID: "account-check", deviceName: "Account check", isPlaying: false,
+                                  queue: [j, n], index: 1, position: 12)
+            let back = wait { () async -> PlayState? in
+                try? await server.savePlayState(state)
+                return try? await server.playState()
+            } ?? nil
+            let kept = wait { try? await server.members[0].playState() } ?? nil
+            expect(back?.trackIDs == [j, n] && back?.index == 1, "handoff: a mixed queue comes back whole")
+            expect(kept?.trackIDs == [tags[0].unwrap(j) ?? "", n], "handoff: Jellyfin keeps it, its own song bare")
+        }
+
+        // Being controlled (section 6): Jellyfin lists this device to
+        // another of its clients, whose Play of Jellyfin's own id plays
+        // here, tagged.
+        let phoneIdentity = ClientIdentity(clientName: "Jukebox", clientVersion: "check", deviceName: "Account check phone",
+                                           deviceID: "jukebox-account-check-phone")
+        let phone = wait { () async -> JellyfinServer? in
+            guard let found = try? await MusicServers.detect(jellyfinURL, identity: phoneIdentity),
+                  let signed = try? await MusicServers.signIn(to: found, identity: phoneIdentity)
+                    .signIn(username: "test", password: "test") else { return nil }
+            return MusicServers.open(signed, identity: phoneIdentity) as? JellyfinServer
+        } ?? nil
+        if let phone, let j = first[0], let bare = tags[0].unwrap(j) {
+            let session = wait { () async -> RemoteSession? in
+                for _ in 0..<50 {
+                    if let found = try? await phone.client.remoteSessions().first(where: { $0.deviceID == identity.deviceID }) {
+                        return found
+                    }
+                    try? await Task.sleep(for: .milliseconds(200))
+                }
+                return nil
+            } ?? nil
+            expect(session != nil, "being controlled: Jellyfin lists this device with two accounts on")
+            if let session {
+                _ = wait { try? await phone.client.play([bare], startIndex: 0, at: 0, onSession: session.id) }
+                until(10) { app.player.currentTrack?.id == j }
+                expect(app.player.currentTrack?.id == j, "being controlled: a Play of Jellyfin's own id plays here, tagged")
+            }
+            app.player.stop()
+            _ = wait { await phone.signOut() }
+        } else {
+            expect(false, "being controlled: a second Jellyfin client signs in")
+        }
+
+        // A play, a Don't Count mark and a station on each server's song
+        // while merged: each goes to its own account's files, bare.
+        if let id = first[0] {
+            app.radio.start(.track(id))
+            // Its first songs are chosen off the main actor, then it is kept.
+            let choosing = Date().addingTimeInterval(30)
+            while app.radio.recentStations.isEmpty, Date() < choosing {
+                if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+            }
+        }
+        for id in first.compactMap({ $0 }) {
+            app.history.record(PlayEvent(trackID: id, date: Date(), listened: 200, duration: 200, outcome: .completed))
+            app.player.notCounted.set(.song, id: id, name: "Check", counted: false)
+        }
+        // On Your Jukebox added up (section 6): each account's source named,
+        // this device's plays of both counted.
+        let week = wait {
+            await YourYearLoader.load(period: .week, server: app.server, history: app.history.history, library: app.library)
+        }
+        expect(week?.sources.map(\.name) == [ServerWords.name(of: jellyfin), ServerWords.name(of: navidrome)]
+               && (week?.plays ?? 0) >= 2, "on your jukebox: both accounts added up, each one's source named")
+
+        let problem = wait { await app.setAccount(navidrome, on: false) }
+        expect(problem == .some(nil), "two accounts: one turns off")
+        let alone = app.library.tracks
+        expect(app.accounts.on.count == 1 && !alone.isEmpty && alone.allSatisfy { AccountTag.split($0.id) == nil },
+               "two accounts: one off, the ids are bare again")
+        for task in AccountStores(app: app).flush(quitting: false) { _ = wait { await task.value } }
+        app.history.flush()
+        if let heard = first[1].flatMap({ AccountTag.split($0)?.bare }) {
+            expect(ListeningHistory.load(from: AccountFiles.history(navidrome)).events.map(\.trackID).contains(heard),
+                   "two accounts: a play while merged is in its own account's history, bare")
+        }
+
+        expect(UserDefaults.standard.data(forKey: AccountFiles.recentStationsKey(jellyfin)) != nil,
+               "two accounts: a station started while merged is in its own account's recent stations")
+
+        // Nothing written holds a tag: every file in the check's folder,
+        // every default added or changed.
+        let needles = tags.map { "\($0):" }
+        var tagged: [String] = []
+        let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: nil)
+        while let file = files?.nextObject() as? URL {
+            guard let data = try? Data(contentsOf: file) else { continue }
+            let text = String(decoding: data, as: UTF8.self)
+            if needles.contains(where: text.contains) { tagged.append(file.lastPathComponent) }
+        }
+        let defaultsAfter = UserDefaults.standard.dictionaryRepresentation()
+        for (key, value) in defaultsAfter {
+            let before = defaultsBefore[key]
+            let text = (value as? Data).map { String(decoding: $0, as: UTF8.self) } ?? "\(value)"
+            if before.map({ "\($0)" }) != "\(value)", needles.contains(where: text.contains) { tagged.append("defaults: \(key)") }
+        }
+        expect(tagged.isEmpty, "two accounts: nothing written holds a tagged id (\(tagged.joined(separator: ", ")))")
+
+        // Signed out of both, so no check session stays on the servers.
+        _ = wait { await app.signOut(navidrome) }
+        _ = wait { await app.signOut() }
+    }
+}
+
+/// A TV that keeps what it is handed: the addresses Play On gives.
+private final class CaptureRemote: RemotePlayer {
+    let device: PlayOnDevice
+    init(_ device: PlayOnDevice = PlayOnDevice(id: "check", name: "Check", kind: .upnp, address: "")) {
+        self.device = device
+    }
+    var loaded: [RemoteEntry] = []
+    var reportsItself: Bool { false }
+    var capacity: Int { 100 }
+    func load(_ entries: [RemoteEntry], at position: TimeInterval, play: Bool) async throws { loaded = entries }
+    func append(_ entries: [RemoteEntry]) async throws { loaded += entries }
+    func resume() async throws {}
+    func pause() async throws {}
+    func seek(to position: TimeInterval) async throws {}
+    func setVolume(_ level: Double) async throws {}
+    func stop() async {}
+    func status() async throws -> RemoteStatus { RemoteStatus() }
+}
