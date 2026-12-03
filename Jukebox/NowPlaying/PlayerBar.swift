@@ -117,6 +117,9 @@ struct PlayerBar: View {
                         .desktopFont(Tokens.Size.fact13.size)
                         .lineLimit(1)
                     }
+                    // One fixed width, as Linux's: the heart and the middle
+                    // stay put from song to song; a longer line ends in "…".
+                    .frame(width: 232, alignment: .leading)
                     .environment(\.nameLinkHover, $isLinkHovered)
                 }
                 .padding(Theme.Space.s)

@@ -47,7 +47,15 @@ enum PlayerBar {
         // The tile's own hover, 8 past the cover and the words on every
         // side (Style's button.tile): the bar had taken its padding away, so
         // the hover ended flush on the words.
-        let song = tileButton(hbox(spacing: 12, [art.widget, words])) { NowPlayingPage.open() }
+        // The words one fixed width, 232 (the song 300 with its cover), so
+        // the heart and the bar's middle stay put from song to song; a
+        // longer line ends in "…". The Mac's bar the same.
+        let fixedWords = adw_clamp_new()!
+        adw_clamp_set_maximum_size(ptr(fixedWords), 232)
+        adw_clamp_set_tightening_threshold(ptr(fixedWords), 232)
+        adw_clamp_set_child(ptr(fixedWords), words)
+        gtk_widget_set_size_request(fixedWords, 232, -1)
+        let song = tileButton(hbox(spacing: 12, [art.widget, fixedWords])) { NowPlayingPage.open() }
         // The screen it opens is Full Player, as the panel took the name
         // Now Playing.
         song.tooltip("Full Player").align(vertical: GTK_ALIGN_CENTER)

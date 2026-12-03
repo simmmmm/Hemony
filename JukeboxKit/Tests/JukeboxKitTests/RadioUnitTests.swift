@@ -744,3 +744,15 @@ final class RadioSessionTests: XCTestCase {
     #expect(pieces.map { $0.text } == ["Fair, ", "Air", " · ", "Crosby, Stills & Nash", " with ", "MC Polder"])
     #expect(pieces.map { $0.lead } == [nil, 1, nil, 3, nil, 5])
 }
+
+/// A tag joined with commas: each name the library knows leads to it, the
+/// rest stays words.
+@Test func namesInALineSplitAtCommas() {
+    let tag = "Justice, Tame Impala, SZA, Grand Theft Auto VI ft. King Gizzard & The Lizard Wizard"
+    let known = ["Justice": 1, "Tame Impala": 2, "SZA": 3]
+    let pieces = NamesInLine.pieces(tag, [(tag, 0)]) { known[$0] }
+    #expect(pieces.compactMap { $0.lead } == [0])
+    let line = NamesInLine.pieces(tag, [(tag + "x", 0)]) { known[$0] }
+    #expect(line.map { $0.text } == ["Justice", ", ", "Tame Impala", ", ", "SZA", ", Grand Theft Auto VI ft. King Gizzard & The Lizard Wizard"])
+    #expect(line.map { $0.lead } == [1, nil, 2, nil, 3, nil])
+}

@@ -123,7 +123,17 @@ struct ArtistWords: View {
     var body: some View {
         // Each name a joined tag holds ("Blue Room Trio; MC Polder") is
         // an artist of its own, by its name.
-        let pieces = NamesInLine.pieces(line, leads, part: { Lead.artist(ArtistRef(id: nil, name: $0)) })
+        // A tag the library does not know as a whole ("Justice, Tame
+        // Impala, SZA") leads by each of its names it does know, as Linux's.
+        let known: [(String, Lead)] = leads.flatMap { name, lead -> [(String, Lead)] in
+            guard case let .artist(ref) = lead, library.artist(ref) == nil else { return [(name, lead)] }
+            return NamesInLine.names(in: name)
+                .filter { library.artist(ArtistRef(id: nil, name: $0)) != nil }
+                .map { ($0, Lead.artist(ArtistRef(id: nil, name: $0))) }
+        }
+        let pieces = NamesInLine.pieces(line, known, part: { name in
+            library.artist(ArtistRef(id: nil, name: name)) == nil ? nil : Lead.artist(ArtistRef(id: nil, name: name))
+        })
         HStack(spacing: 0) {
             ForEach(Array(pieces.enumerated()), id: \.offset) { _, piece in
                 if let destination = destination(of: piece.lead, named: piece.text) {

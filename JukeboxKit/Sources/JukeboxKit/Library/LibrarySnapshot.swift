@@ -849,11 +849,23 @@ public enum NamesInLine {
     /// "Crosby". A joined tag ("Blue Room Trio; MC Polder") counts whole
     /// and as each of its names, as the library splits them, each leading
     /// where `part` says.
+    /// The names a joined tag may hold: split as the library splits
+    /// artists, and at ", ". Which of them are artists is the caller's.
+    public static func names(in name: String) -> [String] {
+        LibrarySnapshot.Index.splitArtistNames(name)
+            .flatMap { $0.components(separatedBy: ", ") }
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+    }
+
     public static func pieces<Lead>(_ line: String, _ leads: [(String, Lead)],
                                     part: (String) -> Lead? = { _ in nil }) -> [(text: String, lead: Lead?)] {
         var all = leads
         for (name, _) in leads {
-            let parts = LibrarySnapshot.Index.splitArtistNames(name)
+            // Also at ", ": a tag such as "Justice, Tame Impala, SZA". Only
+            // a part `part` knows leads anywhere, so "Crosby, Stills & Nash"
+            // stays whole unless its pieces are artists of their own.
+            let parts = names(in: name)
             if parts.count > 1 { all += parts.compactMap { one in part(one).map { (one, $0) } } }
         }
         let names = all.filter { !$0.0.isEmpty }.sorted { $0.0.count > $1.0.count }

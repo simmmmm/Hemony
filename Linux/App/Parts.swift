@@ -457,8 +457,16 @@ enum Lead: Equatable {
         return artists(refs)
     }
 
+    /// An artist the library knows leads to its page; a tag it does not
+    /// know as a whole ("Justice, Tame Impala, SZA") leads by each of its
+    /// names the library does know.
     static func artists(_ refs: [ArtistRef]) -> [(String, Lead)] {
-        refs.compactMap { ref in app.library.artist(ref).map { (ref.name, .artist($0)) } }
+        refs.flatMap { ref -> [(String, Lead)] in
+            if let artist = app.library.artist(ref) { return [(ref.name, .artist(artist))] }
+            return NamesInLine.names(in: ref.name).compactMap { name in
+                app.library.artist(ArtistRef(id: nil, name: name)).map { (name, .artist($0)) }
+            }
+        }
     }
 
     /// The song's album, by the name it shows: `title` (the song's own
@@ -639,14 +647,20 @@ nonisolated enum NameLayout {
         return (least, natural)
     }
 
-    /// Each part's width in `total`.
+    /// Each part's width in `total`: whole, in order, while they fit; the
+    /// first that does not ends in "…" and the rest are left out (0), so a
+    /// long line reads "Amsterdam Strings, MC Pol…", not "Amst…, …, …".
     private static func widths(_ parts: [Widget], _ total: Int32) -> [Int32] {
-        let sizes = parts.map(width)
-        var left = max(0, total - sizes.reduce(0) { $0 + $1.least })
-        return sizes.map { size in
-            let more = min(left, size.natural - size.least)
-            left -= more
-            return size.least + more
+        var left = total
+        var full = false
+        return parts.map(width).map { size in
+            guard !full else { return 0 }
+            if size.natural <= left {
+                left -= size.natural
+                return size.natural
+            }
+            full = true
+            return max(size.least, left)
         }
     }
 
@@ -666,7 +680,7 @@ nonisolated enum NameLayout {
         }
         let partWidths = forSize < 0 ? all.map { width($0).natural } : widths(all, forSize)
         var most: Int32 = 0, mostNatural: Int32 = 0, baseline: Int32 = -1
-        for (part, partWidth) in zip(all, partWidths) {
+        for (part, partWidth) in zip(all, partWidths) where partWidth > 0 {
             var a: Int32 = 0, b: Int32 = 0, partBaseline: Int32 = -1
             gtk_widget_measure(part, GTK_ORIENTATION_VERTICAL, partWidth, &a, &b, &partBaseline, nil)
             most = max(most, a)
@@ -684,6 +698,8 @@ nonisolated enum NameLayout {
         let all = parts(line)
         var x: Int32 = 0
         for (part, partWidth) in zip(all, widths(all, width)) {
+            gtk_widget_set_child_visible(part, partWidth > 0 ? 1 : 0)
+            guard partWidth > 0 else { continue }
             var box = GtkAllocation(x: x, y: 0, width: partWidth, height: height)
             gtk_widget_size_allocate(part, &box, baseline)
             x += partWidth
