@@ -19,6 +19,7 @@ devices it also works with CarPlay, Siri and Shortcuts.
 <p align="center">
   <a href="https://apps.apple.com/app/id6832197407"><img src="docs/badges/download-on-the-app-store.svg" height="44" alt="Download on the App Store"></a>
   <a href="https://apps.apple.com/app/id6832197407?platform=mac"><img src="docs/badges/download-on-the-mac-app-store.svg" height="44" alt="Download on the Mac App Store"></a>
+  <a href="https://github.com/simmmmm/Jukebox/releases/latest"><img src="docs/badges/download-for-linux.svg" height="44" alt="Download for Linux: Flatpak and AppImage"></a>
 </p>
 
 <p align="center">
