@@ -1,5 +1,11 @@
 # Jukebox
 
+[![CI](https://github.com/simmmmm/Jukebox/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/simmmmm/Jukebox/actions/workflows/ci.yml)
+[![App Store](https://img.shields.io/itunes/v/6832197407?label=App%20Store&logo=apple)](https://apps.apple.com/app/id6832197407)
+[![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20Linux-lightgrey)](#requirements)
+[![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](https://swift.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A music app for your own music server: Jellyfin, Emby, Plex, Navidrome and
 other Subsonic servers. It runs on the iPhone, the iPad and the Mac
 (SwiftUI) and on Linux (GTK 4 and libadwaita), from one Swift codebase.
