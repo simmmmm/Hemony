@@ -103,6 +103,13 @@ void jb_land_set(GtkWidget *widget, GdkTexture *land, double diameter, double ce
 void jb_land_set_played(GtkWidget *widget, const double *rings, int count, guint32 rgb);
 void jb_land_set_radius(GtkWidget *widget, double radius, gboolean slides);
 
+// A line of the player bar's song that fades where its column cuts it and,
+// under the pointer, slides to show its end (marquee.c). A follower (the
+// line's links, laid over it) moves with its `leader`; NULL for a leader.
+GtkWidget *jb_marquee_new(GtkWidget *child, GtkWidget *leader);
+// The pointer over the song or gone from it.
+void jb_marquee_hover(GtkWidget *widget, gboolean on);
+
 // A Chromecast (cast.c): TLS to the receiver with GIO, its own certificate
 // accepted; every callback on GLib's main loop. `received` gets the bytes as
 // they come, and NULL once, when the connection closed or failed. After

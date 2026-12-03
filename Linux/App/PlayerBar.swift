@@ -20,6 +20,14 @@ enum PlayerBar {
     private(set) static var volumeButton: Widget!
     /// The heart and Not This beside the song; below 900 only in its menu.
     private(set) static var songActions: Widget!
+    /// The song's lines that slide under the pointer (marquee.c).
+    private static var lines: [Widget] = []
+
+    /// The pointer over the song or gone: its long lines slide to show
+    /// their ends, and come back.
+    static func slide(_ on: Bool) {
+        for line in lines { jb_marquee_hover(line, on ? 1 : 0) }
+    }
 
     // Measures from the designer's spec (docs/design/SYSTEM.md, the player bar):
     // 88 tall (12 + Play 40 + 8 + the position 16 + 12), cover 56, buttons
@@ -32,24 +40,32 @@ enum PlayerBar {
         let artist = label("", "fact", "bar-fact")
         // On a station, a line of its own under the artist: the template
         // mark 12 and the name in the accent.
-        // Each line ends in "…" by itself. Title 20, 4, then the artist and
-        // the station 16 each: 56, the cover's height, so the bar stays 88.
+        // Title 20, 4, the artist 16; on a station 4 and its line 16: 60,
+        // within the bar's 64 between its paddings, so the bar stays 88.
+        // A line longer than the column fades at its edge and slides under
+        // the pointer to show its end (marquee.c).
         let stationMark = gtk_image_new_from_icon_name(Glyphs.name("radio"))!.css("accent")
         gtk_image_set_pixel_size(ptr(stationMark), 12)
         let stationName = label("", "bar-fact", "accent")
         // As wide as their words, so the links laid over them (below) are too.
-        let station = hbox(spacing: 4, [stationMark, stationName]).css("covered").align(horizontal: GTK_ALIGN_START)
+        let station = hbox(spacing: 4, [stationMark, stationName]).css("covered")
+        let titleLine = jb_marquee_new(title, nil)!.align(horizontal: GTK_ALIGN_START)
+        let artistOnly = jb_marquee_new(artist, nil)!
+        let stationLine = jb_marquee_new(station, nil)!.align(horizontal: GTK_ALIGN_START)
+        lines = [titleLine, artistOnly, stationLine]
         // "Lossless" after the artist, beside its words, not in them: the
-        // link below lies over the name alone (losslessTag).
+        // link below lies over the name alone (losslessTag), and the name
+        // fades before the label, which stays whole.
         let lossless = losslessTag("bar-fact", "fact")
-        let artistLine = hbox(spacing: 4, [artist, lossless]).align(horizontal: GTK_ALIGN_START)
-        let words = vbox(spacing: 4, [title, vbox([artistLine, station])]).align(vertical: GTK_ALIGN_CENTER)
+        let artistLine = hbox(spacing: 4, [artistOnly, lossless]).align(horizontal: GTK_ALIGN_START)
+        // 4 between every line, the station's too.
+        let words = vbox(spacing: 4, [titleLine, vbox(spacing: 4, [artistLine, stationLine])]).align(vertical: GTK_ALIGN_CENTER)
         // The tile's own hover, 8 past the cover and the words on every
         // side (Style's button.tile): the bar had taken its padding away, so
         // the hover ended flush on the words.
         // The words one fixed width, 232 (the song 300 with its cover), so
         // the heart and the bar's middle stay put from song to song; a
-        // longer line ends in "…". The Mac's bar the same.
+        // longer line fades at the edge. The Mac's bar the same.
         let fixedWords = adw_clamp_new()!
         adw_clamp_set_maximum_size(ptr(fixedWords), 232)
         adw_clamp_set_tightening_threshold(ptr(fixedWords), 232)
@@ -76,22 +92,30 @@ enum PlayerBar {
         // song's button stays the cover.
         // Each artist its own link, and the title its album's, as
         // everywhere a name shows (NameLine). The cover still opens Full
-        // Player.
+        // Player. Each line's links slide and fade with its words, clipped
+        // to the same column (over).
         let artistLinks = NameLine("fact", "bar-fact")
-        g_object_set_data(ptr(raw(artistLinks.widget)), "jukebox-over", raw(artist))
         let titleLink = NameLine("bar-title")
-        g_object_set_data(ptr(raw(titleLink.widget)), "jukebox-over", raw(title))
         let stationLinkMark = gtk_image_new_from_icon_name(Glyphs.name("radio"))!.css("accent")
         gtk_image_set_pixel_size(ptr(stationLinkMark), 12)
         let stationLinkName = label("", "bar-fact", "accent")
-        let stationLink = link(hbox(spacing: 4, [stationLinkMark, stationLinkName]), over: station, "Now Playing") {
+        let stationLink = link(hbox(spacing: 4, [stationLinkMark, stationLinkName]), "Now Playing") {
             app.panel.show(.upNext)
         }
+        let titleOver = over(titleLine, titleLink.widget)
+        let artistOver = over(artistOnly, artistLinks.widget)
+        let stationOver = over(stationLine, stationLink)
         let songWithLinks = gtk_overlay_new()!.align(vertical: GTK_ALIGN_CENTER)
         gtk_overlay_set_child(ptr(songWithLinks), song)
-        gtk_overlay_add_overlay(ptr(songWithLinks), titleLink.widget)
-        gtk_overlay_add_overlay(ptr(songWithLinks), artistLinks.widget)
-        gtk_overlay_add_overlay(ptr(songWithLinks), stationLink)
+        gtk_overlay_add_overlay(ptr(songWithLinks), titleOver)
+        gtk_overlay_add_overlay(ptr(songWithLinks), artistOver)
+        gtk_overlay_add_overlay(ptr(songWithLinks), stationOver)
+        // The pointer anywhere over the song, its links too: its long lines
+        // slide to show their ends, and come back when it leaves.
+        let sliding = gtk_event_controller_motion_new()!
+        on(raw(sliding), "enter") { slide(true) }
+        on(raw(sliding), "leave") { slide(false) }
+        gtk_widget_add_controller(songWithLinks, sliding)
         g_signal_connect_data(raw(songWithLinks), "get-child-position", unsafeBitCast(placeLink, to: GCallback.self), nil, nil, GConnectFlags(0))
         contextMenu(on: songWithLinks) { songMenu() }
         // Not This on a station, then the heart (32 each, 4 apart).
@@ -100,8 +124,8 @@ enum PlayerBar {
         }
         let heart = heartButton { app.player.currentTrack.map { .track($0.id) } }
         songActions = hbox(spacing: 4, [notThis, heart]).align(vertical: GTK_ALIGN_CENTER)
-        // Its own width, down to its zone's: then the title ends in "…"
-        // rather than push the middle aside.
+        // Its own width, down to its zone's: then the song's lines fade
+        // sooner rather than push the middle aside.
         let songZone = hbox(spacing: 16, [songWithLinks, songActions]).align(horizontal: GTK_ALIGN_START, vertical: GTK_ALIGN_CENTER)
         songZone.margins(horizontal: 16)
 
@@ -211,14 +235,14 @@ enum PlayerBar {
             titleLink.show(track?.name ?? "", album)
             // Laid over the words, which are then not drawn; with nothing
             // to open, the words alone.
-            for (links, words, opens) in [(artistLinks.widget, artist, !line.isEmpty && !artists.isEmpty),
-                                          (titleLink.widget, title, !album.isEmpty)] {
+            for (links, words, opens) in [(artistOver, artist, !line.isEmpty && !artists.isEmpty),
+                                          (titleOver, title, !album.isEmpty)] {
                 links.isVisible = opens
                 if opens { gtk_widget_add_css_class(words, "covered") } else { gtk_widget_remove_css_class(words, "covered") }
             }
             let onStation = player.context?.station
-            station.isVisible = onStation != nil
-            stationLink.isVisible = onStation != nil
+            stationLine.isVisible = onStation != nil
+            stationOver.isVisible = onStation != nil
             setText(stationName, onStation?.title ?? "")
             setText(stationLinkName, onStation?.title ?? "")
             notThis.isVisible = onStation != nil
@@ -249,8 +273,8 @@ enum PlayerBar {
     /// "· Lossless" after the playing song's artist, while the song is heard
     /// as its lossless file is (PlayQueue.playsLossless): a small label
     /// after the artist's name, a bullet between. The line's own size and ink (`classes`), the word in
-    /// small caps (Style's `lossless`), never cut: the artist ends in "…"
-    /// first. Apple's is NowPlayingParts' ArtistLine. Hidden until it is so.
+    /// small caps (Style's `lossless`), never cut: the artist gives way
+    /// first (in the bar it fades, marquee.c). Apple's is NowPlayingParts' ArtistLine. Hidden until it is so.
     static func losslessTag(_ classes: String...) -> Widget {
         let tag = gtk_label_new("· Lossless")!
         for name in classes + ["lossless"] { gtk_widget_add_css_class(tag, name) }
@@ -261,17 +285,23 @@ enum PlayerBar {
         return tag
     }
 
-    /// A button of words laid over `words` in the song (placeLink), at
-    /// their place and size: the same words, so they line up and end in
-    /// "…" where those do. The words under it are not drawn while it shows
-    /// (Style's `covered`).
-    private static func link(_ content: Widget, over words: Widget, _ name: String,
+    /// A button of words for the song's overlay (over).
+    private static func link(_ content: Widget, _ name: String,
                              action: @escaping @MainActor () -> Void) -> Widget {
         let button = gtk_button_new()!.css("bar-link").tooltip(name)
         gtk_button_set_child(ptr(button), content)
-        g_object_set_data(ptr(raw(button)), "jukebox-over", raw(words))
         on(button, "clicked", action)
         return button
+    }
+
+    /// `links` laid over `line` in the song (placeLink), at its place and
+    /// size: the same words, so they line up, and moved and faded with
+    /// them (marquee.c). The words under them are not drawn while they
+    /// show (Style's `covered`).
+    private static func over(_ line: Widget, _ links: Widget) -> Widget {
+        let follower = jb_marquee_new(links, line)!
+        g_object_set_data(ptr(raw(follower)), "jukebox-over", raw(line))
+        return follower
     }
 
     /// The song's overlay places each link where its words are, once the

@@ -206,14 +206,21 @@ enum Shots {
             // songs say FLAC (dev/demo/items.json). Streamed: one kept on the
             // machine plays as it was saved (the automatic keep holds the
             // songs played so far, not at Original). Credited to four, from
-            // an album of a long name, so the bar's artist ends in "…" before
-            // the label and Full Player's byline takes two lines.
+            // an album of a long name, so the bar's artist fades before the
+            // label and Full Player's byline takes two lines.
             if var song = app.library.tracks.first(where: { app.offline.localURL(for: $0.id) == nil }) {
                 song.artists = app.library.artists.prefix(4).map { ArtistRef(id: $0.id, name: $0.name) }
                 song.albumName = "The Quiet Rooms Sessions, Recorded Live at the Old Harbour Church"
+                // A title too long for the bar's column as well, to slide.
+                song.name += " (Live at the Old Harbour Church, Second Night)"
                 app.panel.isOpen = false
                 app.player.play([song], context: QueueContext(.songs, title: "Songs"))
                 await step("12c-bar-lossless", wait: 3)
+                // The pointer over the bar's song: the title and the artist
+                // line slide to show their ends, 60 along 2.5 s in (marquee.c).
+                PlayerBar.slide(true)
+                await step("12f-bar-sliding", wait: 2.5)
+                PlayerBar.slide(false)
                 await miniPlayer("12e-mini-player-lossless")
                 NowPlayingPage.open()
                 await step("12d-now-playing-lossless", wait: 3)

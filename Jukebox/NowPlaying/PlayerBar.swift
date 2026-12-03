@@ -104,29 +104,33 @@ struct PlayerBar: View {
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                     // Linux's bar-title, 15 medium, 20 tall; then 4, and the
-                    // lines of 13, 16 tall: three on a station make 56, the
-                    // cover's height, and the bar stays 88.
+                    // lines of 13, 16 tall, 4 apart: three on a station make
+                    // 60, within the bar's 64 between its paddings, and the
+                    // bar stays 88.
                     VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                        TitleLink(track: track)
-                            .desktopFont(Tokens.Size.body15.size, weight: .medium)
-                            .lineLimit(1)
-                            .frame(minHeight: 20)
-                        VStack(alignment: .leading, spacing: 0) {
+                        Marquee(isActive: isSongHovered, onTap: openFullPlayer) {
+                            TitleLink(track: track)
+                        }
+                        // A new song, a new line: no slide in flight carries over.
+                        .id(track.id)
+                        .desktopFont(Tokens.Size.body15.size, weight: .medium)
+                        .lineLimit(1)
+                        .frame(minHeight: 20)
+                        VStack(alignment: .leading, spacing: Theme.Space.xs) {
                             lines(track)
                         }
                         .desktopFont(Tokens.Size.fact13.size)
                         .lineLimit(1)
                     }
                     // One fixed width, as Linux's: the heart and the middle
-                    // stay put from song to song; a longer line ends in "…".
+                    // stay put from song to song; a longer line fades at the
+                    // edge and slides under the pointer (Marquee).
                     .frame(width: 232, alignment: .leading)
                     .environment(\.nameLinkHover, $isLinkHovered)
                 }
                 .padding(Theme.Space.s)
                 .background {
-                    Button {
-                        navigator.isNowPlayingPresented = true
-                    } label: {
+                    Button(action: openFullPlayer) {
                         // Concentric with the cover's 6, 8 past it: 14.
                         RoundedRectangle(cornerRadius: Tokens.Radius.tileHover)
                             // Dark over a link, as Linux's: that is its own target.
@@ -186,28 +190,39 @@ struct PlayerBar: View {
             .allowsHitTesting(false)
         } else {
             if !track.artistLine.isEmpty {
-                // "Lossless" after the name, outside its link (ArtistLine).
+                // "Lossless" after the name, outside its link (ArtistLine),
+                // whole: the names fade before it.
                 ArtistLine {
-                    ArtistWords(track: track)
-                        .frame(minHeight: 16)
+                    Marquee(isActive: isSongHovered, onTap: openFullPlayer) {
+                        ArtistWords(track: track)
+                    }
+                    .id(track.id)
+                    .frame(minHeight: 16)
                 }
                 .foregroundStyle(.secondary)
                 .frame(minHeight: 16)
             }
             if let station = player.context?.station {
-                BarLink(help: "Now Playing", isAnyHovered: $isLinkHovered) {
-                    panel.show(.upNext)
-                } label: {
-                    HStack(spacing: Theme.Space.xs) {
-                        ArchMark(size: 12, style: .template)
-                        Text(station.title)
+                Marquee(isActive: isSongHovered, onTap: openFullPlayer) {
+                    BarLink(help: "Now Playing", isAnyHovered: $isLinkHovered) {
+                        panel.show(.upNext)
+                    } label: {
+                        HStack(spacing: Theme.Space.xs) {
+                            ArchMark(size: 12, style: .template)
+                            Text(station.title)
+                        }
+                        .foregroundStyle(Theme.accent)
                     }
-                    .foregroundStyle(Theme.accent)
+                    .accessibilityLabel(station.title)
+                    .accessibilityHint("Shows Now Playing")
                 }
-                .accessibilityLabel(station.title)
-                .accessibilityHint("Shows Now Playing")
+                .id(track.id)
             }
         }
+    }
+
+    private func openFullPlayer() {
+        navigator.isNowPlayingPresented = true
     }
 
     /// The room's cover at about its sleeve's size (0.62 of a window's
@@ -435,6 +450,109 @@ private struct BarLink<Label: View>: View {
             isAnyHovered = inside
         }
     }
+}
+
+/// A line of the bar's song too long for its column fades out over the
+/// column's last 16 points; under the pointer it slides left at a
+/// calm pace until its end shows, rests a second there and slides back,
+/// again and again while the pointer stays. A line that fits never moves,
+/// and under Reduce Motion nothing moves. Linux's is marquee.c, at the
+/// same pace.
+private struct Marquee<Content: View>: View {
+    let isActive: Bool
+    /// A click on its words that is not a link's: what the song's own
+    /// button does, as the line, clipped, stands over it.
+    let onTap: () -> Void
+    let content: Content
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The words' whole width, and the width the column leaves them.
+    @State private var whole: CGFloat = 0
+    @State private var shown: CGFloat = 0
+    @State private var offset: CGFloat = 0
+    @State private var isLeftCut = false
+    @State private var isAtEnd = false
+
+    private static var fade: CGFloat { 16 }
+    private var overflow: CGFloat { max(0, whole - shown) }
+
+    // Spelled out: the private state would make the memberwise one private.
+    init(isActive: Bool, onTap: @escaping () -> Void, @ViewBuilder content: () -> Content) {
+        self.isActive = isActive
+        self.onTap = onTap
+        self.content = content()
+    }
+
+    var body: some View {
+        let motion = MarqueeMotion(moves: isActive && !reduceMotion && overflow > 0, overflow: overflow)
+        return content
+            .fixedSize()
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { whole = $0 }
+            .offset(x: -offset)
+            // As wide as its words, down to what the column leaves.
+            .frame(minWidth: 0, idealWidth: whole, maxWidth: whole, alignment: .leading)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { shown = $0 }
+            .clipped()
+            .mask { edges }
+            // Clipped for the pointer too: the hidden words are no target.
+            .contentShape(.rect)
+            .onTapGesture(perform: onTap)
+            .task(id: motion) {
+                await move(motion)
+            }
+    }
+
+    /// Opaque where the words show, clear at an edge that cuts them.
+    private var edges: some View {
+        HStack(spacing: 0) {
+            LinearGradient(colors: [.clear, .black], startPoint: .leading, endPoint: .trailing)
+                .overlay(Color.black.opacity(isLeftCut ? 0 : 1))
+                .frame(width: Self.fade)
+            Color.black
+            LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                .overlay(Color.black.opacity(overflow > 0 && !isAtEnd ? 0 : 1))
+                .frame(width: Self.fade)
+        }
+    }
+
+    /// Half a second, then 30 points a second to the end, a second there,
+    /// back at three times the pace, a second at the start; again while it
+    /// moves. Stopped, back to the start in 0.3 s.
+    private func move(_ motion: MarqueeMotion) async {
+        guard motion.moves else {
+            withAnimation(.easeInOut(duration: 0.3)) {
+                offset = 0
+                isLeftCut = false
+                isAtEnd = false
+            }
+            return
+        }
+        let ahead = Double(motion.overflow) / 30
+        let back = max(0.4, Double(motion.overflow) / 90)
+        var rest = 0.5
+        do {
+            while true {
+                try await Task.sleep(for: .seconds(rest))
+                withAnimation(.linear(duration: ahead)) { offset = motion.overflow }
+                withAnimation(.easeInOut(duration: 0.3)) { isLeftCut = true }
+                try await Task.sleep(for: .seconds(ahead))
+                withAnimation(.easeInOut(duration: 0.3)) { isAtEnd = true }
+                try await Task.sleep(for: .seconds(1))
+                withAnimation(.easeInOut(duration: back)) { offset = 0 }
+                withAnimation(.easeInOut(duration: 0.3)) { isAtEnd = false }
+                try await Task.sleep(for: .seconds(back))
+                withAnimation(.easeInOut(duration: 0.3)) { isLeftCut = false }
+                rest = 1
+            }
+        } catch {}
+    }
+}
+
+/// What a bar line's motion depends on: the pointer coming or going, or a
+/// new overflow, starts it over.
+nonisolated private struct MarqueeMotion: Hashable {
+    let moves: Bool
+    let overflow: CGFloat
 }
 
 /// Where the song is: the time heard, a Slider, the song's length. Apart

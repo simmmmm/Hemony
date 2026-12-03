@@ -287,8 +287,8 @@ asked. Open on a song without, they give way to the sleeve or Up Next; no
 (`PlayQueue.playsLossless`), when streaming too (24 November 2026). After
 the artist with a bullet between, as a very small label (TestFlight 535,
 the same day): small caps, medium weight, one
-small size; no pill, no colour, no icon. The artist ends in "…" first, the
-label never. VoiceOver and Orca read the line as "Artist, Lossless". On a
+small size; no pill, no colour, no icon. The artist gives way first (it ends in
+"…", or fades in the player bar), the label never. VoiceOver and Orca read the line as "Artist, Lossless". On a
 station the iPhone's mini player has the station in the artist's place, so
 the label follows the station.
 
@@ -304,8 +304,13 @@ and the queue, where it stood before (the same day).
 
 ### The player bar and the mini player
 Wide: the bar, 88 across the window's foot, three zones from
-`DesktopMeasures`; Play 40, the rest 32. The Mini Player window on the
-Mac and Linux.
+`DesktopMeasures`; Play 40, the rest 32. The song's words one column of
+232: the title, then the artist and on a station its line, 4 apart. A line
+too long fades out over the column's last 16. With the pointer over the
+song it slides left at 30 a second until its end shows, rests a second and
+slides back, its links moving with it. Lines that fit stay still, and nothing
+moves under Reduce Motion or GNOME's animations off. The Mini Player
+window on the Mac and Linux.
 
 The iPhone: Spotify's structure, Jukebox's soul (21 November 2026). A
 block 58 tall, 8 in from the screen's edges, 8 pt corners, in the cover's
