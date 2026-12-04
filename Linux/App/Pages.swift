@@ -112,7 +112,7 @@ enum HomePage {
             let day = label(RelativeDay.standalone(date), "t13", "fact", "times").align(vertical: GTK_ALIGN_CENTER)
             let row = hbox(spacing: 16, [art.widget, words.expand(horizontal: true).align(vertical: GTK_ALIGN_CENTER), day]).size(height: 64)
             keep(art, on: raw(row), as: "art")
-            let button = tileButton(row) { Pages.open(album) }.align(horizontal: GTK_ALIGN_FILL)
+            let button = tileButton(row) { Pages.open(album) }.align(horizontal: GTK_ALIGN_FILL).css("lately")
             contextMenu(on: button) { albumMenu(album) }
             let edges = [lines[index]] + (index >= columns ? [lines[index - columns]] : [])
             let pointer = gtk_event_controller_motion_new()!

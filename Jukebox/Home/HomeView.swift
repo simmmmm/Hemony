@@ -721,7 +721,7 @@ private struct HomePlayedRow: View {
                 row(title: album.name, detail: album.artistLine) {
                     ArtworkView(album.artwork, size: Self.artSide, sleeve: TitleSleeve.Words(album: album))
                 }
-                // Wide, a tile under the pointer, as Linux's row is one
+                // Wide, lit under the pointer as a song's row, as Linux's
                 // (Pages.latelyRows).
                 .modifier(LatelyHover(isWide: isWide))
                 .onHover(perform: hovering)
@@ -784,14 +784,14 @@ private struct HomePlayedRow: View {
     }
 }
 
-/// Played lately's wide row lit as a tile (PointerHover.tile); the
-/// iPhone's rows, on the margin, as they are.
+/// Played lately's wide row lit as a song's row (PointerHover.row), its
+/// own height, as on Linux; the iPhone's rows, on the margin, as they are.
 private struct LatelyHover: ViewModifier {
     let isWide: Bool
 
     func body(content: Content) -> some View {
         if isWide {
-            content.pointerHover(.tile)
+            content.pointerHover(.row)
         } else {
             content
         }

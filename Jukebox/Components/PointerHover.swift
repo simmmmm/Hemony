@@ -7,11 +7,10 @@ import SwiftUI
 /// the iPhone nothing happens. The iPad gets this same fill rather than
 /// its own hover effect: the platter that one draws is not Linux's look.
 enum PointerHover {
-    /// A song's row (TrackRow, Up Next's), Search's recent searches: lit
-    /// 8 past its ends, corners of 8.
+    /// A song's row (TrackRow, Up Next's), Search's recent searches, Home's
+    /// Played lately: lit 8 past its ends, corners of 8.
     case row
-    /// A tile (WideTile), and Played lately's rows, which are tiles on
-    /// Linux (Pages.latelyRows' tileButton): lit 8 past it on every side,
+    /// A tile (WideTile): lit 8 past it on every side,
     /// corners concentric with the art's, 6 + 8.
     case tile
     /// Home's cards: their raised ground a little darker, as Linux's

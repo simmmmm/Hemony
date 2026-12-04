@@ -199,6 +199,9 @@ enum Style {
         button.tile { padding: 8px; margin: -8px; border-radius: \(Int(Tokens.Radius.tileHover))px; background: none; box-shadow: none; font-weight: inherit; }
         button.tile:hover { background-color: alpha(currentColor, 0.07); }
         separator.unlit { opacity: 0; }
+        /* Played lately's rows lit as a song's row: the row's own height,
+           8 past its ends, corners of 8, clear of the rows over and under. */
+        button.tile.lately { padding: 0 8px; margin: 0 -8px; border-radius: 8px; }
         overlay.shelf { margin: -8px 0 -8px -8px; }
         /* A shelf's ‹ and ›: 32 round on the raised ground, fading in
            under the pointer while there is more that way. */
