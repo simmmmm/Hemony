@@ -75,19 +75,21 @@ with the song's title, artist, album and length, and asks for the next song
 too while the lyrics stay open. A song you only listen to is never sent to
 LRCLIB. To turn LRCLIB off: Settings › Find Lyrics Online.
 
-## Enhance Radio: Last.fm, MusicBrainz and AcousticBrainz
+## Enhance Radio: ListenBrainz, MusicBrainz and AcousticBrainz
 
-To find music that sounds alike, the radio asks Last.fm
-(`ws.audioscrobbler.com`) which artists and songs are alike, with artist
-names and song titles, using Jukebox's own key. It looks up how each song
-sounds (acoustic or electronic, calm or driving) in MetaBrainz's open data:
-ListenBrainz (`labs.api.listenbrainz.org`) finds the song in MusicBrainz by
-its artist, title and album, and AcousticBrainz (`acousticbrainz.org`) gives
-its sound, each song once. With your Last.fm username in Settings, it also
-reads your scrobbles. Nothing is written to Last.fm.
+To find music that sounds alike, the radio uses MetaBrainz's open data, with
+no key or account. ListenBrainz (`labs.api.listenbrainz.org`) finds songs
+and artists in MusicBrainz by artist name, song title and album, and says
+which artists and songs people play together. MusicBrainz
+(`musicbrainz.org`) gives an artist's genres, asked by their MusicBrainz
+ID. AcousticBrainz (`acousticbrainz.org`) gives how each song sounds
+(acoustic or electronic, calm or driving), each song once. With your
+Last.fm username in Settings, the radio also reads your scrobbles from
+Last.fm (`ws.audioscrobbler.com`), using Jukebox's own key. Nothing is
+written to Last.fm.
 
-The lookups over your whole library (Last.fm's rounds of similar artists
-and tags, your scrobbles, and each song's sound) wait, on every client, for
+The lookups over your whole library (the rounds of similar artists and
+genres, your scrobbles, and each song's sound) wait, on every client, for
 a network that costs no data: Wi-Fi or Ethernet, on Linux one that is not
 metered. A station's own artists are asked at once, a few requests. Nothing
 else about you is sent with any of them, apart from your IP address, as
@@ -96,8 +98,8 @@ with any request.
 You choose right after signing in (Better Radio): Turn On or Not Now, and
 none of them is asked anything before you have chosen. **To
 change it: Settings › Radio › Enhance Radio** (Preferences › Radio on
-Linux). Off, Jukebox makes no request to Last.fm, ListenBrainz or
-AcousticBrainz, and the radio chooses from your library and from what they
+Linux). Off, Jukebox makes no request to Last.fm, ListenBrainz,
+MusicBrainz or AcousticBrainz, and the radio chooses from your library and from what they
 answered before, which stays on your device.
 
 ## Sharing

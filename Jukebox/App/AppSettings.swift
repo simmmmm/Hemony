@@ -78,8 +78,9 @@ final class AppSettings {
         didSet { defaults.set(radioChoiceMade, forKey: Keys.radioChoiceMade) }
     }
 
-    /// Jukebox's own Last.fm key, built in, so the radio knows who sounds
-    /// like whom on every device without a key typed into each. Never in git: ci/app.sh puts it in the Info.plist from the
+    /// Jukebox's own Last.fm key, built in, for the listener's scrobbles
+    /// (`lastFMUser`); the radio's similar artists come from ListenBrainz
+    /// since Last.fm wants Pro for every read. Never in git: ci/app.sh puts it in the Info.plist from the
     /// runner's file, dev/linux-build.sh in Linux/App/AppKeys.swift from
     /// .env (docs/RADIO.md, Last.fm's key). Empty in a build without one.
     #if os(Linux)
@@ -307,23 +308,17 @@ final class AppSettings {
         hiddenPages = Set((defaults.stringArray(forKey: Keys.hiddenPages) ?? []).compactMap(Page.init(rawValue:)))
     }
 
-    /// The build has Jukebox's key: without one (GitHub's runners) there is
-    /// no Enhance Radio to offer, in Settings or after signing in, and the
-    /// radio is the library's alone.
-    /// The screenshot walks' builds have no key (ci/app.sh): their launch
-    /// argument `-showBetterRadio YES` shows the switch and Better Radio
-    /// all the same, for the pictures. Nothing is asked of Last.fm then
-    /// (`enhancesRadio` still wants the key).
-    static var canEnhanceRadio: Bool {
-        !appLastFMKey.isEmpty || UserDefaults.standard.bool(forKey: "showBetterRadio")
+    /// Enhance Radio on and answered: ListenBrainz, MusicBrainz and
+    /// AcousticBrainz are asked only then (RadioController), and need no
+    /// key. On by default, yet nothing leaves before Better Radio (or the
+    /// switch in Settings) has been answered: the radio starts at sign-in,
+    /// while Better Radio is still on screen.
+    /// The screenshot walks (`-showBetterRadio YES`) show the switch and
+    /// Better Radio but ask nothing, so the pictures do not depend on how
+    /// far the lookups got.
+    var enhancesRadio: Bool {
+        enhanceRadio && radioChoiceMade && !UserDefaults.standard.bool(forKey: "showBetterRadio")
     }
-
-    /// Enhance Radio on, answered, and a key to do it with: Last.fm,
-    /// ListenBrainz and AcousticBrainz are asked only then
-    /// (RadioController). On by default, yet nothing leaves before Better
-    /// Radio (or the switch in Settings) has been answered: the radio
-    /// starts at sign-in, while Better Radio is still on screen.
-    var enhancesRadio: Bool { enhanceRadio && radioChoiceMade && !Self.appLastFMKey.isEmpty }
 
     private enum Keys {
         static let wifiQuality = "wifiQuality"

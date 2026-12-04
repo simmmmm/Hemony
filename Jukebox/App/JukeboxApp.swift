@@ -181,13 +181,13 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isWide) private var isWide
 
-    /// Better Radio is due: signed in, the build has Jukebox's key, and
+    /// Better Radio is due: signed in, and
     /// Enhance Radio not yet chosen. Read in `body`, so the sheet comes and
     /// goes as it changes.
     private var asksAboutRadio: Bool {
         // Not on Navidrome's public demo: the choice is the whole app's, so
         // it is asked on the listener's own server, signed in to later (as Linux's).
-        app.phase == .signedIn && !app.settings.radioChoiceMade && AppSettings.canEnhanceRadio
+        app.phase == .signedIn && !app.settings.radioChoiceMade
             && app.credentials?.serverURL.host != "demo.navidrome.org"
             && !app.navigator.isAddingAccount
     }

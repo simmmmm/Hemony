@@ -6,7 +6,10 @@ run another service.
 
 Researched on the web on 20 November 2026, with live lookups for Hania Rani, Nils
 Frahm, Gorillaz, Angèle and Cocteau Twins. Recommendation 1 (AcousticBrainz) was built on 23 November 2026
-(`RADIO.md`, "How it sounds"); the rest is not. The
+(`RADIO.md`, "How it sounds"). Recommendation 2 (ListenBrainz) was built on
+4 December 2026, in place of Last.fm, once Last.fm
+wanted Pro for every read (`RADIO.md`, "Outside knowledge"). The rest is
+not. The
 frame is the app's: the client does the work, the server stays as it is,
 it runs on the iPhone and on Linux, and the kit is Foundation only.
 "Unverified" means read in a search result or a forum, not checked.

@@ -26,7 +26,7 @@ sign-in page.
   Client: iPhone
   System: Version 18.1 (Build 22B83)
   Server: Jellyfin 10.11.0
-  Last.fm: on
+  Enhance Radio: on
   ```
 
   Never the server's address or name, the user, a token, the device's name

@@ -230,7 +230,7 @@ final class LastFMServiceTests: XCTestCase {
         XCTAssertEqual(always.count, 6)
     }
 
-    // MARK: Saying so (LastFMTrouble)
+    // MARK: Saying so (SourceTrouble)
 
     func testTroubleIsSaidRestsLongerEachTimeAndEndsWithAnAnswer() async {
         let snapshot = Self.snapshot
@@ -251,7 +251,7 @@ final class LastFMServiceTests: XCTestCase {
         _ = await service.enrich(snapshot: snapshot, priority: [Self.key("Velvet Static")])
         var trouble = await service.trouble
         var retry = await service.retryAt
-        XCTAssertEqual(trouble, .notAnswering)
+        XCTAssertEqual(trouble, .notAnswering(source: "Last.fm"))
         XCTAssertEqual(trouble?.text, "Last.fm isn’t answering; stations use your library for now")
         XCTAssertEqual(retry, start.addingTimeInterval(60))
         // Resting: not even a song station asks.
@@ -285,7 +285,7 @@ final class LastFMServiceTests: XCTestCase {
         await service.setDate { clock.now }
         _ = await service.similarTracks(to: snapshot.tracks[0], in: snapshot)
         var trouble = await service.trouble
-        XCTAssertEqual(trouble, .notAnswering)
+        XCTAssertEqual(trouble, .notAnswering(source: "Last.fm"))
         clock.advance(61)
         _ = await service.enrich(snapshot: snapshot, priority: [])
         trouble = await service.trouble
@@ -319,7 +319,7 @@ final class LastFMServiceTests: XCTestCase {
         _ = await service.enrich(snapshot: Self.snapshot, priority: [Self.key("Velvet Static")])
         let trouble = await service.trouble
         let retry = await service.retryAt
-        XCTAssertEqual(trouble, .keyRefused)
+        XCTAssertEqual(trouble, .keyRefused(source: "Last.fm"))
         XCTAssertNil(retry)
     }
 

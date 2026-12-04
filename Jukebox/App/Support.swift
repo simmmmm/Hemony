@@ -28,16 +28,16 @@ enum Support {
 
     /// Copy Diagnostic Info: what a report needs and nothing that says
     /// whose it is. The app, the client, the system, the kind of server and
-    /// its version, Last.fm on or off. Never the server's address or name,
+    /// its version, Enhance Radio on or off. Never the server's address or name,
     /// the user, a token, the device's name or anything of the library.
-    static func diagnostics(version: String, client: String, account: ServerCredentials?, lastFM: Bool) -> String {
+    static func diagnostics(version: String, client: String, account: ServerCredentials?, enhanceRadio: Bool) -> String {
         let server = account.map { ServerWords.product($0.kind, version: $0.serverVersion) } ?? "not signed in"
         return """
             Jukebox \(version)
             Client: \(client)
             System: \(ProcessInfo.processInfo.operatingSystemVersionString)
             Server: \(server)
-            Last.fm: \(lastFM ? "on" : "off")
+            Enhance Radio: \(enhanceRadio ? "on" : "off")
             """
     }
 }

@@ -21,7 +21,7 @@ Mac's, is Linux's window, 1:1 (below).
 
 | Path | What |
 |---|---|
-| `JukeboxKit/` | Swift package, Foundation only, Swift 6 strict. Jellyfin, Subsonic, Last.fm and LRCLIB clients, the library index, the radio, the mixes, the LRC parser. Built and tested on Linux (`dev/kit-test.sh`) against a real Jellyfin (`dev/jellyfin-test-server.sh`). |
+| `JukeboxKit/` | Swift package, Foundation only, Swift 6 strict. Jellyfin, Subsonic, ListenBrainz, Last.fm and LRCLIB clients, the library index, the radio, the mixes, the LRC parser. Built and tested on Linux (`dev/kit-test.sh`) against a real Jellyfin (`dev/jellyfin-test-server.sh`). |
 | `Jukebox/` | The SwiftUI app for the iPhone, the iPad and the Mac: iOS 18 and macOS 15, Swift 5 mode, MainActor default isolation (project.yml). The Mac is a native macOS destination of the same target, not Catalyst; `Components/Platform.swift` holds the few things the two spell differently (the image type, the device's name, the bar's placements, `\.isWide`). Compiled on GitHub's macOS (`ci/app.sh`) and, for a quick try, on a Mac over SSH (`docs/RELEASE.md`); not on the Linux machine, so read its Swift twice before pushing. |
 | `JukeboxWidget/` | The widget of the iPhone, the iPad and the Mac, one app extension (The widget, below). |
 | `Linux/` | The Linux client: `App/` (Swift on GTK 4, libadwaita, GStreamer), `CGlue/` (the C Swift cannot call as it is, and MPRIS), `data/` (icon, desktop entry). Built and run here: `dev/linux-build.sh`. `docs/LINUX.md`. |
@@ -315,7 +315,7 @@ Jukebox lacked (17 November 2026).
   (`OfflinePaths.account`): the session, the library cache, the songs on the
   device (a folder each; no folder is swept any more), the listening history
   (the radio's learning, what the mixes are made from), the recent stations,
-  the Last.fm answers about its library (they name its songs by id). Home's
+  the radio's outside answers about its library (they name its songs by id). Home's
   mixes are made again from those.
 - **Shared**: `AppSettings` (qualities, pages, downloads' limit, the
   switches, Enhance Radio among them), and the listener's Last.fm username,
@@ -482,9 +482,11 @@ Plex's own players. It looks only while it is open: no local network prompt at l
 The server scrobbles, not Jukebox: Jellyfin with its Last.fm plugin,
 Navidrome with its own Last.fm link, from the playback reports the app
 already sends (Jellyfin's start/progress/stopped; Subsonic's scrobble).
-One place for every client, and no song twice on Last.fm. The Last.fm key is
-Jukebox's own, built in, and only for the radio: similar artists and songs,
-the artists' tags. Settings has no field for a key of one's own since 24
+One place for every client, and no song twice on Last.fm. The radio's
+similar artists and songs and the artists' genres come from ListenBrainz
+and MusicBrainz, no key (docs/RADIO.md, "Outside knowledge"). The Last.fm
+key is Jukebox's own, built in, and since then only for the listener's
+scrobbles; Last.fm refuses it every read without Pro. Settings has no field for a key of one's own since 24
 November 2026 (docs/design/settings.md). Under Enhance Radio, while it is
 on, one optional field for the listener's Last.fm username, kept only once
 Last.fm shows their plays (`LastFMClient.validateUser`): the clock reads
@@ -776,7 +778,7 @@ Added on 9 November 2026, before the first release. The app holds one `any Music
 | `OnboardingView` | One address field. `MusicServers.detect` (through `app.detectServer`) asks every candidate both ways at once. The account step says "Signing in to Home Music", "Jellyfin 12.4.0 · music.example.com"; a Subsonic server has no name: "Signing in to nas.local", "Navidrome 0.64.2 · nas.local:4533". User name and password everywhere; Use Quick Connect where the kit's sign-in is a `QuickConnectSignIn` (a Jellyfin with it on); Use an API Key where it is an `APIKeySignIn`, and at once when a password sign-in throws `needsAPIKey` (with the server's help link). Errors in words: no server there, the password would go over plain http (`passwordNeedsHTTPS`), the account may not play (`notAllowed`). |
 | `LibraryStore` | `allTracks`, `allAlbums`, `allArtists`, `playlists`, `genres` (each server pages as suits it, in the kit; an album split by album-artist tags is put back together on load by the kit's `AlbumMerge`, for every client); `setFavorite(_:item:)` with the `ItemRef` the heart knows (track, album, artist); the playlist calls; `MusicServerError`. |
 | `AudioPlayer` | `streamURL(for:quality:playSessionID:)`; `report(.nowPlaying)` when an entry first plays (Subsonic shows it as playing; Jellyfin is told nothing), `.played` when it is not a skip, `.left` when it ends before it counted (PlayOutcome, where every server counts it), `.progress`, `.stopped`. |
-| `RadioController` | `instantMix(from: MixSeed)` where `.instantMix`: a playlist is `.playlist` when the library has it, a made-up mix starts from its first track, a genre the library split out has no id (Jellyfin then has nothing; Subsonic mixes by name). An artist's station: the server's `topSongs` where `.topSongs`, else (or when it had none) Last.fm as before. |
+| `RadioController` | `instantMix(from: MixSeed)` where `.instantMix`: a playlist is `.playlist` when the library has it, a made-up mix starts from its first track, a genre the library split out has no id (Jellyfin then has nothing; Subsonic mixes by name). An artist's station: the server's `topSongs` where `.topSongs`, else (or when it had none) the outside source's (none from ListenBrainz). |
 | `LyricsFinder` | `lyrics(for: track)` where `.lyrics`; an `unsupported` or `notFound` answer counts as none, so LRCLIB is asked. |
 | `OfflineStore` | `downloadURL(for:quality:)`, `downloadsAllowed()`. Whether the server answers is `currentCapabilities()` (Jellyfin's public info, a Subsonic ping); a server that refuses the session (`unauthorized`) still answered. Plays heard offline go as `.played` and `.stopped`. |
 | Artwork | `artworkURL(_:maxPixelSize:)` in `ArtworkView`, `StationArtwork`, Now Playing's accent and ground, the lock screen. A Subsonic URL carries the session's one token and salt, so a cover is always one URL and the cache holds. |

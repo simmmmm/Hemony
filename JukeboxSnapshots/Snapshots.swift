@@ -63,8 +63,8 @@ private struct Round {
         // Mac (Keep Songs I Play fetched the whole library, 138 songs):
         // in the registration domain, read when nothing else is set and
         // written nowhere.
-        // Enhance Radio shown though the build has no Last.fm key
-        // (AppSettings.canEnhanceRadio), as the walks' -showBetterRadio, and
+        // Enhance Radio shown with nothing asked of ListenBrainz
+        // (AppSettings.enhancesRadio), as the walks' -showBetterRadio, and
         // Better Radio taken as answered: the pages under it are the pictures.
         UserDefaults.standard.register(defaults: [Stats.key: false, "keepSongs": false,
                                                   "showBetterRadio": true, "radioChoiceMade": true])

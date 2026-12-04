@@ -67,8 +67,8 @@ To build from source and install into `~/.local` (needs Docker, not Swift):
 - [OFFLINE.md](docs/OFFLINE.md): downloads.
 - [RELEASE.md](docs/RELEASE.md): App Store, TestFlight and Linux releases.
 - [PRIVACY.md](docs/PRIVACY.md): what leaves the device. With Enhance Radio
-  on, the radio asks Last.fm, ListenBrainz and AcousticBrainz about artists
-  and songs; Settings › Radio › Enhance Radio turns that off.
+  on, the radio asks ListenBrainz, MusicBrainz and AcousticBrainz about
+  artists and songs; Settings › Radio › Enhance Radio turns that off.
 
 ## Licence
 

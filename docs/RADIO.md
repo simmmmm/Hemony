@@ -45,7 +45,7 @@ One dial runs through all of it: adventurousness, 0 (near and known) to 1
 |---|---|
 | `LibrarySnapshot` | The library at one moment, indexed by track number: each track's artists, genres, album, year and song; the tracks of each artist, genre, album, decade and song; how specific each genre is; which genres go together. Made once, read by everything. |
 | `TasteProfile` | What the listener likes, −1 … 1, for every track, artist and genre, and how familiar each track is, 0 … 1. From Jellyfin's favourites and play counts and this device's history. |
-| `SimilarityGraph` | Who sounds like whom: artists (and, from Last.fm, tracks) with weighted edges. From the library alone (`fromLibrary`), merged with Last.fm's when there is a key. Codable, kept on disk. |
+| `SimilarityGraph` | Who sounds like whom: artists (and, from the outside source, tracks) with weighted edges. From the library alone (`fromLibrary`), merged with ListenBrainz's (Last.fm's before) while Enhance Radio is on. Codable, kept on disk. |
 | `Station` | A seed with a stable id ("artist-radiohead"), a title ("Radiohead Radio") and up to four covers. |
 | `RadioSession` | One station playing: hands out tracks a few at a time, takes feedback, takes tracks back to choose again. A value type; `RadioController` in the app holds one. |
 | `SplitMix64` | The radio's own random numbers, so a seed gives the same station everywhere (and the mixes can use the date as a seed). |
@@ -120,6 +120,42 @@ server's 23 are like "Rock; Shoegaze", where the snapshot has "Rock" and
 With none of the parts in the library, it is Your Station under the seed's
 name. With one genre, every weight is 1 and it is the station it always was.
 
+### Outside knowledge: ListenBrainz
+
+Since 1 December 2026 Last.fm refuses every read from a key whose owner
+has no Last.fm Pro (HTTP 403, error 33), Jukebox's included. Since 4
+December 2026 the radio asks ListenBrainz instead (`ListenBrainzClient`),
+which needs no key. `SimilarityService` asks a `SimilaritySource`; Last.fm's
+client is one too and stays in the kit, but the app gives it only the
+listener's scrobbles.
+
+| Question | Last.fm | ListenBrainz |
+|---|---|---|
+| Who the artist is | the name; a page per spelling (artist.search) | a MusicBrainz ID, from one library song by them (labs `acr-lookup`, 50 a call) |
+| Similar artists | artist.getSimilar | labs `similar-artists` |
+| Similar songs | track.getSimilar | `acr-lookup` for the song's ID, then labs `similar-recordings` |
+| An artist's genres | artist.getTopTags | MusicBrainz `artist/{id}?inc=genres` |
+| An artist's top songs | artist.getTopTracks | none: `popularity/top-recordings-for-artist` wants a token (401); the server's top songs where it has them |
+| The listener's plays | user.getRecentTracks | still Last.fm, by the name in Settings |
+
+- ListenBrainz scores are counts of shared listening sessions (for Nils
+  Frahm: Ólafur Arnalds 3334, Max Richter 2900). Each answer is scaled to
+  its strongest, 1, as Last.fm's match. MusicBrainz's genres are votes
+  (3, 3, 1), scaled to 100 and read as Last.fm's tags were.
+- An artist is looked up by a song of theirs, so a name spelled without
+  its accent still finds the right one. An artist the lookup names
+  together with another (a duet), or not at all, is kept as "not found"
+  for 30 days, as Last.fm's empty answers were.
+- One request a second, whichever host: MusicBrainz's rule.
+- The answers go into the same files (`lastfm-*.json`), in the same shape.
+  Last.fm's answers from before stay until they are 30 days old (tags:
+  half a year).
+- A dataset the labs host no longer serves answers 400: a failure, said as
+  "ListenBrainz isn’t answering", never kept as an empty answer.
+- The kit reads no MusicBrainz IDs from the server. Jellyfin's
+  `ProviderIds` and OpenSubsonic's `musicBrainzId` would save the lookup.
+- The measurements further down were made with Last.fm's answers.
+
 ### Last.fm's key
 
 Jukebox ships its own key (21 November 2026), and since 24 November 2026
@@ -128,12 +164,12 @@ of one's own; one kept from before is removed at launch
 (`AppSettings.lastFMKey`). The key is never in git: the Apple builds read it
 from `~/.config/jukebox-ci/lastfm-app-key` on the runner (docs/RELEASE.md),
 Linux from `LASTFM_APP_KEY` in `.env` or the environment
-(`dev/linux-build.sh` writes the gitignored `Linux/App/AppKeys.swift`). A
-build without it (GitHub's runners) is as with Enhance Radio off, and shows
-neither the switch nor Better Radio.
+(`dev/linux-build.sh` writes the gitignored `Linux/App/AppKeys.swift`). Since
+ListenBrainz it serves the listener's scrobbles alone; a build without it
+reads none.
 
 Enhance Radio (Settings › Radio, Preferences › Radio on Linux;
-`AppSettings.enhanceRadio`) is one choice for Last.fm and AcousticBrainz
+`AppSettings.enhanceRadio`) is one choice for ListenBrainz and AcousticBrainz
 together: both on or both off (24 November 2026). On by default, asked once right after the first sign-in
 (Better Radio, Turn On or Not Now); off if either of the two switches before
 it was turned off. Off, `enhancesRadio` is false: the service has no client,
@@ -142,21 +178,25 @@ up, and the server's mix where it has one. Switched off mid-session, the
 questions still waiting are dropped (`RadioController.enhanceRadioChanged`).
 What they answered before stays on disk and is still used.
 
-When Last.fm says nothing, the app says so, calmly and the same on every
-client (23 November 2026):
+When the source says nothing, the app says so, calmly and the same on every
+client (23 November 2026), by the source's name (`SourceTrouble`):
 `SimilarityService.trouble`, one line under the switch and on a station's
 page, no pop-up.
-- A refused key (Jukebox's own, built in): "Last.fm isn’t taking
-  Jukebox’s questions; stations use your library for now". Not asked
-  again until the app opens again.
-- "Rate limit" after three tries, no answer, or three of Last.fm's own
-  errors in a row: "Last.fm isn’t answering; stations use your library for
-  now". Nothing is asked for a minute, then the app asks again
+- Refused (401 or 403; for Last.fm a refused key): "ListenBrainz isn’t
+  taking Jukebox’s questions; stations use your library for now". Not
+  asked again until the app opens again.
+- "Rate limit" (429, or MusicBrainz's 503) after three tries, no answer,
+  or three of the source's own errors in a row: "ListenBrainz isn’t
+  answering; stations use your library for now". Nothing is asked for a minute, then the app asks again
   (`retryAt`); each rest that ends without an answer is twice the last, up
   to an hour. The first answer ends it.
 - A round cancelled (a newer one, the switch) is no trouble.
 
 ### Last.fm's tags
+
+Since 4 December 2026 the tags are MusicBrainz's genres, asked the same way
+("Outside knowledge"); the page choosing below is Last.fm's alone, and the
+measurements were made with its tags.
 
 Tags are the radio's weakest link (18 November 2026). With a key,
 `SimilarityService.enrichTags` asks artist.getTopTags for 150 artists a

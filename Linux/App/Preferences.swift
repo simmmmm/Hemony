@@ -101,31 +101,28 @@ enum Preferences {
             settings.spinRecord) { settings.spinRecord = $0 })
 
         // Enhance Radio (AppSettings.enhanceRadio), as the iPhone's, the
-        // iPad's and the Mac's Settings › Radio: Last.fm and AcousticBrainz
-        // together, both on or both off. Off, the username goes from the page, and the
-        // radio plays from the library and what they said before. A build
-        // without Jukebox's key has none of it.
+        // iPad's and the Mac's Settings › Radio: ListenBrainz and
+        // AcousticBrainz together, both on or both off. Off, the username
+        // goes from the page, and the radio plays from the library and what
+        // they said before.
         dial(on: radioPage)
-        var saveTypedUser: @MainActor () -> Void = {}
-        if AppSettings.canEnhanceRadio {
-            let enhance = group(nil, on: radioPage)
-            let user = lastFMUser(in: dialog)
-            adw_preferences_group_add(ptr(enhance), toggle(
-                "Enhance Radio",
-                "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to Last.fm and ListenBrainz, and asks AcousticBrainz how each song sounds. Your Last.fm username goes too, if you add one. Nothing about your music server, your sign-in or this device is sent.",
-                settings.enhanceRadio) {
-                settings.enhanceRadio = $0
-                user.row.isVisible = $0
-                app.radio.enhanceRadioChanged()
-            })
-            adw_preferences_group_add(ptr(enhance), user.row)
-            user.row.isVisible = settings.enhanceRadio
-            saveTypedUser = user.save
-            // A Last.fm out of reach, said once and calmly by the switch,
-            // as the Mac's footer (RadioController.lastFMTrouble).
-            observe(enhance) {
-                adw_preferences_group_set_description(ptr(enhance), app.radio.lastFMTrouble?.text)
-            }
+        let enhance = group(nil, on: radioPage)
+        let user = lastFMUser(in: dialog)
+        adw_preferences_group_add(ptr(enhance), toggle(
+            "Enhance Radio",
+            "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Your Last.fm username goes to Last.fm too, if you add one. Nothing about your music server, your sign-in or this device is sent.",
+            settings.enhanceRadio) {
+            settings.enhanceRadio = $0
+            user.row.isVisible = $0
+            app.radio.enhanceRadioChanged()
+        })
+        adw_preferences_group_add(ptr(enhance), user.row)
+        user.row.isVisible = settings.enhanceRadio
+        let saveTypedUser = user.save
+        // ListenBrainz out of reach, said once and calmly by the switch, as
+        // the Mac's footer (RadioController.sourceTrouble).
+        observe(enhance) {
+            adw_preferences_group_set_description(ptr(enhance), app.radio.sourceTrouble?.text)
         }
 
         // Which places the sidebar shows (AppSettings.hiddenPages), in its
