@@ -660,7 +660,8 @@ struct NowPlayingView: View {
             // The title opens its album, as every song's does (NameLinks):
             // the words themselves, not the row the marquee fills, from an
             // unseen copy of them laid over its start.
-            if let id = track.albumID, let album = library.album(id: id) {
+            // On the iPhone's cover plain words, as its rows.
+            if inRoom, let id = track.albumID, let album = library.album(id: id) {
                 NowPlayingMarquee(text: track.name, font: font)
                     .accessibilityHidden(true)
                     .overlay(alignment: .leading) {
@@ -696,7 +697,9 @@ struct NowPlayingView: View {
     /// before.
     @ViewBuilder private func artistLine(_ font: Font) -> some View {
         if let track = currentTrack, !track.artistLine.isEmpty {
-            ArtistWords(track: track)
+            Group {
+                if inRoom { ArtistWords(track: track) } else { Text(verbatim: track.artistLine) }
+            }
                 .font(font)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)

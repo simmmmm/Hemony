@@ -18,6 +18,17 @@ struct YourYearView: View {
     @Environment(AppModel.self) private var app
     @Environment(LibraryStore.self) private var library
     @Environment(HistoryStore.self) private var history
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    #endif
+    /// Compact: the iPhone, where names are plain words, as its rows.
+    private var isCompact: Bool {
+        #if os(iOS)
+        sizeClass == .compact
+        #else
+        false
+        #endif
+    }
     @State private var period = YourYearLoader.firstPeriod
     @State private var made: YourYear?
 
@@ -118,7 +129,9 @@ struct YourYearView: View {
     /// A song's title opens its album, an album's name the album, an
     /// artist's name the artist; a genre's stays words.
     @ViewBuilder private func name(_ entry: YourYear.Entry, kind: Kind) -> some View {
-        if let track = entry.track, kind == .song || kind == .album {
+        if isCompact {
+            Text(verbatim: entry.name)
+        } else if let track = entry.track, kind == .song || kind == .album {
             TitleLink(track: track, text: entry.name)
         } else if kind == .artist {
             ArtistWords(entry.name, artists: [ArtistRef(id: nil, name: entry.name)])
@@ -129,7 +142,7 @@ struct YourYearView: View {
 
     /// A line under a name: the artists in it lead to them.
     @ViewBuilder private func words(_ line: String, of entry: YourYear.Entry) -> some View {
-        if let track = entry.track {
+        if !isCompact, let track = entry.track {
             ArtistWords(line, of: track)
         } else {
             Text(verbatim: line)
