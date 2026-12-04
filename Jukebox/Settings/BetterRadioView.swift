@@ -1,6 +1,6 @@
 // Better Radio: the one step after the first sign-in, and once after the
 // update for those who never chose: on by default, said briefly during
-// onboarding, Last.fm and AcousticBrainz both on or both off. Turn On is the default and the prominent one; Not Now
+// onboarding, ListenBrainz and AcousticBrainz both on or both off. Turn On is the default and the prominent one; Not Now
 // turns Enhance Radio off. Either way it is not asked again: Settings ›
 // Radio changes it later. As Linux's dialog (BetterRadio.swift there): the
 // arch, the title in the sleeves' serif, three short sentences, two buttons.
@@ -19,7 +19,7 @@ struct BetterRadioView: View {
             Text("Better Radio")
                 .desktopFont(Tokens.Size.pageTitle.size, design: .serif, phone: .serif(.largeTitle))
                 .accessibilityAddTraits(.isHeader)
-            Text("To find music that sounds alike, Jukebox sends the artist, song and album names in your library to Last.fm and ListenBrainz, and asks AcousticBrainz how each song sounds. Your Last.fm username goes too, if you add one. Nothing about your music server, your sign-in or this device is sent.")
+            Text("To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Your Last.fm username goes to Last.fm too, if you add one. Nothing about your music server, your sign-in or this device is sent.")
                 .desktopFont(Tokens.Size.body15.size, phone: .body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -50,7 +50,7 @@ struct BetterRadioView: View {
         #endif
     }
 
-    /// Both together, Last.fm and AcousticBrainz, and the choice kept: the
+    /// Both together, ListenBrainz and AcousticBrainz, and the choice kept: the
     /// sheet's binding (radioChoiceMade) then closes it.
     private func choose(_ on: Bool) {
         settings.enhanceRadio = on

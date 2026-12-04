@@ -1688,9 +1688,9 @@ enum Pages {
                 if chosen.map(\.id) != picks.map(\.id) { list.set(chosen) }
                 picks = chosen
                 // Why it knows less than it might, as the Mac's head says it
-                // (RadioController.lastFMTrouble).
+                // (RadioController.sourceTrouble).
                 setText(fact, [station.subtitle, chosen.isEmpty ? "Nothing in your library for this station yet." : "Starts with these, then plays on.",
-                               app.radio.lastFMTrouble?.text]
+                               app.radio.sourceTrouble?.text]
                     .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
             }
         }
@@ -1706,7 +1706,7 @@ enum Pages {
         // songs from it play, until New Picks.
         observe(column) {
             _ = app.radio.previewInputs
-            _ = app.radio.lastFMTrouble
+            _ = app.radio.sourceTrouble
             choose(app.radio.pageSeed(for: station))
         }
         Stats.track(.stationPage, ["seed": Stats.seed(station.seed)])

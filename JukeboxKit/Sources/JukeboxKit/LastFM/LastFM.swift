@@ -16,55 +16,14 @@ import FoundationNetworking
 #endif
 
 public struct LastFMClient: Sendable {
-    public struct SimilarArtist: Codable, Sendable, Hashable {
-        public var name: String
-        /// 0 … 1.
-        public var match: Double
-
-        public init(name: String, match: Double) {
-            self.name = name
-            self.match = match
-        }
-    }
-
-    public struct SimilarTrack: Codable, Sendable, Hashable {
-        public var artist: String
-        public var title: String
-        /// 0 … 1.
-        public var match: Double
-
-        public init(artist: String, title: String, match: Double) {
-            self.artist = artist
-            self.title = title
-            self.match = match
-        }
-    }
-
-    public struct TopTrack: Codable, Sendable, Hashable {
-        public var title: String
-        public var playcount: Int
-        /// 1 is the most played.
-        public var rank: Int
-
-        public init(title: String, playcount: Int, rank: Int) {
-            self.title = title
-            self.playcount = playcount
-            self.rank = rank
-        }
-    }
-
-    /// An artist's tag, as many listeners gave it: 100 for the artist's
-    /// strongest, the rest relative to it.
-    public struct Tag: Codable, Sendable, Hashable {
-        public var name: String
-        /// 0 … 100.
-        public var count: Int
-
-        public init(name: String, count: Int) {
-            self.name = name
-            self.count = count
-        }
-    }
+    // The answers' types are the radio's, shared with ListenBrainz
+    // (Radio/SimilaritySource.swift).
+    public typealias SimilarArtist = JukeboxKit.SimilarArtist
+    public typealias SimilarTrack = JukeboxKit.SimilarTrack
+    public typealias TopTrack = JukeboxKit.TopTrack
+    public typealias Tag = ArtistTag
+    public typealias ArtistPage = JukeboxKit.ArtistPage
+    public typealias Failure = SourceFailure
 
     /// A song the listener played elsewhere, as Last.fm has it.
     public struct Scrobble: Codable, Sendable, Hashable {
@@ -76,25 +35,6 @@ public struct LastFMClient: Sendable {
             self.artist = artist
             self.title = title
             self.date = date
-        }
-    }
-
-    public enum Failure: Error, Sendable, Equatable, LocalizedError {
-        case invalidKey
-        case rateLimited
-        case notFound
-        /// The listener keeps their plays to themselves (error 17).
-        case hidden
-        case other(String)
-
-        public var errorDescription: String? {
-            switch self {
-            case .invalidKey: "Last.fm did not accept the API key."
-            case .rateLimited: "Last.fm asks to wait a moment."
-            case .notFound: "Last.fm does not know that."
-            case .hidden: "Last.fm keeps these plays private."
-            case let .other(message): message
-            }
         }
     }
 
@@ -171,17 +111,6 @@ public struct LastFMClient: Sendable {
         }
     }
 
-    /// A page Last.fm has for a name, and how many listen to it.
-    public struct ArtistPage: Codable, Sendable, Hashable {
-        public var name: String
-        public var listeners: Int
-
-        public init(name: String, listeners: Int) {
-            self.name = name
-            self.listeners = listeners
-        }
-    }
-
     /// artist.search: the pages whose name is like `artist`, as Last.fm
     /// ranks them. "Angele" and "Angèle" are two pages there, and
     /// autocorrect (and artist.getCorrection) answers "Angele" with itself,
@@ -231,7 +160,7 @@ public struct LastFMClient: Sendable {
             case .accepted: nil
             case .unknown: "Last.fm has no listener by this name"
             case .hidden: "This listener keeps their plays private on Last.fm"
-            case .refusedKey: "Last.fm isn’t taking Jukebox’s questions; stations use your library for now"
+            case .refusedKey: "Last.fm isn’t taking Jukebox’s questions, so your scrobbles can’t be read for now"
             case .unreachable: "Could not reach Last.fm; try again"
             }
         }
@@ -352,32 +281,20 @@ public struct LastFMClient: Sendable {
     }
 }
 
-/// Why the radio hears nothing from Last.fm, in the same words on every
-/// client: by the switch in Settings › Radio (Preferences › Radio on
-/// Linux), and on a station's page. Calm, no pop-up: the radio plays on
-/// from the library and what Last.fm said before.
-public enum LastFMTrouble: Sendable, Equatable {
-    /// Last.fm turned Jukebox's key down (suspended, error 26): off until
-    /// the app is opened again.
-    case keyRefused
-    /// "Rate limit", or no answer: asked again later, a little later each
-    /// time (`SimilarityService.retryAt`).
-    case notAnswering
-
-    public var text: String {
-        switch self {
-        case .keyRefused: "Last.fm isn’t taking Jukebox’s questions; stations use your library for now"
-        case .notAnswering: "Last.fm isn’t answering; stations use your library for now"
-        }
-    }
+extension LastFMClient: SimilaritySource {
+    public var name: String { "Last.fm" }
+    public var hasArtistPages: Bool { true }
 }
 
-/// Builds and keeps the SimilarityGraph: the library's own edges, and
-/// Last.fm's for the artists the listener plays most, fetched a few a second
-/// (Last.fm asks for at most five), kept on disk for 30 days so a launch
-/// asks again only for what is new or stale.
+/// Builds and keeps the SimilarityGraph: the library's own edges, and the
+/// source's (ListenBrainz in the app, Last.fm before) for the artists the
+/// listener plays most, a few a second, kept on disk for 30 days so a launch
+/// asks again only for what is new or stale. The answers keep Last.fm's
+/// shape and files (LastFMStore), whichever source gave them.
 public actor SimilarityService {
     let directory: URL
+    let source: (any SimilaritySource)?
+    /// For the listener's scrobbles alone (`scrobbles(for:)`).
     let lastFM: LastFMClient?
 
     // How it paces itself; internal, so the tests can make it quick.
@@ -397,13 +314,13 @@ public actor SimilarityService {
 
     private var store = LastFMStore()
     private var loaded = false
-    /// Last.fm said the key is not valid: nothing more is asked with it.
+    /// The source said the key is not valid: nothing more is asked of it.
     private(set) var keyRejected = false
     private var nextSlot: ContinuousClock.Instant?
-    /// Why Last.fm says nothing now, for Settings and a station's page; nil
-    /// while it answers. Before, a refused key or a Last.fm out of reach
+    /// Why the source says nothing now, for Settings and a station's page;
+    /// nil while it answers. Before, a refused key or a source out of reach
     /// left the radio on the library alone without a word.
-    public private(set) var trouble: LastFMTrouble?
+    public private(set) var trouble: SourceTrouble?
     /// While Last.fm rests after "rate limit" or no answer: nothing is
     /// asked before this, and the app asks again from then
     /// (`RadioController`). Nil for a refused key: that one stays off.
@@ -416,6 +333,8 @@ public actor SimilarityService {
     /// Last.fm's own errors in a row, over every question: three say it is
     /// Last.fm that is unwell, not the one artist.
     private var failuresInARow = 0
+    /// Last.fm refused the key for the scrobbles (`askLastFM`).
+    private var lastFMRefused = false
     /// Bumped whenever an answer is added, so the graph is made again.
     private var answersVersion = 0
     private var libraryGraph: (index: LibrarySnapshot.Index, graph: SimilarityGraph)?
@@ -439,14 +358,22 @@ public actor SimilarityService {
     private var tagsVersion = 0
     private var tagged: (index: LibrarySnapshot.Index, version: Int, snapshot: LibrarySnapshot)?
 
-    /// - Parameter directory: where the graph and Last.fm's answers are kept
-    ///   (the app's Caches).
+    /// - Parameter directory: where the graph and the source's answers are
+    ///   kept (the app's Caches).
+    /// - Parameter source: who is asked who sounds like whom; nil, nobody.
+    /// - Parameter lastFM: read for the listener's scrobbles only.
     /// - Parameter user: the listener's Last.fm name, whose scrobbles the
     ///   clock reads (`scrobbles(for:)`); nothing is ever written to Last.fm.
-    public init(directory: URL, lastFM: LastFMClient?, user: String? = nil) {
+    public init(directory: URL, source: (any SimilaritySource)?, lastFM: LastFMClient? = nil, user: String? = nil) {
         self.directory = directory
+        self.source = source
         self.lastFM = lastFM
         self.user = LastFMClient.clean(user)
+    }
+
+    /// Last.fm for everything, as before ListenBrainz.
+    public init(directory: URL, lastFM: LastFMClient?, user: String? = nil) {
+        self.init(directory: directory, source: lastFM, lastFM: lastFM, user: user)
     }
 
     // MARK: - Last.fm's tags
@@ -457,7 +384,7 @@ public actor SimilarityService {
     /// snapshot and set of tags.
     public func radioSnapshot(for snapshot: LibrarySnapshot) -> LibrarySnapshot {
         loadIfNeeded()
-        guard lastFM != nil, !store.tags.isEmpty else { return snapshot }
+        guard source != nil, !store.tags.isEmpty else { return snapshot }
         // The same library with other play counts (`withTracks`): the tags
         // made for it, on its tracks as they are now.
         if let tagged, tagged.index === snapshot.index, tagged.version == tagsVersion {
@@ -480,7 +407,7 @@ public actor SimilarityService {
     public func enrichTags(snapshot: LibrarySnapshot, priority artistKeys: [String],
                            maxArtists: Int = 150) async -> LibrarySnapshot {
         loadIfNeeded()
-        guard lastFM != nil, !keyRejected, maxArtists > 0 else { return radioSnapshot(for: snapshot) }
+        guard let source, !keyRejected, maxArtists > 0 else { return radioSnapshot(for: snapshot) }
         let index = snapshot.index
         let rest = index.artistKeys.indices
             .sorted { x, y in
@@ -497,6 +424,7 @@ public actor SimilarityService {
             due.append((key, name))
             if due.count == maxArtists { break }
         }
+        if !isResting { await source.prepare(artists: Self.songs(of: due, in: snapshot)) }
         var unsaved = 0
         var failuresInARow = 0
         asking: for (key, name) in due {
@@ -542,7 +470,11 @@ public actor SimilarityService {
         async -> Asked<(page: String, tags: [LastFMClient.Tag])> {
         let own = NameKey.artist(name)
         var pages: [LastFMClient.ArtistPage] = []
-        switch await ask({ try await $0.searchArtists(name) }) {
+        // A source without pages (ListenBrainz) knows the artist by ID:
+        // the name as filed, and nothing asked.
+        let searched: Asked<[ArtistPage]> = source?.hasArtistPages == true
+            ? await ask({ try await $0.searchArtists(name, limit: 10) }) : .notFound
+        switch searched {
         case let .answer(found):
             var seen = Set<String>()
             pages = found.filter { NameKey.artist($0.name) == own && seen.insert($0.name).inserted }
@@ -697,7 +629,7 @@ public actor SimilarityService {
         while k < wanted.count {
             if Task.isCancelled { return }
             let asking = wanted[k]
-            switch await ask({ try await $0.recentTracks(user: user, from: from, page: asking) }) {
+            switch await askLastFM({ try await $0.recentTracks(user: user, from: from, page: asking) }) {
             case let .answer(answer):
                 if asking == 1, answer.pages > scrobblePages {
                     // Page 1 is the newest: left for a later round.
@@ -742,9 +674,10 @@ public actor SimilarityService {
     public func enrich(snapshot: LibrarySnapshot, priority artistKeys: [String],
                        maxArtists: Int = 150) async -> SimilarityGraph {
         loadIfNeeded()
-        guard lastFM != nil, !keyRejected, maxArtists > 0 else { return graph(for: snapshot) }
+        guard let source, !keyRejected, maxArtists > 0 else { return graph(for: snapshot) }
 
         let due = dueArtists(in: snapshot, priority: artistKeys, max: maxArtists)
+        if !isResting { await source.prepare(artists: Self.songs(of: due, in: snapshot)) }
         var answered = 0
         var unsaved = 0
         var failuresInARow = 0
@@ -788,11 +721,11 @@ public actor SimilarityService {
         return parts.graph
     }
 
-    /// Last.fm's similar tracks for one track, as library tracks, for a song
-    /// station. Empty when there is no key or nothing matches.
+    /// The source's similar tracks for one track, as library tracks, for a
+    /// song station. Empty when there is no source or nothing matches.
     public func similarTracks(to track: Track, in snapshot: LibrarySnapshot) async -> [Neighbor] {
         loadIfNeeded()
-        guard lastFM != nil else { return [] }
+        guard source != nil else { return [] }
         // The artist it is filed under, as one name: "MC Polder", not "MC
         // Polder; Lyric Engine", which Last.fm does not know.
         let artistName = snapshot.primaryArtistKey(of: track).flatMap { snapshot.artist(key: $0)?.name }
@@ -833,11 +766,11 @@ public actor SimilarityService {
         return neighbors
     }
 
-    /// Last.fm's top tracks of an artist, as library tracks, most played
-    /// first. Empty when there is no key.
+    /// The source's top tracks of an artist, as library tracks, most played
+    /// first. Empty when there is no source, or it has none (ListenBrainz).
     public func topTracks(artist: ArtistRef, in snapshot: LibrarySnapshot, limit: Int = 10) async -> [Track] {
         loadIfNeeded()
-        guard lastFM != nil, limit > 0, let filed = LastFMClient.clean(artist.name) else { return [] }
+        guard source?.hasArtistPages == true, limit > 0, let filed = LastFMClient.clean(artist.name) else { return [] }
         let artistKey = NameKey.artist(filed)
         let name = pageName(key: artistKey, filed: filed)
 
@@ -896,13 +829,13 @@ public actor SimilarityService {
     /// What one request came to.
     enum Asked<Value: Sendable>: Sendable {
         case answer(Value)
-        /// Last.fm does not know it: an answer of nothing, and kept as one.
+        /// The source does not know it: an answer of nothing, and kept as one.
         case notFound
-        /// No key, or Last.fm turned the key down.
+        /// No source, or it turned the key down.
         case unavailable
         /// Still "rate limit exceeded" after backing off.
         case rateLimited
-        /// Last.fm's own error, for this request.
+        /// The source's own error, for this request.
         case failed
         /// No answer: no network, or the task was cancelled.
         case offline
@@ -920,23 +853,23 @@ public actor SimilarityService {
         return age >= -3600 && age < (maxAge ?? self.maxAge)
     }
 
-    /// One request at Last.fm's pace, backing off when it asks to.
-    private func ask<Value: Sendable>(_ work: @Sendable (LastFMClient) async throws -> Value) async -> Asked<Value> {
-        guard let lastFM, !keyRejected else { return .unavailable }
+    /// One question at the source's pace, backing off when it asks to.
+    private func ask<Value: Sendable>(_ work: @Sendable (any SimilaritySource) async throws -> Value) async -> Asked<Value> {
+        guard let source, !keyRejected else { return .unavailable }
         // Resting: not asked again before its time, by any round.
         if let retryAt, currentDate() < retryAt { return .rateLimited }
         var attempt = 0
         while true {
             do {
                 try await waitForSlot()
-                let value = try await work(lastFM)
+                let value = try await work(source)
                 answered()
                 return .answer(value)
-            } catch let failure as LastFMClient.Failure {
+            } catch let failure as SourceFailure {
                 switch failure {
                 case .invalidKey:
                     keyRejected = true
-                    trouble = .keyRefused
+                    trouble = .keyRefused(source: source.name)
                     retryAt = nil
                     return .unavailable
                 case .notFound, .hidden:
@@ -957,14 +890,51 @@ public actor SimilarityService {
                 }
             } catch {
                 // Cancelled (a newer round, the switch turned off) says
-                // nothing about Last.fm; no answer does.
+                // nothing about the source; no answer does.
                 if !Task.isCancelled, !(error is CancellationError) { rest() }
                 return .offline
             }
         }
     }
 
-    /// Last.fm answered: whatever was wrong is over.
+    /// One scrobbles request, at the same pace. Apart from `ask`: Last.fm
+    /// refusing the key (as it does every key without Pro since 1 December
+    /// 2026) leaves the radio's source and its trouble line as they are.
+    private func askLastFM<Value: Sendable>(_ work: @Sendable (LastFMClient) async throws -> Value) async -> Asked<Value> {
+        guard let lastFM, !lastFMRefused else { return .unavailable }
+        do {
+            try await waitForSlot()
+            return .answer(try await work(lastFM))
+        } catch let failure as SourceFailure {
+            // Refused once: not asked again until the app opens again.
+            if failure == .invalidKey { lastFMRefused = true }
+            return failure == .notFound || failure == .hidden ? .notFound : .failed
+        } catch {
+            return .offline
+        }
+    }
+
+    /// Up to three of the library's songs by each artist, for a source
+    /// that looks artists up by a song (`SimilaritySource.prepare`): theirs
+    /// alone first, so the answer names them and nobody else. Three, as one
+    /// song the lookup does not know would leave the artist unknown for a
+    /// month.
+    static func songs(of artists: [(key: String, name: String)], in snapshot: LibrarySnapshot) -> [(name: String, songs: [String])] {
+        artists.compactMap { artist in
+            let own = snapshot.ownTracks(artistKey: artist.key)
+            let titles = (own.filter { $0.artists.count <= 1 } + own.filter { $0.artists.count > 1 }).map(\.name)
+            var seen = Set<String>()
+            let three = Array(titles.filter { seen.insert(NameKey.title($0)).inserted }.prefix(3))
+            return three.isEmpty ? nil : (artist.name, three)
+        }
+    }
+
+    /// Resting after "rate limit" or no answer (`retryAt`).
+    private var isResting: Bool {
+        retryAt.map { currentDate() < $0 } ?? false
+    }
+
+    /// The source answered: whatever was wrong is over.
     private func answered() {
         failuresInARow = 0
         nextRest = nil
@@ -987,7 +957,7 @@ public actor SimilarityService {
         let rest = nextRest ?? firstRest
         nextRest = min(longestRest, rest * 2)
         retryAt = currentDate().addingTimeInterval(rest)
-        trouble = .notAnswering
+        trouble = source.map { .notAnswering(source: $0.name) }
         failuresInARow = 0
     }
 

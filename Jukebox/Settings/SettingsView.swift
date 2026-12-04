@@ -846,15 +846,10 @@ private struct SettingsEnhanceRadioSection: View {
     init() {}
 
     private var detail: LocalizedStringKey {
-        "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to Last.fm and ListenBrainz, and asks AcousticBrainz how each song sounds. Your Last.fm username goes too, if you add one. Nothing about your music server, your sign-in or this device is sent."
+        "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Your Last.fm username goes to Last.fm too, if you add one. Nothing about your music server, your sign-in or this device is sent."
     }
 
-    /// A build without Jukebox's key has nothing to offer here.
-    @ViewBuilder var body: some View {
-        if AppSettings.canEnhanceRadio { section }
-    }
-
-    private var section: some View {
+    var body: some View {
         @Bindable var settings = settings
         return Section {
             // Wide, the line in the row, as Linux's subtitle and Playback's
@@ -878,15 +873,15 @@ private struct SettingsEnhanceRadioSection: View {
                 statusRow
             }
         } footer: {
-            // A Last.fm out of reach, said once and calmly by the switch,
-            // as Linux's (RadioController.lastFMTrouble).
-            if !isWide || radio.lastFMTrouble != nil || settings.enhancesRadio {
+            // ListenBrainz out of reach, said once and calmly by the switch,
+            // as Linux's (RadioController.sourceTrouble).
+            if !isWide || radio.sourceTrouble != nil || settings.enhancesRadio {
                 VStack(alignment: .leading, spacing: Theme.Space.xs) {
                     if !isWide { Text(detail) }
                     if settings.enhancesRadio {
                         Text("With your Last.fm username, the radio learns when you play what from your scrobbles. Nothing is written to Last.fm.")
                     }
-                    if let trouble = radio.lastFMTrouble { Text(trouble.text) }
+                    if let trouble = radio.sourceTrouble { Text(trouble.text) }
                 }
             }
         }

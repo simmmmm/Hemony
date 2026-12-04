@@ -171,8 +171,8 @@ struct StationDetailView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             // Why the station knows less than it might: a quiet line, no
-            // pop-up (RadioController.lastFMTrouble).
-            if let trouble = radio.lastFMTrouble {
+            // pop-up (RadioController.sourceTrouble).
+            if let trouble = radio.sourceTrouble {
                 Text(trouble.text)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -207,7 +207,7 @@ struct StationDetailView: View {
         } else {
             list = String(localized: "Choosing songs…")
         }
-        let facts = [station.subtitle ?? "", list, radio.lastFMTrouble?.text ?? ""]
+        let facts = [station.subtitle ?? "", list, radio.sourceTrouble?.text ?? ""]
             .filter { !$0.isEmpty }
             .joined(separator: " · ")
         return VStack(alignment: .leading, spacing: 0) {

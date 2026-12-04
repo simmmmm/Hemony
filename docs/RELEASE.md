@@ -62,10 +62,10 @@ No em dashes in the store's texts.
 > (country and city) from the connection. Share Anonymous Usage in Settings
 > turns that off. Lyrics you open that your server does not have are looked
 > up at LRCLIB by the song's title, artist, album and length; Find Lyrics
-> Online in Settings turns that off too. The radio asks Last.fm which artists and
-> songs sound alike, by artist names and song titles, and MusicBrainz and
-> AcousticBrainz how each song sounds, by artist, title and album; Enhance
-> Radio in Settings turns both off.
+> Online in Settings turns that off too. The radio asks ListenBrainz which artists
+> and songs sound alike, by artist names, song titles and albums, MusicBrainz
+> for each artist's genres, and AcousticBrainz how each song sounds; Enhance
+> Radio in Settings turns all of it off.
 
 **Keywords** (100, comma-separated, no spaces needed):
 `jellyfin,navidrome,subsonic,music server,self-hosted,radio,flac,offline,library,player,nas,plex,emby`
@@ -142,14 +142,15 @@ Published 16 November 2026.
 - Everything else: **not collected.** The music, the server's address, the
   user name and the password go only to the listener's own server and stay
   in the keychain; lyrics are looked up at LRCLIB with title, artist, album
-  and length. Enhance Radio asks Last.fm, with Jukebox's own key, by
-  artist names and song titles, and with the listener's Last.fm username
-  if they give one, to read their scrobbles; and ListenBrainz and
-  AcousticBrainz how each song sounds, by artist, title and album. None of
-  it reaches the developer. The listener chooses after signing in (Turn On
-  or Not Now), and Settings › Radio › Enhance Radio turns all three off.
-  The label was set when this was Last.fm by names alone: whether it holds
-  with the username and the two MetaBrainz services is still open.
+  and length. Enhance Radio asks ListenBrainz which artists and songs
+  sound alike, by artist, title and album; MusicBrainz for an artist's
+  genres, by their MusicBrainz ID; AcousticBrainz how each song sounds; and,
+  with the listener's Last.fm username if they give one, Last.fm for their
+  scrobbles, with Jukebox's own key. None of it reaches the developer. The
+  listener chooses after signing in (Turn On or Not Now), and Settings ›
+  Radio › Enhance Radio turns all of it off. The label was set when this
+  was Last.fm by names alone: whether it holds with the username and the
+  MetaBrainz services is still open.
   Sign In with Plex (17 November 2026) asks plex.tv, the listener's own
   Plex account, for their servers; nothing of it reaches the developer, so
   the label is unchanged (docs/STATS.md, "The App Store").

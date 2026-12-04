@@ -148,7 +148,7 @@ final class LastFMClientTests: XCTestCase {
                 XCTAssertEqual(error as? LastFMClient.Failure, expected, "\(status) \(body)")
             }
         }
-        XCTAssertEqual(LastFMClient.Failure.invalidKey.errorDescription, "Last.fm did not accept the API key.")
+        XCTAssertEqual(LastFMClient.Failure.invalidKey.errorDescription, "The service did not accept Jukebox's questions.")
     }
 
     func testNoNetworkIsNotALastFMError() async {

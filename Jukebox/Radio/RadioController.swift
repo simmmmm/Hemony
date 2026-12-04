@@ -64,12 +64,12 @@ final class RadioController {
     /// the card then says what it said before. `refreshYourStationFact`
     /// works it out again.
     private(set) var yourStationFact: TimeFact?
-    /// Why Last.fm says nothing now (`SimilarityService.trouble`), for the
-    /// quiet line by Enhance Radio with Last.fm in Settings › Radio
-    /// (Preferences › Radio on Linux) and on a station's page; nil while it
-    /// answers, and when it is off. Before, a refused key or a Last.fm out
+    /// Why the radio's source (ListenBrainz) says nothing now
+    /// (`SimilarityService.trouble`), for the quiet line by Enhance Radio in
+    /// Settings › Radio (Preferences › Radio on Linux) and on a station's
+    /// page; nil while it answers, and when it is off. Before, a source out
     /// of reach left the radio on the library alone without a word.
-    private(set) var lastFMTrouble: LastFMTrouble?
+    private(set) var sourceTrouble: SourceTrouble?
     /// How the library's songs sound, from AcousticBrainz (`SoundService`),
     /// as far as it is known: a station scores by it beside loudness
     /// (docs/RADIO.md, "How it sounds").
@@ -457,7 +457,7 @@ final class RadioController {
         enrichTask = nil
         retryTask?.cancel()
         retryTask = nil
-        lastFMTrouble = nil
+        sourceTrouble = nil
         soundTask?.cancel()
         soundTask = nil
         soundService = nil
@@ -650,9 +650,9 @@ final class RadioController {
         }
     }
 
-    /// Settings changed the Last.fm key, the listener's Last.fm name, or
-    /// Enhance Radio with Last.fm. Without a key, or switched off, the
-    /// files' genres and this device's history alone. Off, a station's
+    /// Settings changed the listener's Last.fm name, or Enhance Radio.
+    /// Switched off, the files' genres and this device's history alone.
+    /// Off, a station's
     /// questions still waiting for their turn are dropped too, so no call
     /// leaves after the switch (each waits for its slot, then checks).
     func lastFMKeyChanged() {
@@ -661,7 +661,7 @@ final class RadioController {
         enrichTask = nil
         retryTask?.cancel()
         retryTask = nil
-        lastFMTrouble = nil
+        sourceTrouble = nil
         tagged = nil
         scrobbles = ListeningHistory()
         previewInputs += 1
@@ -961,12 +961,12 @@ final class RadioController {
         // Not asked of a server without one (a Subsonic server before API
         // 1.11): the library's own picks carry the station, as they do when
         // a mix comes back empty (Navidrome without its agents, a genre
-        // Jellyfin has no item for). Nor with a Last.fm key: then Last.fm's
-        // similar artists and songs lead, and on the test library the
-        // server's mix moved a station by nothing at Familiar and under 0.02
-        // at any dial (docs/RADIO.md, "The server's mix"). Off-key picks
-        // such as Gorillaz and Cocteau Twins were all Jellyfin's mix, on a
-        // station Last.fm knew.
+        // Jellyfin has no item for). Nor with Enhance Radio on: then the
+        // outside source's similar artists and songs lead, and on the test
+        // library (with Last.fm as the source) the server's mix moved a
+        // station by nothing at Familiar and under 0.02 at any dial
+        // (docs/RADIO.md, "The server's mix"). Off-key picks such as Gorillaz
+        // and Cocteau Twins were all Jellyfin's mix, on a station Last.fm knew.
         if !settings.enhancesRadio, let server, server.capabilities.contains(.instantMix), let seed = mixSeed(for: station.seed) {
             sourceTasks.append(Task { [weak self] in
                 let tracks = (try? await server.instantMix(from: seed, limit: 100)) ?? []
@@ -974,13 +974,13 @@ final class RadioController {
                 self.addCandidates(tracks.map(\.id), weight: 0.5, reason: .instantMix)
             })
         }
-        let lastFM = settings.enhancesRadio ? service : nil
+        let outside = settings.enhancesRadio ? service : nil
         switch station.seed {
         case let .track(id):
-            guard let lastFM, let track = index.track(id: id) else { return }
+            guard let outside, let track = index.track(id: id) else { return }
             sourceTasks.append(Task { [weak self] in
-                let neighbors = await lastFM.similarTracks(to: track, in: index)
-                await self?.noteTrouble(of: lastFM)
+                let neighbors = await outside.similarTracks(to: track, in: index)
+                await self?.noteTrouble(of: outside)
                 guard let self, self.generation == generation, !neighbors.isEmpty else { return }
                 self.addCandidates(neighbors.map(\.key), weight: 0.8, reason: .similarTrack(track.name))
             })
@@ -988,16 +988,17 @@ final class RadioController {
             // An artist's station leans on the songs people know them by:
             // the server's top songs where it has them (a Subsonic server's,
             // from Last.fm there), else, or when it had none (Navidrome
-            // without its agents answers nothing), the app's own Last.fm.
+            // without its agents answers nothing), the outside source's
+            // (ListenBrainz has none to give without a token).
             guard let artist = index.artist(key: key) else { return }
             let topServer = server?.capabilities.contains(.topSongs) == true ? server : nil
-            guard topServer != nil || lastFM != nil else { return }
+            guard topServer != nil || outside != nil else { return }
             sourceTasks.append(Task { [weak self] in
                 var top: [Track] = []
                 if let topServer { top = (try? await topServer.topSongs(of: artist, limit: 10)) ?? [] }
-                if top.isEmpty, let lastFM {
-                    top = await lastFM.topTracks(artist: artist, in: index, limit: 10)
-                    await self?.noteTrouble(of: lastFM)
+                if top.isEmpty, let outside {
+                    top = await outside.topTracks(artist: artist, in: index, limit: 10)
+                    await self?.noteTrouble(of: outside)
                 }
                 guard let self, self.generation == generation, !top.isEmpty else { return }
                 self.addCandidates(top.map(\.id), weight: 0.6, reason: .byArtist(name))
@@ -1137,20 +1138,26 @@ final class RadioController {
 
     // MARK: The graph
 
-    /// None while no account is open (`open`). Jukebox's own key
-    /// (`AppSettings.appLastFMKey`), and the account's Last.fm name
-    /// (`settings.account`, set in `open`).
+    /// None while no account is open (`open`). ListenBrainz says who sounds
+    /// like whom; Last.fm, with Jukebox's own key (`AppSettings.appLastFMKey`),
+    /// is asked only for the scrobbles of the account's Last.fm name
+    /// (`settings.account`, set in `open`), when there is one.
     private func makeService() -> SimilarityService? {
         guard let directory = similarityDirectory else { return nil }
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        guard settings.enhancesRadio else { return SimilarityService(directory: directory, source: nil) }
         #if os(Linux)
         // Bundle has no version on Linux: Version.swift's.
-        let lastFM = LastFMClient(apiKey: AppSettings.appLastFMKey, userAgent: LRCLIBClient.userAgent(appVersion: appVersion))
+        let userAgent = LRCLIBClient.userAgent(appVersion: appVersion)
         #else
-        let lastFM = LastFMClient(apiKey: AppSettings.appLastFMKey)
+        let userAgent = LRCLIBClient.userAgent(
+            appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1")
         #endif
-        return SimilarityService(directory: directory, lastFM: settings.enhancesRadio ? lastFM : nil,
-                                 user: settings.lastFMUser)
+        let user = settings.lastFMUser.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lastFM = user.isEmpty || AppSettings.appLastFMKey.isEmpty
+            ? nil : LastFMClient(apiKey: AppSettings.appLastFMKey, userAgent: userAgent)
+        return SimilarityService(directory: directory, source: ListenBrainzClient(userAgent: userAgent),
+                                 lastFM: lastFM, user: user)
     }
 
     /// The library's own edges at once (with what Last.fm said before, from
@@ -1236,7 +1243,7 @@ final class RadioController {
     }
 
     /// Enhance Radio was switched (Settings › Radio, Preferences › Radio
-    /// on Linux, Better Radio after signing in): Last.fm and AcousticBrainz
+    /// on Linux, Better Radio after signing in): ListenBrainz and AcousticBrainz
     /// together: both on or both off.
     func enhanceRadioChanged() {
         lastFMKeyChanged()
@@ -1316,7 +1323,7 @@ final class RadioController {
         let trouble = await service.trouble
         let retryAt = await service.retryAt
         guard self.service === service else { return }
-        if lastFMTrouble != trouble { lastFMTrouble = trouble }
+        if sourceTrouble != trouble { sourceTrouble = trouble }
         retryTask?.cancel()
         retryTask = nil
         guard let retryAt else { return }

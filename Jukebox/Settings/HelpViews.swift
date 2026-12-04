@@ -28,7 +28,7 @@ struct HelpItems: View {
 }
 
 /// Copy Diagnostic Info: the version and build, the client, the system, the
-/// kind of server and Last.fm on or off (Support.diagnostics), to paste
+/// kind of server and Enhance Radio on or off (Support.diagnostics), to paste
 /// into a report. It says "Copied" for a moment.
 struct CopyDiagnosticsButton: View {
     let app: AppModel
@@ -40,7 +40,7 @@ struct CopyDiagnosticsButton: View {
             let short = info?["CFBundleShortVersionString"] as? String ?? "1.0"
             let build = info?["CFBundleVersion"] as? String ?? "1"
             let text = Support.diagnostics(version: "\(short) (\(build))", client: Device.model,
-                                           account: app.credentials, lastFM: app.settings.enhancesRadio)
+                                           account: app.credentials, enhanceRadio: app.settings.enhancesRadio)
             #if os(macOS)
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)

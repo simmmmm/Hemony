@@ -176,14 +176,14 @@ enum AccountCheck {
         let secretive = ServerCredentials(kind: .jellyfin, serverURL: URL(string: "https://music.hidden.example:8920")!,
                                           serverID: "id-hidden", serverName: "Hidden Music", serverVersion: "10.11.0",
                                           userID: "uid-hidden", userName: "hidden-user", secret: .jellyfinToken("hidden-token"))
-        let info = Support.diagnostics(version: "1.3", client: "Linux", account: secretive, lastFM: true)
-        expect(info.contains("Jellyfin 10.11.0") && info.contains("Last.fm: on"), "diagnostic info names the server's kind and Last.fm")
+        let info = Support.diagnostics(version: "1.3", client: "Linux", account: secretive, enhanceRadio: true)
+        expect(info.contains("Jellyfin 10.11.0") && info.contains("Enhance Radio: on"), "diagnostic info names the server's kind and Enhance Radio")
         expect(!info.lowercased().contains("hidden"), "diagnostic info holds no address, name, user or token")
         expect(!info.contains(ProcessInfo.processInfo.hostName), "nor the machine's name")
         expect(Support.contactURL("") == nil && Support.contactURL("a@b.example")?.scheme == "mailto", "no contact while empty; an address is a mailto")
 
-        // Enhance Radio is on by default, yet asks nothing of Last.fm,
-        // ListenBrainz or AcousticBrainz before it is answered.
+        // Enhance Radio is on by default, yet asks nothing of
+        // ListenBrainz, MusicBrainz or AcousticBrainz before it is answered.
         let fresh = UserDefaults(suiteName: "jukebox-account-check")!
         fresh.removePersistentDomain(forName: "jukebox-account-check")
         defer { fresh.removePersistentDomain(forName: "jukebox-account-check") }
@@ -191,7 +191,7 @@ enum AccountCheck {
         expect(unasked.enhanceRadio && !unasked.radioChoiceMade && !unasked.enhancesRadio,
                "Enhance Radio waits for its answer")
         unasked.enhanceRadio = true
-        expect(unasked.radioChoiceMade && unasked.enhancesRadio == !AppSettings.appLastFMKey.isEmpty,
+        expect(unasked.radioChoiceMade && unasked.enhancesRadio,
                "and once answered, it is on")
 
         twoAccounts(root: root, expect)
