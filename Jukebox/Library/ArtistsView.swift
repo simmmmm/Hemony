@@ -207,24 +207,6 @@ struct ArtistDetailView: View {
                 }
             }
 
-            // What the server knows of them, right under the head, as on
-            // the desktop client. Four lines and More, at most 700 wide.
-            if let overview = library.overview(of: shown) {
-                VStack(alignment: .leading, spacing: Theme.Space.s) {
-                    PageSectionTitle(String(localized: "About"), below: 0)
-                    Text(overview)
-                        .desktopFont(Tokens.Size.body15.size)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(showsWholeOverview ? nil : 4)
-                        .frame(maxWidth: 700, alignment: .leading)
-                    WordButton(showsWholeOverview ? "Less" : "More", inline: true) {
-                        showsWholeOverview.toggle()
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, page.side)
-            }
-
             if !top.isEmpty {
                 Group {
                     PageSectionTitle(isRanked ? String(localized: "Top songs") : String(localized: "Songs"),
@@ -253,6 +235,24 @@ struct ArtistDetailView: View {
                     }
                     .buttonStyle(.plain)
                 }
+            }
+
+            // What the server knows of them, last, as on every client. Four
+            // lines and More, at most 700 wide.
+            if let overview = library.overview(of: shown) {
+                VStack(alignment: .leading, spacing: Theme.Space.s) {
+                    PageSectionTitle(String(localized: "About"), below: 0)
+                    Text(overview)
+                        .desktopFont(Tokens.Size.body15.size)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(showsWholeOverview ? nil : 4)
+                        .frame(maxWidth: 700, alignment: .leading)
+                    WordButton(showsWholeOverview ? "Less" : "More", inline: true) {
+                        showsWholeOverview.toggle()
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, page.side)
             }
         }
     }
@@ -287,25 +287,6 @@ struct ArtistDetailView: View {
                                 shuffle: { playAll(shown, shuffled: true) })
                     .disabled(!hasTracks)
                     .frame(maxWidth: .infinity)
-
-                // What the server knows of them, right under the head, as
-                // the wide page has it.
-                if let overview = library.overview(of: shown) {
-                    VStack(alignment: .leading, spacing: Theme.Space.s) {
-                        ListHeading("About")
-                        Text(overview)
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(showsWholeOverview ? nil : 4)
-                        Button(showsWholeOverview ? "Less" : "More") {
-                            showsWholeOverview.toggle()
-                        }
-                        .font(.callout.weight(.semibold))
-                        .foregroundStyle(Theme.accent)
-                        .buttonStyle(.plain)
-                    }
-                    .padding(.horizontal, Theme.margin)
-                }
 
                 if !top.isEmpty {
                     VStack(alignment: .leading, spacing: Theme.Space.s) {
@@ -347,6 +328,23 @@ struct ArtistDetailView: View {
                     }
                 }
 
+                // What the server knows of them, last, as on every client.
+                if let overview = library.overview(of: shown) {
+                    VStack(alignment: .leading, spacing: Theme.Space.s) {
+                        ListHeading("About")
+                        Text(overview)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(showsWholeOverview ? nil : 4)
+                        Button(showsWholeOverview ? "Less" : "More") {
+                            showsWholeOverview.toggle()
+                        }
+                        .font(.callout.weight(.semibold))
+                        .foregroundStyle(Theme.accent)
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, Theme.margin)
+                }
             }
             .padding(.bottom, Theme.Space.xxl)
         }

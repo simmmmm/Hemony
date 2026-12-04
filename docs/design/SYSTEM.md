@@ -410,7 +410,7 @@ own. Back still returns to where you came from.
 
 ## The rest of round Golf 2 (2 December 2026)
 
-- **An artist's About**: right under the artist's head on every layout,
+- **An artist's About**: last on the page, under Similar artists, on every layout,
   four lines with More, at most about 700 px wide, from the left. A
   Subsonic server's getArtistInfo2 biography stands in for the overview
   (its HTML and Last.fm's "Read more" link stripped), asked when the page

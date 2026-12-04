@@ -1253,7 +1253,7 @@ enum Pages {
                                                       publicShareItems(.artist(artist))), square: true)]),
         ])
         keep(art, on: raw(top), as: "art")
-        let column = vbox([top, about(artist)])
+        let column = vbox([top])
         let topSongs = app.library.topTracks(by: artist, limit: 5)
         if !topSongs.isEmpty {
             // Until something was played they are only the newest album's.
@@ -1291,13 +1291,13 @@ enum Pages {
             fromServer = await app.library.serverSimilarArtists(to: artist)
             if !fromServer.isEmpty { showSimilar() }
         }
+        append(about(artist), to: column)
         Stats.track(.screen, ["name": "artist"])
         Nav.push(artist.name, pageColumn(column), shows: .artist(artist.id))
     }
 
-    /// What the server knows of the artist, right under the head, four
-    /// lines until More, as the iPhone has it: it was last, under Similar
-    /// artists, and the desktop clients lacked it. At most 700 wide from
+    /// What the server knows of the artist, last, under Similar artists,
+    /// four lines until More, as on every client. At most 700 wide from
     /// the left. A Subsonic server's comes when the page opens
     /// (LibraryStore.loadOverview), so it fills in then.
     private static func about(_ artist: Artist) -> Widget {
