@@ -846,7 +846,7 @@ private struct SettingsEnhanceRadioSection: View {
     init() {}
 
     private var detail: LocalizedStringKey {
-        "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Your Last.fm username goes to Last.fm too, if you add one. Nothing about your music server, your sign-in or this device is sent."
+        "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent."
     }
 
     var body: some View {
@@ -862,7 +862,7 @@ private struct SettingsEnhanceRadioSection: View {
                 }
             }
             .onChange(of: settings.enhanceRadio) { _, _ in radio.enhanceRadioChanged() }
-            if settings.enhancesRadio {
+            if settings.enhancesRadio, AppSettings.offersLastFMUser {
                 TextField("Last.fm Username", text: userText, prompt: Text("Optional"))
                     .plainTextEntry()
                     .autocorrectionDisabled()
@@ -875,10 +875,10 @@ private struct SettingsEnhanceRadioSection: View {
         } footer: {
             // ListenBrainz out of reach, said once and calmly by the switch,
             // as Linux's (RadioController.sourceTrouble).
-            if !isWide || radio.sourceTrouble != nil || settings.enhancesRadio {
+            if !isWide || radio.sourceTrouble != nil || (settings.enhancesRadio && AppSettings.offersLastFMUser) {
                 VStack(alignment: .leading, spacing: Theme.Space.xs) {
                     if !isWide { Text(detail) }
-                    if settings.enhancesRadio {
+                    if settings.enhancesRadio, AppSettings.offersLastFMUser {
                         Text("With your Last.fm username, the radio learns when you play what from your scrobbles. Nothing is written to Last.fm.")
                     }
                     if let trouble = radio.sourceTrouble { Text(trouble.text) }

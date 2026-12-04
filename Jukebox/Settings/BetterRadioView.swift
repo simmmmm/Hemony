@@ -19,7 +19,7 @@ struct BetterRadioView: View {
             Text("Better Radio")
                 .desktopFont(Tokens.Size.pageTitle.size, design: .serif, phone: .serif(.largeTitle))
                 .accessibilityAddTraits(.isHeader)
-            Text("To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Your Last.fm username goes to Last.fm too, if you add one. Nothing about your music server, your sign-in or this device is sent.")
+            Text("To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent.")
                 .desktopFont(Tokens.Size.body15.size, phone: .body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

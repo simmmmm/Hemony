@@ -367,8 +367,7 @@ update for whoever never chose): on by default, named briefly as part of
 the welcome (24 November 2026). The title "Better Radio"; "To find music
 that sounds alike, Jukebox sends the artist, song and album names in your
 library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz
-how each song sounds. Your Last.fm username goes to Last.fm too, if you add
-one. Nothing about your music server, your sign-in or this device is sent."
+how each song sounds. Nothing about your music server, your sign-in or this device is sent."
 (Settings › Radio says
 the same); nothing is asked of any of them before this is answered; Turn On, the prominent default,
 and Not Now, which turns Enhance Radio off. Not dismissed without an answer;

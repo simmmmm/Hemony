@@ -395,7 +395,8 @@ artist. `TasteProfile` with 20 000 tracks and events: 26–31 ms (release).
 
 ### Scrobbles
 
-A new device knows nothing of the hours. With a key and the listener's
+Off since 4 December 2026 (`AppSettings.offersLastFMUser`): Last.fm answers
+no read without Pro. A new device knows nothing of the hours. With a key and the listener's
 Last.fm username (Settings, one optional field, kept once Last.fm shows
 their plays: `LastFMClient.validateUser`), `SimilarityService.scrobbles` reads user.getRecentTracks:
 - the last 90 days, at most 10 pages of 200 a round, asked again after 6

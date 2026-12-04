@@ -110,14 +110,14 @@ enum Preferences {
         let user = lastFMUser(in: dialog)
         adw_preferences_group_add(ptr(enhance), toggle(
             "Enhance Radio",
-            "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Your Last.fm username goes to Last.fm too, if you add one. Nothing about your music server, your sign-in or this device is sent.",
+            "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent.",
             settings.enhanceRadio) {
             settings.enhanceRadio = $0
-            user.row.isVisible = $0
+            user.row.isVisible = $0 && AppSettings.offersLastFMUser
             app.radio.enhanceRadioChanged()
         })
         adw_preferences_group_add(ptr(enhance), user.row)
-        user.row.isVisible = settings.enhanceRadio
+        user.row.isVisible = settings.enhanceRadio && AppSettings.offersLastFMUser
         let saveTypedUser = user.save
         // ListenBrainz out of reach, said once and calmly by the switch, as
         // the Mac's footer (RadioController.sourceTrouble).

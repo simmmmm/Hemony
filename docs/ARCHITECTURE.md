@@ -491,7 +491,8 @@ November 2026 (docs/design/settings.md). Under Enhance Radio, while it is
 on, one optional field for the listener's Last.fm username, kept only once
 Last.fm shows their plays (`LastFMClient.validateUser`): the clock reads
 those scrobbles, and nothing is ever written to Last.fm (docs/RADIO.md,
-"Scrobbles").
+"Scrobbles"). The field is hidden since 4 December 2026
+(`AppSettings.offersLastFMUser`): Last.fm answers no read without Pro.
 
 ## Not counted
 

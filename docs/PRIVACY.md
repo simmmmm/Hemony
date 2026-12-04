@@ -83,10 +83,8 @@ and artists in MusicBrainz by artist name, song title and album, and says
 which artists and songs people play together. MusicBrainz
 (`musicbrainz.org`) gives an artist's genres, asked by their MusicBrainz
 ID. AcousticBrainz (`acousticbrainz.org`) gives how each song sounds
-(acoustic or electronic, calm or driving), each song once. With your
-Last.fm username in Settings, the radio also reads your scrobbles from
-Last.fm (`ws.audioscrobbler.com`), using Jukebox's own key. Nothing is
-written to Last.fm.
+(acoustic or electronic, calm or driving), each song once. Jukebox asks
+nothing of Last.fm.
 
 The lookups over your whole library (the rounds of similar artists and
 genres, your scrobbles, and each song's sound) wait, on every client, for

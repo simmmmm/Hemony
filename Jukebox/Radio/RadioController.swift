@@ -1154,7 +1154,7 @@ final class RadioController {
             appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1")
         #endif
         let user = settings.lastFMUser.trimmingCharacters(in: .whitespacesAndNewlines)
-        let lastFM = user.isEmpty || AppSettings.appLastFMKey.isEmpty
+        let lastFM = !AppSettings.offersLastFMUser || user.isEmpty || AppSettings.appLastFMKey.isEmpty
             ? nil : LastFMClient(apiKey: AppSettings.appLastFMKey, userAgent: userAgent)
         return SimilarityService(directory: directory, source: ListenBrainzClient(userAgent: userAgent),
                                  lastFM: lastFM, user: user)

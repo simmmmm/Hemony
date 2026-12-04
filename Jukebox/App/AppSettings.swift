@@ -316,6 +316,11 @@ final class AppSettings {
     /// The screenshot walks (`-showBetterRadio YES`) show the switch and
     /// Better Radio but ask nothing, so the pictures do not depend on how
     /// far the lookups got.
+    /// The listener's Last.fm name, for the clock's scrobbles: hidden, and
+    /// not asked for, since Last.fm answers no read without Pro (error 33,
+    /// from 1 December 2026). The code stays for when that changes.
+    static let offersLastFMUser = false
+
     var enhancesRadio: Bool {
         enhanceRadio && radioChoiceMade && !UserDefaults.standard.bool(forKey: "showBetterRadio")
     }
