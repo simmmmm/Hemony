@@ -339,6 +339,14 @@ struct MiniPlayer: View {
                                 .foregroundStyle(Self.quiet)
                                 .accessibilityLabel("Private Listening is on")
                         }
+                        // Playing on a Sonos, a TV or another Jukebox: its
+                        // glyph, as Play On lists it.
+                        if let device = player.playsOn {
+                            Image(systemName: device.kind.symbol)
+                                .font(.caption2)
+                                .foregroundStyle(Self.quiet)
+                                .accessibilityLabel("Playing on \(device.name)")
+                        }
                     }
                     if let shownError {
                         errorLine(shownError)

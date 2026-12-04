@@ -219,6 +219,7 @@ struct RoutePicker: View {
     let followsAppearance: Bool
 
     @Environment(AudioPlayer.self) private var player
+    @Environment(\.playingAccent) private var playingAccent
     @State private var isOpen = false
 
     init(followsAppearance: Bool = false) {
@@ -262,7 +263,9 @@ struct RoutePicker: View {
         if followsAppearance {
             return lit ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(HierarchicalShapeStyle.primary)
         }
-        return AnyShapeStyle(Color.white.opacity(lit ? 1 : 0.6))
+        // On Now Playing's dark, the accent's night half while it plays
+        // elsewhere, as the bar's.
+        return lit ? AnyShapeStyle(Color(rgb: playingAccent.accent.dark)) : AnyShapeStyle(Color.white.opacity(0.6))
     }
 }
 
@@ -337,13 +340,7 @@ private struct PlayOnList: View {
         #endif
     }
 
-    private static func symbol(of kind: PlayOnDevice.Kind) -> String {
-        switch kind {
-        case .chromecast: "tv"
-        case .upnp, .subsonicJukebox: "hifispeaker"
-        case .jellyfin: "display"
-        }
-    }
+    private static func symbol(of kind: PlayOnDevice.Kind) -> String { kind.symbol }
 
     /// Not in the iPad app on a Mac: AVRoutePickerView is a suspect of
     /// build 68's crash there, and the Mac's menu bar chooses the speaker.
@@ -528,4 +525,15 @@ final class RoutePickerDelegate: NSObject, AVRoutePickerViewDelegate {
         AVAudioSession.sharedInstance().currentRoute.outputs.map(\.uid)
     }
     #endif
+}
+
+extension PlayOnDevice.Kind {
+    /// Its glyph in Play On's list, and beside the song while it plays there.
+    var symbol: String {
+        switch self {
+        case .chromecast: "tv"
+        case .upnp, .subsonicJukebox: "hifispeaker"
+        case .jellyfin: "display"
+        }
+    }
 }

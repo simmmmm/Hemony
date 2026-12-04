@@ -606,7 +606,7 @@ struct NowPlayingView: View {
                     // Where it plays, when not here: one quiet line
                     // (PlayOn.swift), as Linux's Full Player has it.
                     if let device = player.playsOn {
-                        Text("Playing on \(device.name)")
+                        Label("Playing on \(device.name)", systemImage: device.kind.symbol)
                             .font(.subheadline)
                             .foregroundStyle(.tertiary)
                             .lineLimit(1)
