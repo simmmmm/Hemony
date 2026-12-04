@@ -117,7 +117,9 @@ struct TrackRow: View {
 
             VStack(alignment: .leading, spacing: Theme.Space.xs) {
                 HStack(spacing: 4) {
-                    TitleLink(track: track, text: title)
+                    // Plain words on the phone, as the line under it: a
+                    // row plays.
+                    Text(verbatim: title)
                         .lineLimit(1)
                         .foregroundStyle(playable ? HierarchicalShapeStyle.primary : HierarchicalShapeStyle.secondary)
                     if library.isFavorite(.track(track.id)) {
