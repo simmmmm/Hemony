@@ -112,6 +112,7 @@ final class AudioPlayer: PlayQueue {
 
     override func stop() {
         super.stop()
+        followElsewhere()
         isSeeking = false
         nowPlaying.clear()
         refreshRemoteFeedback()
@@ -521,6 +522,21 @@ final class AudioPlayer: PlayQueue {
         let was = isPlaying
         super.showPlaying(playingNow, justStarted: justStarted)
         if playingElsewhere != nil, isPlaying != was { publishPlayback() }
+        followElsewhere()
+    }
+
+    #if os(iOS)
+    private let keepAwake = SilentKeepAwake()
+    #endif
+
+    /// While the music plays on a Sonos, a TV or another Jukebox, the phone
+    /// plays silence: iOS keeps the lock screen's player for the app that
+    /// plays, and keeps that app running, so a station goes on feeding the
+    /// speaker its next songs with the phone asleep.
+    private func followElsewhere() {
+        #if os(iOS)
+        keepAwake.isOn = playingElsewhere != nil && isPlaying
+        #endif
     }
 
     /// Elsewhere, where the listener sought to; here once the engine has
@@ -531,6 +547,7 @@ final class AudioPlayer: PlayQueue {
     }
 
     override func publishNowPlaying() {
+        followElsewhere()
         guard let playing, let currentIndex else {
             nowPlaying.clear()
             return

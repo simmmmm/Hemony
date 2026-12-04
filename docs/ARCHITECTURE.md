@@ -442,9 +442,12 @@ Plex's own players. It looks only while it is open: no local network prompt at l
   `RemoteControlTests`, Linux's `JUKEBOX_CHECK=remote`.
 - **What it cannot do**: a server at localhost is refused at once (the TV
   fetches the songs itself); a TV that cannot play from an https server it
-  does not trust says so (a Sonos too). One song ahead only: on the iPhone,
-  suspended in the background (another app took the sound), the TV or the
-  Sonos plays the next by itself and stops after it. Back, the queue reads
+  does not trust says so (a Sonos too). While the music plays elsewhere the
+  iPhone plays silence (`Player/SilentKeepAwake.swift`): it keeps the lock
+  screen's player and keeps the app running, so a station goes on feeding
+  the speaker with the phone asleep (4 December 2026). One song ahead only
+  once the iPhone is suspended anyway (another app took the sound): the TV
+  or the Sonos plays the next by itself and stops after it. Back, the queue reads
   where it is and follows (a Sonos, and goes on); a Chromecast's socket is
   gone by then, and the queue comes back here paused ("Lost the
   connection"), the TV playing on. CarPlay plays on the phone.

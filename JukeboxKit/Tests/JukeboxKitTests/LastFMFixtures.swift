@@ -231,6 +231,7 @@ enum LastFMFixtures {
     "image":[],"@attr":{"rank":"2"}}],"@attr":{"artist":"Radiohead","page":"1","perPage":"2","totalPages":"500","total":"1000"}}}
     """#
     static let invalidKey = #"{"error":10,"message":"Invalid API key - You must be granted a valid key by last.fm","links":[]}"#
+    static let proRequired = #"{"message":"Pro Required - The owner of this API key must have an active Pro subscription to call this method","error":33}"#
     static let suspendedKey = #"{"error":26,"message":"Suspended API key - Access for your account has been suspended, please contact Last.fm","links":[]}"#
     static let rateLimited = #"{"error":29,"message":"Rate Limit Exceded - Your IP has made too many requests in a short period","links":[]}"#
     static let artistNotFound = #"{"error":6,"message":"The artist you supplied could not be found","links":[]}"#

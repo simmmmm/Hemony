@@ -313,8 +313,10 @@ public struct LastFMClient: Sendable {
               let code = answer.error?.value.flatMap(int) else { return nil }
         let message = answer.message?.value ?? ""
         switch code {
-        // 10 invalid key, 26 suspended key, 4 authentication failed.
-        case 10, 26, 4: return .invalidKey
+        // 10 invalid key, 26 suspended key, 4 authentication failed, 33 a
+        // key whose owner has no Last.fm Pro (every read, from 1 December
+        // 2026): none goes away by asking again.
+        case 10, 26, 4, 33: return .invalidKey
         case 29: return .rateLimited
         // 6: "The artist you supplied could not be found", "Track not found".
         case 6: return .notFound

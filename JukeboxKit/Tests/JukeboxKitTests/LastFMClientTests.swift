@@ -121,6 +121,7 @@ final class LastFMClientTests: XCTestCase {
             (403, LastFMFixtures.invalidKey, .invalidKey),
             (200, LastFMFixtures.invalidKey, .invalidKey),
             (403, LastFMFixtures.suspendedKey, .invalidKey),
+            (403, LastFMFixtures.proRequired, .invalidKey),
             (200, LastFMFixtures.rateLimited, .rateLimited),
             (429, LastFMFixtures.rateLimited, .rateLimited),
             (429, "", .rateLimited),
