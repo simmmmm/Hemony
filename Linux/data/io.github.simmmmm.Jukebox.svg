@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Hemony's icon for GNOME, the same flat icon as the iPhone's: the cut disc, a record cut through the middle with its halves back to back and slipped past each other, in its four rings (Bark, Copper, Amber and Glow, outermost first) on Cabinet. The mark's side is 0.60 of the tile's and centred on it. Paths from MarkCut.regular (build/design-round/hemony-mark/final/gen.py). -->
+<!-- Hemony's icon for GNOME, as the iPhone's: the cut disc in its four rings on Cabinet, 0.60 of the tile and centred. Paths from MarkCut.regular. -->
 <svg viewBox="0 0 128 128" width="128" height="128" xmlns="http://www.w3.org/2000/svg">
   <rect x="8" y="8" width="112" height="112" rx="24" fill="#1E0A07"/>
   <g transform="translate(64 64) scale(2.5846) translate(-16 -16)">
