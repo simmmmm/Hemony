@@ -180,17 +180,18 @@ Elsewhere Copper and Glow stay.
 
 A record cut through the middle, its halves turned back to back and
 slipped past each other. Each half is a nest of four half discs, flat
-side out. The two flat sides stand as an H's uprights and the halves face
-each other where its bar would be, half a band apart. It is built the way
-the sleeves are: flat shapes cut from flat shapes.
+side out. The two flat sides stand as an H's uprights, and the halves run
+into each other by one band, so their outermost rings join into its bar.
+It is built the way the sleeves are: flat shapes cut from flat shapes.
 [mark.svg](brand/mark.svg), [mark-dark.svg](brand/mark-dark.svg),
 [mark-template.svg](brand/mark-template.svg).
 
 - **In its 32-unit box:** 26 from flat side to flat side, each half 26
   tall; the left half sits 1.15 above the middle line and the right half
-  1.15 below. The halves stand 1.15 apart in the middle, so the ring radii
-  are 12.4, 10.2, 8.1 and 5.7. The two outer rings' corners are rounded by
-  0.32.
+  1.15 below. The halves overlap by 2.3 in the middle, so the ring radii
+  are 14.15, 11.7, 9.2 and 6.4 and only the outermost rings meet. The two
+  outer rings' corners are rounded by 0.32. Drawn ring by ring across both
+  halves, so the joined rings are one shape.
 - **Flat, on a dark ground** (the icon, the sleeve, the night): Copper,
   Amber, Glow and a warm white core, outermost first. Bark is lost against
   the dark, and four close browns ran together on the Home Screen.
@@ -198,7 +199,7 @@ the sleeves are: flat shapes cut from flat shapes.
   white core would be lost against the paper.
 - **Template:** one colour, so the rings read as two half discs.
 - **Heavy cut, 20 pt and below:** two rings, Copper and Glow on either
-  ground, the inner one half the radius, the halves 1.6 apart ([mark-small.svg](brand/mark-small.svg),
+  ground, the inner one half the radius, joined the same way ([mark-small.svg](brand/mark-small.svg),
   [mark-small-template.svg](brand/mark-small-template.svg)).
 - **Warm-up:** the welcome opens close on the mark on its sleeve; its
   rings come on from the outside in, the outermost, the two between, then

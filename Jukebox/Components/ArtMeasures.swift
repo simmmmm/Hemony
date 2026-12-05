@@ -49,8 +49,10 @@ nonisolated struct ArchCut: Equatable, Sendable {
 /// Hemony's mark in its 32-unit box (docs/BRAND.md): a record cut through
 /// the middle, its halves turned back to back. Each half is a nest of half
 /// discs, flat side out, so the two flat sides stand as an H's uprights and
-/// the halves face each other where its bar would be, `gap` apart. The arch
-/// (ArchCut) stays a station's sign.
+/// the halves run into each other by `overlap`, so their outermost rings
+/// join into its bar. The arch (ArchCut) stays a station's sign. Draw ring
+/// by ring across both halves, outermost first, so the joined rings are one
+/// shape and no inner ring is covered.
 ///
 /// The left half's flat side is at `16 - half`, the right half's at
 /// `16 + half`. The halves have slipped past each other: the left one is
@@ -61,9 +63,9 @@ nonisolated struct MarkCut: Equatable, Sendable {
     var side: CGFloat
     /// Each ring's radius as a share of the outermost's, outermost first.
     var rings: [CGFloat]
-    /// The space left between the two halves in the middle: half a band of
-    /// the regular cut, so the halves stand apart and do not run together.
-    var gap: CGFloat
+    /// How far the two halves run into each other in the middle: one band
+    /// of the regular cut, so only the outermost rings meet.
+    var overlap: CGFloat
     /// The radius of the two corners where a ring's curve meets its flat
     /// side, for the outermost `roundedRings`; the inner ones stay sharp,
     /// as their corners lie on the ring outside them.
@@ -78,13 +80,13 @@ nonisolated struct MarkCut: Equatable, Sendable {
     func center(left: Bool) -> CGPoint {
         CGPoint(x: left ? 16 - half : 16 + half, y: left ? 16 - slip : 16 + slip)
     }
-    func radius(_ ring: Int) -> CGFloat { rings[ring] * (half - gap / 2) }
+    func radius(_ ring: Int) -> CGFloat { rings[ring] * (half + overlap / 2) }
 
     /// Above 20 pt: four rings.
-    static let regular = MarkCut(side: 26, rings: [1, 0.824, 0.648, 0.455], gap: 1.15, corner: 0.32, roundedRings: 2, slip: 1.15)
+    static let regular = MarkCut(side: 26, rings: [1, 0.824, 0.648, 0.455], overlap: 2.3, corner: 0.32, roundedRings: 2, slip: 1.15)
     /// 20 pt and below: two rings, so the parts stay apart at 16 and 11
     /// points.
-    static let heavy = MarkCut(side: 26, rings: [1, 0.5], gap: 1.6, corner: 0.5, roundedRings: 1, slip: 1.15)
+    static let heavy = MarkCut(side: 26, rings: [1, 0.5], overlap: 2.3, corner: 0.5, roundedRings: 1, slip: 1.15)
 
     static func forSize(_ size: CGFloat) -> MarkCut {
         size <= 20 ? .heavy : .regular
