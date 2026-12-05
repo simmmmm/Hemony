@@ -61,15 +61,21 @@ nonisolated enum Tokens {
         static let innerTube: UInt32 = 0xFFB44C
     }
 
-    /// The mark's colours (docs/BRAND.md), from its outermost ring to its
-    /// core: Bark, Copper, Amber, Glow. For the mark and the icon only.
+    /// The mark's colours (docs/BRAND.md), for the mark and the icon only.
     enum Mark {
         static let bark: UInt32 = 0x863B12
         static let amber: UInt32 = 0xD48032
-        /// A cut's rings, outermost first: four in the regular cut, Copper
-        /// and Glow in the heavy one.
-        static func rings(_ count: Int) -> [UInt32] {
-            count <= 2 ? [Arch.copper, Arch.glow] : [bark, Arch.copper, amber, Arch.glow]
+        /// The core on a dark ground: the arch's warm white.
+        static let warmWhite: UInt32 = Arch.markCore.dark
+        /// A cut's rings, outermost first. On a dark ground (the icon, the
+        /// sleeve, the night) Copper, Amber, Glow and a warm white core: Bark
+        /// is lost against the dark, and four close browns ran together on
+        /// the Home Screen. On a light ground Bark, Copper, Amber and Glow,
+        /// where a warm white core would be lost against the paper. The
+        /// heavy cut is Copper and Glow on both.
+        static func rings(_ count: Int, onDark: Bool) -> [UInt32] {
+            if count <= 2 { return [Arch.copper, Arch.glow] }
+            return onDark ? [Arch.copper, amber, Arch.glow, warmWhite] : [bark, Arch.copper, amber, Arch.glow]
         }
     }
 

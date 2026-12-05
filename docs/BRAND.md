@@ -141,8 +141,8 @@ accent pair. Contrast is WCAG 2's.
 | Night | `#121110` | Main screens' ground by night | |
 | Land | `#131010`, `#211A17`, `#3F3127` | D2's ground, grooves, grooves played | white on grooves played 12.50:1 |
 | Cabinet | `#1E0A07` | Now Playing without a cover; the app icon; the welcome mark's tile; a station's room until its colour is known; the launch screen | white on it 19.06:1 |
-| Bark | `#863B12` | The mark's outermost ring: Copper at 80 %. The mark and the icon only | |
-| Amber | `#D48032` | The mark's third ring: halfway between Copper and Glow. The mark and the icon only | |
+| Bark | `#863B12` | The mark's outermost ring on a light ground: Copper at 80 %. The mark only | |
+| Amber | `#D48032` | A ring of the mark: halfway between Copper and Glow. The mark and the icon only | |
 | Arch core | `#F7A136` / `#FFF1D6` | The flat arch's core, day / night; decoration only (amber on white 2.08:1) | |
 | Outer tube | `#F07E36` | On air only: outer tube and its glow | |
 | Inner tube | `#FFB44C` | On air only: inner tube and its glow | |
@@ -180,20 +180,25 @@ Elsewhere Copper and Glow stay.
 
 A record cut through the middle, its halves turned back to back and
 slipped past each other. Each half is a nest of four half discs, flat
-side out: Bark, Copper, Amber and Glow, outermost first. The two flat
-sides stand as an H's uprights and the halves meet where its bar would
-be. It is built the way the sleeves are: flat shapes cut from flat
-shapes. [mark.svg](brand/mark.svg),
+side out. The two flat sides stand as an H's uprights and the halves face
+each other where its bar would be, half a band apart. It is built the way
+the sleeves are: flat shapes cut from flat shapes.
+[mark.svg](brand/mark.svg), [mark-dark.svg](brand/mark-dark.svg),
 [mark-template.svg](brand/mark-template.svg).
 
 - **In its 32-unit box:** 26 from flat side to flat side, each half 26
   tall; the left half sits 1.15 above the middle line and the right half
-  1.15 below. Ring radii 13, 10.7, 8.4 and 5.9. The two outer rings'
-  corners are rounded by 0.32.
-- **Flat:** the same four colours by day and by night.
+  1.15 below. The halves stand 1.15 apart in the middle, so the ring radii
+  are 12.4, 10.2, 8.1 and 5.7. The two outer rings' corners are rounded by
+  0.32.
+- **Flat, on a dark ground** (the icon, the sleeve, the night): Copper,
+  Amber, Glow and a warm white core, outermost first. Bark is lost against
+  the dark, and four close browns ran together on the Home Screen.
+- **Flat, on a light ground:** Bark, Copper, Amber and Glow, where a warm
+  white core would be lost against the paper.
 - **Template:** one colour, so the rings read as two half discs.
-- **Heavy cut, 20 pt and below:** two rings, Copper and Glow, the inner
-  one half the radius ([mark-small.svg](brand/mark-small.svg),
+- **Heavy cut, 20 pt and below:** two rings, Copper and Glow on either
+  ground, the inner one half the radius, the halves 1.6 apart ([mark-small.svg](brand/mark-small.svg),
   [mark-small-template.svg](brand/mark-small-template.svg)).
 - **Warm-up:** the welcome opens close on the mark on its sleeve; its
   rings come on from the outside in, the outermost, the two between, then
@@ -238,7 +243,8 @@ both platforms; the SVGs above have the same numbers.
 
 [icon.png](brand/icon.png). The mark flat on Cabinet from edge to edge:
 its flat sides are the icon's left and right edges, and the slipped halves
-run off the top and the bottom, where the icon's shape crops them. No
+run off the top and the bottom, where the icon's shape crops them. Its
+colours are the dark ground's. No
 halo, no lit room: light means on air. On the welcome's sleeve the mark
 stays whole, at 0.60 of the sleeve.
 

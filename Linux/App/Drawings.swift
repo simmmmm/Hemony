@@ -421,9 +421,9 @@ nonisolated enum Draw {
     /// at the origin: each ring a half disc on either side, outermost first,
     /// its colour from Tokens.Mark at `levels[ring]` (all 1 when nil).
     /// Stations keep the arch (`mark`).
-    static func appMark(_ cr: OpaquePointer, size: Double, levels: [Double]? = nil) {
+    static func appMark(_ cr: OpaquePointer, size: Double, onDark: Bool = true, levels: [Double]? = nil) {
         let cut = MarkCut.forSize(size)
-        let colors = Tokens.Mark.rings(cut.rings.count)
+        let colors = Tokens.Mark.rings(cut.rings.count, onDark: onDark)
         cairo_save(cr)
         cairo_scale(cr, size / 32, size / 32)
         for ring in cut.rings.indices {
@@ -487,13 +487,13 @@ nonisolated enum Draw {
     /// welcomeLayer's): the regular cut, its side 0.60 of the sleeve's and
     /// centred on it. `outer` brings the outermost ring on, `inner` the two
     /// middle ones, `core` the innermost, each an alpha from 0 to 1.
-    static func welcomeMark(_ cr: OpaquePointer, width: Double, outer: Double, inner: Double, core: Double) {
+    static func welcomeMark(_ cr: OpaquePointer, width: Double, outer: Double, inner: Double, core: Double, onDark: Bool) {
         let u = width / 300, side = 180 * u
         // appMark's size is the 32-unit box; the mark itself is `cut.side` of it.
         let size = side * 0.6 * 32 / Double(MarkCut.regular.side)
         cairo_save(cr)
         cairo_translate(cr, 20 * u + (side - size) / 2, 10 * u + (side - size) / 2)
-        appMark(cr, size: size, levels: [outer, inner, inner, core])
+        appMark(cr, size: size, onDark: onDark, levels: [outer, inner, inner, core])
         cairo_restore(cr)
     }
 

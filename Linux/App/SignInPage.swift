@@ -743,7 +743,11 @@ private final class WelcomeBuild {
             cairo_set_source_surface(cr, layers.sleeve, -room, -room)
             cairo_paint_with_alpha(cr, drawBack)
         }
-        Draw.welcomeMark(cr, width: width, outer: reached(1), inner: reached(2), core: reached(3))
+        // On the sleeve the dark ground's colours; before it, on the page,
+        // the page's own.
+        let dark = adw_style_manager_get_dark(adw_style_manager_get_default()) != 0
+        Draw.welcomeMark(cr, width: width, outer: reached(1), inner: reached(2), core: reached(3),
+                         onDark: dark || drawBack > 0.5)
         cairo_pop_group_to_source(cr)
         // Close, the mark runs past the picture's top and bottom: it fades
         // out at both rather than end on a line, which would read as a box.

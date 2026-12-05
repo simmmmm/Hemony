@@ -78,9 +78,10 @@ nonisolated struct MarkHalf: Shape {
 
 /// The app's mark at `size` points square: 20 and below in the heavy cut.
 ///
-/// `.flat`: each ring in its own colour, Bark, Copper, Amber and Glow from
-/// the outside in (Copper and Glow in the heavy cut). `.template`: every
-/// ring in the foreground style.
+/// `.flat`: each ring in its own colour (Tokens.Mark.rings): by night and
+/// on a dark ground Copper, Amber, Glow and a warm white core, by day Bark,
+/// Copper, Amber and Glow; Copper and Glow in the heavy cut. `.template`:
+/// every ring in the foreground style.
 struct AppMark: View {
     enum Style {
         case flat
@@ -110,6 +111,9 @@ struct AppMarkFace: View {
     let style: AppMark.Style
     var levels: [Double] = []
 
+    /// The ground's appearance: a view on Cabinet sets it dark for the mark.
+    @Environment(\.colorScheme) private var scheme
+
     init(size: CGFloat, style: AppMark.Style, levels: [Double] = []) {
         self.size = size
         self.style = style
@@ -118,7 +122,7 @@ struct AppMarkFace: View {
 
     var body: some View {
         let cut = MarkCut.forSize(size)
-        let colours = Tokens.Mark.rings(cut.rings.count)
+        let colours = Tokens.Mark.rings(cut.rings.count, onDark: scheme == .dark)
         ZStack {
             ForEach(cut.rings.indices, id: \.self) { ring in
                 let fill = paint(colours[ring])

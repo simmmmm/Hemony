@@ -29,6 +29,8 @@ struct ShellAppMark: View {
         // and the bottom and the tile's shape crops them. At 44 the mark's
         // box is 54 points, so MarkCut.forSize gives the regular cut.
         AppMark(size: side * 32 / MarkCut.regular.side)
+            // On Cabinet in either appearance: the dark ground's colours.
+            .environment(\.colorScheme, .dark)
             .frame(width: side, height: side)
             .background(Theme.Arch.cabinet)
             // The Home Screen's own shape for an icon.
@@ -54,6 +56,9 @@ struct WelcomeSleeve: View {
     var animatesIn = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The page's own appearance, for the mark's colours while it stands on
+    /// the page without its sleeve.
+    @Environment(\.colorScheme) private var pageScheme
     /// How far it has come: 1 the outermost ring on, 2 the two middle rings,
     /// 3 the core, 4 drawn back to the whole sleeve, 5 the record out.
     @State private var stage = 0
@@ -133,6 +138,9 @@ struct WelcomeSleeve: View {
     private func sleeve(side: CGFloat) -> some View {
         AppMarkFace(size: side * 0.60 * 32 / MarkCut.regular.side, style: .flat,
                     levels: [level(1), level(2), level(2), level(3)])
+            // On the sleeve the dark ground's colours, as on Cabinet in
+            // either appearance; before it, on the page, the page's own.
+            .environment(\.colorScheme, reached(4) ? .dark : pageScheme)
             .frame(width: side, height: side)
             // The sleeve comes only as the mark draws back: first the mark
             // alone on the page, then the sleeve round it, then the record,
