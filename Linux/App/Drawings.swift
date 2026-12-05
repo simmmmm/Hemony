@@ -434,9 +434,11 @@ nonisolated enum Draw {
                 let center = cut.center(left: left)
                 cairo_save(cr)
                 // Drawn bulging right from its flat side; the right half
-                // is the same shape turned to bulge left.
+                // is the same shape turned to bulge left. Turned, not
+                // mirrored: a mirrored half winds the other way, and where
+                // the two overlap in one fill they would cancel to a hole.
                 cairo_translate(cr, Double(center.x), Double(center.y))
-                cairo_scale(cr, left ? 1 : -1, 1)
+                if !left { cairo_rotate(cr, .pi) }
                 cairo_new_sub_path(cr)
                 if c > 0 {
                     // Each corner circle touches the flat side and the ring
