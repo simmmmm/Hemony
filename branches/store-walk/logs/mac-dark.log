@@ -1,0 +1,623 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Jukebox.xcodeproj -scheme Jukebox -destination platform=macOS -derivedDataPath build/screenshots/derived-runner "-only-testing:JukeboxUITests/MacScreenshotTests/testMac" -resultBundlePath build/screenshots/runner-dark.xcresult -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 570 -maximum-test-execution-time-allowance 570
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  JukeboxKit: ~/work/Jukebox/Jukebox/JukeboxKit
+
+Writing result bundle at path:
+	~/work/Jukebox/Jukebox/build/screenshots/runner-dark.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:93e9c22dc170022f5de2943580c5259fe5888f77, name:My runner }
+{ platform:macOS, arch:x86_64, id:93e9c22dc170022f5de2943580c5259fe5888f77, name:My runner }
+2026-12-05 12:31:45.618840+0000 JukeboxUITests-runner[16302:48375] [Default] Running tests...
+Test Suite 'Selected tests' started at 2026-12-05 12:31:46.069.
+Test Suite 'JukeboxUITests.xctest' started at 2026-12-05 12:31:46.070.
+Test Suite 'MacScreenshotTests' started at 2026-12-05 12:31:46.071.
+Test Case '-[JukeboxUITests.MacScreenshotTests testMac]' started.
+    t =     0.00s Start Test at 2026-12-05 12:31:46.072
+    t =     0.06s Set Up
+The screen of every PICTURE: 1600 x 1200 points, 1.0 pixels a point
+    t =     0.19s Open com.runner.Jukebox
+    t =     0.20s     Launch com.runner.Jukebox
+2026-12-05 12:31:47.290 xcodebuild[16029:47566] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-05 12:31:47.291 xcodebuild[16029:47566] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.81s         Wait for accessibility to load
+    t =     4.94s         Setting up automation session
+    t =     5.14s         Wait for com.runner.Jukebox to idle
+    t =     5.16s Checking existence of `"place.home" Any`
+    t =     5.64s Checking existence of `"signIn.address" Any`
+    t =     5.66s Checking existence of `"place.home" Any`
+    t =     5.81s Checking existence of `"signIn.address" Any`
+    t =     5.86s Waiting 10.0s for "signIn.address" Any to exist
+    t =     6.87s     Checking `Expect predicate `existsNoRetry == 1` for object "signIn.address" Any`
+    t =     6.87s         Checking existence of `"signIn.address" Any`
+    t =     6.90s Waiting 1.0s for "signIn.address" Any to exist
+    t =     7.90s     Checking `Expect predicate `existsNoRetry == 1` for object "signIn.address" Any`
+    t =     7.90s         Checking existence of `"signIn.address" Any`
+    t =     7.93s     Checking existence of `"signIn.address" Any`
+    t =     7.96s Find the "signIn.address" Any
+    t =     8.03s Click "signIn.address" TextField
+    t =     8.03s     Wait for com.runner.Jukebox to idle
+    t =     8.03s     Find the "signIn.address" TextField
+    t =     8.06s     Check for interrupting elements affecting "signIn.address" TextField
+    t =     8.09s     Synthesize event
+    t =     8.41s     Wait for com.runner.Jukebox to idle
+    t =     9.22s Type 'a' key with modifiers '⌘' (0x10)
+    t =     9.22s     Wait for com.runner.Jukebox to idle
+    t =     9.23s     Find the "signIn.address" Any
+    t =     9.25s     Check for interrupting elements affecting "signIn.address" TextField
+    t =     9.27s     Synthesize event
+    t =     9.47s     Wait for com.runner.Jukebox to idle
+    t =     9.47s Type 'localhost:8096' into "signIn.address" TextField
+    t =     9.48s     Wait for com.runner.Jukebox to idle
+    t =     9.48s     Find the "signIn.address" TextField
+    t =     9.51s     Check for interrupting elements affecting "signIn.address" TextField
+    t =     9.54s     Synthesize event
+    t =    10.14s     Wait for com.runner.Jukebox to idle
+    t =    10.14s Waiting 10.0s for "signIn.user" Any to exist
+    t =    11.17s     Checking `Expect predicate `existsNoRetry == 1` for object "signIn.user" Any`
+    t =    11.17s         Checking existence of `"signIn.user" Any`
+    t =    11.21s Waiting 1.0s for "signIn.user" Any to exist
+    t =    12.22s     Checking `Expect predicate `existsNoRetry == 1` for object "signIn.user" Any`
+    t =    12.22s         Checking existence of `"signIn.user" Any`
+    t =    12.26s     Checking existence of `"signIn.user" Any`
+    t =    12.30s Find the "signIn.user" Any
+    t =    12.33s Click "signIn.user" TextField
+    t =    12.33s     Wait for com.runner.Jukebox to idle
+    t =    12.34s     Find the "signIn.user" TextField
+    t =    12.36s     Check for interrupting elements affecting "signIn.user" TextField
+    t =    12.37s     Synthesize event
+    t =    12.73s     Wait for com.runner.Jukebox to idle
+    t =    13.54s Type 'a' key with modifiers '⌘' (0x10)
+    t =    13.54s     Wait for com.runner.Jukebox to idle
+    t =    13.55s     Find the "signIn.user" Any
+    t =    13.58s     Check for interrupting elements affecting "signIn.user" TextField
+    t =    13.61s     Synthesize event
+    t =    13.65s     Wait for com.runner.Jukebox to idle
+    t =    13.65s Type 'test' into "signIn.user" TextField
+    t =    13.65s     Wait for com.runner.Jukebox to idle
+    t =    13.65s     Find the "signIn.user" TextField
+    t =    13.69s     Check for interrupting elements affecting "signIn.user" TextField
+    t =    13.70s     Synthesize event
+    t =    13.84s     Wait for com.runner.Jukebox to idle
+    t =    13.85s Waiting 10.0s for "signIn.password" Any to exist
+    t =    14.88s     Checking `Expect predicate `existsNoRetry == 1` for object "signIn.password" Any`
+    t =    14.88s         Checking existence of `"signIn.password" Any`
+    t =    14.91s Waiting 1.0s for "signIn.password" Any to exist
+    t =    15.91s     Checking `Expect predicate `existsNoRetry == 1` for object "signIn.password" Any`
+    t =    15.91s         Checking existence of `"signIn.password" Any`
+    t =    15.94s     Checking existence of `"signIn.password" Any`
+    t =    15.96s Find the "signIn.password" Any
+    t =    16.00s Click "signIn.password" SecureTextField
+    t =    16.00s     Wait for com.runner.Jukebox to idle
+    t =    16.01s     Find the "signIn.password" SecureTextField
+    t =    16.03s     Check for interrupting elements affecting "signIn.password" SecureTextField
+    t =    16.05s     Synthesize event
+    t =    16.44s     Wait for com.runner.Jukebox to idle
+    t =    17.25s Type 'a' key with modifiers '⌘' (0x10)
+    t =    17.25s     Wait for com.runner.Jukebox to idle
+    t =    17.25s     Find the "signIn.password" Any
+    t =    17.31s     Check for interrupting elements affecting "signIn.password" SecureTextField
+    t =    17.33s     Found 1 interrupting element:
+    t =    17.33s Other at {{537.0, 678.0}, {104.0, 37.0}} from Target Application 'com.runner.Jukebox'
+    t =    17.33s     Invoking UI interruption monitors for Other at {{537.0, 678.0}, {104.0, 37.0}} from Target Application 'com.runner.Jukebox'
+    t =    17.33s Checking for user permission dialogs...
+    t =    17.33s             Checking existence of `StaticText (Elements matching predicate 'value MATCHES[c] ".+ would like ((to|full) access|to find) .+"')`
+    t =    17.41s             Checking existence of `StaticText (Elements matching predicate 'title CONTAINS[c] "Trust This "')`
+    t =    17.45s Checking for Bluetooth Setup Assistant...
+    t =    17.45s             Find the Other at {{537.0, 678.0}, {104.0, 37.0}}
+    t =    17.50s Checking for Notification Center Banners...
+    t =    17.50s Checking for basic alerts
+    t =    17.50s             Checking existence of `"SafariPlatformSupportAutoCompleteWindow" Window`
+    t =    17.54s             Find the "SafariPlatformSupportAutoCompleteWindow" Window
+    t =    17.59s             Find the "SafariPlatformSupportAutoCompleteWindow" Window
+    t =    17.63s No monitors handled UI interruption, checking to see if element still exists...
+    t =    17.64s             Checking existence of `"SafariPlatformSupportAutoCompleteWindow" Window`
+    t =    17.67s Did not handle the interruption, but will attempt to continue…
+    t =    17.67s     Synthesize event
+    t =    17.72s     Wait for com.runner.Jukebox to idle
+    t =    17.72s Type 'test' into "signIn.password" SecureTextField
+    t =    17.72s     Wait for com.runner.Jukebox to idle
+    t =    17.72s     Find the "signIn.password" SecureTextField
+    t =    17.78s     Check for interrupting elements affecting "signIn.password" SecureTextField
+    t =    17.80s     Found 1 interrupting element:
+    t =    17.80s Other at {{537.0, 678.0}, {104.0, 37.0}} from Target Application 'com.runner.Jukebox'
+    t =    17.80s     Invoking UI interruption monitors for Other at {{537.0, 678.0}, {104.0, 37.0}} from Target Application 'com.runner.Jukebox'
+    t =    17.80s Checking for user permission dialogs...
+    t =    17.80s             Checking existence of `StaticText (Elements matching predicate 'value MATCHES[c] ".+ would like ((to|full) access|to find) .+"')`
+    t =    17.86s             Checking existence of `StaticText (Elements matching predicate 'title CONTAINS[c] "Trust This "')`
+    t =    17.91s Checking for Bluetooth Setup Assistant...
+    t =    17.91s             Find the Other at {{537.0, 678.0}, {104.0, 37.0}}
+    t =    17.95s Checking for Notification Center Banners...
+    t =    17.95s Checking for basic alerts
+    t =    17.95s             Checking existence of `"SafariPlatformSupportAutoCompleteWindow" Window`
+    t =    17.99s             Find the "SafariPlatformSupportAutoCompleteWindow" Window
+    t =    18.04s             Find the "SafariPlatformSupportAutoCompleteWindow" Window
+    t =    18.08s No monitors handled UI interruption, checking to see if element still exists...
+    t =    18.08s             Checking existence of `"SafariPlatformSupportAutoCompleteWindow" Window`
+    t =    18.12s Did not handle the interruption, but will attempt to continue…
+    t =    18.12s     Synthesize event
+    t =    18.23s     Wait for com.runner.Jukebox to idle
+    t =    18.24s Type '↩' key (XCUIKeyboardKeyReturn) with no modifiers
+    t =    18.24s     Wait for com.runner.Jukebox to idle
+    t =    18.24s     Find the Target Application 'com.runner.Jukebox'
+    t =    18.28s     Check for interrupting elements affecting "Hemony" Application
+    t =    18.28s     Synthesize event
+    t =    18.69s     Wait for com.runner.Jukebox to idle
+    t =    18.89s Waiting 45.0s for "place.home" Any to exist
+    t =    19.95s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =    19.95s         Checking existence of `"place.home" Any`
+    t =    20.13s Waiting 60.0s for "place.home" Any to exist
+    t =    21.13s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =    21.13s         Checking existence of `"place.home" Any`
+    t =    21.24s Waiting 8.0s for "betterRadio.turnOn" Any to exist
+    t =    22.26s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Any`
+    t =    22.26s         Checking existence of `"betterRadio.turnOn" Any`
+    t =    23.81s Checking existence of `Window (First Match)`
+    t =    23.82s Hover over Window (First Match)[0.50, 0.01]
+    t =    23.82s     Wait for com.runner.Jukebox to idle
+    t =    23.82s     Find the Window (First Match)
+    t =    23.83s     Check for interrupting elements affecting "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    23.84s     Synthesize event
+    t =    23.84s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    23.86s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    23.97s     Wait for com.runner.Jukebox to idle
+    t =    24.69s Checking existence of `"SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window`
+    t =    24.70s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    24.90s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    25.00s Added attachment named '00-better-radio'
+PICTURE: 00-better-radio (1440 x 900 px, the window 1440 x 900 points)
+    t =    25.00s Waiting 2.0s for "betterRadio.turnOn" Any to exist
+    t =    26.04s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Any`
+    t =    26.04s         Checking existence of `"betterRadio.turnOn" Any`
+    t =    26.08s Find the "betterRadio.turnOn" Any
+    t =    26.13s Click "betterRadio.turnOn" Button
+    t =    26.13s     Wait for com.runner.Jukebox to idle
+    t =    26.13s     Find the "betterRadio.turnOn" Button
+    t =    26.18s     Check for interrupting elements affecting "betterRadio.turnOn" Button
+    t =    26.30s     Synthesize event
+    t =    26.67s     Wait for com.runner.Jukebox to idle
+    t =    27.78s Checking existence of `"Your Station" StaticText`
+    t =    27.80s Checking existence of `"Your Station" StaticText`
+    t =    27.81s Checking existence of `Any (First Match)`
+    t =    27.93s Checking existence of `Any (First Match)`
+    t =    32.04s Waiting 3.0s for "place.albums" Any to exist
+    t =    33.05s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =    33.05s         Checking existence of `"place.albums" Any`
+    t =    33.16s Waiting 1.0s for "place.albums" Any to exist
+    t =    34.16s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =    34.16s         Checking existence of `"place.albums" Any`
+    t =    34.22s     Checking existence of `"place.albums" Any`
+    t =    34.29s Find the "place.albums" Any
+    t =    34.38s Click "place.albums" Button
+    t =    34.38s     Wait for com.runner.Jukebox to idle
+    t =    34.38s     Find the "place.albums" Button
+    t =    34.47s     Check for interrupting elements affecting "place.albums" Button
+    t =    34.48s     Synthesize event
+    t =    35.12s     Wait for com.runner.Jukebox to idle
+    t =    37.14s Waiting 3.0s for Button (First Match) to exist
+    t =    38.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    38.16s         Checking existence of `Button (First Match)`
+    t =    38.27s Checking existence of `Button (First Match)`
+    t =    38.32s Find the Button (First Match)
+    t =    38.36s Waiting 1.0s for Button (First Match) to exist
+    t =    39.38s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    39.38s         Checking existence of `Button (First Match)`
+    t =    39.41s     Checking existence of `Button (First Match)`
+    t =    39.45s Find the Button (First Match)
+    t =    39.50s Click "Dust Windows, Blue Room Trio" Button
+    t =    39.50s     Wait for com.runner.Jukebox to idle
+    t =    39.50s     Find the "Dust Windows, Blue Room Trio" Button
+    t =    39.54s     Check for interrupting elements affecting "Dust Windows, Blue Room Trio" Button
+    t =    39.56s     Synthesize event
+    t =    40.20s     Wait for com.runner.Jukebox to idle
+    t =    43.21s Waiting 10.0s for "Play" Button to exist
+    t =    44.21s     Checking `Expect predicate `existsNoRetry == 1` for object "Play" Button`
+    t =    44.21s         Checking existence of `"Play" Button`
+    t =    44.27s Get number of matches for: Elements matching predicate '"Play" IN identifiers'
+    t =    44.41s Checking existence of `"Play" Button`
+    t =    44.50s Find the "Play" Button
+    t =    44.57s Waiting 1.0s for "Play" Button to exist
+    t =    45.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Play" Button`
+    t =    45.58s         Checking existence of `"Play" Button`
+    t =    45.60s     Checking existence of `"Play" Button`
+    t =    45.62s Find the "Play" Button
+    t =    45.64s Click "Play" Button
+    t =    45.64s     Wait for com.runner.Jukebox to idle
+    t =    45.65s     Find the "Play" Button
+    t =    45.66s     Check for interrupting elements affecting "Play" Button
+    t =    45.67s     Synthesize event
+    t =    46.64s     Wait for com.runner.Jukebox to idle
+    t =    46.74s Waiting 45.0s for "Pause" Button to exist
+    t =    47.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =    47.78s         Checking existence of `"Pause" Button`
+    t =    50.86s Waiting 3.0s for "place.home" Any to exist
+    t =    51.89s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =    51.89s         Checking existence of `"place.home" Any`
+    t =    52.07s Waiting 1.0s for "place.home" Any to exist
+    t =    53.07s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =    53.07s         Checking existence of `"place.home" Any`
+    t =    53.20s     Checking existence of `"place.home" Any`
+    t =    53.33s Find the "place.home" Any
+    t =    53.59s Click "place.home" Button
+    t =    53.59s     Wait for com.runner.Jukebox to idle
+    t =    61.18s     Find the "place.home" Button
+    t =    61.39s     Check for interrupting elements affecting "place.home" Button
+    t =    61.43s     Synthesize event
+    t =    62.62s     Wait for com.runner.Jukebox to idle
+    t =    64.63s Checking existence of `Window (First Match)`
+    t =    64.64s Hover over Window (First Match)[0.50, 0.01]
+    t =    64.64s     Wait for com.runner.Jukebox to idle
+    t =    64.64s     Find the Window (First Match)
+    t =    64.65s     Check for interrupting elements affecting "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    64.67s     Synthesize event
+    t =    64.67s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    64.68s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    64.80s     Wait for com.runner.Jukebox to idle
+    t =    65.52s Checking existence of `"SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window`
+    t =    65.52s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    65.68s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    65.77s Added attachment named '01-home-playing'
+PICTURE: 01-home-playing (1440 x 900 px, the window 1440 x 900 points)
+    t =    65.77s Waiting 3.0s for "place.albums" Any to exist
+    t =    66.79s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =    66.79s         Checking existence of `"place.albums" Any`
+    t =    66.89s Waiting 1.0s for "place.albums" Any to exist
+    t =    67.89s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =    67.89s         Checking existence of `"place.albums" Any`
+    t =    67.98s     Checking existence of `"place.albums" Any`
+    t =    68.07s Find the "place.albums" Any
+    t =    68.16s Click "place.albums" Button
+    t =    68.16s     Wait for com.runner.Jukebox to idle
+    t =    68.17s     Find the "place.albums" Button
+    t =    68.23s     Check for interrupting elements affecting "place.albums" Button
+    t =    68.26s     Synthesize event
+    t =    68.88s     Wait for com.runner.Jukebox to idle
+    t =    70.89s Checking existence of `Window (First Match)`
+    t =    70.90s Hover over Window (First Match)[0.50, 0.01]
+    t =    70.90s     Wait for com.runner.Jukebox to idle
+    t =    70.90s     Find the Window (First Match)
+    t =    70.91s     Check for interrupting elements affecting "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    70.92s     Synthesize event
+    t =    70.92s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    70.93s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    71.05s     Wait for com.runner.Jukebox to idle
+    t =    71.77s Checking existence of `"SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window`
+    t =    71.77s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    71.83s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    71.93s Added attachment named '02-albums'
+PICTURE: 02-albums (1440 x 900 px, the window 1440 x 900 points)
+    t =    71.93s Waiting 4.0s for "bar.upNext" Any to exist
+    t =    72.97s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.upNext" Any`
+    t =    72.97s         Checking existence of `"bar.upNext" Any`
+    t =    72.99s Waiting 1.0s for "bar.upNext" Any to exist
+    t =    74.00s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.upNext" Any`
+    t =    74.00s         Checking existence of `"bar.upNext" Any`
+    t =    74.03s     Checking existence of `"bar.upNext" Any`
+    t =    74.06s Find the "bar.upNext" Any
+    t =    74.10s Click "bar.upNext" Button
+    t =    74.10s     Wait for com.runner.Jukebox to idle
+    t =    74.11s     Find the "bar.upNext" Button
+    t =    74.12s     Check for interrupting elements affecting "bar.upNext" Button
+    t =    74.14s     Synthesize event
+    t =    74.79s     Wait for com.runner.Jukebox to idle
+    t =    77.42s Waiting 3.0s for Button (First Match) to exist
+    t =    78.42s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    78.42s         Checking existence of `Button (First Match)`
+    t =    78.50s Checking existence of `Button (First Match)`
+    t =    78.57s Find the Button (First Match)
+    t =    78.72s Waiting 1.0s for Button (First Match) to exist
+    t =    79.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    79.72s         Checking existence of `Button (First Match)`
+    t =    79.78s     Checking existence of `Button (First Match)`
+    t =    79.84s Find the Button (First Match)
+    t =    80.19s Click "Dust Parades, Hexagon Lights" Button
+    t =    80.19s     Wait for com.runner.Jukebox to idle
+    t =    88.15s     Find the "Dust Parades, Hexagon Lights" Button
+    t =    88.21s     Check for interrupting elements affecting "Dust Parades, Hexagon Lights" Button
+    t =    88.23s     Synthesize event
+    t =    88.80s     Wait for com.runner.Jukebox to idle
+    t =    96.34s Checking existence of `Window (First Match)`
+    t =    96.35s Hover over Window (First Match)[0.50, 0.01]
+    t =    96.35s     Wait for com.runner.Jukebox to idle
+    t =    96.36s     Find the Window (First Match)
+    t =    96.37s     Check for interrupting elements affecting "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    96.38s     Synthesize event
+    t =    96.38s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    96.40s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    96.51s     Wait for com.runner.Jukebox to idle
+    t =    97.24s Checking existence of `"SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window`
+    t =    97.25s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    97.31s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =    97.39s Added attachment named '03-album-up-next'
+PICTURE: 03-album-up-next (1440 x 900 px, the window 1440 x 900 points)
+    t =    97.39s Waiting 4.0s for "bar.song" Any to exist
+    t =    98.42s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.song" Any`
+    t =    98.42s         Checking existence of `"bar.song" Any`
+    t =    98.45s Waiting 1.0s for "bar.song" Any to exist
+    t =    99.45s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.song" Any`
+    t =    99.45s         Checking existence of `"bar.song" Any`
+    t =    99.48s     Checking existence of `"bar.song" Any`
+    t =    99.52s Find the "bar.song" Any
+    t =    99.93s Click "bar.song" Button
+    t =    99.93s     Wait for com.runner.Jukebox to idle
+    t =   104.92s     Find the "bar.song" Button
+    t =   104.94s     Check for interrupting elements affecting "bar.song" Button
+    t =   104.96s     Synthesize event
+    t =   105.59s     Wait for com.runner.Jukebox to idle
+    t =   105.68s Waiting 8.0s for "nowPlaying.close" Any to exist
+    t =   106.72s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   106.72s         Checking existence of `"nowPlaying.close" Any`
+    t =   110.74s Checking existence of `Window (First Match)`
+    t =   110.76s Hover over Window (First Match)[0.50, 0.01]
+    t =   110.76s     Wait for com.runner.Jukebox to idle
+    t =   110.76s     Find the Window (First Match)
+    t =   110.78s     Check for interrupting elements affecting "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   110.79s     Synthesize event
+    t =   110.79s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   110.81s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   110.92s     Wait for com.runner.Jukebox to idle
+    t =   111.65s Checking existence of `"SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window`
+    t =   111.65s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   111.75s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   111.84s Added attachment named '04-now-playing'
+PICTURE: 04-now-playing (1440 x 900 px, the window 1440 x 900 points)
+    t =   111.84s Checking existence of `"nowPlaying.close" Any`
+    t =   111.85s Waiting 1.0s for "nowPlaying.close" Any to exist
+    t =   112.86s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   112.86s         Checking existence of `"nowPlaying.close" Any`
+    t =   112.87s     Checking existence of `"nowPlaying.close" Any`
+    t =   112.88s Find the "nowPlaying.close" Any
+    t =   112.90s Click "nowPlaying.close" Button
+    t =   112.90s     Wait for com.runner.Jukebox to idle
+    t =   112.91s     Find the "nowPlaying.close" Button
+    t =   112.92s     Check for interrupting elements affecting "nowPlaying.close" Button
+    t =   112.94s     Synthesize event
+    t =   113.38s     Wait for com.runner.Jukebox to idle
+    t =   115.40s Checking existence of `"nowPlaying.close" Any`
+    t =   115.75s Checking existence of `"nowPlaying.close" Any`
+    t =   115.95s Waiting 3.0s for "place.albums" Any to exist
+    t =   116.97s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   116.97s         Checking existence of `"place.albums" Any`
+    t =   117.10s Waiting 1.0s for "place.albums" Any to exist
+    t =   118.11s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   118.11s         Checking existence of `"place.albums" Any`
+    t =   118.23s     Checking existence of `"place.albums" Any`
+    t =   118.42s Find the "place.albums" Any
+    t =   118.71s Click "place.albums" Button
+    t =   118.71s     Wait for com.runner.Jukebox to idle
+    t =   120.83s     Find the "place.albums" Button
+    t =   121.07s     Check for interrupting elements affecting "place.albums" Button
+    t =   121.46s     Synthesize event
+    t =   121.91s     Wait for com.runner.Jukebox to idle
+    t =   132.05s Waiting 3.0s for Button (First Match) to exist
+    t =   133.09s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   133.09s         Checking existence of `Button (First Match)`
+    t =   133.18s Checking existence of `Button (First Match)`
+    t =   133.22s Find the Button (First Match)
+    t =   133.41s Waiting 1.0s for Button (First Match) to exist
+    t =   134.41s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   134.41s         Checking existence of `Button (First Match)`
+    t =   134.48s     Checking existence of `Button (First Match)`
+    t =   134.53s Find the Button (First Match)
+    t =   134.77s Click "Glass Hearts, MC Polder" Button
+    t =   134.77s     Wait for com.runner.Jukebox to idle
+    t =   142.41s     Find the "Glass Hearts, MC Polder" Button
+    t =   142.50s     Check for interrupting elements affecting "Glass Hearts, MC Polder" Button
+    t =   142.51s     Synthesize event
+    t =   143.03s     Wait for com.runner.Jukebox to idle
+    t =   146.03s Waiting 10.0s for "Play" Button to exist
+    t =   147.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Play" Button`
+    t =   147.07s         Checking existence of `"Play" Button`
+    t =   147.09s Get number of matches for: Elements matching predicate '"Play" IN identifiers'
+    t =   147.22s Checking existence of `"Play" Button`
+    t =   147.35s Find the "Play" Button
+    t =   147.54s Waiting 1.0s for "Play" Button to exist
+    t =   148.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Play" Button`
+    t =   148.54s         Checking existence of `"Play" Button`
+    t =   148.58s     Checking existence of `"Play" Button`
+    t =   148.60s Find the "Play" Button
+    t =   148.76s Click "Play" Button
+    t =   148.76s     Wait for com.runner.Jukebox to idle
+    t =   150.00s     Find the "Play" Button
+    t =   150.02s     Check for interrupting elements affecting "Play" Button
+    t =   150.32s     Synthesize event
+    t =   151.04s     Wait for com.runner.Jukebox to idle
+    t =   151.06s Waiting 45.0s for "Pause" Button to exist
+    t =   152.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =   152.14s         Checking existence of `"Pause" Button`
+    t =   155.16s Waiting 15.0s for Any (First Match) to exist
+    t =   156.20s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   156.20s         Checking existence of `Any (First Match)`
+    t =   156.21s Waiting 4.0s for "bar.lyrics" Any to exist
+    t =   157.23s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.lyrics" Any`
+    t =   157.23s         Checking existence of `"bar.lyrics" Any`
+    t =   157.26s Waiting 1.0s for "bar.lyrics" Any to exist
+    t =   158.26s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.lyrics" Any`
+    t =   158.26s         Checking existence of `"bar.lyrics" Any`
+    t =   158.28s     Checking existence of `"bar.lyrics" Any`
+    t =   158.30s Find the "bar.lyrics" Any
+    t =   158.42s Click "bar.lyrics" Button
+    t =   158.42s     Wait for com.runner.Jukebox to idle
+    t =   164.90s     Find the "bar.lyrics" Button
+    t =   164.95s     Check for interrupting elements affecting "bar.lyrics" Button
+    t =   164.97s     Synthesize event
+    t =   165.50s     Wait for com.runner.Jukebox to idle
+    t =   168.02s Waiting 4.0s for "bar.song" Any to exist
+    t =   169.07s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.song" Any`
+    t =   169.07s         Checking existence of `"bar.song" Any`
+    t =   169.10s Waiting 1.0s for "bar.song" Any to exist
+    t =   170.11s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.song" Any`
+    t =   170.11s         Checking existence of `"bar.song" Any`
+    t =   170.13s     Checking existence of `"bar.song" Any`
+    t =   170.14s Find the "bar.song" Any
+    t =   170.47s Click "bar.song" Button
+    t =   170.47s     Wait for com.runner.Jukebox to idle
+    t =   183.45s     Find the "bar.song" Button
+    t =   183.48s     Check for interrupting elements affecting "bar.song" Button
+    t =   183.51s     Synthesize event
+    t =   184.15s     Wait for com.runner.Jukebox to idle
+    t =   184.16s Waiting 8.0s for "nowPlaying.close" Any to exist
+    t =   185.19s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   185.19s         Checking existence of `"nowPlaying.close" Any`
+    t =   189.22s Checking existence of `Window (First Match)`
+    t =   189.23s Hover over Window (First Match)[0.50, 0.01]
+    t =   189.23s     Wait for com.runner.Jukebox to idle
+    t =   249.27s         App event loop idle notification not received, will attempt to continue.
+    t =   254.31s     Find the Window (First Match)
+    t =   254.41s     Check for interrupting elements affecting "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   254.72s     Synthesize event
+    t =   254.72s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   254.83s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   254.97s     Wait for com.runner.Jukebox to idle
+    t =   302.87s Checking existence of `"SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window`
+    t =   302.88s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   303.02s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   303.12s Added attachment named '05-now-playing-lyrics'
+PICTURE: 05-now-playing-lyrics (1440 x 900 px, the window 1440 x 900 points)
+    t =   303.12s Checking existence of `"nowPlaying.close" Any`
+    t =   303.14s Waiting 1.0s for "nowPlaying.close" Any to exist
+    t =   304.14s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   304.14s         Checking existence of `"nowPlaying.close" Any`
+    t =   304.25s     Checking existence of `"nowPlaying.close" Any`
+    t =   304.27s Find the "nowPlaying.close" Any
+    t =   304.44s Click "nowPlaying.close" Button
+    t =   304.44s     Wait for com.runner.Jukebox to idle
+    t =   344.53s     Find the "nowPlaying.close" Button
+    t =   344.54s     Check for interrupting elements affecting "nowPlaying.close" Button
+    t =   344.59s     Synthesize event
+    t =   345.12s     Wait for com.runner.Jukebox to idle
+    t =   362.83s Checking existence of `"nowPlaying.close" Any`
+    t =   363.09s Checking existence of `"nowPlaying.close" Any`
+    t =   363.21s Waiting 4.0s for "bar.lyrics" Any to exist
+    t =   364.25s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.lyrics" Any`
+    t =   364.25s         Checking existence of `"bar.lyrics" Any`
+    t =   364.28s Waiting 1.0s for "bar.lyrics" Any to exist
+    t =   365.28s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.lyrics" Any`
+    t =   365.28s         Checking existence of `"bar.lyrics" Any`
+    t =   365.31s     Checking existence of `"bar.lyrics" Any`
+    t =   365.33s Find the "bar.lyrics" Any
+    t =   365.38s Click "bar.lyrics" Button
+    t =   365.38s     Wait for com.runner.Jukebox to idle
+    t =   365.39s     Find the "bar.lyrics" Button
+    t =   365.42s     Check for interrupting elements affecting "bar.lyrics" Button
+    t =   365.65s     Synthesize event
+    t =   366.02s     Wait for com.runner.Jukebox to idle
+    t =   375.88s Waiting 3.0s for "place.radio" Any to exist
+    t =   376.92s     Checking `Expect predicate `existsNoRetry == 1` for object "place.radio" Any`
+    t =   376.92s         Checking existence of `"place.radio" Any`
+    t =   377.01s Waiting 1.0s for "place.radio" Any to exist
+    t =   378.02s     Checking `Expect predicate `existsNoRetry == 1` for object "place.radio" Any`
+    t =   378.02s         Checking existence of `"place.radio" Any`
+    t =   378.09s     Checking existence of `"place.radio" Any`
+    t =   378.16s Find the "place.radio" Any
+    t =   378.41s Click "place.radio" Button
+    t =   378.41s     Wait for com.runner.Jukebox to idle
+    t =   382.85s     Find the "place.radio" Button
+    t =   382.95s     Check for interrupting elements affecting "place.radio" Button
+    t =   383.27s     Synthesize event
+    t =   383.99s     Wait for com.runner.Jukebox to idle
+    t =   386.04s Waiting 10.0s for Button (First Match) to exist
+    t =   387.07s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   387.07s         Checking existence of `Button (First Match)`
+    t =   387.15s Find the Button (First Match)
+    t =   387.24s Click "Your Station, Not played yet" Button
+    t =   387.24s     Wait for com.runner.Jukebox to idle
+    t =   387.24s     Find the "Your Station, Not played yet" Button
+    t =   387.35s     Check for interrupting elements affecting "Your Station, Not played yet" Button
+    t =   387.69s     Synthesize event
+    t =   388.35s     Wait for com.runner.Jukebox to idle
+    t =   388.49s Waiting 10.0s for "New Picks" Button to exist
+    t =   389.52s     Checking `Expect predicate `existsNoRetry == 1` for object "New Picks" Button`
+    t =   389.52s         Checking existence of `"New Picks" Button`
+    t =   392.65s Waiting 10.0s for "Play" Button to exist
+    t =   393.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Play" Button`
+    t =   393.69s         Checking existence of `"Play" Button`
+    t =   393.80s Get number of matches for: Elements matching predicate '"Play" IN identifiers'
+    t =   394.16s Checking existence of `"Play" Button`
+    t =   394.46s Find the "Play" Button
+    t =   394.64s Waiting 1.0s for "Play" Button to exist
+    t =   395.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Play" Button`
+    t =   395.64s         Checking existence of `"Play" Button`
+    t =   395.76s     Checking existence of `"Play" Button`
+    t =   395.83s Find the "Play" Button
+    t =   396.07s Click "Play" Button
+    t =   396.07s     Wait for com.runner.Jukebox to idle
+    t =   400.71s     Find the "Play" Button
+    t =   400.80s     Check for interrupting elements affecting "Play" Button
+    t =   401.14s     Synthesize event
+    t =   402.36s     Wait for com.runner.Jukebox to idle
+    t =   406.73s Waiting 45.0s for "Pause" Button to exist
+    t =   407.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =   407.77s         Checking existence of `"Pause" Button`
+    t =   410.82s Waiting 30.0s for "Stop" Button to exist
+    t =   411.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Stop" Button`
+    t =   411.85s         Checking existence of `"Stop" Button`
+    t =   415.97s Checking existence of `Window (First Match)`
+    t =   415.98s Hover over Window (First Match)[0.50, 0.01]
+    t =   415.98s     Wait for com.runner.Jukebox to idle
+    t =   416.39s     Find the Window (First Match)
+    t =   416.41s     Check for interrupting elements affecting "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   416.42s     Synthesize event
+    t =   416.42s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   416.44s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   416.55s     Wait for com.runner.Jukebox to idle
+    t =   417.27s Checking existence of `"SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window`
+    t =   417.27s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   417.37s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   417.44s Added attachment named '07-station'
+PICTURE: 07-station (1440 x 900 px, the window 1440 x 900 points)
+    t =   417.44s Waiting 3.0s for "place.radio" Any to exist
+    t =   418.48s     Checking `Expect predicate `existsNoRetry == 1` for object "place.radio" Any`
+    t =   418.48s         Checking existence of `"place.radio" Any`
+    t =   418.55s Waiting 1.0s for "place.radio" Any to exist
+    t =   419.55s     Checking `Expect predicate `existsNoRetry == 1` for object "place.radio" Any`
+    t =   419.55s         Checking existence of `"place.radio" Any`
+    t =   419.64s     Checking existence of `"place.radio" Any`
+    t =   419.72s Find the "place.radio" Any
+    t =   419.97s Click "place.radio" Button
+    t =   419.97s     Wait for com.runner.Jukebox to idle
+    t =   424.24s     Find the "place.radio" Button
+    t =   424.32s     Check for interrupting elements affecting "place.radio" Button
+    t =   424.65s     Synthesize event
+    t =   425.22s     Wait for com.runner.Jukebox to idle
+    t =   427.44s Waiting 30.0s for "Stop" Button to exist
+    t =   428.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Stop" Button`
+    t =   428.47s         Checking existence of `"Stop" Button`
+    t =   431.53s Checking existence of `Window (First Match)`
+    t =   431.56s Hover over Window (First Match)[0.50, 0.01]
+    t =   431.56s     Wait for com.runner.Jukebox to idle
+    t =   432.25s     Find the Window (First Match)
+    t =   432.27s     Check for interrupting elements affecting "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   432.28s     Synthesize event
+    t =   432.28s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   432.31s         Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   432.43s     Wait for com.runner.Jukebox to idle
+    t =   433.16s Checking existence of `"SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window`
+    t =   433.16s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   433.38s Find the "SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<SwiftUI.ModifiedContent<Jukebox.RootView, Jukebox.PlayingTint>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppModel>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.Navigator>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AppSettings>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.LibraryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HistoryStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.AudioPlayer>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.RadioController>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.MixStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.OfflineStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.HandoffStore>>>, SwiftUI._EnvironmentKeyWritingModifier<Swift.Optional<Jukebox.PanelState>>>, SwiftUI._TaskModifier2>, SwiftUI._TaskValueModifier2<Swift.Optional<Foundation.Date>>>, SwiftUI._TaskModifier2>-1-AppWindow-1" Window
+    t =   433.49s Added attachment named '06-radio-on-air'
+PICTURE: 06-radio-on-air (1440 x 900 px, the window 1440 x 900 points)
+    t =   433.49s Added attachment named 'missed-runner'
+    t =   433.52s Tear Down
+Test Case '-[JukeboxUITests.MacScreenshotTests testMac]' passed (433.725 seconds).
+Test Suite 'MacScreenshotTests' passed at 2026-12-05 12:38:59.797.
+	 Executed 1 test, with 0 failures (0 unexpected) in 433.725 (433.726) seconds
+Test Suite 'JukeboxUITests.xctest' passed at 2026-12-05 12:38:59.797.
+	 Executed 1 test, with 0 failures (0 unexpected) in 433.725 (433.727) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 12:38:59.798.
+	 Executed 1 test, with 0 failures (0 unexpected) in 433.725 (433.728) seconds
+2026-12-05 12:39:05.128 xcodebuild[16029:47566] [MT] IDETestOperationsObserverDebug: 441.087 elapsed -- Testing started completed.
+2026-12-05 12:39:05.129 xcodebuild[16029:47566] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 12:39:05.129 xcodebuild[16029:47566] [MT] IDETestOperationsObserverDebug: 441.087 sec, +441.087 sec -- end
+
+Test session results, code coverage, and logs:
+	~/work/Jukebox/Jukebox/build/screenshots/runner-dark.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

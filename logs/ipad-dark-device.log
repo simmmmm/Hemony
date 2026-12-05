@@ -1,0 +1,600 @@
+        Other, 0x113ecbac0 <AX element pid: 8054, elementOrHash.elementID: 4335537920.15>
+          Other, 0x113eca1c0 <AX element pid: 8054, elementOrHash.elementID: 4466687296.20>
+            Other, 0x113eca940 <AX element pid: 8054, elementOrHash.elementID: 4347187200.315>
+              NavigationBar, 0x113ec97c0, identifier: '_TtGC7SwiftUI32NavigationStackHosting' <AX element pid: 8054, elementOrHash.elementID: 4622211840.320>
+                SearchField, 0x113ecabc0 <AX element pid: 8054, elementOrHash.elementID: 4335395840.326>
+                  Image, 0x113ec8640, identifier: 'magnifyingglass' <AX element pid: 8054, elementOrHash.elementID: 4463874432.332>
+              Other, 0x113eca300 <AX element pid: 8054, elementOrHash.elementID: 4626376320.321>
+                Other, 0x113ecb200 <AX element pid: 8054, elementOrHash.elementID: 4347782656.327>
+                  Other, 0x113ec8dc0 <AX element pid: 8054, elementOrHash.elementID: 4627395584.333>
+                    Other, 0x113ecad00 <AX element pid: 8054, elementOrHash.elementID: 4683477184.340>
+                      ScrollView, 0x113ecb340 <AX element pid: 8054, elementOrHash.elementID: 4682749952.353>
+                        Other, 0x113ecaf80 <AX element pid: 8054, elementOrHash.elementID: 4463715520.354>
+                          Other, 0x113ecbd40 <AX element pid: 8054, elementOrHash.elementID: 4630154304.358>
+                        Other, 0x113ec9e00 <AX element pid: 8054, elementOrHash.elementID: 4463720448.355>
+                        Other, 0x113eca800 <AX element pid: 8054, elementOrHash.elementID: 4347837440.356>
+                          StaticText, 0x113ec8000 <AX element pid: 8054, elementOrHash.elementID: 4669256192.359>
+                          StaticText, 0x113ecb980 <AX element pid: 8054, elementOrHash.elementID: 4669256992.360>
+                          StaticText, 0x113ecb840 <AX element pid: 8054, elementOrHash.elementID: 4669257152.361>
+                          Button, 0x113ecb5c0, identifier: 'Play' <AX element pid: 8054, elementOrHash.elementID: 4669257312.362>
+                          StaticText, 0x113ecae40 <AX element pid: 8054, elementOrHash.elementID: 4683478624.574>
+                          StaticText, 0x113ecb480 <AX element pid: 8054, elementOrHash.elementID: 4683478784.575>
+                          ScrollView, 0x113ecb0c0 <AX element pid: 8054, elementOrHash.elementID: 4682753024.576>
+                            Other, 0x113ec8140 <AX element pid: 8054, elementOrHash.elementID: 4463391232.577>
+                              Other, 0x1164f52c0 <AX element pid: 8054, elementOrHash.elementID: 4688915072.578>
+                                Button, 0x1164f4c80 <AX element pid: 8054, elementOrHash.elementID: 4683480704.589>
+                                  Image, 0x1164f5900 <AX element pid: 8054, elementOrHash.elementID: 4688917312.600>
+                                  Image, 0x1164f5f40 <AX element pid: 8054, elementOrHash.elementID: 4688917632.601>
+                                  Image, 0x1164f4f00 <AX element pid: 8054, elementOrHash.elementID: 4688915712.602>
+                                  Image, 0x1164f7ac0 <AX element pid: 8054, elementOrHash.elementID: 4688917472.603>
+                                  StaticText, 0x1164f4780 <AX element pid: 8054, elementOrHash.elementID: 4683480384.604>
+                                  StaticText, 0x1164f4a00 <AX element pid: 8054, elementOrHash.elementID: 4683480544.605>
+                                Button, 0x1164f48c0 <AX element pid: 8054, elementOrHash.elementID: 4688904832.590>
+                                  Image, 0x1138635c0 <AX element pid: 8054, elementOrHash.elementID: 4688918112.606>
+                                  Image, 0x114220dc0 <AX element pid: 8054, elementOrHash.elementID: 4688918432.607>
+                                  Image, 0x114220500 <AX element pid: 8054, elementOrHash.elementID: 4688918272.608>
+                                  Image, 0x114220640 <AX element pid: 8054, elementOrHash.elementID: 4688917152.609>
+                                  StaticText, 0x114222580 <AX element pid: 8054, elementOrHash.elementID: 4688904512.610>
+                                  StaticText, 0x114223840 <AX element pid: 8054, elementOrHash.elementID: 4688904672.611>
+                                Button, 0x114223c00 <AX element pid: 8054, elementOrHash.elementID: 4688905952.591>
+                                  Image, 0x114222d00, identifier: 'music.note' <AX element pid: 8054, elementOrHash.elementID: 4688904992.612>
+                                  Image, 0x114222bc0 <AX element pid: 8054, elementOrHash.elementID: 4688904352.613>
+                                  Image, 0x114221a40 <AX element pid: 8054, elementOrHash.elementID: 4688904192.614>
+                                  Image, 0x114222a80 <AX element pid: 8054, elementOrHash.elementID: 4688917952.615>
+                                  StaticText, 0x114223700 <AX element pid: 8054, elementOrHash.elementID: 4688905632.616>
+                                  StaticText, 0x114221e00 <AX element pid: 8054, elementOrHash.elementID: 4688905792.617>
+                                Button, 0x114221540 <AX element pid: 8054, elementOrHash.elementID: 4688907072.592>
+                                  Image, 0x114221040 <AX element pid: 8054, elementOrHash.elementID: 4688905472.618>
+                                  Image, 0x114223d40 <AX element pid: 8054, elementOrHash.elementID: 4688905312.619>
+                                  Image, 0x1142208c0 <AX element pid: 8054, elementOrHash.elementID: 4688905152.620>
+                                  Image, 0x113dd0280 <AX element pid: 8054, elementOrHash.elementID: 4683480864.621>
+                                  StaticText, 0x113dd12c0 <AX element pid: 8054, elementOrHash.elementID: 4688906752.622>
+                                  StaticText, 0x113dd2e40 <AX element pid: 8054, elementOrHash.elementID: 4688906912.623>
+                                Button, 0x113dd3840 <AX element pid: 8054, elementOrHash.elementID: 4688908192.593>
+                                  Image, 0x113dd1180 <AX element pid: 8054, elementOrHash.elementID: 4683480224.624>
+                                  Image, 0x113dd0140 <AX element pid: 8054, elementOrHash.elementID: 4683480064.625>
+                                  Image, 0x113dd21c0 <AX element pid: 8054, elementOrHash.elementID: 4688919072.626>
+                                  Image, 0x113dd2d00 <AX element pid: 8054, elementOrHash.elementID: 4683479904.627>
+                                  StaticText, 0x113dd0f00 <AX element pid: 8054, elementOrHash.elementID: 4688907872.628>
+                                  StaticText, 0x113dd3980 <AX element pid: 8054, elementOrHash.elementID: 4688908032.629>
+                                Button, 0x113dd2080 <AX element pid: 8054, elementOrHash.elementID: 4688909312.594>
+                                  Image, 0x113dd0b40 <AX element pid: 8054, elementOrHash.elementID: 4688918592.630>
+                                  Image, 0x113dd1cc0 <AX element pid: 8054, elementOrHash.elementID: 4683477344.631>
+                                  Image, 0x113dd0780 <AX element pid: 8054, elementOrHash.elementID: 4683473504.632>
+                                  Image, 0x113dd1f40 <AX element pid: 8054, elementOrHash.elementID: 4688907712.633>
+                                  StaticText, 0x113dd03c0 <AX element pid: 8054, elementOrHash.elementID: 4688908992.634>
+                                  StaticText, 0x113dd0640 <AX element pid: 8054, elementOrHash.elementID: 4688909152.635>
+                                Button, 0x113dd2a80 <AX element pid: 8054, elementOrHash.elementID: 4688910432.595>
+                                  Image, 0x113dd0a00 <AX element pid: 8054, elementOrHash.elementID: 4688908832.636>
+                                  Image, 0x113dd2bc0 <AX element pid: 8054, elementOrHash.elementID: 4688908672.637>
+                                  Image, 0x109242bc0 <AX element pid: 8054, elementOrHash.elementID: 4688907552.638>
+                                  Image, 0x1092403c0 <AX element pid: 8054, elementOrHash.elementID: 4688908352.639>
+                                  StaticText, 0x109240280 <AX element pid: 8054, elementOrHash.elementID: 4688910112.640>
+                                  StaticText, 0x109243340 <AX element pid: 8054, elementOrHash.elementID: 4688910272.641>
+                                Button, 0x109243840 <AX element pid: 8054, elementOrHash.elementID: 4688911552.596>
+                                  Image, 0x109240140 <AX element pid: 8054, elementOrHash.elementID: 4688909632.642>
+                                  Image, 0x109738780 <AX element pid: 8054, elementOrHash.elementID: 4688909472.643>
+                                  Image, 0x10973aa80 <AX element pid: 8054, elementOrHash.elementID: 4688908512.644>
+                                  Image, 0x109738c80 <AX element pid: 8054, elementOrHash.elementID: 4688907392.645>
+                                  StaticText, 0x109739540 <AX element pid: 8054, elementOrHash.elementID: 4688911232.646>
+                                  StaticText, 0x109738500 <AX element pid: 8054, elementOrHash.elementID: 4688911392.647>
+                                Button, 0x109738000 <AX element pid: 8054, elementOrHash.elementID: 4688912672.597>
+                                  Image, 0x10973b700 <AX element pid: 8054, elementOrHash.elementID: 4688911072.648>
+                                  Image, 0x109738f00 <AX element pid: 8054, elementOrHash.elementID: 4688910912.649>
+                                  Image, 0x109738dc0 <AX element pid: 8054, elementOrHash.elementID: 4688910752.650>
+                                  Image, 0x10973b840 <AX element pid: 8054, elementOrHash.elementID: 4688910592.651>
+                                  StaticText, 0x109738280 <AX element pid: 8054, elementOrHash.elementID: 4688912352.652>
+                                  StaticText, 0x109739040 <AX element pid: 8054, elementOrHash.elementID: 4688912512.653>
+                                Button, 0x109738140 <AX element pid: 8054, elementOrHash.elementID: 4715017184.598>
+                                  Image, 0x1097392c0 <AX element pid: 8054, elementOrHash.elementID: 4464019488.654>
+                                  Image, 0x10973be80 <AX element pid: 8054, elementOrHash.elementID: 4715018144.655>
+                                  Image, 0x10964d400 <AX element pid: 8054, elementOrHash.elementID: 4715017984.656>
+                                  Image, 0x10964de00 <AX element pid: 8054, elementOrHash.elementID: 4715017664.657>
+                                  StaticText, 0x10964e080 <AX element pid: 8054, elementOrHash.elementID: 4715017344.658>
+                                  StaticText, 0x10964f200 <AX element pid: 8054, elementOrHash.elementID: 4715017504.659>
+                                Button, 0x10964f5c0 <AX element pid: 8054, elementOrHash.elementID: 4688913792.599>
+                                  Image, 0x10964fe80 <AX element pid: 8054, elementOrHash.elementID: 4688912192.660>
+                                  Image, 0x11387b5c0 <AX element pid: 8054, elementOrHash.elementID: 4688912032.661>
+                                  Image, 0x11387b200 <AX element pid: 8054, elementOrHash.elementID: 4688911872.662>
+                                  Image, 0x113fa0a00 <AX element pid: 8054, elementOrHash.elementID: 4688911712.663>
+                                  StaticText, 0x113fa3700 <AX element pid: 8054, elementOrHash.elementID: 4688913472.664>
+                                  StaticText, 0x113fa3340 <AX element pid: 8054, elementOrHash.elementID: 4688913632.665>
+                          StaticText, 0x113fa1b80 <AX element pid: 8054, elementOrHash.elementID: 4334570784.365>
+                          Other, 0x114136300 <AX element pid: 8054, elementOrHash.elementID: 4451096352.366>
+                            Button, 0x114137ac0 <AX element pid: 8054, elementOrHash.elementID: 4628291872.375>
+                              Image, 0x114134c80 <AX element pid: 8054, elementOrHash.elementID: 4688920352.579>
+                              StaticText, 0x1141343c0 <AX element pid: 8054, elementOrHash.elementID: 4628296192.390>
+                              StaticText, 0x114134f00 <AX element pid: 8054, elementOrHash.elementID: 4628290912.391>
+                              StaticText, 0x114137c00 <AX element pid: 8054, elementOrHash.elementID: 4628296032.392>
+                              Other, 0x114134a00 <AX element pid: 8054, elementOrHash.elementID: 4628298112.393>
+                            Button, 0x114136d00 <AX element pid: 8054, elementOrHash.elementID: 4628293152.376>
+                              Image, 0x114136e40 <AX element pid: 8054, elementOrHash.elementID: 4688920192.580>
+                              StaticText, 0x1141366c0 <AX element pid: 8054, elementOrHash.elementID: 4628298752.395>
+                              StaticText, 0x1141361c0 <AX element pid: 8054, elementOrHash.elementID: 4628298912.396>
+                              StaticText, 0x114137e80 <AX element pid: 8054, elementOrHash.elementID: 4628284032.397>
+                              Other, 0x114136f80 <AX element pid: 8054, elementOrHash.elementID: 4628285472.398>
+                            Button, 0x114136800 <AX element pid: 8054, elementOrHash.elementID: 4628299232.377>
+                              Image, 0x114136080 <AX element pid: 8054, elementOrHash.elementID: 4688920032.581>
+                              StaticText, 0x114135900 <AX element pid: 8054, elementOrHash.elementID: 4628291552.400>
+                              StaticText, 0x114134b40 <AX element pid: 8054, elementOrHash.elementID: 4628293952.401>
+                              StaticText, 0x114136440 <AX element pid: 8054, elementOrHash.elementID: 4628285632.402>
+                              Other, 0x114135b80 <AX element pid: 8054, elementOrHash.elementID: 4628294272.403>
+                            Button, 0x114134640 <AX element pid: 8054, elementOrHash.elementID: 4336744032.378>
+                              Image, 0x114134500 <AX element pid: 8054, elementOrHash.elementID: 4688919872.582>
+                              StaticText, 0x114136bc0 <AX element pid: 8054, elementOrHash.elementID: 4628283392.405>
+                              StaticText, 0x114135e00 <AX element pid: 8054, elementOrHash.elementID: 4628291392.406>
+                              StaticText, 0x1141348c0 <AX element pid: 8054, elementOrHash.elementID: 4336744512.407>
+                              Other, 0x114134780 <AX element pid: 8054, elementOrHash.elementID: 4336744192.408>
+                            Button, 0x114135a40 <AX element pid: 8054, elementOrHash.elementID: 4336743392.379>
+                              Image, 0x114134140 <AX element pid: 8054, elementOrHash.elementID: 4688919712.583>
+                              StaticText, 0x114135680 <AX element pid: 8054, elementOrHash.elementID: 4336744992.410>
+                              StaticText, 0x114134dc0 <AX element pid: 8054, elementOrHash.elementID: 4336736992.411>
+                              StaticText, 0x1141375c0 <AX element pid: 8054, elementOrHash.elementID: 4336743232.412>
+                              Other, 0x114137700 <AX element pid: 8054, elementOrHash.elementID: 4336742912.413>
+                            Button, 0x114134000 <AX element pid: 8054, elementOrHash.elementID: 4451106432.380>
+                              Image, 0x114135f40 <AX element pid: 8054, elementOrHash.elementID: 4715005344.584>
+                              StaticText, 0x114135cc0 <AX element pid: 8054, elementOrHash.elementID: 4336741792.415>
+                              StaticText, 0x114135400 <AX element pid: 8054, elementOrHash.elementID: 4336741152.416>
+                              StaticText, 0x113f20640 <AX element pid: 8054, elementOrHash.elementID: 4451106592.417>
+                              Other, 0x113f22800 <AX element pid: 8054, elementOrHash.elementID: 4451105152.418>
+                            Button, 0x113f23340 <AX element pid: 8054, elementOrHash.elementID: 4451094432.381>
+                              Image, 0x113f22f80 <AX element pid: 8054, elementOrHash.elementID: 4688919392.585>
+                              StaticText, 0x113f20500 <AX element pid: 8054, elementOrHash.elementID: 4451105472.420>
+                              StaticText, 0x113f217c0 <AX element pid: 8054, elementOrHash.elementID: 4451092992.421>
+                              StaticText, 0x113f21540 <AX element pid: 8054, elementOrHash.elementID: 4451093632.422>
+                              Other, 0x113f22080 <AX element pid: 8054, elementOrHash.elementID: 4451092672.423>
+                            Button, 0x113f23480 <AX element pid: 8054, elementOrHash.elementID: 4451093312.382>
+                              Image, 0x113f21a40 <AX element pid: 8054, elementOrHash.elementID: 4688919232.586>
+                              StaticText, 0x113f226c0 <AX element pid: 8054, elementOrHash.elementID: 4451094592.425>
+                              StaticText, 0x113f208c0 <AX element pid: 8054, elementOrHash.elementID: 4451094272.426>
+                              StaticText, 0x113f230c0 <AX element pid: 8054, elementOrHash.elementID: 4451091712.427>
+                              Other, 0x113f21b80 <AX element pid: 8054, elementOrHash.elementID: 4451095712.428>
+                            Button, 0x113f23ac0 <AX element pid: 8054, elementOrHash.elementID: 4451098272.383>
+                              Image, 0x113f22940 <AX element pid: 8054, elementOrHash.elementID: 4688918912.587>
+                              StaticText, 0x113f23d40 <AX element pid: 8054, elementOrHash.elementID: 4451100352.430>
+                              StaticText, 0x113f23e80 <AX element pid: 8054, elementOrHash.elementID: 4451098592.431>
+                              StaticText, 0x113f23700 <AX element pid: 8054, elementOrHash.elementID: 4451097792.432>
+                              Other, 0x113f21400 <AX element pid: 8054, elementOrHash.elementID: 4451098432.433>
+                            Button, 0x113f20780 <AX element pid: 8054, elementOrHash.elementID: 4451099552.384>
+                              Image, 0x113f20000 <AX element pid: 8054, elementOrHash.elementID: 4688917792.588>
+                              StaticText, 0x113f21180 <AX element pid: 8054, elementOrHash.elementID: 4451093792.435>
+                              StaticText, 0x113f22580 <AX element pid: 8054, elementOrHash.elementID: 4451100032.436>
+                              StaticText, 0x113f235c0 <AX element pid: 8054, elementOrHash.elementID: 4451099712.437>
+                              Other, 0x113f22bc0 <AX element pid: 8054, elementOrHash.elementID: 4451099872.438>
+                          StaticText, 0x113f20f00 <AX element pid: 8054, elementOrHash.elementID: 4451095232.367>
+                          ScrollView, 0x113f23200 <AX element pid: 8054, elementOrHash.elementID: 4335523840.368>
+                            Other, 0x113f22440 <AX element pid: 8054, elementOrHash.elementID: 4463047808.385>
+                              Other, 0x113f23840 <AX element pid: 8054, elementOrHash.elementID: 4464028128.439>
+                                Button, 0x113f20280 <AX element pid: 8054, elementOrHash.elementID: 4466686976.442>
+                                  Image, 0x113f23980 <AX element pid: 8054, elementOrHash.elementID: 4688918752.666>
+                                  StaticText, 0x113f20dc0 <AX element pid: 8054, elementOrHash.elementID: 4451094912.476>
+                                  StaticText, 0x113f21040 <AX element pid: 8054, elementOrHash.elementID: 4451100672.477>
+                                Button, 0x113f22e40 <AX element pid: 8054, elementOrHash.elementID: 4466683296.443>
+                                  Image, 0x113f20b40 <AX element pid: 8054, elementOrHash.elementID: 4715005184.667>
+                                  StaticText, 0x113f21f40 <AX element pid: 8054, elementOrHash.elementID: 4466687136.479>
+                                  StaticText, 0x113f20140 <AX element pid: 8054, elementOrHash.elementID: 4466684256.480>
+                                Button, 0x113f203c0 <AX element pid: 8054, elementOrHash.elementID: 4466674816.444>
+                                  Image, 0x113f22300 <AX element pid: 8054, elementOrHash.elementID: 4715005024.668>
+                                  StaticText, 0x113f21e00 <AX element pid: 8054, elementOrHash.elementID: 4466675456.482>
+                                  StaticText, 0x113f20a00 <AX element pid: 8054, elementOrHash.elementID: 4466674976.483>
+                                Button, 0x113f22a80 <AX element pid: 8054, elementOrHash.elementID: 4466677536.445>
+                                  Image, 0x113f212c0 <AX element pid: 8054, elementOrHash.elementID: 4715004864.669>
+                                  StaticText, 0x113f23c00 <AX element pid: 8054, elementOrHash.elementID: 4466675136.485>
+                                  StaticText, 0x113f22d00 <AX element pid: 8054, elementOrHash.elementID: 4466674496.486>
+                                Button, 0x113cd8dc0 <AX element pid: 8054, elementOrHash.elementID: 4630083328.446>
+                                  Image, 0x113cd92c0 <AX element pid: 8054, elementOrHash.elementID: 4715004544.670>
+                                  StaticText, 0x113cdbd40 <AX element pid: 8054, elementOrHash.elementID: 4630080448.488>
+                                  StaticText, 0x113cd8140 <AX element pid: 8054, elementOrHash.elementID: 4630081888.489>
+                                Button, 0x113cda940 <AX element pid: 8054, elementOrHash.elementID: 4624338848.447>
+                                  Image, 0x113cdb700 <AX element pid: 8054, elementOrHash.elementID: 4715004704.671>
+                                  StaticText, 0x113cd9a40 <AX element pid: 8054, elementOrHash.elementID: 4630071008.491>
+                                  StaticText, 0x113cd9540 <AX element pid: 8054, elementOrHash.elementID: 4630069728.492>
+                                Button, 0x113cdb980 <AX element pid: 8054, elementOrHash.elementID: 4624347808.448>
+                                  Image, 0x113cd8280 <AX element pid: 8054, elementOrHash.elementID: 4630084768.672>
+                                  StaticText, 0x113cda800 <AX element pid: 8054, elementOrHash.elementID: 4624346848.494>
+                                  StaticText, 0x113cdaf80 <AX element pid: 8054, elementOrHash.elementID: 4624344608.495>
+                                Button, 0x113cd8c80 <AX element pid: 8054, elementOrHash.elementID: 4624339808.449>
+                                  Image, 0x113cd8640 <AX element pid: 8054, elementOrHash.elementID: 4624351008.673>
+                                  StaticText, 0x113cd9b80 <AX element pid: 8054, elementOrHash.elementID: 4624341408.497>
+                                  StaticText, 0x113cdb200 <AX element pid: 8054, elementOrHash.elementID: 4624344288.498>
+                                Button, 0x113cd8780 <AX element pid: 8054, elementOrHash.elementID: 4624350048.450>
+                                  Image, 0x113cda080 <AX element pid: 8054, elementOrHash.elementID: 4688919552.674>
+                                  StaticText, 0x113cd9900 <AX element pid: 8054, elementOrHash.elementID: 4624342048.500>
+                                  StaticText, 0x113cdb480 <AX element pid: 8054, elementOrHash.elementID: 4624339488.501>
+                                Button, 0x113cda6c0 <AX element pid: 8054, elementOrHash.elementID: 4464027168.451>
+                                  Image, 0x113cd8500 <AX element pid: 8054, elementOrHash.elementID: 4624347488.675>
+                                  StaticText, 0x113cdbc00 <AX element pid: 8054, elementOrHash.elementID: 4464027648.503>
+                                  StaticText, 0x113cdbe80 <AX element pid: 8054, elementOrHash.elementID: 4464028608.504>
+                                Button, 0x11420ea80 <AX element pid: 8054, elementOrHash.elementID: 4464031808.452>
+                                  Image, 0x11420e940 <AX element pid: 8054, elementOrHash.elementID: 4464025728.676>
+                                  StaticText, 0x11420ee40 <AX element pid: 8054, elementOrHash.elementID: 4464030368.506>
+                                  StaticText, 0x11420e300 <AX element pid: 8054, elementOrHash.elementID: 4464026208.507>
+                          StaticText, 0x11420d680 <AX element pid: 8054, elementOrHash.elementID: 4464032448.369>
+                          ScrollView, 0x11420ef80 <AX element pid: 8054, elementOrHash.elementID: 4682743808.370>
+                            Other, 0x11420d2c0 <AX element pid: 8054, elementOrHash.elementID: 4463037568.386>
+                              Other, 0x11420fc00 <AX element pid: 8054, elementOrHash.elementID: 4683469184.440>
+                                Button, 0x11420c280 <AX element pid: 8054, elementOrHash.elementID: 4464026368.453>
+                                  Image, 0x11420e580 <AX element pid: 8054, elementOrHash.elementID: 4466674656.677>
+                                  StaticText, 0x11420ebc0 <AX element pid: 8054, elementOrHash.elementID: 4464026048.509>
+                                  StaticText, 0x11420dcc0 <AX element pid: 8054, elementOrHash.elementID: 4464026688.510>
+                                Button, 0x11420f840 <AX element pid: 8054, elementOrHash.elementID: 4464020288.454>
+                                  Image, 0x11420e080 <AX element pid: 8054, elementOrHash.elementID: 4466683936.678>
+                                  StaticText, 0x11420f480 <AX element pid: 8054, elementOrHash.elementID: 4464033568.512>
+                                  StaticText, 0x11420c8c0 <AX element pid: 8054, elementOrHash.elementID: 4464018048.513>
+                                Button, 0x11420cb40 <AX element pid: 8054, elementOrHash.elementID: 4464033088.455>
+                                  Other, 0x11420e440 <AX element pid: 8054, elementOrHash.elementID: 4688914432.679>
+                                  StaticText, 0x11420f340 <AX element pid: 8054, elementOrHash.elementID: 4464019328.515>
+                                  StaticText, 0x11420c3c0 <AX element pid: 8054, elementOrHash.elementID: 4464018528.516>
+                                Button, 0x11420f980 <AX element pid: 8054, elementOrHash.elementID: 4464021728.456>
+                                  Image, 0x11420da40 <AX element pid: 8054, elementOrHash.elementID: 4464026528.680>
+                                  StaticText, 0x11420e6c0 <AX element pid: 8054, elementOrHash.elementID: 4464028288.518>
+                                  StaticText, 0x11420fac0 <AX element pid: 8054, elementOrHash.elementID: 4464032128.519>
+                                Button, 0x11420d540 <AX element pid: 8054, elementOrHash.elementID: 4683465184.457>
+                                  Image, 0x11420e800 <AX element pid: 8054, elementOrHash.elementID: 4464029408.681>
+                                  StaticText, 0x11420c000 <AX element pid: 8054, elementOrHash.elementID: 4683464864.521>
+                                  StaticText, 0x11420de00 <AX element pid: 8054, elementOrHash.elementID: 4683465024.522>
+                                Button, 0x11420c500 <AX element pid: 8054, elementOrHash.elementID: 4683465824.458>
+                                  Image, 0x11420fe80 <AX element pid: 8054, elementOrHash.elementID: 4464028448.682>
+                                  StaticText, 0x11420fd40 <AX element pid: 8054, elementOrHash.elementID: 4683465504.524>
+                                  StaticText, 0x11420ca00 <AX element pid: 8054, elementOrHash.elementID: 4683465664.525>
+                                Button, 0x11420d900 <AX element pid: 8054, elementOrHash.elementID: 4683466464.459>
+                                  Image, 0x11420d180 <AX element pid: 8054, elementOrHash.elementID: 4336743552.683>
+                                  StaticText, 0x11420c780 <AX element pid: 8054, elementOrHash.elementID: 4683466144.527>
+                                  StaticText, 0x11420f5c0 <AX element pid: 8054, elementOrHash.elementID: 4683466304.528>
+                                Button, 0x11420cdc0 <AX element pid: 8054, elementOrHash.elementID: 4683467104.460>
+                                  Image, 0x11420f200 <AX element pid: 8054, elementOrHash.elementID: 4715005824.684>
+                                  StaticText, 0x11420d040 <AX element pid: 8054, elementOrHash.elementID: 4683466784.530>
+                                  StaticText, 0x11420cf00 <AX element pid: 8054, elementOrHash.elementID: 4683466944.531>
+                                Button, 0x11420f700 <AX element pid: 8054, elementOrHash.elementID: 4683467744.461>
+                                  Image, 0x11420c640 <AX element pid: 8054, elementOrHash.elementID: 4683466624.685>
+                                  StaticText, 0x11420c140 <AX element pid: 8054, elementOrHash.elementID: 4683467424.533>
+                                  StaticText, 0x11420cc80 <AX element pid: 8054, elementOrHash.elementID: 4683467584.534>
+                                Button, 0x11420d400 <AX element pid: 8054, elementOrHash.elementID: 4683468384.462>
+                                  Image, 0x11420d7c0 <AX element pid: 8054, elementOrHash.elementID: 4683467264.686>
+                                  StaticText, 0x109715f40 <AX element pid: 8054, elementOrHash.elementID: 4683468064.536>
+                                  StaticText, 0x109717480 <AX element pid: 8054, elementOrHash.elementID: 4683468224.537>
+                                Button, 0x109715e00 <AX element pid: 8054, elementOrHash.elementID: 4683469024.463>
+                                  Image, 0x109717e80 <AX element pid: 8054, elementOrHash.elementID: 4683467904.687>
+                                  StaticText, 0x1097161c0 <AX element pid: 8054, elementOrHash.elementID: 4683468704.539>
+                                  StaticText, 0x109715b80 <AX element pid: 8054, elementOrHash.elementID: 4683468864.540>
+                          StaticText, 0x109716580 <AX element pid: 8054, elementOrHash.elementID: 4683469504.371>
+                          ScrollView, 0x109716940 <AX element pid: 8054, elementOrHash.elementID: 4682746880.372>
+                            Other, 0x109716440 <AX element pid: 8054, elementOrHash.elementID: 4346432640.387>
+                              Other, 0x109716bc0 <AX element pid: 8054, elementOrHash.elementID: 4683476704.441>
+                                Button, 0x109716300 <AX element pid: 8054, elementOrHash.elementID: 4683470144.464>
+                                  Image, 0x109716a80 <AX element pid: 8054, elementOrHash.elementID: 4683468544.688>
+                                  StaticText, 0x109717980 <AX element pid: 8054, elementOrHash.elementID: 4683469824.542>
+                                  StaticText, 0x109715cc0 <AX element pid: 8054, elementOrHash.elementID: 4683469984.543>
+                                Button, 0x109714280 <AX element pid: 8054, elementOrHash.elementID: 4683470784.465>
+                                  Image, 0x109715a40 <AX element pid: 8054, elementOrHash.elementID: 4683469664.689>
+                                  StaticText, 0x1097166c0 <AX element pid: 8054, elementOrHash.elementID: 4683470464.545>
+                                  StaticText, 0x109716080 <AX element pid: 8054, elementOrHash.elementID: 4683470624.546>
+                                Button, 0x109716800 <AX element pid: 8054, elementOrHash.elementID: 4683471424.466>
+                                  Image, 0x113cef5c0 <AX element pid: 8054, elementOrHash.elementID: 4683470304.690>
+                                  StaticText, 0x113ceda40 <AX element pid: 8054, elementOrHash.elementID: 4683471104.548>
+                                  StaticText, 0x113ceed00 <AX element pid: 8054, elementOrHash.elementID: 4683471264.549>
+                                Button, 0x113ced900 <AX element pid: 8054, elementOrHash.elementID: 4683472064.467>
+                                  Image, 0x113ced7c0 <AX element pid: 8054, elementOrHash.elementID: 4683470944<…>
+2026-12-05 22:00:02.416 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7 found matching snapshots: {(
+)} (error: (null))
+2026-12-05 22:00:02.416 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7 with results: <XCTElementQueryResults: 0x113be29d0> (error: (null))
+2026-12-05 22:00:02.430 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4466678016.330. Attributes: (
+    "XC_kAXXCAttributeElementType",
+    "XC_kAXXCAttributeElementBaseType",
+    "XC_kAXXCAttributeTraits",
+    "XC_kAXXCAttributeAutomationType"
+)
+2026-12-05 22:00:02.430 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 8054, elementOrHash.elementID: 4466678016.330
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = NSObject;
+    "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityLazyLayoutNode";
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4463319936.324. Attributes: (
+    "XC_kAXXCAttributeElementType",
+    "XC_kAXXCAttributeElementBaseType",
+    "XC_kAXXCAttributeTraits",
+    "XC_kAXXCAttributeAutomationType"
+)
+2026-12-05 22:00:02.431 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 8054, elementOrHash.elementID: 4463319936.324
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtCC7SwiftUI17HostingScrollView22PlatformGroupContainer";
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4453934080.319. Attributes: (
+    "XC_kAXXCAttributeElementType",
+    "XC_kAXXCAttributeElementBaseType",
+    "XC_kAXXCAttributeTraits",
+    "XC_kAXXCAttributeAutomationType"
+)
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 8054, elementOrHash.elementID: 4453934080.319
+2026-12-05 22:00:02.432 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeAutomationType" = 46;
+    "XC_kAXXCAttributeElementBaseType" = UIScrollView;
+    "XC_kAXXCAttributeElementType" = "SwiftUI.HostingScrollView";
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4466687296.20. Attributes: (
+    "XC_kAXXCAttributeElementType",
+    "XC_kAXXCAttributeElementBaseType",
+    "XC_kAXXCAttributeTraits",
+    "XC_kAXXCAttributeAutomationType"
+)
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 8054, elementOrHash.elementID: 4466687296.20
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.433 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = NSObject;
+    "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4335537920.15. Attributes: (
+    "XC_kAXXCAttributeElementType",
+    "XC_kAXXCAttributeElementBaseType",
+    "XC_kAXXCAttributeTraits",
+    "XC_kAXXCAttributeAutomationType"
+)
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 8054, elementOrHash.elementID: 4335537920.15
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.434 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIView;
+    "XC_kAXXCAttributeElementType" = "_TtGC7SwiftUI14_UIHostingViewGVS_15ModifiedContentGVS_8LazyViewGS1_GS1_GS1_GS1_GS1_GS1_GS1_GS1_GS1_GS1_GS1_GS1_GS1_GS1_V7Jukebox8RootViewVS3_11PlayingTint_GVS_30_EnvironmentKeyWritingModifierGSqCS3_8AppModel___GS6_GSqCS3_9Navigator___GS6_GSqCS3_11AppSettings___GS6_GSqCS3_12LibraryStore___GS6_GSqCS3_12HistoryStore___GS6_GSqCS3_11AudioPlayer___GS6_GSqCS3_15RadioController___GS6_GSqCS3_8MixStore___GS6_GSqCS3_12OfflineStore___GS6_GSqCS3_12HandoffStore___GS6_GSqCS3_10PanelState___VS_14_TaskModifier2_GVS_19_TaskValueModifier2GSqV10Foundation4Date____VS_12RootModifier__";
+    "XC_kAXXCAttributeTraits" = 8589934592;
+}
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4347834880.11. Attributes: (
+    "XC_kAXXCAttributeElementType",
+    "XC_kAXXCAttributeElementBaseType",
+    "XC_kAXXCAttributeTraits",
+    "XC_kAXXCAttributeAutomationType"
+)
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 8054, elementOrHash.elementID: 4347834880.11
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.435 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UIDropShadowView;
+    "XC_kAXXCAttributeElementType" = UIDropShadowView;
+    "XC_kAXXCAttributeTraits" = 0;
+}
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4347833600.8. Attributes: (
+    "XC_kAXXCAttributeElementType",
+    "XC_kAXXCAttributeElementBaseType",
+    "XC_kAXXCAttributeTraits",
+    "XC_kAXXCAttributeAutomationType"
+)
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 8054, elementOrHash.elementID: 4347833600.8
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeAutomationType" = 0;
+    "XC_kAXXCAttributeElementBaseType" = UITransitionView;
+    "XC_kAXXCAttributeElementType" = UITransitionView;
+    "XC_kAXXCAttributeTraits" = 0;
+}
+2026-12-05 22:00:02.436 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4335485952.5. Attributes: (
+    "XC_kAXXCAttributeElementType",
+    "XC_kAXXCAttributeElementBaseType",
+    "XC_kAXXCAttributeTraits",
+    "XC_kAXXCAttributeAutomationType"
+)
+2026-12-05 22:00:02.437 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.437 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.437 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.437 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.437 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.437 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 8054, elementOrHash.elementID: 4335485952.5
+2026-12-05 22:00:02.437 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.437 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeAutomationType" = 2;
+    "XC_kAXXCAttributeElementBaseType" = UIWindow;
+    "XC_kAXXCAttributeElementType" = UIWindow;
+    "XC_kAXXCAttributeTraits" = 0;
+}
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 8054. Attributes: (
+    "XC_kAXXCAttributeWindowDisplayId"
+)
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeWindowDisplayId for App element pid: 8054
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.438 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeWindowDisplayId" = 0;
+}
+2026-12-05 22:00:02.439 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4466671776.336. Attributes: (
+    "XC_kAXXCAttributeVisiblePoint"
+)
+2026-12-05 22:00:02.439 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.439 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.439 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.439 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.439 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.439 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeVisiblePoint for AX element pid: 8054, elementOrHash.elementID: 4466671776.336
+2026-12-05 22:00:02.441 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.441 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeVisiblePoint" =     {
+        X = 120;
+        Y = 204;
+    };
+}
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4466671776.336. Attributes: (
+    "XC_kAXXCAttributeSystemAutomationProperties"
+)
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeSystemAutomationProperties for AX element pid: 8054, elementOrHash.elementID: 4466671776.336
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.442 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Replying with attribute values: {
+}
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae4a7a] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 8054, elementOrHash.elementID: 4335485952.5. Attributes: (
+    "XC_kAXXCAttributeFrame",
+    "XC_kAXXCAttributeWindowDisplayId",
+    "XC_kAXXCAttributeWindowContextId"
+)
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeFrame, XC_kAXXCAttributeWindowDisplayId, XC_kAXXCAttributeWindowContextId for AX element pid: 8054, elementOrHash.elementID: 4335485952.5
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 22:00:02.443 Df Jukebox[8054:3ae474f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeFrame" =     {
+        Height = 1032;
+        Width = 1376;
+        X = 0;
+        Y = 0;
+    };
+    "XC_kAXXCAttributeWindowContextId" = 4140176474;
+    "XC_kAXXCAttributeWindowDisplayId" = 1;
+}
+2026-12-05 22:00:02.454 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.454 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.454 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.459 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.472 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.486 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.504 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.517 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.535 Df Jukebox[8054:3ae4062] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2026-12-05 22:00:02.535 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.535 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.535 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.535 A  Jukebox[8054:3ae474f] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 22:00:02.535 Df Jukebox[8054:3ae474f] [com.apple.runningboard:monitor] <compose failure [shared UUID]>
+2026-12-05 22:00:02.535 A  Jukebox[8054:3ae4062] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 22:00:02.540 A  Jukebox[8054:3ae4062] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 22:00:02.646 A  Jukebox[8054:3ae4759] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 22:00:02.646 Df Jukebox[8054:3ae4759] [com.apple.runningboard:monitor] <compose failure [shared UUID]>
+2026-12-05 22:00:02.695 Df Jukebox[8054:3ae4062] [com.apple.Accessibility:AXSupportCommon] <compose failure [shared UUID]>
+2026-12-05 22:00:02.696 Df Jukebox[8054:3ae4062] [com.apple.UIKit:KeyboardFocusAssistant] <compose failure [shared UUID]>
+2026-12-05 22:00:02.697 Df Jukebox[8054:3ae4062] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 22:00:02.699 Df Jukebox[8054:3ae4759] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.699 Df Jukebox[8054:3ae4cac] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.699 Df Jukebox[8054:3ae4cae] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.701 A  Jukebox[8054:3ae4cae] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 22:00:02.702 Df Jukebox[8054:3ae4cae] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 22:00:02.702 A  Jukebox[8054:3ae4cae] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 22:00:02.704 Df Jukebox[8054:3ae4cae] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 22:00:02.704 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.704 A  Jukebox[8054:3ae4cae] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 22:00:02.705 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.705 Df Jukebox[8054:3ae4cae] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 22:00:02.705 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.705 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.705 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.706 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.707 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.707 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.707 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.707 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.707 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.707 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4ca7] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4ca7] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4cb1] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4cb1] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.708 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.709 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4caf] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4ca5] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4ca5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.710 Df Jukebox[8054:3ae4caf] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 22:00:02.722 Df Jukebox[8054:3ae4cad] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
+2026-12-05 22:00:02.722 Df Jukebox[8054:3ae4cad] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
+2026-12-05 22:00:02.722 Df Jukebox[8054:3ae4cad] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
+2026-12-05 22:00:02.722 Df Jukebox[8054:3ae4cad] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
+2026-12-05 22:00:02.749 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
+2026-12-05 22:00:02.749 Df Jukebox[8054:3ae4062] [com.apple.dt.xctest:Default] Sending main run loop idle reply

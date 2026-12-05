@@ -1,0 +1,1375 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Jukebox.xcodeproj -scheme Jukebox -destination id=F754BFB7-815D-4761-8044-930E28C68D71 -derivedDataPath build/screenshots/derived "-only-testing:JukeboxUITests/ScreenshotTests/testPad" -resultBundlePath build/screenshots/ipad-dark.xcresult -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 613 -maximum-test-execution-time-allowance 613
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  JukeboxKit: ~/work/Jukebox/Jukebox/JukeboxKit
+
+Writing result bundle at path:
+	~/work/Jukebox/Jukebox/build/screenshots/ipad-dark.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:F754BFB7-815D-4761-8044-930E28C68D71, OS:26.5, name:iPad Pro 13-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:F754BFB7-815D-4761-8044-930E28C68D71, OS:26.5, name:iPad Pro 13-inch (M5) }
+2026-12-05 13:05:13.796612+0000 JukeboxUITests-runner[75662:205498] [Default] Running tests...
+2026-12-05 13:05:13.919675+0000 JukeboxUITests-runner[75662:205498] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+objc[75662]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108f14310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1082a0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-05 13:05:21.835.
+Test Suite 'JukeboxUITests.xctest' started at 2026-12-05 13:05:21.836.
+Test Suite 'ScreenshotTests' started at 2026-12-05 13:05:21.836.
+Test Case '-[JukeboxUITests.ScreenshotTests testPad]' started.
+    t =     0.00s Start Test at 2026-12-05 13:05:21.839
+    t =     0.01s Set Up
+    t =     0.01s Setting device orientation to Landscape Left
+    t =     0.03s     Device orientation changed to Landscape Left
+    t =     0.68s     Interface orientation changed to Landscape Right
+    t =     2.28s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     2.45s     Wait for com.apple.springboard to idle
+    t =     2.76s Open com.runner.Jukebox
+    t =     2.76s     Launch com.runner.Jukebox
+2026-12-05 13:05:29.090 xcodebuild[74152:201817] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-05 13:05:29.097 xcodebuild[74152:201817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    16.10s         Setting up automation session
+    t =    18.84s         Wait for com.runner.Jukebox to idle
+    t =    25.26s Checking existence of `"Home" NavigationBar`
+    t =    27.15s Checking existence of `"Home" Button`
+    t =    28.78s Checking existence of `"tab.home" Button`
+    t =    35.24s Checking existence of `"Your Station" StaticText`
+    t =    35.79s Checking existence of `"place.home" Any`
+    t =    37.56s Checking existence of `TextField (First Match)`
+    t =    44.25s Added attachment named '17-sign-in'
+PICTURE: 17-sign-in
+    t =    44.32s Waiting 10.0s for TextField (First Match) to exist
+    t =    45.34s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    45.36s         Checking existence of `TextField (First Match)`
+    t =    45.56s Find the TextField (First Match)
+    t =    45.87s Tap "signIn.address" TextField
+    t =    45.87s     Wait for com.runner.Jukebox to idle
+    t =    45.87s     Find the "signIn.address" TextField
+    t =    46.17s     Check for interrupting elements affecting "signIn.address" TextField
+    t =    46.30s         Wait for com.apple.springboard to idle
+    t =    46.41s     Synthesize event
+    t =    46.88s     Wait for com.runner.Jukebox to idle
+    t =    47.69s Find the "signIn.address" TextField
+    t =    47.90s Type 'localhost:8096' into "signIn.address" TextField
+    t =    47.90s     Wait for com.runner.Jukebox to idle
+    t =    47.91s     Find the "signIn.address" TextField
+    t =    48.09s     Check for interrupting elements affecting "signIn.address" TextField
+    t =    48.17s         Wait for com.apple.springboard to idle
+    t =    48.22s     Synthesize event
+    t =    48.67s     Wait for com.runner.Jukebox to idle
+    t =    49.41s Added attachment named '17b-sign-in-address'
+PICTURE: 17b-sign-in-address
+    t =    49.48s Type '
+' into TextField (First Match)
+    t =    49.48s     Wait for com.runner.Jukebox to idle
+    t =    49.48s     Find the TextField (First Match)
+    t =    49.78s     Check for interrupting elements affecting "signIn.address" TextField
+    t =    49.85s         Wait for com.apple.springboard to idle
+    t =    49.89s     Synthesize event
+    t =    50.21s     Wait for com.runner.Jukebox to idle
+    t =    50.54s Waiting 30.0s for SecureTextField (First Match) to exist
+    t =    51.61s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =    51.61s         Checking existence of `SecureTextField (First Match)`
+    t =    52.80s Waiting 30.0s for SecureTextField (First Match) to exist
+    t =    53.84s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =    53.84s         Checking existence of `SecureTextField (First Match)`
+    t =    55.53s Checking existence of `"signIn.user" TextField`
+    t =    55.90s Waiting 10.0s for "signIn.user" TextField to exist
+    t =    56.94s     Checking `Expect predicate `existsNoRetry == 1` for object "signIn.user" TextField`
+    t =    56.94s         Checking existence of `"signIn.user" TextField`
+    t =    57.22s Find the "signIn.user" TextField
+    t =    57.86s Tap "signIn.user" TextField
+    t =    57.86s     Wait for com.runner.Jukebox to idle
+    t =    57.86s     Find the "signIn.user" TextField
+    t =    58.98s     Check for interrupting elements affecting "signIn.user" TextField
+    t =    59.09s         Wait for com.apple.springboard to idle
+    t =    59.18s     Synthesize event
+    t =    59.49s     Wait for com.runner.Jukebox to idle
+    t =    60.30s Type 'test' into "signIn.user" TextField
+    t =    60.30s     Wait for com.runner.Jukebox to idle
+    t =    60.30s     Find the "signIn.user" TextField
+    t =    60.52s     Check for interrupting elements affecting "signIn.user" TextField
+    t =    60.61s         Wait for com.apple.springboard to idle
+    t =    60.66s     Synthesize event
+    t =    60.94s     Wait for com.runner.Jukebox to idle
+    t =    61.01s Type '
+' into "signIn.user" TextField
+    t =    61.01s     Wait for com.runner.Jukebox to idle
+    t =    61.02s     Find the "signIn.user" TextField
+    t =    61.21s     Check for interrupting elements affecting "signIn.user" TextField
+    t =    61.26s         Wait for com.apple.springboard to idle
+    t =    61.31s     Synthesize event
+    t =    61.54s     Wait for com.runner.Jukebox to idle
+    t =    62.55s Waiting 10.0s for SecureTextField (First Match) to exist
+    t =    63.59s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =    63.59s         Checking existence of `SecureTextField (First Match)`
+    t =    63.83s Find the SecureTextField (First Match)
+    t =    64.05s Find the "signIn.password" SecureTextField
+    t =    64.25s Type '<redacted>' into "signIn.password" SecureTextField
+    t =    64.25s     Wait for com.runner.Jukebox to idle
+    t =    64.26s     Find the "signIn.password" SecureTextField
+    t =    64.43s     Check for interrupting elements affecting "signIn.password" SecureTextField
+    t =    64.50s         Wait for com.apple.springboard to idle
+    t =    64.56s     Synthesize event
+    t =    64.83s     Wait for com.runner.Jukebox to idle
+    t =    64.83s Find the SecureTextField (First Match)
+    t =    65.57s Added attachment named '17c-sign-in-filled'
+PICTURE: 17c-sign-in-filled
+    t =    65.64s Type '<redacted>' into SecureTextField (First Match)
+    t =    65.64s     Wait for com.runner.Jukebox to idle
+    t =    65.65s     Find the SecureTextField (First Match)
+    t =    65.81s     Check for interrupting elements affecting "signIn.password" SecureTextField
+    t =    65.89s         Wait for com.apple.springboard to idle
+    t =    65.98s     Synthesize event
+    t =    66.28s     Wait for com.runner.Jukebox to idle
+    t =    68.04s Waiting 3.0s for Button (First Match) to exist
+    t =    69.08s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    69.09s         Checking existence of `Button (First Match)`
+    t =    70.40s         Capturing element debug description
+    t =    71.04s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    71.04s         Checking existence of `Button (First Match)`
+    t =    71.34s         Capturing element debug description
+    t =    71.34s     Checking existence of `Button (First Match)`
+    t =    72.85s Collecting debug information to assist test failure triage
+    t =    72.85s     Requesting snapshot of accessibility hierarchy for app with pid 76266
+    t =    73.24s Waiting 3.0s for "Not Now" Button to exist
+    t =    74.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =    74.26s         Checking existence of `"Not Now" Button`
+    t =    74.35s         Capturing element debug description
+    t =    75.28s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =    75.28s         Checking existence of `"Not Now" Button`
+    t =    75.32s         Capturing element debug description
+    t =    76.24s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =    76.24s         Checking existence of `"Not Now" Button`
+    t =    76.27s         Capturing element debug description
+    t =    76.27s     Checking existence of `"Not Now" Button`
+    t =    76.31s Collecting debug information to assist test failure triage
+    t =    76.31s     Requesting snapshot of accessibility hierarchy for app with pid 71842
+    t =    76.39s Checking existence of `"Home" NavigationBar`
+    t =    76.89s Checking existence of `"Home" Button`
+    t =    77.22s Checking existence of `"tab.home" Button`
+    t =    77.88s Checking existence of `"Your Station" StaticText`
+    t =    78.04s Checking existence of `"Home" NavigationBar`
+    t =    78.77s Checking existence of `"Home" Button`
+    t =    79.29s Checking existence of `"tab.home" Button`
+    t =    80.23s Checking existence of `"Your Station" StaticText`
+    t =    80.53s Waiting 8.0s for "betterRadio.turnOn" Button to exist
+    t =    81.53s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    81.54s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    83.94s Added attachment named 'better-radio'
+PICTURE: better-radio
+    t =    84.02s Waiting 10.0s for "betterRadio.turnOn" Button to exist
+    t =    85.05s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    85.05s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    85.15s Checking existence of `"betterRadio.turnOn" Button`
+    t =    85.24s Find the "betterRadio.turnOn" Button
+    t =    85.33s Find the Target Application 'com.runner.Jukebox'
+    t =    85.41s Checking existence of `"betterRadio.turnOn" Button`
+    t =    85.49s Find the "betterRadio.turnOn" Button
+    t =    85.60s Find the Target Application 'com.runner.Jukebox'
+    t =    85.69s Find the "betterRadio.turnOn" Button
+    t =    85.81s Tap "betterRadio.turnOn" Button
+    t =    85.81s     Wait for com.runner.Jukebox to idle
+    t =    85.81s     Find the "betterRadio.turnOn" Button
+    t =    85.90s     Check for interrupting elements affecting "betterRadio.turnOn" Button
+    t =    86.04s         Wait for com.apple.springboard to idle
+    t =    86.08s     Synthesize event
+    t =    86.41s     Wait for com.runner.Jukebox to idle
+    t =    88.18s Checking existence of `"Your Station" StaticText`
+    t =    88.28s Checking existence of `Any (First Match)`
+    t =    88.59s Checking existence of `Any (First Match)`
+    t =    92.92s Waiting 0.5s for Button (First Match) to exist
+    t =    93.42s     Checking existence of `Button (First Match)`
+    t =    94.02s Collecting debug information to assist test failure triage
+    t =    94.02s     Requesting snapshot of accessibility hierarchy for app with pid 76266
+    t =    94.21s Waiting 0.5s for "Not Now" Button to exist
+    t =    94.71s     Checking existence of `"Not Now" Button`
+    t =    94.77s Collecting debug information to assist test failure triage
+    t =    94.77s     Requesting snapshot of accessibility hierarchy for app with pid 71842
+    t =    95.55s Added attachment named '01-home'
+PICTURE: 01-home
+    t =    95.63s Getting device orientation
+    t =    95.64s Waiting 3.0s for "place.radio" Any to exist
+    t =    96.67s     Checking `Expect predicate `existsNoRetry == 1` for object "place.radio" Any`
+    t =    96.67s         Checking existence of `"place.radio" Any`
+    t =    96.76s Waiting 1.0s for "place.radio" Any to exist
+    t =    97.76s     Checking `Expect predicate `existsNoRetry == 1` for object "place.radio" Any`
+    t =    97.76s         Checking existence of `"place.radio" Any`
+    t =    97.89s     Checking existence of `"place.radio" Any`
+    t =    97.99s Checking existence of `"place.radio" Any`
+    t =    98.07s Find the "place.radio" Any
+    t =    98.27s Find the Target Application 'com.runner.Jukebox'
+    t =    98.38s Checking existence of `"place.radio" Button`
+    t =   100.76s Find the "place.radio" Button
+    t =   100.89s Find the Target Application 'com.runner.Jukebox'
+    t =   100.97s Find the "place.radio" Button
+    t =   101.09s Tap "place.radio" Button
+    t =   101.09s     Wait for com.runner.Jukebox to idle
+    t =   101.10s     Find the "place.radio" Button
+    t =   101.37s     Check for interrupting elements affecting "place.radio" Button
+    t =   101.48s         Wait for com.apple.springboard to idle
+    t =   101.55s     Synthesize event
+    t =   101.86s     Wait for com.runner.Jukebox to idle
+    t =   105.16s Added attachment named '02-radio'
+PICTURE: 02-radio
+    t =   105.27s Waiting 10.0s for Button (First Match) to exist
+    t =   106.32s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   106.32s         Checking existence of `Button (First Match)`
+    t =   106.57s Checking existence of `Button (First Match)`
+    t =   106.77s Find the Button (First Match)
+    t =   106.92s Find the Target Application 'com.runner.Jukebox'
+    t =   106.99s Checking existence of `"Your Station, Not played yet" Button`
+    t =   107.19s Find the "Your Station, Not played yet" Button
+    t =   107.33s Find the Target Application 'com.runner.Jukebox'
+    t =   107.38s Find the "Your Station, Not played yet" Button
+    t =   107.87s Tap "Your Station, Not played yet" Button
+    t =   107.87s     Wait for com.runner.Jukebox to idle
+    t =   107.87s     Find the "Your Station, Not played yet" Button
+    t =   108.09s     Check for interrupting elements affecting "Your Station, Not played yet" Button
+    t =   108.18s         Wait for com.apple.springboard to idle
+    t =   108.24s     Synthesize event
+    t =   108.57s     Wait for com.runner.Jukebox to idle
+    t =   110.11s Checking existence of `"New Picks" Button`
+    t =   117.15s Added attachment named '03-station'
+PICTURE: 03-station
+    t =   117.24s Getting device orientation
+    t =   117.25s Waiting 3.0s for "place.albums" Any to exist
+    t =   118.25s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   118.25s         Checking existence of `"place.albums" Any`
+    t =   119.10s Waiting 1.0s for "place.albums" Any to exist
+    t =   120.10s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   120.10s         Checking existence of `"place.albums" Any`
+    t =   120.38s         Capturing element debug description
+    t =   120.39s     Checking existence of `"place.albums" Any`
+    t =   120.78s Checking existence of `"place.albums" Any`
+    t =   121.07s Find the "place.albums" Any
+    t =   121.55s Find the Target Application 'com.runner.Jukebox'
+    t =   121.86s Checking existence of `"place.albums" Button`
+    t =   122.11s Find the "place.albums" Button
+    t =   122.74s Find the Target Application 'com.runner.Jukebox'
+    t =   122.85s Find the "place.albums" Button
+    t =   123.00s Tap "place.albums" Button
+    t =   123.00s     Wait for com.runner.Jukebox to idle
+    t =   123.01s     Find the "place.albums" Button
+    t =   123.17s     Check for interrupting elements affecting "place.albums" Button
+    t =   123.30s         Wait for com.apple.springboard to idle
+    t =   123.41s     Synthesize event
+    t =   123.73s     Wait for com.runner.Jukebox to idle
+    t =   127.01s Added attachment named '04-albums'
+PICTURE: 04-albums
+    t =   127.19s Waiting 15.0s for Button (First Match) to exist
+    t =   128.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   128.25s         Checking existence of `Button (First Match)`
+    t =   128.39s Checking existence of `NavigationBar (First Match)`
+    t =   128.48s Find the NavigationBar (First Match)
+    t =   128.50s Find the Target Application 'com.runner.Jukebox'
+    t =   128.57s Get number of matches for: Elements matching predicate 'NOT identifier BEGINSWITH "place."'
+    t =   128.68s Checking existence of `Button (Element at index 0)`
+    t =   128.77s Find the Button (Element at index 0)
+    t =   128.91s Find the "Sort By" Button
+    t =   129.02s Find the "Sort By" Button
+    t =   129.09s Checking existence of `Button (Element at index 1)`
+    t =   129.14s Find the Button (Element at index 1)
+    t =   129.23s Find the Button
+    t =   129.30s Find the Button
+    t =   129.36s Checking existence of `Button (Element at index 2)`
+    t =   129.42s Find the Button (Element at index 2)
+    t =   129.50s Find the "Dust Parades, Hexagon Lights" Button
+    t =   129.57s Find the "Dust Parades, Hexagon Lights" Button
+    t =   129.67s Checking existence of `"Dust Parades, Hexagon Lights" Button`
+    t =   129.72s Find the "Dust Parades, Hexagon Lights" Button
+    t =   129.79s Find the Target Application 'com.runner.Jukebox'
+    t =   129.84s Waiting 10.0s for Button (First Match) to exist
+    t =   130.88s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   130.88s         Checking existence of `Button (First Match)`
+    t =   130.96s Checking existence of `Button (First Match)`
+    t =   131.05s Find the Button (First Match)
+    t =   131.15s Find the Target Application 'com.runner.Jukebox'
+    t =   131.21s Checking existence of `"Dust Parades, Hexagon Lights" Button`
+    t =   131.32s Find the "Dust Parades, Hexagon Lights" Button
+    t =   131.42s Find the Target Application 'com.runner.Jukebox'
+    t =   131.50s Find the "Dust Parades, Hexagon Lights" Button
+    t =   131.61s Tap "Dust Parades, Hexagon Lights" Button
+    t =   131.62s     Wait for com.runner.Jukebox to idle
+    t =   131.63s     Find the "Dust Parades, Hexagon Lights" Button
+    t =   131.73s     Check for interrupting elements affecting "Dust Parades, Hexagon Lights" Button
+    t =   131.81s         Wait for com.apple.springboard to idle
+    t =   131.85s     Synthesize event
+    t =   132.15s     Wait for com.runner.Jukebox to idle
+    t =   135.96s Added attachment named '05-album'
+PICTURE: 05-album
+    t =   136.03s Getting device orientation
+    t =   136.03s Waiting 3.0s for "place.artists" Any to exist
+    t =   137.05s     Checking `Expect predicate `existsNoRetry == 1` for object "place.artists" Any`
+    t =   137.05s         Checking existence of `"place.artists" Any`
+    t =   137.22s Waiting 1.0s for "place.artists" Any to exist
+    t =   138.22s     Checking `Expect predicate `existsNoRetry == 1` for object "place.artists" Any`
+    t =   138.22s         Checking existence of `"place.artists" Any`
+    t =   138.45s     Checking existence of `"place.artists" Any`
+    t =   138.69s Checking existence of `"place.artists" Any`
+    t =   138.84s Find the "place.artists" Any
+    t =   139.33s Find the Target Application 'com.runner.Jukebox'
+    t =   139.48s Checking existence of `"place.artists" Button`
+    t =   139.64s Find the "place.artists" Button
+    t =   139.84s Find the Target Application 'com.runner.Jukebox'
+    t =   139.92s Find the "place.artists" Button
+    t =   140.16s Tap "place.artists" Button
+    t =   140.16s     Wait for com.runner.Jukebox to idle
+    t =   140.16s     Find the "place.artists" Button
+    t =   140.30s     Check for interrupting elements affecting "place.artists" Button
+    t =   140.38s         Wait for com.apple.springboard to idle
+    t =   140.44s     Synthesize event
+    t =   140.75s     Wait for com.runner.Jukebox to idle
+    t =   142.83s Waiting 15.0s for Button (First Match) to exist
+    t =   143.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   143.83s         Checking existence of `Button (First Match)`
+    t =   144.27s Checking existence of `NavigationBar (First Match)`
+    t =   144.31s Find the NavigationBar (First Match)
+    t =   144.41s Find the Target Application 'com.runner.Jukebox'
+    t =   144.49s Get number of matches for: Elements matching predicate 'NOT identifier BEGINSWITH "place."'
+    t =   144.56s Checking existence of `Button (Element at index 0)`
+    t =   144.67s Find the Button (Element at index 0)
+    t =   144.76s Find the "Amsterdam Strings, 3 albums" Button
+    t =   144.85s Find the "Amsterdam Strings, 3 albums" Button
+    t =   144.98s Checking existence of `"Amsterdam Strings, 3 albums" Button`
+    t =   145.06s Find the "Amsterdam Strings, 3 albums" Button
+    t =   145.17s Find the Target Application 'com.runner.Jukebox'
+    t =   145.23s Checking existence of `"Amsterdam Strings, 3 albums" Button`
+    t =   145.29s Find the "Amsterdam Strings, 3 albums" Button
+    t =   145.34s Waiting 10.0s for Button (First Match) to exist
+    t =   146.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   146.40s         Checking existence of `Button (First Match)`
+    t =   146.59s Checking existence of `Button (First Match)`
+    t =   146.88s Find the Button (First Match)
+    t =   147.04s Find the Target Application 'com.runner.Jukebox'
+    t =   147.10s Checking existence of `"Amsterdam Strings, 3 albums" Button`
+    t =   147.25s Find the "Amsterdam Strings, 3 albums" Button
+    t =   147.43s Find the Target Application 'com.runner.Jukebox'
+    t =   147.48s Find the "Amsterdam Strings, 3 albums" Button
+    t =   147.66s Tap "Amsterdam Strings, 3 albums" Button
+    t =   147.66s     Wait for com.runner.Jukebox to idle
+    t =   147.66s     Find the "Amsterdam Strings, 3 albums" Button
+    t =   147.85s     Check for interrupting elements affecting "Amsterdam Strings, 3 albums" Button
+    t =   147.92s         Wait for com.apple.springboard to idle
+    t =   147.95s     Synthesize event
+    t =   148.36s     Wait for com.runner.Jukebox to idle
+    t =   152.85s Added attachment named '06-artist'
+PICTURE: 06-artist
+    t =   152.92s Getting device orientation
+    t =   152.92s Waiting 3.0s for "place.songs" Any to exist
+    t =   153.93s     Checking `Expect predicate `existsNoRetry == 1` for object "place.songs" Any`
+    t =   153.94s         Checking existence of `"place.songs" Any`
+    t =   154.16s Waiting 1.0s for "place.songs" Any to exist
+    t =   155.16s     Checking `Expect predicate `existsNoRetry == 1` for object "place.songs" Any`
+    t =   155.16s         Checking existence of `"place.songs" Any`
+    t =   155.28s     Checking existence of `"place.songs" Any`
+    t =   155.43s Checking existence of `"place.songs" Any`
+    t =   155.55s Find the "place.songs" Any
+    t =   155.67s Find the Target Application 'com.runner.Jukebox'
+    t =   155.86s Checking existence of `"place.songs" Button`
+    t =   156.07s Find the "place.songs" Button
+    t =   156.55s Find the Target Application 'com.runner.Jukebox'
+    t =   156.60s Find the "place.songs" Button
+    t =   156.72s Tap "place.songs" Button
+    t =   156.72s     Wait for com.runner.Jukebox to idle
+    t =   156.73s     Find the "place.songs" Button
+    t =   156.84s     Check for interrupting elements affecting "place.songs" Button
+    t =   156.92s         Wait for com.apple.springboard to idle
+    t =   156.98s     Synthesize event
+    t =   157.28s     Wait for com.runner.Jukebox to idle
+    t =   160.37s Added attachment named '07-songs'
+PICTURE: 07-songs
+    t =   160.42s Getting device orientation
+    t =   160.42s Waiting 3.0s for "place.playlists" Any to exist
+    t =   161.45s     Checking `Expect predicate `existsNoRetry == 1` for object "place.playlists" Any`
+    t =   161.45s         Checking existence of `"place.playlists" Any`
+    t =   161.65s Waiting 1.0s for "place.playlists" Any to exist
+    t =   162.65s     Checking `Expect predicate `existsNoRetry == 1` for object "place.playlists" Any`
+    t =   162.65s         Checking existence of `"place.playlists" Any`
+    t =   162.77s     Checking existence of `"place.playlists" Any`
+    t =   162.86s Checking existence of `"place.playlists" Any`
+    t =   162.96s Find the "place.playlists" Any
+    t =   163.07s Find the Target Application 'com.runner.Jukebox'
+    t =   163.16s Checking existence of `"place.playlists" Button`
+    t =   163.27s Find the "place.playlists" Button
+    t =   163.37s Find the Target Application 'com.runner.Jukebox'
+    t =   163.41s Find the "place.playlists" Button
+    t =   163.50s Tap "place.playlists" Button
+    t =   163.50s     Wait for com.runner.Jukebox to idle
+    t =   163.50s     Find the "place.playlists" Button
+    t =   163.57s     Check for interrupting elements affecting "place.playlists" Button
+    t =   163.64s         Wait for com.apple.springboard to idle
+    t =   163.69s     Synthesize event
+    t =   163.99s     Wait for com.runner.Jukebox to idle
+    t =   166.51s Added attachment named '08-playlists'
+PICTURE: 08-playlists
+    t =   166.58s Getting device orientation
+    t =   166.58s Waiting 3.0s for "place.albums" Any to exist
+    t =   167.62s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   167.62s         Checking existence of `"place.albums" Any`
+    t =   167.75s Waiting 1.0s for "place.albums" Any to exist
+    t =   168.76s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   168.76s         Checking existence of `"place.albums" Any`
+    t =   168.83s     Checking existence of `"place.albums" Any`
+    t =   168.90s Checking existence of `"place.albums" Any`
+    t =   168.98s Find the "place.albums" Any
+    t =   169.10s Find the Target Application 'com.runner.Jukebox'
+    t =   169.15s Checking existence of `"place.albums" Button`
+    t =   169.22s Find the "place.albums" Button
+    t =   169.30s Find the Target Application 'com.runner.Jukebox'
+    t =   169.34s Find the "place.albums" Button
+    t =   169.42s Tap "place.albums" Button
+    t =   169.42s     Wait for com.runner.Jukebox to idle
+    t =   169.42s     Find the "place.albums" Button
+    t =   169.50s     Check for interrupting elements affecting "place.albums" Button
+    t =   169.56s         Wait for com.apple.springboard to idle
+    t =   169.61s     Synthesize event
+    t =   169.93s     Wait for com.runner.Jukebox to idle
+    t =   171.95s Waiting 3.0s for Button (First Match) to exist
+    t =   172.98s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   172.99s         Checking existence of `Button (First Match)`
+    t =   173.16s Waiting 10.0s for Button (First Match) to exist
+    t =   174.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   174.20s         Checking existence of `Button (First Match)`
+    t =   174.34s Checking existence of `Button (First Match)`
+    t =   174.46s Find the Button (First Match)
+    t =   174.60s Find the Target Application 'com.runner.Jukebox'
+    t =   174.78s Checking existence of `"Dust Windows, Blue Room Trio" Button`
+    t =   174.97s Find the "Dust Windows, Blue Room Trio" Button
+    t =   175.11s Find the Target Application 'com.runner.Jukebox'
+    t =   175.18s Find the "Dust Windows, Blue Room Trio" Button
+    t =   175.30s Tap "Dust Windows, Blue Room Trio" Button
+    t =   175.30s     Wait for com.runner.Jukebox to idle
+    t =   175.30s     Find the "Dust Windows, Blue Room Trio" Button
+    t =   175.43s     Check for interrupting elements affecting "Dust Windows, Blue Room Trio" Button
+    t =   175.53s         Wait for com.apple.springboard to idle
+    t =   175.58s     Synthesize event
+    t =   175.88s     Wait for com.runner.Jukebox to idle
+    t =   179.92s Get number of matches for: Elements matching predicate 'label == "Play" OR identifier == "Play"'
+    t =   180.09s Checking existence of `Button (Element at index 0)`
+    t =   180.14s Find the Button (Element at index 0)
+    t =   180.21s Find the "Play" Button
+    t =   180.27s Waiting 10.0s for Button (First Match) to exist
+    t =   181.27s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   181.28s         Checking existence of `Button (First Match)`
+    t =   181.42s Checking existence of `Button (First Match)`
+    t =   181.51s Find the Button (First Match)
+    t =   181.59s Find the Target Application 'com.runner.Jukebox'
+    t =   181.63s Checking existence of `"Play" Button`
+    t =   181.71s Find the "Play" Button
+    t =   181.81s Find the Target Application 'com.runner.Jukebox'
+    t =   181.86s Find the "Play" Button
+    t =   182.04s Tap "Play" Button
+    t =   182.04s     Wait for com.runner.Jukebox to idle
+    t =   182.04s     Find the "Play" Button
+    t =   182.16s     Check for interrupting elements affecting "Play" Button
+    t =   182.26s         Wait for com.apple.springboard to idle
+    t =   182.30s     Synthesize event
+    t =   182.60s     Wait for com.runner.Jukebox to idle
+    t =   183.31s Waiting 45.0s for "Pause" Button to exist
+    t =   184.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =   184.34s         Checking existence of `"Pause" Button`
+    t =   187.40s Getting device orientation
+    t =   187.42s Waiting 3.0s for "place.home" Any to exist
+    t =   188.49s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =   188.56s         Checking existence of `"place.home" Any`
+    t =   188.96s Waiting 1.0s for "place.home" Any to exist
+    t =   189.97s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =   189.97s         Checking existence of `"place.home" Any`
+    t =   190.09s     Checking existence of `"place.home" Any`
+    t =   190.22s Checking existence of `"place.home" Any`
+    t =   190.34s Find the "place.home" Any
+    t =   190.47s Find the Target Application 'com.runner.Jukebox'
+    t =   190.54s Checking existence of `"place.home" Button`
+    t =   190.66s Find the "place.home" Button
+    t =   190.79s Find the Target Application 'com.runner.Jukebox'
+    t =   190.85s Find the "place.home" Button
+    t =   190.98s Tap "place.home" Button
+    t =   190.98s     Wait for com.runner.Jukebox to idle
+    t =   190.98s     Find the "place.home" Button
+    t =   191.10s     Check for interrupting elements affecting "place.home" Button
+    t =   191.17s         Wait for com.apple.springboard to idle
+    t =   191.22s     Synthesize event
+    t =   191.53s     Wait for com.runner.Jukebox to idle
+    t =   194.29s Added attachment named '09-home-playing'
+PICTURE: 09-home-playing
+    t =   194.36s Waiting 4.0s for "bar.upNext" Any to exist
+    t =   195.40s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.upNext" Any`
+    t =   195.40s         Checking existence of `"bar.upNext" Any`
+    t =   195.47s Checking existence of `"bar.upNext" Any`
+    t =   195.54s Find the "bar.upNext" Any
+    t =   195.60s Waiting 1.0s for "bar.upNext" Any to exist
+    t =   196.60s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.upNext" Any`
+    t =   196.60s         Checking existence of `"bar.upNext" Any`
+    t =   196.69s     Checking existence of `"bar.upNext" Any`
+    t =   196.75s Checking existence of `"bar.upNext" Any`
+    t =   196.81s Find the "bar.upNext" Any
+    t =   196.89s Find the Target Application 'com.runner.Jukebox'
+    t =   197.00s Checking existence of `"bar.upNext" Button`
+    t =   197.11s Find the "bar.upNext" Button
+    t =   197.17s Find the Target Application 'com.runner.Jukebox'
+    t =   197.30s Find the "bar.upNext" Button
+    t =   197.40s Tap "bar.upNext" Button
+    t =   197.40s     Wait for com.runner.Jukebox to idle
+    t =   197.40s     Find the "bar.upNext" Button
+    t =   197.48s     Check for interrupting elements affecting "bar.upNext" Button
+    t =   197.61s         Wait for com.apple.springboard to idle
+    t =   197.68s     Synthesize event
+    t =   197.99s     Wait for com.runner.Jukebox to idle
+    t =   200.82s Getting device orientation
+    t =   200.83s Waiting 3.0s for "place.albums" Any to exist
+    t =   201.88s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   201.88s         Checking existence of `"place.albums" Any`
+    t =   202.14s Waiting 1.0s for "place.albums" Any to exist
+    t =   203.15s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   203.15s         Checking existence of `"place.albums" Any`
+    t =   203.32s     Checking existence of `"place.albums" Any`
+    t =   203.51s Checking existence of `"place.albums" Any`
+    t =   203.72s Find the "place.albums" Any
+    t =   203.96s Find the Target Application 'com.runner.Jukebox'
+    t =   204.10s Checking existence of `"place.albums" Button`
+    t =   204.32s Find the "place.albums" Button
+    t =   204.58s Find the Target Application 'com.runner.Jukebox'
+    t =   204.68s Find the "place.albums" Button
+    t =   204.92s Tap "place.albums" Button
+    t =   204.92s     Wait for com.runner.Jukebox to idle
+    t =   204.92s     Find the "place.albums" Button
+    t =   205.13s     Check for interrupting elements affecting "place.albums" Button
+    t =   205.25s         Wait for com.apple.springboard to idle
+    t =   205.36s     Synthesize event
+    t =   205.65s     Wait for com.runner.Jukebox to idle
+    t =   208.31s Added attachment named '10a-albums-panel'
+PICTURE: 10a-albums-panel
+    t =   208.42s Waiting 15.0s for Button (First Match) to exist
+    t =   209.48s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   209.49s         Checking existence of `Button (First Match)`
+    t =   210.06s Checking existence of `NavigationBar (First Match)`
+    t =   210.11s Find the NavigationBar (First Match)
+    t =   210.19s Find the Target Application 'com.runner.Jukebox'
+    t =   210.30s Get number of matches for: Elements matching predicate 'NOT identifier BEGINSWITH "place."'
+    t =   210.43s Checking existence of `Button (Element at index 0)`
+    t =   210.54s Find the Button (Element at index 0)
+    t =   210.64s Find the "Sort By" Button
+    t =   210.74s Find the "Sort By" Button
+    t =   210.83s Checking existence of `Button (Element at index 1)`
+    t =   210.92s Find the Button (Element at index 1)
+    t =   211.04s Find the Button
+    t =   211.20s Find the Button
+    t =   211.29s Checking existence of `Button (Element at index 2)`
+    t =   211.39s Find the Button (Element at index 2)
+    t =   211.51s Find the "Dust Parades, Hexagon Lights" Button
+    t =   211.61s Find the "Dust Parades, Hexagon Lights" Button
+    t =   211.71s Checking existence of `"Dust Parades, Hexagon Lights" Button`
+    t =   211.79s Find the "Dust Parades, Hexagon Lights" Button
+    t =   211.87s Find the Target Application 'com.runner.Jukebox'
+    t =   211.94s Waiting 10.0s for Button (First Match) to exist
+    t =   212.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   212.97s         Checking existence of `Button (First Match)`
+    t =   213.14s Checking existence of `Button (First Match)`
+    t =   213.31s Find the Button (First Match)
+    t =   213.50s Find the Target Application 'com.runner.Jukebox'
+    t =   213.59s Checking existence of `"Dust Parades, Hexagon Lights" Button`
+    t =   213.73s Find the "Dust Parades, Hexagon Lights" Button
+    t =   213.90s Find the Target Application 'com.runner.Jukebox'
+    t =   213.98s Find the "Dust Parades, Hexagon Lights" Button
+    t =   214.19s Tap "Dust Parades, Hexagon Lights" Button
+    t =   214.19s     Wait for com.runner.Jukebox to idle
+    t =   214.19s     Find the "Dust Parades, Hexagon Lights" Button
+    t =   214.37s     Check for interrupting elements affecting "Dust Parades, Hexagon Lights" Button
+    t =   214.46s         Wait for com.apple.springboard to idle
+    t =   214.51s     Synthesize event
+    t =   214.85s     Wait for com.runner.Jukebox to idle
+    t =   219.60s Added attachment named '10-album-up-next'
+PICTURE: 10-album-up-next
+    t =   219.68s Waiting 4.0s for "bar.song" Any to exist
+    t =   220.72s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.song" Any`
+    t =   220.73s         Checking existence of `"bar.song" Any`
+    t =   221.80s Tap "bar.song" Any[0.10, 0.50]
+    t =   221.80s     Wait for com.runner.Jukebox to idle
+    t =   221.81s     Find the "bar.song" Any
+    t =   221.89s     Check for interrupting elements affecting "bar.song" Button
+    t =   222.09s         Wait for com.apple.springboard to idle
+    t =   222.18s     Synthesize event
+    t =   222.18s         Find the "bar.song" Button
+    t =   222.26s         Find the "bar.song" Button
+    t =   222.33s         Find the "bar.song" Button
+    t =   222.73s     Wait for com.runner.Jukebox to idle
+    t =   223.03s Waiting 8.0s for "nowPlaying.close" Any to exist
+    t =   224.08s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   224.08s         Checking existence of `"nowPlaying.close" Any`
+    t =   228.13s Added attachment named '10b-now-playing'
+PICTURE: 10b-now-playing
+    t =   228.35s Waiting 2.0s for "nowPlaying.more" Any to exist
+    t =   229.38s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.more" Any`
+    t =   229.39s         Checking existence of `"nowPlaying.more" Any`
+    t =   229.46s Waiting 1.0s for "nowPlaying.more" Any to exist
+    t =   230.47s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.more" Any`
+    t =   230.47s         Checking existence of `"nowPlaying.more" Any`
+    t =   230.55s     Checking existence of `"nowPlaying.more" Any`
+    t =   230.62s Checking existence of `"nowPlaying.more" Any`
+    t =   230.67s Find the "nowPlaying.more" Any
+    t =   230.73s Find the Target Application 'com.runner.Jukebox'
+    t =   230.80s Checking existence of `"nowPlaying.more" Button`
+    t =   230.86s Find the "nowPlaying.more" Button
+    t =   230.91s Find the Target Application 'com.runner.Jukebox'
+    t =   230.96s Find the "nowPlaying.more" Button
+    t =   231.02s Tap "nowPlaying.more" Button
+    t =   231.02s     Wait for com.runner.Jukebox to idle
+    t =   231.02s     Find the "nowPlaying.more" Button
+    t =   231.07s     Check for interrupting elements affecting "nowPlaying.more" Button
+    t =   231.14s         Wait for com.apple.springboard to idle
+    t =   231.19s     Synthesize event
+    t =   231.49s     Wait for com.runner.Jukebox to idle
+    t =   234.23s Added attachment named '10c-now-playing-menu'
+PICTURE: 10c-now-playing-menu
+    t =   234.46s Checking existence of `"PopoverDismissRegion" Other`
+    t =   234.89s Tap Target Application 'com.runner.Jukebox'[0.40, 0.05]
+    t =   234.90s     Wait for com.runner.Jukebox to idle
+    t =   234.90s     Find the Target Application 'com.runner.Jukebox'
+    t =   234.98s     Check for interrupting elements affecting "Hemony" Application
+    t =   235.08s         Wait for com.apple.springboard to idle
+    t =   235.11s     Synthesize event
+    t =   235.11s         Find the Target Application 'com.runner.Jukebox'
+    t =   235.19s         Find the Target Application 'com.runner.Jukebox'
+    t =   235.26s         Find the Target Application 'com.runner.Jukebox'
+    t =   235.64s     Wait for com.runner.Jukebox to idle
+    t =   238.25s Waiting 2.0s for "nowPlaying.close" Any to exist
+    t =   239.28s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   239.28s         Checking existence of `"nowPlaying.close" Any`
+    t =   239.33s Checking existence of `"nowPlaying.close" Any`
+    t =   239.38s Waiting 1.0s for "nowPlaying.close" Any to exist
+    t =   240.39s     Checking existence of `"nowPlaying.close" Any`
+    t =   240.47s Checking existence of `"nowPlaying.close" Any`
+    t =   240.55s Find the "nowPlaying.close" Any
+    t =   240.64s Find the Target Application 'com.runner.Jukebox'
+    t =   240.72s Checking existence of `"nowPlaying.close" Button`
+    t =   240.80s Find the "nowPlaying.close" Button
+    t =   240.89s Find the Target Application 'com.runner.Jukebox'
+    t =   240.98s Find the "nowPlaying.close" Button
+    t =   241.07s Tap "nowPlaying.close" Button
+    t =   241.07s     Wait for com.runner.Jukebox to idle
+    t =   241.07s     Find the "nowPlaying.close" Button
+    t =   241.12s     Check for interrupting elements affecting "nowPlaying.close" Button
+    t =   241.25s         Wait for com.apple.springboard to idle
+    t =   241.33s     Synthesize event
+    t =   241.68s     Wait for com.runner.Jukebox to idle
+    t =   243.77s Checking existence of `"nowPlaying.close" Any`
+    t =   245.10s Checking existence of `"nowPlaying.close" Any`
+    t =   246.05s Getting device orientation
+    t =   246.05s Waiting 3.0s for "place.albums" Any to exist
+    t =   247.08s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   247.09s         Checking existence of `"place.albums" Any`
+    t =   247.30s Waiting 1.0s for "place.albums" Any to exist
+    t =   248.30s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   248.30s         Checking existence of `"place.albums" Any`
+    t =   248.60s         Capturing element debug description
+    t =   248.61s     Checking existence of `"place.albums" Any`
+    t =   248.91s Checking existence of `"place.albums" Any`
+    t =   249.13s Find the "place.albums" Any
+    t =   249.32s Find the Target Application 'com.runner.Jukebox'
+    t =   249.41s Checking existence of `"place.albums" Button`
+    t =   249.58s Find the "place.albums" Button
+    t =   249.77s Find the Target Application 'com.runner.Jukebox'
+    t =   249.83s Find the "place.albums" Button
+    t =   250.02s Tap "place.albums" Button
+    t =   250.02s     Wait for com.runner.Jukebox to idle
+    t =   250.03s     Find the "place.albums" Button
+    t =   250.22s     Check for interrupting elements affecting "place.albums" Button
+    t =   250.35s         Wait for com.apple.springboard to idle
+    t =   250.41s     Synthesize event
+    t =   250.72s     Wait for com.runner.Jukebox to idle
+    t =   253.21s Waiting 3.0s for Button (First Match) to exist
+    t =   254.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   254.25s         Checking existence of `Button (First Match)`
+    t =   254.63s         Capturing element debug description
+    t =   255.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   255.25s         Checking existence of `Button (First Match)`
+    t =   255.54s         Capturing element debug description
+    t =   256.22s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   256.22s         Checking existence of `Button (First Match)`
+    t =   256.53s         Capturing element debug description
+    t =   256.53s     Checking existence of `Button (First Match)`
+    t =   257.10s Collecting debug information to assist test failure triage
+    t =   257.10s     Requesting snapshot of accessibility hierarchy for app with pid 76266
+    t =   257.36s Swipe up Target Application 'com.runner.Jukebox'
+    t =   257.36s     Wait for com.runner.Jukebox to idle
+    t =   257.36s     Find the Target Application 'com.runner.Jukebox'
+    t =   257.49s     Check for interrupting elements affecting "Hemony" Application
+    t =   257.63s         Wait for com.apple.springboard to idle
+    t =   257.68s     Synthesize event
+    t =   258.24s     Wait for com.runner.Jukebox to idle
+    t =   260.64s Waiting 1.5s for Button (First Match) to exist
+    t =   261.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   261.70s         Checking existence of `Button (First Match)`
+    t =   262.45s         Capturing element debug description
+    t =   262.45s     Checking existence of `Button (First Match)`
+    t =   263.01s Collecting debug information to assist test failure triage
+    t =   263.01s     Requesting snapshot of accessibility hierarchy for app with pid 76266
+    t =   263.18s Swipe up Target Application 'com.runner.Jukebox'
+    t =   263.18s     Wait for com.runner.Jukebox to idle
+    t =   263.18s     Find the Target Application 'com.runner.Jukebox'
+    t =   263.27s     Check for interrupting elements affecting "Hemony" Application
+    t =   263.38s         Wait for com.apple.springboard to idle
+    t =   263.41s     Synthesize event
+    t =   263.90s     Wait for com.runner.Jukebox to idle
+    t =   265.84s Waiting 1.5s for Button (First Match) to exist
+    t =   266.88s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   266.88s         Checking existence of `Button (First Match)`
+    t =   267.21s         Capturing element debug description
+    t =   267.35s     Checking existence of `Button (First Match)`
+    t =   267.68s Collecting debug information to assist test failure triage
+    t =   267.68s     Requesting snapshot of accessibility hierarchy for app with pid 76266
+    t =   267.86s Swipe up Target Application 'com.runner.Jukebox'
+    t =   267.86s     Wait for com.runner.Jukebox to idle
+    t =   267.87s     Find the Target Application 'com.runner.Jukebox'
+    t =   267.94s     Check for interrupting elements affecting "Hemony" Application
+    t =   268.03s         Wait for com.apple.springboard to idle
+    t =   268.06s     Synthesize event
+    t =   268.54s     Wait for com.runner.Jukebox to idle
+    t =   270.51s Waiting 1.5s for Button (First Match) to exist
+    t =   271.53s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   271.54s         Checking existence of `Button (First Match)`
+    t =   271.82s Waiting 10.0s for Button (First Match) to exist
+    t =   272.87s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   272.87s         Checking existence of `Button (First Match)`
+    t =   273.10s Checking existence of `Button (First Match)`
+    t =   273.33s Find the Button (First Match)
+    t =   273.56s Find the Target Application 'com.runner.Jukebox'
+    t =   273.64s Checking existence of `"Silver Roads, Willow & Pine" Button`
+    t =   273.86s Find the "Silver Roads, Willow & Pine" Button
+    t =   274.09s Find the Target Application 'com.runner.Jukebox'
+    t =   274.17s Checking existence of `"Silver Roads, Willow & Pine" Button`
+    t =   274.39s Find the "Silver Roads, Willow & Pine" Button
+    t =   274.64s Find the Target Application 'com.runner.Jukebox'
+    t =   274.73s Swipe up Target Application 'com.runner.Jukebox'
+    t =   274.73s     Wait for com.runner.Jukebox to idle
+    t =   274.73s     Find the Target Application 'com.runner.Jukebox'
+    t =   274.81s     Check for interrupting elements affecting "Hemony" Application
+    t =   274.92s         Wait for com.apple.springboard to idle
+    t =   274.96s     Synthesize event
+    t =   275.39s     Wait for com.runner.Jukebox to idle
+    t =   278.62s Checking existence of `"Silver Roads, Willow & Pine" Button`
+    t =   279.06s Find the "Silver Roads, Willow & Pine" Button
+    t =   279.37s Find the Target Application 'com.runner.Jukebox'
+    t =   279.48s Checking existence of `"Silver Roads, Willow & Pine" Button`
+    t =   279.75s Find the "Silver Roads, Willow & Pine" Button
+    t =   280.00s Find the Target Application 'com.runner.Jukebox'
+    t =   280.08s Find the "Silver Roads, Willow & Pine" Button
+    t =   280.45s Tap "Silver Roads, Willow & Pine" Button
+    t =   280.45s     Wait for com.runner.Jukebox to idle
+    t =   280.45s     Find the "Silver Roads, Willow & Pine" Button
+    t =   280.80s     Check for interrupting elements affecting "Silver Roads, Willow & Pine" Button
+    t =   280.99s         Wait for com.apple.springboard to idle
+    t =   281.04s     Synthesize event
+    t =   281.35s     Wait for com.runner.Jukebox to idle
+    t =   284.53s Get number of matches for: Elements matching predicate 'label == "Play" OR identifier == "Play"'
+    t =   284.65s Checking existence of `Button (Element at index 0)`
+    t =   284.73s Find the Button (Element at index 0)
+    t =   284.81s Find the "Play" Button
+    t =   284.90s Waiting 10.0s for Button (First Match) to exist
+    t =   285.94s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   285.94s         Checking existence of `Button (First Match)`
+    t =   286.23s Checking existence of `Button (First Match)`
+    t =   286.47s Find the Button (First Match)
+    t =   286.67s Find the Target Application 'com.runner.Jukebox'
+    t =   286.73s Checking existence of `"Play" Button`
+    t =   286.93s Find the "Play" Button
+    t =   287.14s Find the Target Application 'com.runner.Jukebox'
+    t =   287.23s Find the "Play" Button
+    t =   287.72s Tap "Play" Button
+    t =   287.72s     Wait for com.runner.Jukebox to idle
+    t =   287.72s     Find the "Play" Button
+    t =   288.15s     Check for interrupting elements affecting "Play" Button
+    t =   288.25s         Wait for com.apple.springboard to idle
+    t =   288.30s     Synthesize event
+    t =   288.62s     Wait for com.runner.Jukebox to idle
+    t =   288.91s Waiting 45.0s for "Pause" Button to exist
+    t =   289.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =   289.95s         Checking existence of `"Pause" Button`
+    t =   293.00s Waiting 15.0s for Any (First Match) to exist
+    t =   294.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   294.04s         Checking existence of `Any (First Match)`
+    t =   294.08s Waiting 4.0s for "bar.lyrics" Any to exist
+    t =   295.12s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.lyrics" Any`
+    t =   295.12s         Checking existence of `"bar.lyrics" Any`
+    t =   295.19s Checking existence of `"bar.lyrics" Any`
+    t =   295.27s Find the "bar.lyrics" Any
+    t =   295.34s Waiting 1.0s for "bar.lyrics" Any to exist
+    t =   296.35s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.lyrics" Any`
+    t =   296.35s         Checking existence of `"bar.lyrics" Any`
+    t =   296.44s     Checking existence of `"bar.lyrics" Any`
+    t =   296.54s Checking existence of `"bar.lyrics" Any`
+    t =   296.62s Find the "bar.lyrics" Any
+    t =   296.71s Find the Target Application 'com.runner.Jukebox'
+    t =   296.79s Checking existence of `"bar.lyrics" Button`
+    t =   296.86s Find the "bar.lyrics" Button
+    t =   296.95s Find the Target Application 'com.runner.Jukebox'
+    t =   297.01s Find the "bar.lyrics" Button
+    t =   297.10s Tap "bar.lyrics" Button
+    t =   297.10s     Wait for com.runner.Jukebox to idle
+    t =   297.10s     Find the "bar.lyrics" Button
+    t =   297.17s     Check for interrupting elements affecting "bar.lyrics" Button
+    t =   297.28s         Wait for com.apple.springboard to idle
+    t =   297.35s     Synthesize event
+    t =   297.68s     Wait for com.runner.Jukebox to idle
+    t =   300.76s Added attachment named '11-album-lyrics'
+PICTURE: 11-album-lyrics
+    t =   300.83s Waiting 4.0s for "bar.song" Any to exist
+    t =   301.87s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.song" Any`
+    t =   301.87s         Checking existence of `"bar.song" Any`
+    t =   301.91s Tap "bar.song" Any[0.10, 0.50]
+    t =   301.91s     Wait for com.runner.Jukebox to idle
+    t =   301.91s     Find the "bar.song" Any
+    t =   301.97s     Check for interrupting elements affecting "bar.song" Button
+    t =   302.08s         Wait for com.apple.springboard to idle
+    t =   302.15s     Synthesize event
+    t =   302.16s         Find the "bar.song" Button
+    t =   302.22s         Find the "bar.song" Button
+    t =   302.33s         Find the "bar.song" Button
+    t =   302.72s     Wait for com.runner.Jukebox to idle
+    t =   302.90s Waiting 8.0s for "nowPlaying.close" Any to exist
+    t =   303.95s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   303.95s         Checking existence of `"nowPlaying.close" Any`
+    t =   307.96s Added attachment named '12-now-playing-lyrics'
+PICTURE: 12-now-playing-lyrics
+    t =   308.20s Waiting 2.0s for "nowPlaying.close" Any to exist
+    t =   309.23s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   309.24s         Checking existence of `"nowPlaying.close" Any`
+    t =   309.38s Checking existence of `"nowPlaying.close" Any`
+    t =   309.48s Waiting 1.0s for "nowPlaying.close" Any to exist
+    t =   310.49s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   310.49s         Checking existence of `"nowPlaying.close" Any`
+    t =   310.56s     Checking existence of `"nowPlaying.close" Any`
+    t =   310.77s Checking existence of `"nowPlaying.close" Any`
+    t =   310.95s Find the "nowPlaying.close" Any
+    t =   311.11s Find the Target Application 'com.runner.Jukebox'
+    t =   311.36s Checking existence of `"nowPlaying.close" Button`
+    t =   311.48s Find the "nowPlaying.close" Button
+    t =   311.63s Find the Target Application 'com.runner.Jukebox'
+    t =   311.77s Find the "nowPlaying.close" Button
+    t =   312.16s Tap "nowPlaying.close" Button
+    t =   312.16s     Wait for com.runner.Jukebox to idle
+    t =   312.17s     Find the "nowPlaying.close" Button
+    t =   312.26s     Check for interrupting elements affecting "nowPlaying.close" Button
+    t =   312.41s         Wait for com.apple.springboard to idle
+    t =   312.48s     Synthesize event
+    t =   312.90s     Wait for com.runner.Jukebox to idle
+    t =   314.92s Checking existence of `"nowPlaying.close" Any`
+    t =   315.33s Checking existence of `"nowPlaying.close" Any`
+    t =   315.73s Checking existence of `"bar.upNext" Any`
+    t =   315.80s Find the "bar.upNext" Any
+    t =   315.90s Checking existence of `"bar.lyrics" Any`
+    t =   315.99s Find the "bar.lyrics" Any
+    t =   316.08s Waiting 1.0s for "bar.lyrics" Any to exist
+    t =   317.09s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.lyrics" Any`
+    t =   317.09s         Checking existence of `"bar.lyrics" Any`
+    t =   317.16s     Checking existence of `"bar.lyrics" Any`
+    t =   317.25s Checking existence of `"bar.lyrics" Any`
+    t =   317.33s Find the "bar.lyrics" Any
+    t =   317.41s Find the Target Application 'com.runner.Jukebox'
+    t =   317.49s Checking existence of `"bar.lyrics" Button`
+    t =   317.60s Find the "bar.lyrics" Button
+    t =   317.69s Find the Target Application 'com.runner.Jukebox'
+    t =   317.74s Find the "bar.lyrics" Button
+    t =   317.83s Tap "bar.lyrics" Button
+    t =   317.83s     Wait for com.runner.Jukebox to idle
+    t =   317.83s     Find the "bar.lyrics" Button
+    t =   317.91s     Check for interrupting elements affecting "bar.lyrics" Button
+    t =   318.01s         Wait for com.apple.springboard to idle
+    t =   318.05s     Synthesize event
+    t =   318.36s     Wait for com.runner.Jukebox to idle
+    t =   319.88s Getting device orientation
+    t =   319.88s Waiting 3.0s for "place.home" Any to exist
+    t =   320.92s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =   320.92s         Checking existence of `"place.home" Any`
+    t =   321.04s Waiting 1.0s for "place.home" Any to exist
+    t =   322.05s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =   322.05s         Checking existence of `"place.home" Any`
+    t =   322.19s     Checking existence of `"place.home" Any`
+    t =   322.34s Checking existence of `"place.home" Any`
+    t =   322.47s Find the "place.home" Any
+    t =   322.59s Find the Target Application 'com.runner.Jukebox'
+    t =   322.64s Checking existence of `"place.home" Button`
+    t =   322.76s Find the "place.home" Button
+    t =   322.88s Find the Target Application 'com.runner.Jukebox'
+    t =   322.92s Find the "place.home" Button
+    t =   323.04s Tap "place.home" Button
+    t =   323.04s     Wait for com.runner.Jukebox to idle
+    t =   323.04s     Find the "place.home" Button
+    t =   323.16s     Check for interrupting elements affecting "place.home" Button
+    t =   323.22s         Wait for com.apple.springboard to idle
+    t =   323.29s     Synthesize event
+    t =   323.59s     Wait for com.runner.Jukebox to idle
+    t =   325.73s Waiting 15.0s for "Your Station" StaticText to exist
+    t =   326.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Your Station" StaticText`
+    t =   326.78s         Checking existence of `"Your Station" StaticText`
+    t =   326.91s Checking existence of `"Your Station" StaticText`
+    t =   327.06s Find the "Your Station" StaticText
+    t =   327.18s Find the Target Application 'com.runner.Jukebox'
+    t =   327.28s Checking existence of `Button (First Match)`
+    t =   327.63s Get number of matches for: Elements matching predicate 'label == "Play" OR identifier == "Play"'
+    t =   327.73s Checking existence of `Button (Element at index 0)`
+    t =   327.81s Find the Button (Element at index 0)
+    t =   327.92s Find the "Play" Button
+    t =   328.01s Waiting 10.0s for Button (First Match) to exist
+    t =   329.05s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   329.05s         Checking existence of `Button (First Match)`
+    t =   329.20s Checking existence of `Button (First Match)`
+    t =   329.33s Find the Button (First Match)
+    t =   329.45s Find the Target Application 'com.runner.Jukebox'
+    t =   329.53s Checking existence of `"Play" Button`
+    t =   329.66s Find the "Play" Button
+    t =   329.79s Find the Target Application 'com.runner.Jukebox'
+    t =   329.85s Find the "Play" Button
+    t =   330.00s Tap "Play" Button
+    t =   330.00s     Wait for com.runner.Jukebox to idle
+    t =   330.00s     Find the "Play" Button
+    t =   330.11s     Check for interrupting elements affecting "Play" Button
+    t =   330.18s         Wait for com.apple.springboard to idle
+    t =   330.21s     Synthesize event
+    t =   330.51s     Wait for com.runner.Jukebox to idle
+    t =   330.57s Waiting 45.0s for "Pause" Button to exist
+    t =   331.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =   331.62s         Checking existence of `"Pause" Button`
+    t =   334.66s Getting device orientation
+    t =   334.66s Waiting 3.0s for "place.radio" Any to exist
+    t =   335.71s     Checking `Expect predicate `existsNoRetry == 1` for object "place.radio" Any`
+    t =   335.71s         Checking existence of `"place.radio" Any`
+    t =   335.84s Waiting 1.0s for "place.radio" Any to exist
+    t =   336.84s     Checking `Expect predicate `existsNoRetry == 1` for object "place.radio" Any`
+    t =   336.84s         Checking existence of `"place.radio" Any`
+    t =   336.95s     Checking existence of `"place.radio" Any`
+    t =   337.05s Checking existence of `"place.radio" Any`
+    t =   337.15s Find the "place.radio" Any
+    t =   337.26s Find the Target Application 'com.runner.Jukebox'
+    t =   337.32s Checking existence of `"place.radio" Button`
+    t =   337.42s Find the "place.radio" Button
+    t =   337.51s Find the Target Application 'com.runner.Jukebox'
+    t =   337.58s Find the "place.radio" Button
+    t =   337.69s Tap "place.radio" Button
+    t =   337.69s     Wait for com.runner.Jukebox to idle
+    t =   337.69s     Find the "place.radio" Button
+    t =   337.79s     Check for interrupting elements affecting "place.radio" Button
+    t =   337.87s         Wait for com.apple.springboard to idle
+    t =   337.92s     Synthesize event
+    t =   338.23s     Wait for com.runner.Jukebox to idle
+    t =   340.95s Added attachment named '13-radio-on-air'
+PICTURE: 13-radio-on-air
+    t =   341.03s Waiting 4.0s for "bar.upNext" Any to exist
+    t =   342.05s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.upNext" Any`
+    t =   342.06s         Checking existence of `"bar.upNext" Any`
+    t =   342.13s Checking existence of `"bar.upNext" Any`
+    t =   342.18s Find the "bar.upNext" Any
+    t =   342.24s Waiting 1.0s for "bar.upNext" Any to exist
+    t =   343.25s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.upNext" Any`
+    t =   343.25s         Checking existence of `"bar.upNext" Any`
+    t =   343.31s     Checking existence of `"bar.upNext" Any`
+    t =   343.37s Checking existence of `"bar.upNext" Any`
+    t =   343.41s Find the "bar.upNext" Any
+    t =   343.48s Find the Target Application 'com.runner.Jukebox'
+    t =   343.53s Checking existence of `"bar.upNext" Button`
+    t =   343.58s Find the "bar.upNext" Button
+    t =   343.64s Find the Target Application 'com.runner.Jukebox'
+    t =   343.68s Find the "bar.upNext" Button
+    t =   343.75s Tap "bar.upNext" Button
+    t =   343.75s     Wait for com.runner.Jukebox to idle
+    t =   343.75s     Find the "bar.upNext" Button
+    t =   343.80s     Check for interrupting elements affecting "bar.upNext" Button
+    t =   343.85s         Wait for com.apple.springboard to idle
+    t =   343.88s     Synthesize event
+    t =   344.18s     Wait for com.runner.Jukebox to idle
+    t =   347.44s Added attachment named '14-radio-up-next'
+PICTURE: 14-radio-up-next
+    t =   347.53s Waiting 4.0s for "bar.song" Any to exist
+    t =   348.54s     Checking `Expect predicate `existsNoRetry == 1` for object "bar.song" Any`
+    t =   348.54s         Checking existence of `"bar.song" Any`
+    t =   348.60s Tap "bar.song" Any[0.10, 0.50]
+    t =   348.60s     Wait for com.runner.Jukebox to idle
+    t =   348.60s     Find the "bar.song" Any
+    t =   348.65s     Check for interrupting elements affecting "bar.song" Button
+    t =   348.84s         Wait for com.apple.springboard to idle
+    t =   349.01s     Synthesize event
+    t =   349.02s         Find the "bar.song" Button
+    t =   349.07s         Find the "bar.song" Button
+    t =   349.13s         Find the "bar.song" Button
+    t =   349.50s     Wait for com.runner.Jukebox to idle
+    t =   349.59s Waiting 8.0s for "nowPlaying.close" Any to exist
+    t =   350.65s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   350.66s         Checking existence of `"nowPlaying.close" Any`
+    t =   354.61s Added attachment named '15-now-playing-station'
+PICTURE: 15-now-playing-station
+    t =   354.81s Waiting 2.0s for "nowPlaying.close" Any to exist
+    t =   355.87s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   355.87s         Checking existence of `"nowPlaying.close" Any`
+    t =   355.92s Checking existence of `"nowPlaying.close" Any`
+    t =   355.99s Waiting 1.0s for "nowPlaying.close" Any to exist
+    t =   357.00s     Checking `Expect predicate `existsNoRetry == 1` for object "nowPlaying.close" Any`
+    t =   357.00s         Checking existence of `"nowPlaying.close" Any`
+    t =   357.05s     Checking existence of `"nowPlaying.close" Any`
+    t =   357.11s Checking existence of `"nowPlaying.close" Any`
+    t =   357.16s Find the "nowPlaying.close" Any
+    t =   357.24s Find the Target Application 'com.runner.Jukebox'
+    t =   357.36s Checking existence of `"nowPlaying.close" Button`
+    t =   357.48s Find the "nowPlaying.close" Button
+    t =   357.58s Find the Target Application 'com.runner.Jukebox'
+    t =   357.64s Find the "nowPlaying.close" Button
+    t =   357.70s Tap "nowPlaying.close" Button
+    t =   357.70s     Wait for com.runner.Jukebox to idle
+    t =   357.70s     Find the "nowPlaying.close" Button
+    t =   357.73s     Check for interrupting elements affecting "nowPlaying.close" Button
+    t =   357.82s         Wait for com.apple.springboard to idle
+    t =   358.08s     Synthesize event
+    t =   358.43s     Wait for com.runner.Jukebox to idle
+    t =   360.44s Checking existence of `"nowPlaying.close" Any`
+    t =   361.37s Checking existence of `"nowPlaying.close" Any`
+    t =   362.43s Getting device orientation
+    t =   362.43s Waiting 3.0s for "place.home" Any to exist
+    t =   363.45s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =   363.45s         Checking existence of `"place.home" Any`
+    t =   363.67s Waiting 1.0s for "place.home" Any to exist
+    t =   364.67s     Checking `Expect predicate `existsNoRetry == 1` for object "place.home" Any`
+    t =   364.67s         Checking existence of `"place.home" Any`
+    t =   364.87s     Checking existence of `"place.home" Any`
+    t =   365.12s Checking existence of `"place.home" Any`
+    t =   365.38s Find the "place.home" Any
+    t =   365.68s Find the Target Application 'com.runner.Jukebox'
+    t =   365.81s Checking existence of `"place.home" Button`
+    t =   366.10s Find the "place.home" Button
+    t =   366.39s Find the Target Application 'com.runner.Jukebox'
+    t =   366.53s Find the "place.home" Button
+    t =   366.94s Tap "place.home" Button
+    t =   366.94s     Wait for com.runner.Jukebox to idle
+    t =   366.97s     Find the "place.home" Button
+    t =   367.22s     Check for interrupting elements affecting "place.home" Button
+    t =   367.37s         Wait for com.apple.springboard to idle
+    t =   367.45s     Synthesize event
+    t =   367.74s     Wait for com.runner.Jukebox to idle
+    t =   369.79s Waiting 3.0s for "Main Menu" Button to exist
+    t =   370.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Main Menu" Button`
+    t =   370.82s         Checking existence of `"Main Menu" Button`
+    t =   370.84s Waiting 1.0s for "Main Menu" Button to exist
+    t =   371.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Main Menu" Button`
+    t =   371.85s         Checking existence of `"Main Menu" Button`
+    t =   371.87s     Checking existence of `"Main Menu" Button`
+    t =   371.89s Checking existence of `"Main Menu" Button`
+    t =   371.92s Find the "Main Menu" Button
+    t =   371.94s Find the Target Application 'com.runner.Jukebox'
+    t =   372.04s Checking existence of `"Main Menu" Button`
+    t =   372.06s Find the "Main Menu" Button
+    t =   372.08s Find the Target Application 'com.runner.Jukebox'
+    t =   372.16s Find the "Main Menu" Button
+    t =   372.21s Tap "Main Menu" Button
+    t =   372.21s     Wait for com.runner.Jukebox to idle
+    t =   372.21s     Find the "Main Menu" Button
+    t =   372.22s     Check for interrupting elements affecting "Main Menu" Button
+    t =   372.37s         Wait for com.apple.springboard to idle
+    t =   372.40s     Synthesize event
+    t =   372.71s     Wait for com.runner.Jukebox to idle
+    t =   374.25s Waiting 4.0s for "Settings…" Button to exist
+    t =   375.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings…" Button`
+    t =   375.31s         Checking existence of `"Settings…" Button`
+    t =   375.56s Checking existence of `"Settings…" Button`
+    t =   375.73s Find the "Settings…" Button
+    t =   375.93s Find the Target Application 'com.runner.Jukebox'
+    t =   376.08s Checking existence of `"Settings…" Button`
+    t =   376.27s Find the "Settings…" Button
+    t =   376.53s Find the Target Application 'com.runner.Jukebox'
+    t =   376.63s Find the "Settings…" Button
+    t =   376.82s Tap "Settings…" Button
+    t =   376.82s     Wait for com.runner.Jukebox to idle
+    t =   376.82s     Find the "Settings…" Button
+    t =   376.96s     Check for interrupting elements affecting "Settings…" Button
+    t =   377.07s         Wait for com.apple.springboard to idle
+    t =   377.09s     Synthesize event
+    t =   377.40s     Wait for com.runner.Jukebox to idle
+    t =   378.98s Waiting 8.0s for "Settings" NavigationBar to exist
+    t =   380.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =   380.00s         Checking existence of `"Settings" NavigationBar`
+    t =   382.24s Added attachment named '16-preferences'
+PICTURE: 16-preferences
+    t =   382.35s Waiting 4.0s for "settings.page.library" Any to exist
+    t =   383.37s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.page.library" Any`
+    t =   383.37s         Checking existence of `"settings.page.library" Any`
+    t =   385.44s Checking existence of `"settings.page.library" Any`
+    t =   387.64s Find the "settings.page.library" Any
+    t =   389.14s Find the Target Application 'com.runner.Jukebox'
+    t =   389.50s Checking existence of `"settings.page.library" Button`
+    t =   391.22s Find the "settings.page.library" Button
+    t =   393.56s Find the Target Application 'com.runner.Jukebox'
+    t =   393.83s Find the "settings.page.library" Button
+    t =   397.00s Tap "settings.page.library" Button
+    t =   397.00s     Wait for com.runner.Jukebox to idle
+    t =   397.08s     Find the "settings.page.library" Button
+    t =   399.85s     Check for interrupting elements affecting "settings.page.library" Button
+    t =   400.33s         Wait for com.apple.springboard to idle
+    t =   400.53s     Synthesize event
+    t =   400.84s     Wait for com.runner.Jukebox to idle
+    t =   401.33s Waiting 6.0s for "Library" NavigationBar to exist
+    t =   402.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Library" NavigationBar`
+    t =   402.39s         Checking existence of `"Library" NavigationBar`
+    t =   404.59s Checking existence of `"Playlists in the Sidebar" Switch`
+    t =   406.46s Swipe up Target Application 'com.runner.Jukebox'
+    t =   406.46s     Wait for com.runner.Jukebox to idle
+    t =   406.77s     Find the Target Application 'com.runner.Jukebox'
+    t =   407.26s     Check for interrupting elements affecting "Hemony" Application
+    t =   407.88s         Wait for com.apple.springboard to idle
+    t =   407.94s     Synthesize event
+    t =   408.63s     Wait for com.runner.Jukebox to idle
+    t =   411.94s Checking existence of `"Playlists in the Sidebar" Switch`
+    t =   415.46s Find the "Playlists in the Sidebar" Switch
+    t =   422.64s Find the Target Application 'com.runner.Jukebox'
+    t =   423.05s Checking existence of `"Playlists in the Sidebar" Switch`
+    t =   427.23s Find the "Playlists in the Sidebar" Switch
+    t =   428.02s Find the Target Application 'com.runner.Jukebox'
+    t =   429.01s Added attachment named '16c-preferences-pages'
+PICTURE: 16c-preferences-pages
+    t =   429.11s Waiting 4.0s for "Done" Button to exist
+    t =   430.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =   430.15s         Checking existence of `"Done" Button`
+    t =   433.40s         Capturing element debug description
+    t =   433.41s     Checking existence of `"Done" Button`
+    t =   438.86s Checking existence of `"Done" Button`
+    t =   444.18s Find the "Done" Button
+    t =   475.23s     Find the "Done" Button (retry 1)
+    t =   488.20s Find the Target Application 'com.runner.Jukebox'
+    t =   488.46s Checking existence of `"Done" Button`
+    t =   489.63s Find the "Done" Button
+    t =   490.46s Find the Target Application 'com.runner.Jukebox'
+    t =   490.89s Find the "Done" Button
+    t =   499.01s Tap "Done" Button
+    t =   499.01s     Wait for com.runner.Jukebox to idle
+    t =   499.01s     Find the "Done" Button
+    t =   502.22s     Check for interrupting elements affecting "Done" Button
+    t =   502.85s         Wait for com.apple.springboard to idle
+    t =   502.89s     Synthesize event
+    t =   503.31s     Wait for com.runner.Jukebox to idle
+    t =   505.89s Waiting 5.0s for SearchField (First Match) to exist
+    t =   506.95s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   506.95s         Checking existence of `SearchField (First Match)`
+    t =   507.61s Waiting 3.0s for SearchField (First Match) to exist
+    t =   508.68s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   508.68s         Checking existence of `SearchField (First Match)`
+    t =   509.50s Waiting 10.0s for SearchField (First Match) to exist
+    t =   510.58s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =   510.58s         Checking existence of `SearchField (First Match)`
+    t =   511.88s Find the SearchField (First Match)
+    t =   513.42s Tap "Search" SearchField
+    t =   513.42s     Wait for com.runner.Jukebox to idle
+    t =   513.43s     Find the "Search" SearchField
+    t =   514.86s     Check for interrupting elements affecting "Search" SearchField
+    t =   515.40s         Wait for com.apple.springboard to idle
+    t =   515.43s     Synthesize event
+    t =   515.88s     Wait for com.runner.Jukebox to idle
+    t =   519.93s Find the "Search" SearchField
+    t =   520.71s Type 'blue' into "Search" SearchField
+    t =   520.71s     Wait for com.runner.Jukebox to idle
+    t =   520.71s     Find the "Search" SearchField
+    t =   520.98s     Check for interrupting elements affecting "Search" SearchField
+    t =   521.11s         Wait for com.apple.springboard to idle
+    t =   521.20s     Synthesize event
+    t =   521.47s     Wait for com.runner.Jukebox to idle
+    t =   521.76s Type '
+' into SearchField (First Match)
+    t =   521.76s     Wait for com.runner.Jukebox to idle
+    t =   521.77s     Find the SearchField (First Match)
+    t =   522.33s     Check for interrupting elements affecting "Search" SearchField
+    t =   522.49s         Wait for com.apple.springboard to idle
+    t =   522.55s     Synthesize event
+    t =   522.78s     Wait for com.runner.Jukebox to idle
+    t =   526.01s Added attachment named '08c-search-query'
+PICTURE: 08c-search-query
+    t =   526.08s Terminate com.runner.Jukebox:76266
+    t =   527.38s Open com.runner.Jukebox
+    t =   527.38s     Launch com.runner.Jukebox
+2026-12-05 13:14:09.902 xcodebuild[74152:201817] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-05 13:14:09.903 xcodebuild[74152:201817] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   528.97s         Setting up automation session
+    t =   532.53s         Wait for com.runner.Jukebox to idle
+    t =   536.72s Checking existence of `"Home" NavigationBar`
+    t =   538.35s Checking existence of `"Home" Button`
+    t =   544.24s Checking existence of `"tab.home" Button`
+    t =   544.59s Checking existence of `"Your Station" StaticText`
+    t =   544.88s Checking existence of `"place.home" Any`
+    t =   545.37s Checking existence of `TextField (First Match)`
+    t =   550.55s Waiting 10.0s for TextField (First Match) to exist
+    t =   551.59s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =   551.59s         Checking existence of `TextField (First Match)`
+    t =   551.73s Find the TextField (First Match)
+    t =   551.91s Tap "signIn.address" TextField
+    t =   551.91s     Wait for com.runner.Jukebox to idle
+    t =   551.91s     Find the "signIn.address" TextField
+    t =   552.07s     Check for interrupting elements affecting "signIn.address" TextField
+    t =   552.12s         Wait for com.apple.springboard to idle
+    t =   552.17s     Synthesize event
+    t =   552.51s     Wait for com.runner.Jukebox to idle
+    t =   554.06s Type '
+' into TextField (First Match)
+    t =   554.06s     Wait for com.runner.Jukebox to idle
+    t =   554.07s     Find the TextField (First Match)
+    t =   554.18s     Check for interrupting elements affecting "signIn.address" TextField
+    t =   554.23s         Wait for com.apple.springboard to idle
+    t =   554.27s     Synthesize event
+    t =   554.51s     Wait for com.runner.Jukebox to idle
+    t =   555.27s Waiting 30.0s for SecureTextField (First Match) to exist
+    t =   556.29s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =   556.29s         Checking existence of `SecureTextField (First Match)`
+    t =   556.39s Waiting 30.0s for SecureTextField (First Match) to exist
+    t =   557.45s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =   557.45s         Checking existence of `SecureTextField (First Match)`
+    t =   559.05s Checking existence of `"signIn.user" TextField`
+    t =   559.21s Waiting 10.0s for "signIn.user" TextField to exist
+    t =   560.26s     Checking `Expect predicate `existsNoRetry == 1` for object "signIn.user" TextField`
+    t =   560.26s         Checking existence of `"signIn.user" TextField`
+    t =   560.39s Find the "signIn.user" TextField
+    t =   560.54s Tap "signIn.user" TextField
+    t =   560.54s     Wait for com.runner.Jukebox to idle
+    t =   560.54s     Find the "signIn.user" TextField
+    t =   560.66s     Check for interrupting elements affecting "signIn.user" TextField
+    t =   560.75s         Wait for com.apple.springboard to idle
+    t =   560.81s     Synthesize event
+    t =   561.22s     Wait for com.runner.Jukebox to idle
+    t =   562.29s Type '
+' into "signIn.user" TextField
+    t =   562.29s     Wait for com.runner.Jukebox to idle
+    t =   562.30s     Find the "signIn.user" TextField
+    t =   562.49s     Check for interrupting elements affecting "signIn.user" TextField
+    t =   562.56s         Wait for com.apple.springboard to idle
+    t =   562.61s     Synthesize event
+    t =   562.83s     Wait for com.runner.Jukebox to idle
+    t =   563.80s Waiting 10.0s for SecureTextField (First Match) to exist
+    t =   564.87s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =   564.88s         Checking existence of `SecureTextField (First Match)`
+    t =   565.12s Find the SecureTextField (First Match)
+    t =   565.35s Find the "signIn.password" SecureTextField
+    t =   565.56s Type '<redacted>' into "signIn.password" SecureTextField
+    t =   565.56s     Wait for com.runner.Jukebox to idle
+    t =   565.57s     Find the "signIn.password" SecureTextField
+    t =   565.71s     Check for interrupting elements affecting "signIn.password" SecureTextField
+    t =   565.76s         Wait for com.apple.springboard to idle
+    t =   565.82s     Synthesize event
+    t =   566.10s     Wait for com.runner.Jukebox to idle
+    t =   566.10s Find the SecureTextField (First Match)
+    t =   566.23s Type '<redacted>' into SecureTextField (First Match)
+    t =   566.23s     Wait for com.runner.Jukebox to idle
+    t =   566.23s     Find the SecureTextField (First Match)
+    t =   566.40s     Check for interrupting elements affecting "signIn.password" SecureTextField
+    t =   566.44s         Wait for com.apple.springboard to idle
+    t =   566.49s     Synthesize event
+    t =   566.73s     Wait for com.runner.Jukebox to idle
+    t =   567.64s Waiting 3.0s for Button (First Match) to exist
+    t =   568.72s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   568.72s         Checking existence of `Button (First Match)`
+    t =   570.06s         Capturing element debug description
+    t =   570.65s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   570.65s         Checking existence of `Button (First Match)`
+    t =   570.94s         Capturing element debug description
+    t =   570.94s     Checking existence of `Button (First Match)`
+    t =   571.67s Collecting debug information to assist test failure triage
+    t =   571.67s     Requesting snapshot of accessibility hierarchy for app with pid 95979
+    t =   572.04s Waiting 3.0s for "Not Now" Button to exist
+    t =   573.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =   573.07s         Checking existence of `"Not Now" Button`
+    t =   573.13s         Capturing element debug description
+    t =   574.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =   574.05s         Checking existence of `"Not Now" Button`
+    t =   574.08s         Capturing element debug description
+    t =   575.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =   575.05s         Checking existence of `"Not Now" Button`
+    t =   575.07s         Capturing element debug description
+    t =   575.07s     Checking existence of `"Not Now" Button`
+    t =   575.10s Collecting debug information to assist test failure triage
+    t =   575.10s     Requesting snapshot of accessibility hierarchy for app with pid 71842
+    t =   575.16s Checking existence of `"Home" NavigationBar`
+    t =   575.50s Checking existence of `"Home" Button`
+    t =   575.88s Checking existence of `"tab.home" Button`
+    t =   576.34s Checking existence of `"Your Station" StaticText`
+    t =   576.40s Checking existence of `"Home" NavigationBar`
+    t =   576.76s Checking existence of `"Home" Button`
+    t =   577.02s Checking existence of `"tab.home" Button`
+    t =   577.35s Checking existence of `"Your Station" StaticText`
+    t =   577.40s Waiting 8.0s for "betterRadio.turnOn" Button to exist
+    t =   578.45s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =   578.45s         Checking existence of `"betterRadio.turnOn" Button`
+    t =   578.78s         Capturing element debug description
+    t =   579.43s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =   579.43s         Checking existence of `"betterRadio.turnOn" Button`
+    t =   579.76s         Capturing element debug description
+    t =   580.42s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =   580.42s         Checking existence of `"betterRadio.turnOn" Button`
+    t =   580.77s         Capturing element debug description
+    t =   581.48s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =   581.48s         Checking existence of `"betterRadio.turnOn" Button`
+    t =   581.85s         Capturing element debug description
+    t =   582.45s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =   582.45s         Checking existence of `"betterRadio.turnOn" Button`
+    t =   582.95s         Capturing element debug description
+    t =   583.47s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =   583.47s         Checking existence of `"betterRadio.turnOn" Button`
+    t =   583.80s         Capturing element debug description
+    t =   584.43s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =   584.43s         Checking existence of `"betterRadio.turnOn" Button`
+    t =   584.86s         Capturing element debug description
+    t =   585.41s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =   585.41s         Checking existence of `"betterRadio.turnOn" Button`
+    t =   585.70s         Capturing element debug description
+    t =   585.70s     Checking existence of `"betterRadio.turnOn" Button`
+    t =   586.33s Collecting debug information to assist test failure triage
+    t =   586.33s     Requesting snapshot of accessibility hierarchy for app with pid 95979
+    t =   586.53s Checking existence of `"Your Station" StaticText`
+    t =   586.63s Checking existence of `Any (First Match)`
+    t =   587.18s Checking existence of `Any (First Match)`
+    t =   591.70s Waiting 0.5s for Button (First Match) to exist
+    t =   592.21s     Checking existence of `Button (First Match)`
+    t =   592.52s Collecting debug information to assist test failure triage
+    t =   592.52s     Requesting snapshot of accessibility hierarchy for app with pid 95979
+    t =   592.66s Waiting 0.5s for "Not Now" Button to exist
+    t =   593.16s     Checking existence of `"Not Now" Button`
+    t =   593.21s Collecting debug information to assist test failure triage
+    t =   593.21s     Requesting snapshot of accessibility hierarchy for app with pid 71842
+    t =   593.26s Getting device orientation
+    t =   593.26s Waiting 3.0s for "place.albums" Any to exist
+    t =   594.32s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   594.32s         Checking existence of `"place.albums" Any`
+    t =   594.43s Waiting 1.0s for "place.albums" Any to exist
+    t =   595.43s     Checking `Expect predicate `existsNoRetry == 1` for object "place.albums" Any`
+    t =   595.43s         Checking existence of `"place.albums" Any`
+    t =   595.49s     Checking existence of `"place.albums" Any`
+    t =   595.56s Checking existence of `"place.albums" Any`
+    t =   595.62s Find the "place.albums" Any
+    t =   595.69s Find the Target Application 'com.runner.Jukebox'
+    t =   595.76s Checking existence of `"place.albums" Button`
+    t =   595.83s Find the "place.albums" Button
+    t =   595.90s Find the Target Application 'com.runner.Jukebox'
+    t =   595.95s Find the "place.albums" Button
+    t =   596.03s Tap "place.albums" Button
+    t =   596.03s     Wait for com.runner.Jukebox to idle
+    t =   596.03s     Find the "place.albums" Button
+    t =   596.13s     Check for interrupting elements affecting "place.albums" Button
+    t =   596.22s         Wait for com.apple.springboard to idle
+    t =   596.30s     Synthesize event
+    t =   596.60s     Wait for com.runner.Jukebox to idle
+    t =   599.56s Added attachment named '23-pages-trimmed'
+PICTURE: 23-pages-trimmed
+    t =   599.73s Added attachment named 'missed-pad'
+    t =   599.86s Tear Down
+Test Case '-[JukeboxUITests.ScreenshotTests testPad]' passed (600.069 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-05 13:15:21.908.
+	 Executed 1 test, with 0 failures (0 unexpected) in 600.069 (600.071) seconds
+Test Suite 'JukeboxUITests.xctest' passed at 2026-12-05 13:15:21.908.
+	 Executed 1 test, with 0 failures (0 unexpected) in 600.069 (600.072) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 13:15:21.909.
+	 Executed 1 test, with 0 failures (0 unexpected) in 600.069 (600.074) seconds
+2026-12-05 13:15:24.997 xcodebuild[74152:201817] [MT] IDETestOperationsObserverDebug: 639.355 elapsed -- Testing started completed.
+2026-12-05 13:15:24.998 xcodebuild[74152:201817] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 13:15:24.998 xcodebuild[74152:201817] [MT] IDETestOperationsObserverDebug: 639.355 sec, +639.355 sec -- end
+
+Test session results, code coverage, and logs:
+	~/work/Jukebox/Jukebox/build/screenshots/ipad-dark.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

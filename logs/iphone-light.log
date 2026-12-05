@@ -1,0 +1,342 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Jukebox.xcodeproj -scheme Jukebox -destination id=D4235122-1926-40D5-81CB-0674BD146575 -derivedDataPath build/screenshots/derived "-only-testing:JukeboxUITests/ScreenshotTests/testPhoneLight" -resultBundlePath build/screenshots/iphone-light.xcresult -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 330 -maximum-test-execution-time-allowance 330
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  JukeboxKit: ~/actions-runner-5/_work/Jukebox/Jukebox/JukeboxKit
+
+Writing result bundle at path:
+	~/actions-runner-5/_work/Jukebox/Jukebox/build/screenshots/iphone-light.xcresult
+
+2026-12-05 21:50:57.089937+0100 JukeboxUITests-Runner[6210:61720840] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-05 21:51:00.914.
+Test Suite 'JukeboxUITests.xctest' started at 2026-12-05 21:51:00.914.
+Test Suite 'ScreenshotTests' started at 2026-12-05 21:51:00.914.
+Test Case '-[JukeboxUITests.ScreenshotTests testPhoneLight]' started.
+    t =     0.01s Start Test at 2026-12-05 21:51:00.921
+    t =     0.01s Set Up
+    t =     0.01s Open com.runner.Jukebox
+    t =     0.01s     Launch com.runner.Jukebox
+2026-12-05 21:51:01.219 xcodebuild[6188:61720352] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-05 21:51:01.219 xcodebuild[6188:61720352] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[6210]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.i7Qp6U/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106898310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.i7Qp6U/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10684c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.09s         Setting up automation session
+    t =     4.04s         Wait for com.runner.Jukebox to idle
+    t =     6.14s Checking existence of `"Home" NavigationBar`
+    t =     6.26s Checking existence of `"Home" Button`
+    t =     6.34s Checking existence of `"tab.home" Button`
+    t =     6.36s Checking existence of `"Your Station" StaticText`
+    t =     6.38s Checking existence of `"place.home" Any`
+    t =     6.43s Checking existence of `TextField (First Match)`
+    t =    11.45s Waiting 10.0s for TextField (First Match) to exist
+    t =    12.45s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    12.46s         Checking existence of `TextField (First Match)`
+    t =    12.48s Find the TextField (First Match)
+    t =    12.50s Tap "music.example.com" TextField
+    t =    12.50s     Wait for com.runner.Jukebox to idle
+    t =    12.50s     Find the "music.example.com" TextField
+    t =    12.52s     Check for interrupting elements affecting "music.example.com" TextField
+    t =    12.53s     Synthesize event
+    t =    12.82s     Wait for com.runner.Jukebox to idle
+    t =    14.12s Type '
+' into TextField (First Match)
+    t =    14.12s     Wait for com.runner.Jukebox to idle
+    t =    14.12s     Find the TextField (First Match)
+    t =    14.17s     Check for interrupting elements affecting "music.example.com" TextField
+    t =    14.19s     Synthesize event
+    t =    14.41s     Wait for com.runner.Jukebox to idle
+    t =    14.78s Waiting 30.0s for SecureTextField (First Match) to exist
+    t =    15.78s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =    15.78s         Checking existence of `SecureTextField (First Match)`
+    t =    15.84s Waiting 30.0s for SecureTextField (First Match) to exist
+    t =    16.87s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =    16.87s         Checking existence of `SecureTextField (First Match)`
+    t =    18.41s Checking existence of `"signIn.user" TextField`
+    t =    18.46s Waiting 10.0s for TextField (First Match) to exist
+    t =    19.49s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    19.49s         Checking existence of `TextField (First Match)`
+    t =    19.53s Find the TextField (First Match)
+    t =    19.55s Tap "User Name" TextField
+    t =    19.55s     Wait for com.runner.Jukebox to idle
+    t =    19.55s     Find the "User Name" TextField
+    t =    19.57s     Check for interrupting elements affecting "User Name" TextField
+    t =    19.59s     Synthesize event
+    t =    19.89s     Wait for com.runner.Jukebox to idle
+    t =    21.21s Type '
+' into TextField (First Match)
+    t =    21.21s     Wait for com.runner.Jukebox to idle
+    t =    21.22s     Find the TextField (First Match)
+    t =    21.27s     Check for interrupting elements affecting "User Name" TextField
+    t =    21.29s     Synthesize event
+    t =    21.51s     Wait for com.runner.Jukebox to idle
+    t =    22.87s Waiting 10.0s for SecureTextField (First Match) to exist
+    t =    23.89s     Checking `Expect predicate `existsNoRetry == 1` for object SecureTextField (First Match)`
+    t =    23.89s         Checking existence of `SecureTextField (First Match)`
+    t =    23.96s Find the SecureTextField (First Match)
+    t =    24.00s Find the "Password" SecureTextField
+    t =    24.04s Type '<redacted>' into "Password" SecureTextField
+    t =    24.04s     Wait for com.runner.Jukebox to idle
+    t =    24.04s     Find the "Password" SecureTextField
+    t =    24.08s     Check for interrupting elements affecting "Password" SecureTextField
+    t =    24.10s     Synthesize event
+    t =    24.38s     Wait for com.runner.Jukebox to idle
+    t =    24.38s Find the SecureTextField (First Match)
+    t =    24.44s Type '<redacted>' into SecureTextField (First Match)
+    t =    24.44s     Wait for com.runner.Jukebox to idle
+    t =    24.44s     Find the SecureTextField (First Match)
+    t =    24.48s     Check for interrupting elements affecting "Password" SecureTextField
+    t =    24.50s     Synthesize event
+    t =    24.71s     Wait for com.runner.Jukebox to idle
+    t =    25.15s Waiting 3.0s for Button (First Match) to exist
+    t =    26.18s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    26.18s         Checking existence of `Button (First Match)`
+    t =    26.33s         Capturing element debug description
+    t =    27.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    27.16s         Checking existence of `Button (First Match)`
+    t =    27.29s         Capturing element debug description
+    t =    28.15s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    28.15s         Checking existence of `Button (First Match)`
+    t =    28.27s         Capturing element debug description
+    t =    28.27s     Checking existence of `Button (First Match)`
+    t =    28.38s Collecting debug information to assist test failure triage
+    t =    28.38s     Requesting snapshot of accessibility hierarchy for app with pid 6230
+    t =    28.48s Waiting 3.0s for "Not Now" Button to exist
+    t =    29.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =    29.51s         Checking existence of `"Not Now" Button`
+    t =    29.57s         Capturing element debug description
+    t =    30.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =    30.49s         Checking existence of `"Not Now" Button`
+    t =    30.52s         Capturing element debug description
+    t =    31.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Not Now" Button`
+    t =    31.49s         Checking existence of `"Not Now" Button`
+    t =    31.53s         Capturing element debug description
+    t =    31.53s     Checking existence of `"Not Now" Button`
+    t =    31.55s Collecting debug information to assist test failure triage
+    t =    31.55s     Requesting snapshot of accessibility hierarchy for app with pid 4109
+    t =    31.59s Checking existence of `"Home" NavigationBar`
+    t =    31.69s Checking existence of `"Home" Button`
+    t =    31.78s Checking existence of `"tab.home" Button`
+    t =    31.80s Checking existence of `"Home" NavigationBar`
+    t =    31.90s Checking existence of `"Home" Button`
+    t =    31.99s Checking existence of `"tab.home" Button`
+    t =    32.01s Waiting 8.0s for "betterRadio.turnOn" Button to exist
+    t =    33.04s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    33.04s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    33.19s         Capturing element debug description
+    t =    34.01s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    34.01s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    34.13s         Capturing element debug description
+    t =    35.07s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    35.07s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    35.22s         Capturing element debug description
+    t =    36.04s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    36.04s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    36.16s         Capturing element debug description
+    t =    37.09s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    37.09s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    37.22s         Capturing element debug description
+    t =    38.05s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    38.06s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    38.27s         Capturing element debug description
+    t =    39.09s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    39.10s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    39.25s         Capturing element debug description
+    t =    40.01s     Checking `Expect predicate `existsNoRetry == 1` for object "betterRadio.turnOn" Button`
+    t =    40.01s         Checking existence of `"betterRadio.turnOn" Button`
+    t =    40.15s         Capturing element debug description
+    t =    40.15s     Checking existence of `"betterRadio.turnOn" Button`
+    t =    40.27s Collecting debug information to assist test failure triage
+    t =    40.27s     Requesting snapshot of accessibility hierarchy for app with pid 6230
+    t =    40.37s Checking existence of `"Your Station" StaticText`
+    t =    40.40s Checking existence of `Any (First Match)`
+    t =    40.51s Checking existence of `Any (First Match)`
+    t =    44.62s Waiting 0.5s for Button (First Match) to exist
+    t =    45.13s     Checking existence of `Button (First Match)`
+    t =    45.25s Collecting debug information to assist test failure triage
+    t =    45.25s     Requesting snapshot of accessibility hierarchy for app with pid 6230
+    t =    45.32s Waiting 0.5s for "Not Now" Button to exist
+    t =    45.83s     Checking existence of `"Not Now" Button`
+    t =    45.87s Collecting debug information to assist test failure triage
+    t =    45.87s     Requesting snapshot of accessibility hierarchy for app with pid 4109
+    t =    46.22s Added attachment named 'light-01-home'
+PICTURE: light-01-home
+    t =    46.26s Waiting 5.0s for "tab.library" Button to exist
+    t =    47.35s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.library" Button`
+    t =    47.35s         Checking existence of `"tab.library" Button`
+    t =    47.38s Checking existence of `"tab.library" Button`
+    t =    47.39s Find the "tab.library" Button
+    t =    47.44s Waiting 1.0s for "tab.library" Button to exist
+    t =    48.44s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.library" Button`
+    t =    48.44s         Checking existence of `"tab.library" Button`
+    t =    48.46s     Checking existence of `"tab.library" Button`
+    t =    48.48s Checking existence of `"tab.library" Button`
+    t =    48.49s Find the "tab.library" Button
+    t =    48.52s Find the Target Application 'com.runner.Jukebox'
+    t =    48.56s Checking existence of `"tab.library" Button`
+    t =    48.58s Find the "tab.library" Button
+    t =    48.59s Find the Target Application 'com.runner.Jukebox'
+    t =    48.63s Find the "tab.library" Button
+    t =    48.65s Tap "tab.library" Button
+    t =    48.65s     Wait for com.runner.Jukebox to idle
+    t =    48.66s     Find the "tab.library" Button
+    t =    48.68s     Check for interrupting elements affecting "tab.library" Button
+    t =    48.73s     Synthesize event
+    t =    49.02s     Wait for com.runner.Jukebox to idle
+    t =    51.74s Added attachment named 'light-02-library'
+PICTURE: light-02-library
+    t =    51.77s Waiting 5.0s for "tab.home" Button to exist
+    t =    52.81s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.home" Button`
+    t =    52.81s         Checking existence of `"tab.home" Button`
+    t =    52.84s Checking existence of `"tab.home" Button`
+    t =    52.87s Find the "tab.home" Button
+    t =    52.89s Waiting 1.0s for "tab.home" Button to exist
+    t =    53.89s     Checking `Expect predicate `existsNoRetry == 1` for object "tab.home" Button`
+    t =    53.89s         Checking existence of `"tab.home" Button`
+    t =    53.93s     Checking existence of `"tab.home" Button`
+    t =    53.94s Checking existence of `"tab.home" Button`
+    t =    53.96s Find the "tab.home" Button
+    t =    53.98s Find the Target Application 'com.runner.Jukebox'
+    t =    54.00s Checking existence of `"tab.home" Button`
+    t =    54.01s Find the "tab.home" Button
+    t =    54.03s Find the Target Application 'com.runner.Jukebox'
+    t =    54.05s Find the "tab.home" Button
+    t =    54.07s Tap "tab.home" Button
+    t =    54.07s     Wait for com.runner.Jukebox to idle
+    t =    54.07s     Find the "tab.home" Button
+    t =    54.09s     Check for interrupting elements affecting "tab.home" Button
+    t =    54.11s     Synthesize event
+    t =    54.40s     Wait for com.runner.Jukebox to idle
+    t =    56.71s Waiting 15.0s for "Your Station" StaticText to exist
+    t =    57.72s     Checking `Expect predicate `existsNoRetry == 1` for object "Your Station" StaticText`
+    t =    57.73s         Checking existence of `"Your Station" StaticText`
+    t =    57.78s Checking existence of `"Your Station" StaticText`
+    t =    57.81s Find the "Your Station" StaticText
+    t =    57.84s Find the Target Application 'com.runner.Jukebox'
+    t =    57.88s Checking existence of `Button (First Match)`
+    t =    57.99s Get number of matches for: Elements matching predicate 'label == "Play" OR identifier == "Play"'
+    t =    58.04s Checking existence of `Button (Element at index 0)`
+    t =    58.08s Find the Button (Element at index 0)
+    t =    58.14s Checking existence of `Button (Element at index 1)`
+    t =    58.19s Find the Button (Element at index 1)
+    t =    58.25s Find the "Play" Button
+    t =    58.31s Waiting 10.0s for Button (First Match) to exist
+    t =    59.31s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    59.31s         Checking existence of `Button (First Match)`
+    t =    59.37s Checking existence of `Button (First Match)`
+    t =    59.40s Find the Button (First Match)
+    t =    59.44s Find the Target Application 'com.runner.Jukebox'
+    t =    59.48s Checking existence of `"Play" Button`
+    t =    59.51s Find the "Play" Button
+    t =    59.54s Find the Target Application 'com.runner.Jukebox'
+    t =    59.58s Find the "Play" Button
+    t =    59.63s Tap "Play" Button
+    t =    59.63s     Wait for com.runner.Jukebox to idle
+    t =    59.63s     Find the "Play" Button
+    t =    59.67s     Check for interrupting elements affecting "Play" Button
+    t =    59.71s     Synthesize event
+<unknown>:0: warning: -[JukeboxUITests.ScreenshotTests testPhoneLight] : This method can lead to UI unresponsiveness if called on the main thread. Consider using the asynchronous activate/deactivate API instead for calls from the main thread.
+    t =    60.00s     Wait for com.runner.Jukebox to idle
+    t =    60.04s Waiting 45.0s for "Pause" Button to exist
+    t =    61.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Pause" Button`
+    t =    61.06s         Checking existence of `"Pause" Button`
+    t =    64.09s Waiting 5.0s for StaticText (First Match) to exist
+    t =    65.12s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    65.12s         Checking existence of `StaticText (First Match)`
+    t =    65.19s Waiting 10.0s for StaticText (First Match) to exist
+    t =    66.21s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    66.21s         Checking existence of `StaticText (First Match)`
+    t =    66.27s Checking existence of `StaticText (First Match)`
+    t =    66.30s Find the StaticText (First Match)
+    t =    66.34s Find the Target Application 'com.runner.Jukebox'
+    t =    66.38s Checking existence of `"On air" StaticText`
+    t =    66.41s Find the "On air" StaticText
+    t =    66.45s Find the Target Application 'com.runner.Jukebox'
+    t =    66.49s Find the "On air" StaticText
+    t =    66.53s Tap "On air" StaticText
+    t =    66.53s     Wait for com.runner.Jukebox to idle
+    t =    66.53s     Find the "On air" StaticText
+    t =    66.57s     Check for interrupting elements affecting "On air" StaticText
+    t =    66.61s     Synthesize event
+    t =    66.91s     Wait for com.runner.Jukebox to idle
+    t =    66.91s Waiting 8.0s for "Close" Button to exist
+    t =    67.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    67.94s         Checking existence of `"Close" Button`
+    t =    68.09s         Capturing element debug description
+    t =    68.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    68.92s         Checking existence of `"Close" Button`
+    t =    69.06s         Capturing element debug description
+    t =    69.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    69.98s         Checking existence of `"Close" Button`
+    t =    70.13s         Capturing element debug description
+    t =    70.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    70.95s         Checking existence of `"Close" Button`
+    t =    71.10s         Capturing element debug description
+    t =    71.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    71.93s         Checking existence of `"Close" Button`
+    t =    72.08s         Capturing element debug description
+    t =    72.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    72.98s         Checking existence of `"Close" Button`
+    t =    73.12s         Capturing element debug description
+    t =    73.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    73.92s         Checking existence of `"Close" Button`
+    t =    74.07s         Capturing element debug description
+    t =    74.92s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    74.92s         Checking existence of `"Close" Button`
+    t =    75.07s         Capturing element debug description
+    t =    75.07s     Checking existence of `"Close" Button`
+    t =    75.20s Collecting debug information to assist test failure triage
+    t =    75.20s     Requesting snapshot of accessibility hierarchy for app with pid 6230
+    t =    75.28s Waiting 3.0s for "mini-player" Button to exist
+    t =    76.31s     Checking `Expect predicate `existsNoRetry == 1` for object "mini-player" Button`
+    t =    76.31s         Checking existence of `"mini-player" Button`
+    t =    76.34s Tap "mini-player" Button
+    t =    76.34s     Wait for com.runner.Jukebox to idle
+    t =    76.34s     Find the "mini-player" Button
+    t =    76.35s     Check for interrupting elements affecting "mini-player" Button
+    t =    76.40s     Synthesize event
+    t =    76.69s     Wait for com.runner.Jukebox to idle
+    t =    76.84s Waiting 8.0s for "Close" Button to exist
+    t =    77.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    77.85s         Checking existence of `"Close" Button`
+    t =    81.13s Added attachment named 'light-03-now-playing'
+PICTURE: light-03-now-playing
+    t =    81.18s Waiting 3.0s for "Close" Button to exist
+    t =    82.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Close" Button`
+    t =    82.20s         Checking existence of `"Close" Button`
+    t =    82.23s Checking existence of `"Close" Button`
+    t =    82.24s Find the "Close" Button
+    t =    82.26s Find the Target Application 'com.runner.Jukebox'
+    t =    82.30s Checking existence of `"chevron.down" Button`
+    t =    82.32s Find the "chevron.down" Button
+    t =    82.33s Find the Target Application 'com.runner.Jukebox'
+    t =    82.37s Find the "chevron.down" Button
+    t =    82.39s Tap "chevron.down" Button
+    t =    82.39s     Wait for com.runner.Jukebox to idle
+    t =    82.39s     Find the "chevron.down" Button
+    t =    82.40s     Check for interrupting elements affecting "chevron.down" Button
+    t =    82.45s     Synthesize event
+    t =    82.74s     Wait for com.runner.Jukebox to idle
+    t =    85.27s Added attachment named 'light-04-home-playing'
+PICTURE: light-04-home-playing
+    t =    85.31s Added attachment named 'missed-phone-light'
+    t =    85.31s Tear Down
+Test Case '-[JukeboxUITests.ScreenshotTests testPhoneLight]' passed (85.523 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-05 21:52:26.446.
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.523 (85.531) seconds
+Test Suite 'JukeboxUITests.xctest' passed at 2026-12-05 21:52:26.455.
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.523 (85.540) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 21:52:26.456.
+	 Executed 1 test, with 0 failures (0 unexpected) in 85.523 (85.542) seconds
+2026-12-05 21:52:38.048 xcodebuild[6188:61720352] [MT] IDETestOperationsObserverDebug: 104.176 elapsed -- Testing started completed.
+2026-12-05 21:52:38.048 xcodebuild[6188:61720352] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 21:52:38.048 xcodebuild[6188:61720352] [MT] IDETestOperationsObserverDebug: 104.176 sec, +104.176 sec -- end
+
+Test session results, code coverage, and logs:
+	~/actions-runner-5/_work/Jukebox/Jukebox/build/screenshots/iphone-light.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

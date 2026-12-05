@@ -1,0 +1,600 @@
+Application, 0x11d04a6c0, pid: 39759 <App element pid: 39759>
+  Window (Main), 0x11d04a800 <AX element pid: 39759, elementOrHash.elementID: 4397828096.4>
+    Other, 0x11d04b5c0 <AX element pid: 39759, elementOrHash.elementID: 4410122752.5>
+      Other, 0x11d04aa80 <AX element pid: 39759, elementOrHash.elementID: 4509745152.6>
+        Other, 0x11d04a1c0 <AX element pid: 39759, elementOrHash.elementID: 4397826048.7>
+          Other, 0x11d04b980 <AX element pid: 39759, elementOrHash.elementID: 4409504896.8>
+            Other, 0x11d049540 <AX element pid: 39759, elementOrHash.elementID: 4409603200.190>
+              Other, 0x11d04b200 <AX element pid: 39759, elementOrHash.elementID: 4776540672.193>
+                Other, 0x11d048780 <AX element pid: 39759, elementOrHash.elementID: 5059303552.3128>
+                  Other, 0x11d04b340 <AX element pid: 39759, elementOrHash.elementID: 4397830144.3129>
+                    Other, 0x11d04a080 <AX element pid: 39759, elementOrHash.elementID: 4776562624.3130>
+                      Other, 0x11d04af80 <AX element pid: 39759, elementOrHash.elementID: 4776569344.3131>
+                        Other, 0x11d048f00 <AX element pid: 39759, elementOrHash.elementID: 5059308480.3132>
+                          NavigationBar, 0x11d049900, identifier: 'Search' <AX element pid: 39759, elementOrHash.elementID: 4953364480.3143>
+                            SearchField, 0x11d04bac0, Keyboard Focused <AX element pid: 39759, elementOrHash.elementID: 4782632192.3161>
+                              Image, 0x11d048dc0, identifier: 'magnifyingglass' <AX element pid: 39759, elementOrHash.elementID: 4977629696.3164>
+                            Button, 0x11d04a440 <AX element pid: 39759, elementOrHash.elementID: 4757862656.3251>
+                          Other, 0x11d048a00 <AX element pid: 39759, elementOrHash.elementID: 5059306240.3144>
+                            Other, 0x11d048000 <AX element pid: 39759, elementOrHash.elementID: 5059301312.3162>
+                              Other, 0x11d048640 <AX element pid: 39759, elementOrHash.elementID: 4757268096.3165>
+                                Other, 0x10dc45040 <AX element pid: 39759, elementOrHash.elementID: 4956923520.3166>
+                                  ScrollView, 0x10dc457c0 <AX element pid: 39759, elementOrHash.elementID: 4889706496.3167>
+                                    Other, 0x10dc44140 <AX element pid: 39759, elementOrHash.elementID: 5059307584.3168>
+                                      Other, 0x10dc47c00 <AX element pid: 39759, elementOrHash.elementID: 5060951360.3172>
+                                    Other, 0x10dc46300 <AX element pid: 39759, elementOrHash.elementID: 5059307136.3169>
+                                    Other, 0x10dc47700 <AX element pid: 39759, elementOrHash.elementID: 4889589760.3170>
+                                      StaticText, 0x10dc44f00 <AX element pid: 39759, elementOrHash.elementID: 4776561728.3173>
+                                      Button, 0x10dc47d40 <AX element pid: 39759, elementOrHash.elementID: 4776562176.3174>
+                                      Other, 0x10dc44280 <AX element pid: 39759, elementOrHash.elementID: 4956921280.3175>
+                                        Button, 0x106216800 <AX element pid: 39759, elementOrHash.elementID: 4776571136.3177>
+                                        Button, 0x106216940 <AX element pid: 39759, elementOrHash.elementID: 4776560832.3178>
+                                        Button, 0x10dd2a080 <AX element pid: 39759, elementOrHash.elementID: 4776570688.3179>
+                                        Button, 0x10dd29400 <AX element pid: 39759, elementOrHash.elementID: 4776568000.3180>
+                                        Button, 0x10dd29f40 <AX element pid: 39759, elementOrHash.elementID: 4776570240.3181>
+                                        Button, 0x10dd2a1c0 <AX element pid: 39759, elementOrHash.elementID: 4956925760.3182>
+                                        Button, 0x10dd2a300 <AX element pid: 39759, elementOrHash.elementID: 4956928448.3183>
+                                        Button, 0x10dd28640 <AX element pid: 39759, elementOrHash.elementID: 4956927552.3184>
+                                        Button, 0x10cd0cc80 <AX element pid: 39759, elementOrHash.elementID: 4956927104.3185>
+                                        Button, 0x10cd0dcc0 <AX element pid: 39759, elementOrHash.elementID: 4956926656.3186>
+                                        Button, 0x10cd0e800 <AX element pid: 39759, elementOrHash.elementID: 4956928000.3187>
+                                        Button, 0x11d25c640 <AX element pid: 39759, elementOrHash.elementID: 4956929344.3188>
+                                        Button, 0x11d25e6c0 <AX element pid: 39759, elementOrHash.elementID: 4956926208.3189>
+                                        Button, 0x10cccf340 <AX element pid: 39759, elementOrHash.elementID: 4956918592.3190>
+                                        Button, 0x10cccd180 <AX element pid: 39759, elementOrHash.elementID: 4956917248.3191>
+                                        Button, 0x10cccca00 <AX element pid: 39759, elementOrHash.elementID: 4956918144.3192>
+                                        Button, 0x11d3726c0 <AX element pid: 39759, elementOrHash.elementID: 4956917696.3193>
+                                        Button, 0x11d371e00 <AX element pid: 39759, elementOrHash.elementID: 4956916800.3194>
+                                        Button, 0x11d373700 <AX element pid: 39759, elementOrHash.elementID: 4956920832.3195>
+                                        Button, 0x11d087700 <AX element pid: 39759, elementOrHash.elementID: 4956913664.3196>
+                                        Button, 0x11d084b40 <AX element pid: 39759, elementOrHash.elementID: 4956920384.3197>
+                                        Button, 0x11d085cc0 <AX element pid: 39759, elementOrHash.elementID: 4956915008.3198>
+                                        Button, 0x11d085f40 <AX element pid: 39759, elementOrHash.elementID: 4956924864.3199>
+                                    Other, 0x11d084500 <AX element pid: 39759, elementOrHash.elementID: 4951118848.3171>
+                                      Other, 0x11d087480 <AX element pid: 39759, elementOrHash.elementID: 4940790656.3176>
+                                    Other, 0x11d0861c0 <AX element pid: 39759, elementOrHash.elementID: 4951118848.3171>
+                                      Other, 0x11d084dc0 <AX element pid: 39759, elementOrHash.elementID: 4940790656.3176>
+                              Other, 0x11d084c80 <AX element pid: 39759, elementOrHash.elementID: 4939196928.3252>
+                                Other, 0x11d087200 <AX element pid: 39759, elementOrHash.elementID: 4956922624.3253>
+                                  Other, 0x11d084000 <AX element pid: 39759, elementOrHash.elementID: 4956919936.3254>
+                          Other, 0x11d087980 <AX element pid: 39759, elementOrHash.elementID: 4889581568.3145>
+                            Other, 0x11d0848c0 <AX element pid: 39759, elementOrHash.elementID: 4940740096.3163>
+                        Other, 0x11d084140 <AX element pid: 39759, elementOrHash.elementID: 4956206208.3133>
+                        Button, 0x11d087d40, identifier: 'mini-player' <AX element pid: 39759, elementOrHash.elementID: 4776572480.3134>
+                          Image, 0x11d0857c0 <AX element pid: 39759, elementOrHash.elementID: 4956203520.3146>
+                          StaticText, 0x11d0852c0 <AX element pid: 39759, elementOrHash.elementID: 4956204864.3147>
+                          Other, 0x11d086a80 <AX element pid: 39759, elementOrHash.elementID: 4776566656.3148>
+                          StaticText, 0x11d086080 <AX element pid: 39759, elementOrHash.elementID: 4776573376.3149>
+                          StaticText, 0x11d085e00 <AX element pid: 39759, elementOrHash.elementID: 4776572032.3150>
+                          StaticText, 0x11d087340 <AX element pid: 39759, elementOrHash.elementID: 4776572928.3151>
+                        Button, 0x11d0866c0, identifier: 'heart.fill' <AX element pid: 39759, elementOrHash.elementID: 4776571584.3135>
+                        Button, 0x11d087840, identifier: 'forward.fill' <AX element pid: 39759, elementOrHash.elementID: 4776565760.3136>
+                        Button, 0x11d087ac0, identifier: 'pause.fill' <AX element pid: 39759, elementOrHash.elementID: 4776567104.3137>
+                        Other, 0x11d084280 <AX element pid: 39759, elementOrHash.elementID: 4776559488.3138>
+              Other, 0x11d0875c0 <AX element pid: 39759, elementOrHash.elementID: 4409602752.194>
+                Other, 0x11b96ebc0 <AX element pid: 39759, elementOrHash.elementID: 4409601408.199>
+                Other, 0x11b96cb40 <AX element pid: 39759, elementOrHash.elementID: 4776530944.200>
+  Window, 0x11b96e800 <AX element pid: 39759, elementOrHash.elementID: 4397772032.35>
+    Other, 0x11b96ea80 <AX element pid: 39759, elementOrHash.elementID: 4409561024.37>
+      Other, 0x11b96e940 <AX element pid: 39759, elementOrHash.elementID: 4409563264.39>
+      Other, 0x11b96d900 <AX element pid: 39759, elementOrHash.elementID: 4409561472.40>
+        Other, 0x11b96cc80, identifier: 'inputView' <AX element pid: 39759, elementOrHash.elementID: 5060675584.3203>
+  Window, 0x10dca03c0 <AX element pid: 39759, elementOrHash.elementID: 4782629632.3200>
+    Other, 0x10dca3200 <AX element pid: 39759, elementOrHash.elementID: 5060680704.3201>
+      Other, 0x10dca0a00 <AX element pid: 39759, elementOrHash.elementID: 5059893376.3202>
+        Other, 0x10dca0c80, identifier: 'SystemInputAssistantView' <AX element pid: 39759, elementOrHash.elementID: 4398166016.159>
+          Other, 0x10dca3340 <AX element pid: 39759, elementOrHash.elementID: 4409539008.160>
+            Other, 0x10dca3d40, identifier: 'CenterPageView' <AX element pid: 39759, elementOrHash.elementID: 4512845312.161>
+              Other, 0x10dca12c0 <AX element pid: 39759, elementOrHash.elementID: 4409539456.162>
+                ScrollView, 0x10dca30c0 <AX element pid: 39759, elementOrHash.elementID: 4397648384.164>
+              Other, 0x10dca2e40 <AX element pid: 39759, elementOrHash.elementID: 4409557440.163>
+                Other, 0x11b938f00 <AX element pid: 39759, elementOrHash.elementID: 4528328448.165>
+                  Other, 0x11b93b480 <AX element pid: 39759, elementOrHash.elementID: 4512848384.166>
+                    Other, 0x11b93b980 <AX element pid: 39759, elementOrHash.elementID: 4409557888.167>
+                      Other, 0x11b938640 <AX element pid: 39759, elementOrHash.elementID: 4398167552.168>
+                      Other, 0x11b93abc0 <AX element pid: 39759, elementOrHash.elementID: 4398165248.3249>
+                      Other, 0x11b939400 <AX element pid: 39759, elementOrHash.elementID: 4398162944.3250>
+        Other, 0x11b93b840 <AX element pid: 39759, elementOrHash.elementID: 5059894720.3204>
+          Other, 0x11b9392c0 <AX element pid: 39759, elementOrHash.elementID: 4977608192.3206>
+            Other, 0x11b938780 <AX element pid: 39759, elementOrHash.elementID: 5061915776.3209>
+        Other, 0x11b93b5c0 <AX element pid: 39759, elementOrHash.elementID: 4409560576.44>
+          Keyboard, 0x11b939b80 <AX element pid: 39759, elementOrHash.elementID: 4756695040.47>
+            Other, 0x11b93b200 <AX element pid: 39759, elementOrHash.elementID: 4397837312.51>
+              Other, 0x11b93b700, identifier: 'UIKeyboardLayoutStar Preview' <AX element pid: 39759, elementOrHash.elementID: 4397793280.54>
+                Key, 0x11b93a940 <AX element pid: 39759, elementOrHash.elementID: 4758554256.3212>
+                Key, 0x11b939cc0 <AX element pid: 39759, elementOrHash.elementID: 4758567936.3213>
+                Key, 0x127313e80 <AX element pid: 39759, elementOrHash.elementID: 4758565136.3214>
+                Key, 0x1273130c0 <AX element pid: 39759, elementOrHash.elementID: 4758565936.3215>
+                Key, 0x127311040 <AX element pid: 39759, elementOrHash.elementID: 4758554896.3216>
+                Key, 0x127313980 <AX element pid: 39759, elementOrHash.elementID: 4758555856.3217>
+                Key, 0x11ca4fac0 <AX element pid: 39759, elementOrHash.elementID: 4758554496.3218>
+                Key, 0x11ca4c000 <AX element pid: 39759, elementOrHash.elementID: 4758557536.3219>
+                Key, 0x11ca4c140 <AX element pid: 39759, elementOrHash.elementID: 4758555136.3220>
+                Key, 0x11b9683c0 <AX element pid: 39759, elementOrHash.elementID: 4758558096.3221>
+                Key, 0x11b96bac0 <AX element pid: 39759, elementOrHash.elementID: 4758560096.3222>
+                Key, 0x11b96b480 <AX element pid: 39759, elementOrHash.elementID: 4758560576.3223>
+                Key, 0x11b96b840 <AX element pid: 39759, elementOrHash.elementID: 4758562256.3224>
+                Key, 0x11b96aa80 <AX element pid: 39759, elementOrHash.elementID: 4758562016.3225>
+                Key, 0x11b968f00 <AX element pid: 39759, elementOrHash.elementID: 4758560416.3226>
+                Key, 0x11b969400 <AX element pid: 39759, elementOrHash.elementID: 4758560496.3227>
+                Key, 0x11b96abc0 <AX element pid: 39759, elementOrHash.elementID: 4758559936.3228>
+                Key, 0x11b96a440 <AX element pid: 39759, elementOrHash.elementID: 4758560336.3229>
+                Key, 0x11d3883c0 <AX element pid: 39759, elementOrHash.elementID: 4758558976.3230>
+                Key, 0x11d388140 <AX element pid: 39759, elementOrHash.elementID: 4758560176.3231>
+                Key, 0x11d38aa80 <AX element pid: 39759, elementOrHash.elementID: 4758560256.3232>
+                Key, 0x11d388c80 <AX element pid: 39759, elementOrHash.elementID: 4758560016.3233>
+                Key, 0x11d38a440 <AX element pid: 39759, elementOrHash.elementID: 4758559856.3234>
+                Key, 0x11ca2b480 <AX element pid: 39759, elementOrHash.elementID: 4758559536.3235>
+                Key, 0x11ca297c0 <AX element pid: 39759, elementOrHash.elementID: 4758559616.3236>
+                Button, 0x11ca28f00, identifier: 'shift', Selected <AX element pid: 39759, elementOrHash.elementID: 4758562336.3237>
+                Key, 0x11ca28000 <AX element pid: 39759, elementOrHash.elementID: 4758561856.3238>
+                Key, 0x11ca288c0 <AX element pid: 39759, elementOrHash.elementID: 4758562176.3239>
+                Key, 0x11ca2ae40 <AX element pid: 39759, elementOrHash.elementID: 4758557776.3240>
+                Key, 0x11ca28a00 <AX element pid: 39759, elementOrHash.elementID: 4758559696.3241>
+                Key, 0x11ca29a40 <AX element pid: 39759, elementOrHash.elementID: 4758561776.3242>
+                Key, 0x11ca2a440 <AX element pid: 39759, elementOrHash.elementID: 4758561696.3243>
+                Key, 0x11ca2a1c0 <AX element pid: 39759, elementOrHash.elementID: 4758562096.3244>
+                Key, 0x11ca29540, identifier: 'delete' <AX element pid: 39759, elementOrHash.elementID: 4758561616.3245>
+                Key, 0x11ca2b700, identifier: 'more' <AX element pid: 39759, elementOrHash.elementID: 4758558176.3246>
+                Key, 0x11ca29f40, identifier: 'space' <AX element pid: 39759, elementOrHash.elementID: 4758558256.3247>
+                Button, 0x11ca28dc0, identifier: 'Search', Disabled <AX element pid: 39759, elementOrHash.elementID: 4758558336.3248>
+        Other, 0x11ca28640 <AX element pid: 39759, elementOrHash.elementID: 5059894272.3205>
+          Button, 0x11ca2b340 <AX element pid: 39759, elementOrHash.elementID: 4757790592.3207>
+            StaticText, 0x11ca283c0 <AX element pid: 39759, elementOrHash.elementID: 4757788800.3210>
+          Button, 0x11ca29180, identifier: 'dictation' <AX element pid: 39759, elementOrHash.elementID: 4757787904.3208>
+            StaticText, 0x11d37b700 <AX element pid: 39759, elementOrHash.elementID: 4757784320.3211>
+          Button, 0x11d379900, identifier: 'dictation' <AX element pid: 39759, elementOrHash.elementID: 4757787904.3208>
+            StaticText, 0x11d37af80 <AX element pid: 39759, elementOrHash.elementID: 4757784320.3211>
+2026-12-05 12:57:59.927 Df Jukebox[39759:297e9] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7 found matching snapshots: {(
+)} (error: (null))
+2026-12-05 12:57:59.928 Df Jukebox[39759:297e9] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7 with results: <XCTElementQueryResults: 0x11d1d2100> (error: (null))
+2026-12-05 12:57:59.933 Df Jukebox[39759:297e9] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 39759. Attributes: (
+    "XC_kAXXCAttributeWindowDisplayId"
+)
+2026-12-05 12:57:59.934 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 12:57:59.934 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 12:57:59.934 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 12:57:59.934 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 12:57:59.934 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 12:57:59.934 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeWindowDisplayId for App element pid: 39759
+2026-12-05 12:57:59.934 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 12:57:59.934 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeWindowDisplayId" = 0;
+}
+2026-12-05 12:57:59.942 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 39759, elementOrHash.elementID: 4782632192.3161. Attributes: (
+    "XC_kAXXCAttributeSystemAutomationProperties"
+)
+2026-12-05 12:57:59.942 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 12:57:59.942 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 12:57:59.942 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 12:57:59.942 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 12:57:59.942 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 12:57:59.942 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeSystemAutomationProperties for AX element pid: 39759, elementOrHash.elementID: 4782632192.3161
+2026-12-05 12:57:59.944 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 12:57:59.944 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+}
+2026-12-05 12:57:59.949 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 39759, elementOrHash.elementID: 4397828096.4. Attributes: (
+    "XC_kAXXCAttributeFrame",
+    "XC_kAXXCAttributeWindowDisplayId",
+    "XC_kAXXCAttributeWindowContextId"
+)
+2026-12-05 12:57:59.951 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 12:57:59.951 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 12:57:59.951 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 12:57:59.951 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 12:57:59.951 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 12:57:59.952 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeFrame, XC_kAXXCAttributeWindowDisplayId, XC_kAXXCAttributeWindowContextId for AX element pid: 39759, elementOrHash.elementID: 4397828096.4
+2026-12-05 12:57:59.952 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 12:57:59.953 Df Jukebox[39759:2526f] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeFrame" =     {
+        Height = 874;
+        Width = 402;
+        X = 0;
+        Y = 0;
+    };
+    "XC_kAXXCAttributeWindowContextId" = 235942030;
+    "XC_kAXXCAttributeWindowDisplayId" = 1;
+}
+2026-12-05 12:57:59.980 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardUI] Keyboard receives keyEvent type: 4; subtype: 0
+2026-12-05 12:57:59.983 Df Jukebox[39759:1be0d] [com.apple.KeyboardArbiter:Client] TX setWindowContextID:4265215688 windowState:Enabled level:5.0
+    focusContext:<contextID:235942030 sceneID:com.runner.Jukebox-42323F6D-5558-4F92-8567-B556CE307976>
+2026-12-05 12:57:59.983 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x12636a280>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <UIWindowScene: 0x106dd2000; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 42323F6D-5558-4F92-8567-B556CE307976; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.984 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.984 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{0, 0}, {402, 335}} visible: 1; notifyRemote: 1; isMinimized: NO
+2026-12-05 12:57:59.984 Df Jukebox[39759:1be0d] [com.apple.KeyboardArbiter:Client] prepareToMoveKeyboard: set currentKeyboard:Y
+2026-12-05 12:57:59.984 Df Jukebox[39759:1be0d] [com.apple.KeyboardArbiter:Client] TX signalKeyboardChanged
+2026-12-05 12:57:59.985 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards signalToProxyKeyboardChanged:onCompletion:]  Signaling keyboard changed <<<_UIKeyboardChangedInformation: 0x126621b00>; appId (null) bundleId (null) animation fence <BKSAnimationFenceHandle:0x12da4fa70 -> <CAFenceHandle:0x11d000000 name=44 fence=885d00000024 usable=YES>>; position {{0, 539}, {402, 335}}; animated YES; on screen YES; tracking NO; resizing NO; local NO, dock state: Unknown, hasValidNotif: NO>; source canvas com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.runner.Jukebox-42323F6D-5558-4F92-8567-B556CE307976; source display Main; source bundle com.runner.Jukebox; host bundle (null); animation fence <BKSAnimationFenceHandle:0x12da4fa70 -> <CAFenceHandle:0x11d000000 name=44 fence=885d00000024 usable=YES>>; position {{0, 539}, {402, 335}} (with IAV same); floating 0; on screen YES;  intersectable YES; snapshot YES>
+2026-12-05 12:57:59.985 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardVisualMode] Show keyboard with visual mode windowed (0)
+2026-12-05 12:57:59.985 Df Jukebox[39759:1be0d] [com.apple.UIKit:InputWindowController] Setting input views: <<UIInputViewSet: 0x126368180>; keyboard = [uninitialized]; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  >
+2026-12-05 12:57:59.986 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.986 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.987 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.988 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.988 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.988 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.989 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.989 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.995 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.995 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.996 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.997 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.997 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.998 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.998 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.999 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.999 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:57:59.999 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:57:59.999 Df Jukebox[39759:1be0d] [com.apple.UIKit:InputWindowController] Moving from placement: <UIInputViewSetPlacementOnScreen> to placement: <UIInputViewSetPlacementOnScreen> (currentPlacement: <UIInputViewSetPlacementOnScreen>)
+2026-12-05 12:57:59.999 Df Jukebox[39759:1be0d] [com.apple.UIKit:InputWindowController] Change from input view set: <<UIInputViewSet: 0x126368540>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  >
+2026-12-05 12:58:00.000 Df Jukebox[39759:1be0d] [com.apple.UIKit:InputWindowController] Change to input view set: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  >
+2026-12-05 12:58:00.001 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.002 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.002 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.003 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.004 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.004 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.005 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.005 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.011 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 335}]
+2026-12-05 12:58:00.012 Df Jukebox[39759:1be0d] [com.apple.UIKit:InputWindowController] chainPlacementsIfNecessaryFrom, from: <UIInputViewSetPlacementOnScreen>, to: <UIInputViewSetPlacementOnScreen> transition: <UIInputViewPlacementTransition: 0x11c88a210>
+2026-12-05 12:58:00.012 Df Jukebox[39759:1be0d] [com.apple.UIKit:InputWindowController] updatePlacementWithPlacement: <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.013 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.013 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.013 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.013 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.014 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.014 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.015 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.015 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.015 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 335}]
+2026-12-05 12:58:00.015 Df Jukebox[39759:1be0d] [com.apple.UIKit:InputWindowController] Tracking provider: moveFromPlacement: <UIInputViewSetPlacementOnScreen> toPlacement: <UIInputViewSetPlacementOnScreen> update to: {{0, 539}, {402, 335}}
+2026-12-05 12:58:00.016 Df Jukebox[39759:1be0d] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Updating tracking clients for start <TUIKeyboardTrackingCoordinator:0x11b96c3c0 state=<TUIKeyboardState: 0x11c8c4be0 State: onscreen with input view; is docked>; frame={{0, 539}, {402, 335}}; animation=<TUIKeyboardAnimationInfo: 0x128ab7880, duration: 0.00, from local keyboard, is not rotating, should not animate, type: 0, notificationInfo: {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+}notificationsDebug: >>
+2026-12-05 12:58:00.016 Df Jukebox[39759:1be0d] [com.apple.UIKit:TrackingElementWindowController] Setting tracking element input views: <<UIInputViewSet: 0x12636a7c0>; keyboard = [uninitialized]; usesKeyClicks = NO;  >
+2026-12-05 12:58:00.016 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 335}]
+2026-12-05 12:58:00.016 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x12636a7c0>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; usesKeyClicks = NO;  > windowScene: <UIWindowScene: 0x106dd2000; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 42323F6D-5558-4F92-8567-B556CE307976; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.017 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.017 Df Jukebox[39759:1be0d] [com.apple.UIKit:TrackingElementWindowController] Moving from placement: <UIInputViewSetPlacementOnScreen> to placement: <UIInputViewSetPlacementOnScreen> (currentPlacement: <UIInputViewSetPlacementOnScreen>)
+2026-12-05 12:58:00.017 Df Jukebox[39759:1be0d] [com.apple.UIKit:TrackingElementWindowController] Change from input view set: <<UIInputViewSet: 0x126368cc0>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; usesKeyClicks = NO;  >
+2026-12-05 12:58:00.017 Df Jukebox[39759:1be0d] [com.apple.UIKit:TrackingElementWindowController] Change to input view set: <<UIInputViewSet: 0x12636a7c0>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; usesKeyClicks = NO;  >
+2026-12-05 12:58:00.018 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 0}]
+2026-12-05 12:58:00.019 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x12636a7c0>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; usesKeyClicks = NO;  > windowScene: <UIWindowScene: 0x106dd2000; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 42323F6D-5558-4F92-8567-B556CE307976; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.019 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.023 Df Jukebox[39759:1be0d] [com.apple.UIKit:TrackingElementWindowController] updatePlacementWithPlacement: <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.024 Df Jukebox[39759:1be0d] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification willShow with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-05 12:58:00.025 Df Jukebox[39759:1be0d] [com.apple.TextInputUI:KeyboardTrackingCoordinator] Posted notification didShow with {
+    UIKeyboardAnimationCurveUserInfoKey = 7;
+    UIKeyboardAnimationDurationUserInfoKey = 0;
+    UIKeyboardBoundsUserInfoKey = "NSRect: {{0, 0}, {402, 335}}";
+    UIKeyboardCenterBeginUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardCenterEndUserInfoKey = "NSPoint: {201, 706.5}";
+    UIKeyboardFrameBeginUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardFrameEndUserInfoKey = "NSRect: {{0, 539}, {402, 335}}";
+    UIKeyboardIsLocalUserInfoKey = 1;
+} (null)
+2026-12-05 12:58:00.027 Df Jukebox[39759:1be0d] [com.apple.KeyboardArbiter:Client] TX setWindowContextID:4265215688 windowState:Enabled level:5.0
+    focusContext:<contextID:235942030 sceneID:com.runner.Jukebox-42323F6D-5558-4F92-8567-B556CE307976>
+2026-12-05 12:58:00.027 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: -[_UIKBFeedbackGenerator activateWithCompletionBlock:]
+2026-12-05 12:58:00.028 Df Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Releasing engine and players.
+2026-12-05 12:58:00.028 Df Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Recreating engine with reason -[_UIKBFeedbackGenerator activateWithCompletionBlock:]_block_invoke.
+2026-12-05 12:58:00.029 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.030 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.031 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.031 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.032 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.032 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.033 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.034 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.035 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.035 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.036 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.036 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.037 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.037 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.037 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.037 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.037 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x126368180>; keyboard = <UIKeyboardAutomatic: 0x11b856800; frame = (0 0; 402 233); opaque = NO; layer = <CALayer: 0x11b80df80>>%; assistant = <TUISystemInputAssistantView: 0x10626b000; frame = (0 0; 402 44); >; usesKeyClicks = NO;  > windowScene: <_UIKeyboardWindowScene: 0x11b93de00; role: _UIScreenBasedSceneSession; persistentIdentifier: CFA9203A-076B-494C-9C33-4FDC6901E915; activationState: UISceneActivationStateForegroundActive>
+2026-12-05 12:58:00.038 Df Jukebox[39759:1be0d] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet, returning -> <UIInputViewSetPlacementOnScreen>
+2026-12-05 12:58:00.042 Df Jukebox[39759:1be0d] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-05 12:58:00.043 Df Jukebox[39759:1be0d] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x11c8c6a00> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 12:58:00.043 Df Jukebox[39759:1be0d] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-05 12:58:00.043 Df Jukebox[39759:1be0d] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x11c8c6a00> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-05 12:58:00.048 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardUI] Keyboard adds a string
+2026-12-05 12:58:00.048 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d2850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.048 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d2850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.049 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.049 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.050 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d2850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.050 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d2850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.050 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.052 A  Jukebox[39759:1be0d] (UIKitCore) send control actions
+2026-12-05 12:58:00.052 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.052 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d2850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.053 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d2850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.054 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.054 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.054 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d2850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.055 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d2850 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.055 E  Jukebox[39759:2526f] (CoreHaptics)        CHHapticPattern.mm:487   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.056 E  Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 "The file “hapticpatternlibrary.plist” couldn’t be opened because there is no such file." UserInfo={NSFilePath=/Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSURL=file:///Library/Audio/Tunings/Generic/Haptics/Library/hapticpatternlibrary.plist, NSUnderlyingError=0x11d1d0c00 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+2026-12-05 12:58:00.056 Df Jukebox[39759:2526f] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=1
+2026-12-05 12:58:00.056 Df Jukebox[39759:2526f] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=2
+2026-12-05 12:58:00.056 Df Jukebox[39759:2526f] [com.apple.coremedia:] -AVSystemController- +[AVSystemController sharedInstance]: Failed to allocate AVSystemController, numberOfAttempts=3
+2026-12-05 12:58:00.056 Df Jukebox[39759:2526f] [com.apple.UIKit:UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x10cc33b40>: Preheating CoreHaptics.
+2026-12-05 12:58:00.059 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardUI] Keyboard inserts text
+2026-12-05 12:58:00.060 Df Jukebox[39759:1be0d] [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x10dc44780; type: 4; subtype: 0; backing type: 30; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-05 12:58:00.116 Df Jukebox[39759:1be0d] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboardPlaceholderView refreshPlaceholder]  refreshPlaceholder: size={402, 335} [previous size={402, 335}]
+2026-12-05 12:58:00.189 Df Jukebox[39759:297e9] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
+2026-12-05 12:58:00.190 Df Jukebox[39759:297e9] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
+2026-12-05 12:58:00.190 Df Jukebox[39759:297e9] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
+2026-12-05 12:58:00.190 Df Jukebox[39759:297e9] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
+2026-12-05 12:58:00.225 A  Jukebox[39759:297e9] (Metal) Metal Compiling Shader
+2026-12-05 12:58:00.260 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 164.535 startPTS: 161.727 endPTS: 164.722
+2026-12-05 12:58:00.270 Df Jukebox[39759:1be0d] [com.apple.KeyboardArbiter:Client] RX keyboardArbiterClientHandle:Y
+2026-12-05 12:58:00.278 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
+2026-12-05 12:58:00.278 Df Jukebox[39759:1be0d] [com.apple.dt.xctest:Default] Sending main run loop idle reply
+2026-12-05 12:58:00.287 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <7A356368-8389-4AF3-9422-C1737C765626>.<132> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-05 12:58:00.291 A  Jukebox[39759:2523c] (Security) SecTrustReportNetworkingAnalytics
+2026-12-05 12:58:00.292 Df Jukebox[39759:27f55] [com.apple.network:connection] [C47] event: client:connection_idle @106.752s
+2026-12-05 12:58:00.294 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_protocol_socket_notify [C47.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.294 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <7A356368-8389-4AF3-9422-C1737C765626>.<132> now using Connection 47
+2026-12-05 12:58:00.295 Df Jukebox[39759:2523c] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2026-12-05 12:58:00.295 Df Jukebox[39759:27f55] [com.apple.network:connection] [C47] event: client:connection_reused @106.755s
+2026-12-05 12:58:00.297 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_protocol_socket_notify [C47.1.1:2] nw_protocol_notification_type_connection_idle is false
+2026-12-05 12:58:00.298 Df Jukebox[39759:2523c] [com.apple.CFNetwork:Default] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-05 12:58:00.299 A  Jukebox[39759:2944e] (Security) SecTrustReportNetworkingAnalytics
+2026-12-05 12:58:00.300 Df Jukebox[39759:2944e] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2026-12-05 12:58:00.301 Df Jukebox[39759:2523c] [com.apple.CFNetwork:Default] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-05 12:58:00.301 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <7A356368-8389-4AF3-9422-C1737C765626>.<132> sent request, body N 0
+2026-12-05 12:58:00.302 A  Jukebox[39759:297ea] (Security) SecTrustReportNetworkingAnalytics
+2026-12-05 12:58:00.305 Df Jukebox[39759:297ea] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2026-12-05 12:58:00.305 Df Jukebox[39759:2523c] [com.apple.CFNetwork:Default] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-05 12:58:00.306 A  Jukebox[39759:298c2] (Security) SecTrustReportNetworkingAnalytics
+2026-12-05 12:58:00.306 Df Jukebox[39759:298c2] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2026-12-05 12:58:00.310 Df Jukebox[39759:25da2] [com.apple.CFNetwork:Default] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-05 12:58:00.311 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 51: starting, TC(0x0)
+2026-12-05 12:58:00.311 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51 6C0DB9D4-3366-48FC-98B5-DD44C1E6E776 localhost:8096 tcp, url: http://localhost:8096/Items/f357bfcdd3fb7a79cab24ec15a1cc4de/Images/Primary, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{71A04535-0696-406F-AF4F-6FF460565B4A}{(null)}{Y}{2}{0x0} (private), proc: 8FB0A8B9-EA7D-39E1-BD2E-66662AC24779, delegated upid: 0] start
+2026-12-05 12:58:00.311 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51 localhost:8096 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-05 12:58:00.311 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51 localhost:8096 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.312 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.000s
+2026-12-05 12:58:00.312 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C51] reporting state preparing
+2026-12-05 12:58:00.312 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_child @0.000s
+2026-12-05 12:58:00.312 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1 localhost:8096 initial path ((null))] event: path:start @0.000s
+2026-12-05 12:58:00.312 Df Jukebox[39759:25da2] [com.apple.CFNetwork:Default] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> resuming, timeouts(60.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-05 12:58:00.312 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1 localhost:8096 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.001s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.313 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:start_dns @0.001s
+2026-12-05 12:58:00.313 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> setting up Connection 51
+2026-12-05 12:58:00.313 A  Jukebox[39759:25da2] (Security) SecTrustReportNetworkingAnalytics
+2026-12-05 12:58:00.314 Df Jukebox[39759:25da2] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2026-12-05 12:58:00.314 A  Jukebox[39759:25da2] (Security) SecTrustReportNetworkingAnalytics
+2026-12-05 12:58:00.315 Df Jukebox[39759:25da2] [com.apple.securityd:SecError] SecTrustReportNetworkingAnalytics failed with error: -4
+2026-12-05 12:58:00.318 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 52: starting, TC(0x0)
+2026-12-05 12:58:00.319 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52 81BB474A-C830-4B77-95E4-24DDAB3B2F1B localhost:8096 tcp, url: http://localhost:8096/Items/045a415fe3ce561b1619aa990b66ac4d/Images/Primary, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{71A04535-0696-406F-AF4F-6FF460565B4A}{(null)}{Y}{2}{0x0} (private), proc: 8FB0A8B9-EA7D-39E1-BD2E-66662AC24779, delegated upid: 0] start
+2026-12-05 12:58:00.319 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52 localhost:8096 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-05 12:58:00.320 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52 localhost:8096 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.322 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.002s
+2026-12-05 12:58:00.322 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C52] reporting state preparing
+2026-12-05 12:58:00.323 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_child @0.003s
+2026-12-05 12:58:00.323 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1 localhost:8096 initial path ((null))] event: path:start @0.003s
+2026-12-05 12:58:00.323 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1 localhost:8096 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.003s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.325 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:start_dns @0.005s
+2026-12-05 12:58:00.326 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> setting up Connection 52
+2026-12-05 12:58:00.326 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 53: starting, TC(0x0)
+2026-12-05 12:58:00.326 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53 AC81AEA7-2F7E-4865-B2E1-E6BE157F61BD localhost:8096 tcp, url: http://localhost:8096/Items/3055150d9ee9049c78cc878b0a8245ff/Images/Primary, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{71A04535-0696-406F-AF4F-6FF460565B4A}{(null)}{Y}{2}{0x0} (private), proc: 8FB0A8B9-EA7D-39E1-BD2E-66662AC24779, delegated upid: 0] start
+2026-12-05 12:58:00.327 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53 localhost:8096 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-05 12:58:00.327 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53 localhost:8096 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.329 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.002s
+2026-12-05 12:58:00.329 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C53] reporting state preparing
+2026-12-05 12:58:00.331 A  Jukebox[39759:25da2] (Metal) Metal Compiling Shader
+2026-12-05 12:58:00.336 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_child @0.009s
+2026-12-05 12:58:00.336 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1 localhost:8096 initial path ((null))] event: path:start @0.009s
+2026-12-05 12:58:00.336 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1 localhost:8096 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.009s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.337 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:start_dns @0.010s
+2026-12-05 12:58:00.338 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> setting up Connection 53
+2026-12-05 12:58:00.338 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C51.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for ::1.8096
+2026-12-05 12:58:00.338 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C51.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for 127.0.0.1:8096
+2026-12-05 12:58:00.338 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:receive_dns @0.027s
+2026-12-05 12:58:00.339 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 54: starting, TC(0x0)
+2026-12-05 12:58:00.340 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54 96606AF1-11CF-4D6B-B104-C1AE4AD3BCCF localhost:8096 tcp, url: http://localhost:8096/Items/9c76590e28446d70b8c4c96a271c2d4d/Images/Primary, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{71A04535-0696-406F-AF4F-6FF460565B4A}{(null)}{Y}{2}{0x0} (private), proc: 8FB0A8B9-EA7D-39E1-BD2E-66662AC24779, delegated upid: 0] start
+2026-12-05 12:58:00.340 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54 localhost:8096 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-05 12:58:00.340 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54 localhost:8096 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.342 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.002s
+2026-12-05 12:58:00.342 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C54] reporting state preparing
+2026-12-05 12:58:00.343 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_child @0.002s
+2026-12-05 12:58:00.343 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1 localhost:8096 initial path ((null))] event: path:start @0.002s
+2026-12-05 12:58:00.343 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1 localhost:8096 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.002s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.344 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:start_dns @0.003s
+2026-12-05 12:58:00.344 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> setting up Connection 54
+2026-12-05 12:58:00.344 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 55: starting, TC(0x0)
+2026-12-05 12:58:00.345 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55 85A9AF60-DC72-4761-9C8D-B39FC6B62AB4 localhost:8096 tcp, url: http://localhost:8096/Items/e007210263afcb45e0faf280eb2b051e/Images/Primary, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{71A04535-0696-406F-AF4F-6FF460565B4A}{(null)}{Y}{2}{0x0} (private), proc: 8FB0A8B9-EA7D-39E1-BD2E-66662AC24779, delegated upid: 0] start
+2026-12-05 12:58:00.345 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55 localhost:8096 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-05 12:58:00.345 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55 localhost:8096 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.346 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.001s
+2026-12-05 12:58:00.346 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C55] reporting state preparing
+2026-12-05 12:58:00.347 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55 localhost:8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_child @0.002s
+2026-12-05 12:58:00.347 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1 localhost:8096 initial path ((null))] event: path:start @0.002s
+2026-12-05 12:58:00.347 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1 localhost:8096 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.002s, uuid: 37353AB5-95AC-4B13-B5FF-641510659880
+2026-12-05 12:58:00.347 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:start_dns @0.002s
+2026-12-05 12:58:00.349 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> setting up Connection 55
+2026-12-05 12:58:00.351 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1.1 ::1.8096 initial path ((null))] event: path:start @0.039s
+2026-12-05 12:58:00.352 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1.1 ::1.8096 waiting path (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.040s, uuid: 4C1F081C-19E3-47CB-80D9-C21E8AA53F09
+2026-12-05 12:58:00.354 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.042s
+2026-12-05 12:58:00.358 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C52.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for ::1.8096
+2026-12-05 12:58:00.358 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C52.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for 127.0.0.1:8096
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:receive_dns @0.039s
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C53.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for ::1.8096
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C53.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for 127.0.0.1:8096
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:receive_dns @0.032s
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_socket_handle_socket_event [C51.1.1:2] Socket received CONNECTED event
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C51.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Transport protocol connected (socket)
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_transport @0.047s
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C51.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (CFNetworkConnection-815743870)
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1.1 ::1.8096 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:child_finish_connect @0.048s
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51.1 localhost:8096 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.048s
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C51 ::1.8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] [C51 ::1.8096 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @0.048s
+2026-12-05 12:58:00.359 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C51] reporting state ready
+2026-12-05 12:58:00.360 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C54.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for ::1.8096
+2026-12-05 12:58:00.360 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C54.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for 127.0.0.1:8096
+2026-12-05 12:58:00.360 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:receive_dns @0.019s
+2026-12-05 12:58:00.360 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C55.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for ::1.8096
+2026-12-05 12:58:00.360 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_endpoint_resolver_update [C55.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for 127.0.0.1:8096
+2026-12-05 12:58:00.360 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1 localhost:8096 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:receive_dns @0.015s
+2026-12-05 12:58:00.360 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1.1 ::1.8096 initial path ((null))] event: path:start @0.040s
+2026-12-05 12:58:00.360 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1.1 ::1.8096 waiting path (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.040s, uuid: 4C1F081C-19E3-47CB-80D9-C21E8AA53F09
+2026-12-05 12:58:00.362 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.042s
+2026-12-05 12:58:00.366 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1.1 ::1.8096 initial path ((null))] event: path:start @0.039s
+2026-12-05 12:58:00.367 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1.1 ::1.8096 waiting path (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.040s, uuid: 4C1F081C-19E3-47CB-80D9-C21E8AA53F09
+2026-12-05 12:58:00.368 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.041s
+2026-12-05 12:58:00.368 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 51: connected successfully
+2026-12-05 12:58:00.368 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 51: ready C(N) E(N)
+2026-12-05 12:58:00.369 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> now using Connection 51
+2026-12-05 12:58:00.369 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> sent request, body N 0
+2026-12-05 12:58:00.369 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1.1 ::1.8096 initial path ((null))] event: path:start @0.029s
+2026-12-05 12:58:00.369 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1.1 ::1.8096 waiting path (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.029s, uuid: 4C1F081C-19E3-47CB-80D9-C21E8AA53F09
+2026-12-05 12:58:00.370 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.029s
+2026-12-05 12:58:00.370 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1.1 ::1.8096 initial path ((null))] event: path:start @0.025s
+2026-12-05 12:58:00.371 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1.1 ::1.8096 waiting path (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.025s, uuid: 4C1F081C-19E3-47CB-80D9-C21E8AA53F09
+2026-12-05 12:58:00.371 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.026s
+2026-12-05 12:58:00.372 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_socket_handle_socket_event [C52.1.1:2] Socket received CONNECTED event
+2026-12-05 12:58:00.373 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C52.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Transport protocol connected (socket)
+2026-12-05 12:58:00.373 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_transport @0.053s
+2026-12-05 12:58:00.373 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C52.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (CFNetworkConnection-815743870)
+2026-12-05 12:58:00.374 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1.1 ::1.8096 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:child_finish_connect @0.054s
+2026-12-05 12:58:00.374 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52.1 localhost:8096 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.054s
+2026-12-05 12:58:00.374 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C52 ::1.8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
+2026-12-05 12:58:00.374 Df Jukebox[39759:27f55] [com.apple.network:connection] [C52 ::1.8096 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @0.054s
+2026-12-05 12:58:00.375 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C52] reporting state ready
+2026-12-05 12:58:00.375 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_socket_handle_socket_event [C53.1.1:2] Socket received CONNECTED event
+2026-12-05 12:58:00.375 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C53.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Transport protocol connected (socket)
+2026-12-05 12:58:00.375 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_transport @0.048s
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C53.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (CFNetworkConnection-815743870)
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1.1 ::1.8096 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:child_finish_connect @0.049s
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53.1 localhost:8096 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.049s
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C53 ::1.8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] [C53 ::1.8096 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @0.049s
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C53] reporting state ready
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_socket_handle_socket_event [C54.1.1:2] Socket received CONNECTED event
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C54.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Transport protocol connected (socket)
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_transport @0.036s
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C54.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (CFNetworkConnection-815743870)
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1.1 ::1.8096 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:child_finish_connect @0.036s
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54.1 localhost:8096 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.036s
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C54 ::1.8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
+2026-12-05 12:58:00.376 Df Jukebox[39759:27f55] [com.apple.network:connection] [C54 ::1.8096 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @0.036s
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C54] reporting state ready
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_socket_handle_socket_event [C55.1.1:2] Socket received CONNECTED event
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C55.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Transport protocol connected (socket)
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_transport @0.032s
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C55.1.1 ::1.8096 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (CFNetworkConnection-815743870)
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1.1 ::1.8096 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:child_finish_connect @0.032s
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55.1 localhost:8096 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.032s
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_flow_connected [C55 ::1.8096 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] [C55 ::1.8096 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @0.032s
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C55] reporting state ready
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 52: connected successfully
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 52: ready C(N) E(N)
+2026-12-05 12:58:00.377 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> now using Connection 52
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> sent request, body N 0
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 53: connected successfully
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 53: ready C(N) E(N)
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> now using Connection 53
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> sent request, body N 0
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 54: connected successfully
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 54: ready C(N) E(N)
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> now using Connection 54
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> sent request, body N 0
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 55: connected successfully
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Connection 55: ready C(N) E(N)
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> now using Connection 55
+2026-12-05 12:58:00.378 Df Jukebox[39759:27f55] [com.apple.CFNetwork:Default] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> sent request, body N 0
+2026-12-05 12:58:00.389 A  Jukebox[39759:27f55] (Metal) Metal Compiling Shader
+2026-12-05 12:58:00.392 Df Jukebox[39759:25da2] [com.apple.CFNetwork:Default] Task <7A356368-8389-4AF3-9422-C1737C765626>.<132> received response, status 200 content K
+2026-12-05 12:58:00.392 Df Jukebox[39759:25da2] [com.apple.CFNetwork:Default] Task <7A356368-8389-4AF3-9422-C1737C765626>.<132> response ended
+2026-12-05 12:58:00.392 Df Jukebox[39759:25da2] [com.apple.CFNetwork:Default] Task <7A356368-8389-4AF3-9422-C1737C765626>.<132> done using Connection 47
+2026-12-05 12:58:00.393 Df Jukebox[39759:25da2] [com.apple.network:connection] [C47] event: client:connection_idle @106.852s
+2026-12-05 12:58:00.393 Df Jukebox[39759:297e9] [com.apple.CFNetwork:Summary] Task <7A356368-8389-4AF3-9422-C1737C765626>.<132> summary for task success {transaction_duration_ms=101, response_status=200, connection=47, reused=1, reused_after_ms=3, request_start_ms=6, request_duration_ms=3, response_start_ms=101, response_duration_ms=0, request_bytes=330, request_throughput_kbps=715, response_bytes=26203, response_throughput_kbps=291520, cache_hit=false}
+2026-12-05 12:58:00.393 Df Jukebox[39759:25da2] [com.apple.network:connection] nw_protocol_socket_notify [C47.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.393 Df Jukebox[39759:297e9] [com.apple.CFNetwork:Default] Task <7A356368-8389-4AF3-9422-C1737C765626>.<132> finished successfully
+2026-12-05 12:58:00.393 Df Jukebox[39759:25da2] [com.apple.network:connection] [C47] event: client:connection_idle @106.853s
+2026-12-05 12:58:00.393 Df Jukebox[39759:25da2] [com.apple.network:connection] nw_protocol_socket_notify [C47.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.396 A  Jukebox[39759:2944e] (Metal) Metal Compiling Shader
+2026-12-05 12:58:00.409 Df Jukebox[39759:2526f] [com.apple.CFNetwork:Default] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> received response, status 200 content K
+2026-12-05 12:58:00.410 Df Jukebox[39759:2526f] [com.apple.CFNetwork:Default] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> response ended
+2026-12-05 12:58:00.410 Df Jukebox[39759:2526f] [com.apple.CFNetwork:Default] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> done using Connection 51
+2026-12-05 12:58:00.410 Df Jukebox[39759:2526f] [com.apple.network:connection] [C51] event: client:connection_idle @0.098s
+2026-12-05 12:58:00.410 Df Jukebox[39759:2526f] [com.apple.network:connection] nw_protocol_socket_notify [C51.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.410 Df Jukebox[39759:2526f] [com.apple.network:connection] [C51] event: client:connection_idle @0.098s
+2026-12-05 12:58:00.410 Df Jukebox[39759:2526f] [com.apple.network:connection] nw_protocol_socket_notify [C51.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.411 Df Jukebox[39759:2526f] [com.apple.CFNetwork:Summary] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> summary for task success {transaction_duration_ms=111, response_status=200, connection=51, protocol="http/1.1", domain_lookup_duration_ms=26, connect_duration_ms=6, secure_connection_duration_ms=0, private_relay=false, request_start_ms=70, request_duration_ms=0, response_start_ms=109, response_duration_ms=1, request_bytes=330, request_throughput_kbps=33004, response_bytes=28675, response_throughput_kbps=176740, cache_hit=false}
+2026-12-05 12:58:00.411 Df Jukebox[39759:2526f] [com.apple.CFNetwork:Default] Task <474B4C22-F38E-4B7E-A465-947AF7553E07>.<133> finished successfully
+2026-12-05 12:58:00.415 Df Jukebox[39759:25da2] [com.apple.CFNetwork:Default] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> received response, status 200 content K
+2026-12-05 12:58:00.416 Df Jukebox[39759:25da2] [com.apple.CFNetwork:Default] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> response ended
+2026-12-05 12:58:00.416 Df Jukebox[39759:25da2] [com.apple.CFNetwork:Default] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> done using Connection 52
+2026-12-05 12:58:00.416 Df Jukebox[39759:25da2] [com.apple.network:connection] [C52] event: client:connection_idle @0.096s
+2026-12-05 12:58:00.416 Df Jukebox[39759:297e9] [com.apple.CFNetwork:Summary] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> summary for task success {transaction_duration_ms=110, response_status=200, connection=52, protocol="http/1.1", domain_lookup_duration_ms=34, connect_duration_ms=12, secure_connection_duration_ms=0, private_relay=false, request_start_ms=71, request_duration_ms=0, response_start_ms=109, response_duration_ms=0, request_bytes=330, request_throughput_kbps=41240, response_bytes=26822, response_throughput_kbps=452714, cache_hit=false}
+2026-12-05 12:58:00.416 Df Jukebox[39759:297e9] [com.apple.CFNetwork:Default] Task <4F368548-1DED-425A-81E2-D0C38881293B>.<135> finished successfully
+2026-12-05 12:58:00.429 Df Jukebox[39759:25da2] [com.apple.network:connection] nw_protocol_socket_notify [C52.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.429 Df Jukebox[39759:25da2] [com.apple.network:connection] [C52] event: client:connection_idle @0.109s
+2026-12-05 12:58:00.430 Df Jukebox[39759:25da2] [com.apple.network:connection] nw_protocol_socket_notify [C52.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.434 Df Jukebox[39759:298c2] [com.apple.CFNetwork:Default] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> received response, status 200 content K
+2026-12-05 12:58:00.435 Df Jukebox[39759:298c2] [com.apple.CFNetwork:Default] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> response ended
+2026-12-05 12:58:00.435 Df Jukebox[39759:298c2] [com.apple.CFNetwork:Default] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> done using Connection 53
+2026-12-05 12:58:00.435 Df Jukebox[39759:298c2] [com.apple.network:connection] [C53] event: client:connection_idle @0.107s
+2026-12-05 12:58:00.435 Df Jukebox[39759:298c2] [com.apple.network:connection] nw_protocol_socket_notify [C53.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.435 Df Jukebox[39759:298c2] [com.apple.network:connection] [C53] event: client:connection_idle @0.108s
+2026-12-05 12:58:00.435 Df Jukebox[39759:298c2] [com.apple.network:connection] nw_protocol_socket_notify [C53.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.435 Df Jukebox[39759:298c2] [com.apple.CFNetwork:Summary] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> summary for task success {transaction_duration_ms=132, response_status=200, connection=53, protocol="http/1.1", domain_lookup_duration_ms=22, connect_duration_ms=8, secure_connection_duration_ms=0, private_relay=false, request_start_ms=75, request_duration_ms=0, response_start_ms=132, response_duration_ms=0, request_bytes=330, request_throughput_kbps=97559, response_bytes=28469, response_throughput_kbps=918520, cache_hit=false}
+2026-12-05 12:58:00.435 Df Jukebox[39759:298c2] [com.apple.CFNetwork:Default] Task <1F61AC54-ED31-4BFD-AD21-E36EA9194217>.<134> finished successfully
+2026-12-05 12:58:00.447 Df Jukebox[39759:2526f] [com.apple.CFNetwork:Default] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> received response, status 200 content K
+2026-12-05 12:58:00.448 Df Jukebox[39759:2526f] [com.apple.CFNetwork:Default] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> response ended
+2026-12-05 12:58:00.448 Df Jukebox[39759:2526f] [com.apple.CFNetwork:Default] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> done using Connection 54
+2026-12-05 12:58:00.448 Df Jukebox[39759:2526f] [com.apple.network:connection] [C54] event: client:connection_idle @0.107s
+2026-12-05 12:58:00.448 Df Jukebox[39759:2526f] [com.apple.network:connection] nw_protocol_socket_notify [C54.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.448 Df Jukebox[39759:297ea] [com.apple.CFNetwork:Summary] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> summary for task success {transaction_duration_ms=137, response_status=200, connection=54, protocol="http/1.1", domain_lookup_duration_ms=16, connect_duration_ms=7, secure_connection_duration_ms=0, private_relay=false, request_start_ms=67, request_duration_ms=0, response_start_ms=136, response_duration_ms=0, request_bytes=330, request_throughput_kbps=120358, response_bytes=26759, response_throughput_kbps=567920, cache_hit=false}
+2026-12-05 12:58:00.448 Df Jukebox[39759:2526f] [com.apple.network:connection] [C54] event: client:connection_idle @0.108s
+2026-12-05 12:58:00.448 Df Jukebox[39759:297ea] [com.apple.CFNetwork:Default] Task <0D57CB26-A5FF-4BEA-8AAB-F9712B376FDF>.<136> finished successfully
+2026-12-05 12:58:00.449 Df Jukebox[39759:2526f] [com.apple.network:connection] nw_protocol_socket_notify [C54.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.453 A  Jukebox[39759:2526f] (Metal) Metal Compiling Shader
+2026-12-05 12:58:00.455 Df Jukebox[39759:298c2] [com.apple.CFNetwork:Default] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> received response, status 200 content K
+2026-12-05 12:58:00.455 Df Jukebox[39759:298c2] [com.apple.CFNetwork:Default] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> response ended
+2026-12-05 12:58:00.455 Df Jukebox[39759:298c2] [com.apple.CFNetwork:Default] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> done using Connection 55
+2026-12-05 12:58:00.455 Df Jukebox[39759:298c2] [com.apple.network:connection] [C55] event: client:connection_idle @0.110s
+2026-12-05 12:58:00.455 Df Jukebox[39759:298c2] [com.apple.network:connection] nw_protocol_socket_notify [C55.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.455 Df Jukebox[39759:298c2] [com.apple.network:connection] [C55] event: client:connection_idle @0.110s
+2026-12-05 12:58:00.455 Df Jukebox[39759:2944e] [com.apple.CFNetwork:Summary] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> summary for task success {transaction_duration_ms=142, response_status=200, connection=55, protocol="http/1.1", domain_lookup_duration_ms=13, connect_duration_ms=6, secure_connection_duration_ms=0, private_relay=false, request_start_ms=65, request_duration_ms=0, response_start_ms=142, response_duration_ms=0, request_bytes=330, request_throughput_kbps=119707, response_bytes=28306, response_throughput_kbps=728088, cache_hit=false}
+2026-12-05 12:58:00.455 Df Jukebox[39759:2944e] [com.apple.CFNetwork:Default] Task <3D3DD9CB-FE67-430A-8E0D-1DD8BF4D87F1>.<137> finished successfully
+2026-12-05 12:58:00.455 Df Jukebox[39759:298c2] [com.apple.network:connection] nw_protocol_socket_notify [C55.1.1:2] nw_protocol_notification_type_connection_idle is true
+2026-12-05 12:58:00.457 A  Jukebox[39759:297ea] (Metal) Metal Compiling Shader
+2026-12-05 12:58:00.760 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 1; unsupportedCombinedPlayRate: 0. WILL discard this sbuf now. currentMediaTime: 165.032 startPTS: 161.727 endPTS: 164.722
+2026-12-05 12:58:00.760 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 165.033 startPTS: 164.722 endPTS: 167.718
+2026-12-05 12:58:01.259 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 165.529 startPTS: 164.722 endPTS: 167.718
+2026-12-05 12:58:01.761 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 166.041 startPTS: 164.722 endPTS: 167.718
+2026-12-05 12:58:02.258 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 166.535 startPTS: 164.722 endPTS: 167.718
+2026-12-05 12:58:02.761 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 167.035 startPTS: 164.722 endPTS: 167.718
+2026-12-05 12:58:03.261 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 167.533 startPTS: 164.722 endPTS: 167.718
+2026-12-05 12:58:03.761 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 1; unsupportedCombinedPlayRate: 0. WILL discard this sbuf now. currentMediaTime: 168.043 startPTS: 164.722 endPTS: 167.718
+2026-12-05 12:58:03.762 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 168.044 startPTS: 167.718 endPTS: 170.713
+2026-12-05 12:58:04.256 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 168.536 startPTS: 167.718 endPTS: 170.713
+2026-12-05 12:58:04.758 Df Jukebox[39759:25292] [com.apple.coremedia:] <<<< FAQ >>>> subaq_enqueueOneSourceSBuf: [0x1289bf100:0x1289be680] RP/HL.01 Determining whether to discard sample buffer... sbufIsOld: 0; unsupportedCombinedPlayRate: 0. Will KEEP sbuf for now. currentMediaTime: 169.036 startPTS: 167.718 endPTS: 170.713

@@ -1,0 +1,600 @@
+2026-12-05 21:50:27.002 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.002 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.002 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.002 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.002 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.002 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeValue for AX element pid: 4735, elementOrHash.elementID: 4833807360.3131
+2026-12-05 21:50:27.002 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 21:50:27.002 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Checking 'Artists, albums, songs' for privileged AX value slot attributes
+2026-12-05 21:50:27.002 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeValue" = "Artists, albums, songs";
+}
+2026-12-05 21:50:27.002 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 4735, elementOrHash.elementID: 4833807360.3131. Attributes: (
+    "XC_kAXXCAttributePlaceholderValue"
+)
+2026-12-05 21:50:27.003 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.003 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.003 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.003 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.003 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.003 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributePlaceholderValue for AX element pid: 4735, elementOrHash.elementID: 4833807360.3131
+2026-12-05 21:50:27.003 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 21:50:27.003 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Checking 'Artists, albums, songs' for privileged AX value slot attributes
+2026-12-05 21:50:27.003 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributePlaceholderValue" = "Artists, albums, songs";
+}
+2026-12-05 21:50:27.003 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 4735, elementOrHash.elementID: 4833807360.3131. Attributes: (
+    "XC_kAXXCAttributeIdentifier"
+)
+2026-12-05 21:50:27.003 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.003 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.003 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.003 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.003 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.003 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeIdentifier for AX element pid: 4735, elementOrHash.elementID: 4833807360.3131
+2026-12-05 21:50:27.004 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 21:50:27.004 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Replying with attribute values: {
+}
+2026-12-05 21:50:27.004 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 4735, elementOrHash.elementID: 4833807360.3131. Attributes: (
+    "XC_kAXXCAttributeFrame",
+    "XC_kAXXCAttributeWindowDisplayId",
+    "XC_kAXXCAttributeWindowContextId"
+)
+2026-12-05 21:50:27.004 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.004 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.004 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.004 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.004 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.005 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeFrame, XC_kAXXCAttributeWindowDisplayId, XC_kAXXCAttributeWindowContextId for AX element pid: 4735, elementOrHash.elementID: 4833807360.3131
+2026-12-05 21:50:27.005 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 21:50:27.005 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeFrame" =     {
+        Height = 44;
+        Width = 315;
+        X = 16;
+        Y = 62;
+    };
+    "XC_kAXXCAttributeWindowContextId" = 1271629975;
+    "XC_kAXXCAttributeWindowDisplayId" = 1;
+}
+2026-12-05 21:50:27.009 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+2026-12-05 21:50:27.009 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+2026-12-05 21:50:27.009 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-05 21:50:27.009 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 4735 for query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+2026-12-05 21:50:27.009 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits.
+2026-12-05 21:50:27.009 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.009 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.009 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.009 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.009 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.009 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x1136f06c0> {pid=4735} {uid=[ID:4 hash:0x1022e4800]}
+2026-12-05 21:50:27.009 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-05 21:50:27.010 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-05 21:50:27.010 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-05 21:50:27.046 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x122335a40> {pid=4735} {uid=[ID:1 hash:0x0]}
+2026-12-05 21:50:27.046 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-05 21:50:27.046 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.04s
+2026-12-05 21:50:27.046 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-05 21:50:27.046 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] ScrollView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-05 21:50:27.046 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-05 21:50:27.046 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Other is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-12-05 21:50:27.046 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UITextEffectsWindow window Window is not main window
+2026-12-05 21:50:27.046 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-05 21:50:27.046 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIRemoteKeyboardWindow window Window is not main window
+2026-12-05 21:50:27.047 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-05 21:50:27.047 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Preferring automation type 20 instead of legacy element type OTHER derived from class/trait: UIAccessibilityElementKBKey:UIAccessibilityElement 8589934649
+2026-12-05 21:50:27.047 E  Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Automation type mismatch; legacy system derived element type 9 from class UIAccessibilityElementKBKey:UIAccessibilityElement, traits 8589934649, but AXAutomationType returned 20 which maps to 20
+2026-12-05 21:50:27.047 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Preferring automation type 20 instead of legacy element type OTHER derived from class/trait: UIAccessibilityElementKBKey:UIAccessibilityElement 8589934897
+2026-12-05 21:50:27.047 E  Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Automation type mismatch; legacy system derived element type 9 from class UIAccessibilityElementKBKey:UIAccessibilityElement, traits 8589934897, but AXAutomationType returned 20 which maps to 20
+2026-12-05 21:50:27.047 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.047 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.047 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.047 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.047 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.047 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x102e07c60>
+2026-12-05 21:50:27.047 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 4735 using transformers 
+↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+2026-12-05 21:50:27.048 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7` to input {(
+    Application, pid: 4735
+)}, found {(
+)}
+2026-12-05 21:50:27.048 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] [Match All] setting out related elements in early return {(
+)}
+2026-12-05 21:50:27.049 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x114771b80, pid: 4735 <App element pid: 4735>
+  Window (Main), 0x1147717c0 <AX element pid: 4735, elementOrHash.elementID: 4331554816.4>
+    Other, 0x114773e80 <AX element pid: 4735, elementOrHash.elementID: 4343241728.170>
+    Other, 0x114770500 <AX element pid: 4735, elementOrHash.elementID: 4343408640.5>
+      Other, 0x114770a00 <AX element pid: 4735, elementOrHash.elementID: 4343409280.6>
+        Other, 0x114771040 <AX element pid: 4735, elementOrHash.elementID: 4331491072.7>
+          Other, 0x114771540 <AX element pid: 4735, elementOrHash.elementID: 4446512032.8>
+            Other, 0x1147703c0 <AX element pid: 4735, elementOrHash.elementID: 4343346176.179>
+              Other, 0x114771cc0 <AX element pid: 4735, elementOrHash.elementID: 4466836736.182>
+                Other, 0x114770dc0 <AX element pid: 4735, elementOrHash.elementID: 4953915904.3098>
+                  Other, 0x1147708c0 <AX element pid: 4735, elementOrHash.elementID: 4636485632.3099>
+                    Other, 0x114772940 <AX element pid: 4735, elementOrHash.elementID: 4620667392.3100>
+                      Other, 0x113408b40 <AX element pid: 4735, elementOrHash.elementID: 4620668832.3101>
+                        Other, 0x113409400 <AX element pid: 4735, elementOrHash.elementID: 4342716416.3102>
+                          NavigationBar, 0x11340abc0, identifier: 'Search' <AX element pid: 4735, elementOrHash.elementID: 4466416384.3113>
+                            SearchField, 0x11340bc00, Keyboard Focused <AX element pid: 4735, elementOrHash.elementID: 4833807360.3131>
+                              Image, 0x113408c80, identifier: 'magnifyingglass' <AX element pid: 4735, elementOrHash.elementID: 4836584064.3134>
+                            Button, 0x113409cc0 <AX element pid: 4735, elementOrHash.elementID: 4331768448.3221>
+                          Other, 0x11340a300 <AX element pid: 4735, elementOrHash.elementID: 4619119552.3114>
+                            Other, 0x11340ad00 <AX element pid: 4735, elementOrHash.elementID: 4342658560.3132>
+                              Other, 0x113408dc0 <AX element pid: 4735, elementOrHash.elementID: 4838020096.3135>
+                                Other, 0x113408000 <AX element pid: 4735, elementOrHash.elementID: 4795037280.3136>
+                                  ScrollView, 0x11340a6c0 <AX element pid: 4735, elementOrHash.elementID: 4794947584.3137>
+                                    Other, 0x113409e00 <AX element pid: 4735, elementOrHash.elementID: 4619120896.3138>
+                                      Other, 0x1147c6f80 <AX element pid: 4735, elementOrHash.elementID: 4637273024.3142>
+                                    Other, 0x1147c4500 <AX element pid: 4735, elementOrHash.elementID: 4619110144.3139>
+                                    Other, 0x109206800 <AX element pid: 4735, elementOrHash.elementID: 4893388672.3140>
+                                      StaticText, 0x109206bc0 <AX element pid: 4735, elementOrHash.elementID: 4620672352.3143>
+                                      Button, 0x1021fe1c0 <AX element pid: 4735, elementOrHash.elementID: 4620675712.3144>
+                                      Other, 0x1021ff200 <AX element pid: 4735, elementOrHash.elementID: 4795024320.3145>
+                                        Button, 0x1021fe800 <AX element pid: 4735, elementOrHash.elementID: 4620668672.3147>
+                                        Button, 0x1021ff480 <AX element pid: 4735, elementOrHash.elementID: 4645095936.3148>
+                                        Button, 0x113713ac0 <AX element pid: 4735, elementOrHash.elementID: 4645096576.3149>
+                                        Button, 0x113710000 <AX element pid: 4735, elementOrHash.elementID: 4645102016.3150>
+                                        Button, 0x1147bb840 <AX element pid: 4735, elementOrHash.elementID: 4645108576.3151>
+                                        Button, 0x1147bbd40 <AX element pid: 4735, elementOrHash.elementID: 4645096736.3152>
+                                        Button, 0x1147b9b80 <AX element pid: 4735, elementOrHash.elementID: 4930619744.3153>
+                                        Button, 0x1147b9400 <AX element pid: 4735, elementOrHash.elementID: 4930619584.3154>
+                                        Button, 0x1147b8780 <AX element pid: 4735, elementOrHash.elementID: 4930619424.3155>
+                                        Button, 0x1147b8500 <AX element pid: 4735, elementOrHash.elementID: 4930618624.3156>
+                                        Button, 0x108e49040 <AX element pid: 4735, elementOrHash.elementID: 4930621664.3157>
+                                        Button, 0x113587ac0 <AX element pid: 4735, elementOrHash.elementID: 4930618464.3158>
+                                        Button, 0x113584140 <AX element pid: 4735, elementOrHash.elementID: 4930621024.3159>
+                                        Button, 0x109188280 <AX element pid: 4735, elementOrHash.elementID: 4798065280.3160>
+                                        Button, 0x10918a1c0 <AX element pid: 4735, elementOrHash.elementID: 4798055680.3161>
+                                        Button, 0x109188500 <AX element pid: 4735, elementOrHash.elementID: 4798060000.3162>
+                                        Button, 0x109188780 <AX element pid: 4735, elementOrHash.elementID: 4798061600.3163>
+                                        Button, 0x10918b480 <AX element pid: 4735, elementOrHash.elementID: 4798060160.3164>
+                                        Button, 0x12054af80 <AX element pid: 4735, elementOrHash.elementID: 4795031840.3165>
+                                        Button, 0x12054b200 <AX element pid: 4735, elementOrHash.elementID: 4795038880.3166>
+                                        Button, 0x120549680 <AX element pid: 4735, elementOrHash.elementID: 4795030880.3167>
+                                        Button, 0x120549900 <AX element pid: 4735, elementOrHash.elementID: 4795035360.3168>
+                                        Button, 0x12054b480 <AX element pid: 4735, elementOrHash.elementID: 4795029760.3169>
+                                    Other, 0x12054a800 <AX element pid: 4735, elementOrHash.elementID: 4342669312.3141>
+                                      Other, 0x120548140 <AX element pid: 4735, elementOrHash.elementID: 4620332416.3146>
+                                    Other, 0x12054b840 <AX element pid: 4735, elementOrHash.elementID: 4342669312.3141>
+                                      Other, 0x12054a440 <AX element pid: 4735, elementOrHash.elementID: 4620332416.3146>
+                              Other, 0x12054a6c0 <AX element pid: 4735, elementOrHash.elementID: 4466850816.3222>
+                                Other, 0x120549180 <AX element pid: 4735, elementOrHash.elementID: 4954487296.3223>
+                                  Other, 0x120549b80 <AX element pid: 4735, elementOrHash.elementID: 4637270784.3224>
+                          Toolbar, 0x12054a080, identifier: 'Toolbar' <AX element pid: 4735, elementOrHash.elementID: 4343192576.3115>
+                            Other, 0x12054a300 <AX element pid: 4735, elementOrHash.elementID: 4893380992.3133>
+                        Other, 0x120549a40 <AX element pid: 4735, elementOrHash.elementID: 4670818336.3103>
+                        Button, 0x12054b5c0, identifier: 'mini-player' <AX element pid: 4735, elementOrHash.elementID: 4954541344.3104>
+                          Image, 0x1205497c0 <AX element pid: 4735, elementOrHash.elementID: 4670820096.3116>
+                          StaticText, 0x120548f00 <AX element pid: 4735, elementOrHash.elementID: 4670821536.3117>
+                          Other, 0x120549e00 <AX element pid: 4735, elementOrHash.elementID: 4670830336.3118>
+                          StaticText, 0x120549f40 <AX element pid: 4735, elementOrHash.elementID: 4670829856.3119>
+                          StaticText, 0x12054ad00 <AX element pid: 4735, elementOrHash.elementID: 4670820896.3120>
+                          StaticText, 0x120548780 <AX element pid: 4735, elementOrHash.elementID: 4954552384.3121>
+                        Button, 0x1147e9a40, identifier: 'heart.fill' <AX element pid: 4735, elementOrHash.elementID: 4954552224.3105>
+                        Button, 0x1147e8500, identifier: 'forward.fill' <AX element pid: 4735, elementOrHash.elementID: 4954540064.3106>
+                        Button, 0x1147e8780, identifier: 'pause.fill' <AX element pid: 4735, elementOrHash.elementID: 4954549824.3107>
+                        Other, 0x1147e8a00 <AX element pid: 4735, elementOrHash.elementID: 4332581696.3108>
+              Other, 0x1147ea1c0 <AX element pid: 4735, elementOrHash.elementID: 4465799168.183>
+                Other, 0x1147e9900 <AX element pid: 4735, elementOrHash.elementID: 4332586496.192>
+                  Other, 0x1147e9040 <AX element pid: 4735, elementOrHash.elementID: 4620326592.196>
+                  Other, 0x1147ea6c0 <AX element pid: 4735, elementOrHash.elementID: 4343242240.197>
+  Window, 0x1147e8640 <AX element pid: 4735, elementOrHash.elementID: 4331497472.38>
+    Other, 0x1147e8b40 <AX element pid: 4735, elementOrHash.elementID: 4342246400.40>
+      Other, 0x1147ea080 <AX element pid: 4735, elementOrHash.elementID: 4342247936.42>
+      Other, 0x10a3ec780 <AX element pid: 4735, elementOrHash.elementID: 4342247424.43>
+        Other, 0x10a3ef5c0, identifier: 'inputView' <AX element pid: 4735, elementOrHash.elementID: 4954481152.3173>
+  Window, 0x10a3ec280 <AX element pid: 4735, elementOrHash.elementID: 4833804288.3170>
+    Other, 0x10a3ed7c0 <AX element pid: 4735, elementOrHash.elementID: 4954479616.3171>
+      Other, 0x10a3efe80 <AX element pid: 4735, elementOrHash.elementID: 4619510080.3172>
+        Other, 0x10a3ef480, identifier: 'SystemInputAssistantView' <AX element pid: 4735, elementOrHash.elementID: 4446605056.158>
+          Other, 0x10a3ed900 <AX element pid: 4735, elementOrHash.elementID: 4463517120.159>
+            Other, 0x10a3ee800, identifier: 'CenterPageView' <AX element pid: 4735, elementOrHash.elementID: 4450124416.160>
+              Other, 0x10a3ee080 <AX element pid: 4735, elementOrHash.elementID: 4463517568.161>
+                ScrollView, 0x10a3ed540 <AX element pid: 4735, elementOrHash.elementID: 4331017216.163>
+              Other, 0x11f6ff340 <AX element pid: 4735, elementOrHash.elementID: 4463518912.162>
+                Other, 0x11f6febc0 <AX element pid: 4735, elementOrHash.elementID: 4343333888.164>
+                  Other, 0x11f6ffac0 <AX element pid: 4735, elementOrHash.elementID: 4462969472.165>
+                    Other, 0x11f6fea80 <AX element pid: 4735, elementOrHash.elementID: 4343332864.166>
+                      Other, 0x11f6fde00 <AX element pid: 4735, elementOrHash.elementID: 4463519808.167>
+                        Button, 0x11f6fcdc0 <AX element pid: 4735, elementOrHash.elementID: 4466484224.168>
+                        Button, 0x11f6fcc80 <AX element pid: 4735, elementOrHash.elementID: 4446616576.3219>
+                        Button, 0x11f6fd900 <AX element pid: 4735, elementOrHash.elementID: 4446615040.3220>
+        Other, 0x11f6fe580 <AX element pid: 4735, elementOrHash.elementID: 4868591552.3174>
+          Other, 0x11f6fc8c0 <AX element pid: 4735, elementOrHash.elementID: 4955531776.3176>
+            Other, 0x11f6fd2c0 <AX element pid: 4735, elementOrHash.elementID: 4465321344.3179>
+        Other, 0x11f6fd680 <AX element pid: 4735, elementOrHash.elementID: 4343334400.47>
+          Keyboard, 0x11f6fd540 <AX element pid: 4735, elementOrHash.elementID: 4446608128.50>
+            Other, 0x11f6fdcc0 <AX element pid: 4735, elementOrHash.elementID: 4331564032.54>
+              Other, 0x11f6fe440, identifier: 'UIKeyboardLayoutStar Preview' <AX element pid: 4735, elementOrHash.elementID: 4330999296.57>
+                Key, 0x11f6fc280 <AX element pid: 4735, elementOrHash.elementID: 4466463504.3182>
+                Key, 0x11f6fdf40 <AX element pid: 4735, elementOrHash.elementID: 4466470304.3183>
+                Key, 0x11f6fc000 <AX element pid: 4735, elementOrHash.elementID: 4466463664.3184>
+                Key, 0x11f6ff480 <AX element pid: 4735, elementOrHash.elementID: 4466463584.3185>
+                Key, 0x11f6ff840 <AX element pid: 4735, elementOrHash.elementID: 4466463744.3186>
+                Key, 0x11f6fef80 <AX element pid: 4735, elementOrHash.elementID: 4466459264.3187>
+                Key, 0x11f6fe800 <AX element pid: 4735, elementOrHash.elementID: 4466459344.3188>
+                Key, 0x11f6fcf00 <AX element pid: 4735, elementOrHash.elementID: 4466459424.3189>
+                Key, 0x11f6ff980 <AX element pid: 4735, elementOrHash.elementID: 4466459504.3190>
+                Key, 0x11f6fd180 <AX element pid: 4735, elementOrHash.elementID: 4466461184.3191>
+                Key, 0x11f6fcb40 <AX element pid: 4735, elementOrHash.elementID: 4466461264.3192>
+                Key, 0x11f6fc780 <AX element pid: 4735, elementOrHash.elementID: 4466458944.3193>
+                Key, 0x11f6fe080 <AX element pid: 4735, elementOrHash.elementID: 4466459024.3194>
+                Key, 0x11f6fc140 <AX element pid: 4735, elementOrHash.elementID: 4466459104.3195>
+                Key, 0x11f6fda40 <AX element pid: 4735, elementOrHash.elementID: 4466459184.3196>
+                Key, 0x114d88640 <AX element pid: 4735, elementOrHash.elementID: 4466458624.3197>
+                Key, 0x114d88c80 <AX element pid: 4735, elementOrHash.elementID: 4466458704.3198>
+                Key, 0x114d89180 <AX element pid: 4735, elementOrHash.elementID: 4466458784.3199>
+                Key, 0x114c288c0 <AX element pid: 4735, elementOrHash.elementID: 4466458864.3200>
+                Key, 0x114c2bc00 <AX element pid: 4735, elementOrHash.elementID: 4466460864.3201>
+                Key, 0x114c2b840 <AX element pid: 4735, elementOrHash.elementID: 4466460944.3202>
+                Key, 0x114c28dc0 <AX element pid: 4735, elementOrHash.elementID: 4466461024.3203>
+                Key, 0x114c2b5c0 <AX element pid: 4735, elementOrHash.elementID: 4466461104.3204>
+                Key, 0x114c29b80 <AX element pid: 4735, elementOrHash.elementID: 4466460224.3205>
+                Key, 0x114c2a080 <AX element pid: 4735, elementOrHash.elementID: 4466460304.3206>
+                Button, 0x114c2af80, identifier: 'shift', Selected <AX element pid: 4735, elementOrHash.elementID: 4466460384.3207>
+                Key, 0x114c2abc0 <AX element pid: 4735, elementOrHash.elementID: 4466460464.3208>
+                Key, 0x114c2b980 <AX element pid: 4735, elementOrHash.elementID: 4466460544.3209>
+                Key, 0x114c29680 <AX element pid: 4735, elementOrHash.elementID: 4466460624.3210>
+                Key, 0x114c29cc0 <AX element pid: 4735, elementOrHash.elementID: 4466460704.3211>
+                Key, 0x114c29180 <AX element pid: 4735, elementOrHash.elementID: 4466460784.3212>
+                Key, 0x114c283c0 <AX element pid: 4735, elementOrHash.elementID: 4466459904.3213>
+                Key, 0x114c292c0 <AX element pid: 4735, elementOrHash.elementID: 4466459984.3214>
+                Key, 0x114c29a40, identifier: 'delete' <AX element pid: 4735, elementOrHash.elementID: 4466460064.3215>
+                Key, 0x114c29540, identifier: 'more' <AX element pid: 4735, elementOrHash.elementID: 4466460144.3216>
+                Key, 0x114c2ae40, identifier: 'space' <AX element pid: 4735, elementOrHash.elementID: 4819950704.3217>
+                Button, 0x114dc4280, identifier: 'Search', Disabled <AX element pid: 4735, elementOrHash.elementID: 4464982080.3218>
+        Other, 0x114dc5400 <AX element pid: 4735, elementOrHash.elementID: 4342844416.3175>
+          Button, 0x114dc4640 <AX element pid: 4735, elementOrHash.elementID: 4331780096.3177>
+            StaticText, 0x114dc7200 <AX element pid: 4735, elementOrHash.elementID: 4342248960.3180>
+          Button, 0x114dc70c0, identifier: 'dictation' <AX element pid: 4735, elementOrHash.elementID: 4331776512.3178>
+            StaticText, 0x114dc7340 <AX element pid: 4735, elementOrHash.elementID: 4342959616.3181>
+          Button, 0x114dc4b40, identifier: 'dictation' <AX element pid: 4735, elementOrHash.elementID: 4331776512.3178>
+            StaticText, 0x114dc43c0 <AX element pid: 4735, elementOrHash.elementID: 4342959616.3181>
+2026-12-05 21:50:27.050 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7 found matching snapshots: {(
+)} (error: (null))
+2026-12-05 21:50:27.050 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7 with results: <XCTElementQueryResults: 0x120502cd0> (error: (null))
+2026-12-05 21:50:27.052 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 4735. Attributes: (
+    "XC_kAXXCAttributeWindowDisplayId"
+)
+2026-12-05 21:50:27.052 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.052 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.052 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.052 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.052 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.052 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeWindowDisplayId for App element pid: 4735
+2026-12-05 21:50:27.052 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 21:50:27.052 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeWindowDisplayId" = 0;
+}
+2026-12-05 21:50:27.054 Df Jukebox[4735:3adbdf8] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 4735, elementOrHash.elementID: 4833807360.3131. Attributes: (
+    "XC_kAXXCAttributeSystemAutomationProperties"
+)
+2026-12-05 21:50:27.054 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.054 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.054 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.054 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.054 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.054 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeSystemAutomationProperties for AX element pid: 4735, elementOrHash.elementID: 4833807360.3131
+2026-12-05 21:50:27.054 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 21:50:27.054 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Replying with attribute values: {
+}
+2026-12-05 21:50:27.055 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 4735, elementOrHash.elementID: 4331554816.4. Attributes: (
+    "XC_kAXXCAttributeFrame",
+    "XC_kAXXCAttributeWindowDisplayId",
+    "XC_kAXXCAttributeWindowContextId"
+)
+2026-12-05 21:50:27.055 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-05 21:50:27.055 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-05 21:50:27.055 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-05 21:50:27.055 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-05 21:50:27.055 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-05 21:50:27.055 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeFrame, XC_kAXXCAttributeWindowDisplayId, XC_kAXXCAttributeWindowContextId for AX element pid: 4735, elementOrHash.elementID: 4331554816.4
+2026-12-05 21:50:27.055 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-12-05 21:50:27.055 Df Jukebox[4735:3adbdf5] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeFrame" =     {
+        Height = 874;
+        Width = 402;
+        X = 0;
+        Y = 0;
+    };
+    "XC_kAXXCAttributeWindowContextId" = 1271629975;
+    "XC_kAXXCAttributeWindowDisplayId" = 1;
+}
+2026-12-05 21:50:27.077 Df Jukebox[4735:3ad7504] [com.apple.UIKit:KeyboardUI] <compose failure [shared UUID]>
+2026-12-05 21:50:27.077 Df Jukebox[4735:3ad7504] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2026-12-05 21:50:27.077 Df Jukebox[4735:3ad7504] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2026-12-05 21:50:27.077 Df Jukebox[4735:3ad7504] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2026-12-05 21:50:27.077 Df Jukebox[4735:3ad7504] [com.apple.BackBoard:Keyboard] <compose failure [shared UUID]>
+2026-12-05 21:50:27.084 Df Jukebox[4735:3ad7504] [com.apple.UIKit:KeyboardUI] <compose failure [shared UUID]>
+2026-12-05 21:50:27.091 A  Jukebox[4735:3ad7504] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.103 Df Jukebox[4735:3ad7504] [com.apple.UIKit:KeyboardUI] <compose failure [shared UUID]>
+2026-12-05 21:50:27.103 E  Jukebox[4735:3ad7504] [com.apple.UIKit:UIKBRenderingLog] <compose failure [shared UUID]>
+2026-12-05 21:50:27.103 E  Jukebox[4735:3ad7504] [com.apple.UIKit:UIKBRenderingLog] <compose failure [shared UUID]>
+2026-12-05 21:50:27.103 E  Jukebox[4735:3ad7504] [com.apple.UIKit:UIKBRenderingLog] <compose failure [shared UUID]>
+2026-12-05 21:50:27.103 E  Jukebox[4735:3ad7504] [com.apple.UIKit:UIKBRenderingLog] <compose failure [shared UUID]>
+2026-12-05 21:50:27.103 E  Jukebox[4735:3ad7504] [com.apple.UIKit:UIKBRenderingLog] <compose failure [shared UUID]>
+2026-12-05 21:50:27.103 Df Jukebox[4735:3ad7504] [com.apple.UIKit:EventDispatch] <compose failure [shared UUID]>
+2026-12-05 21:50:27.123 Df Jukebox[4735:3ad9f0c] [com.apple.coremedia:] <compose failure [shared UUID]>
+2026-12-05 21:50:27.252 Df Jukebox[4735:3ad7504] [com.apple.TextInputUI:KeyboardInputManagerMux] <compose failure [shared UUID]>
+2026-12-05 21:50:27.252 Df Jukebox[4735:3ad7504] [com.apple.TextInputUI:InputSession_Proxy] <compose failure [shared UUID]>
+2026-12-05 21:50:27.253 A  Jukebox[4735:3adbd30] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.253 Df Jukebox[4735:3adbd30] [com.apple.runningboard:monitor] <compose failure [shared UUID]>
+2026-12-05 21:50:27.255 Df Jukebox[4735:3adbdf8] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.255 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.255 Df Jukebox[4735:3adbdf9] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.255 Df Jukebox[4735:3adbd2c] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.255 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.255 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.255 A  Jukebox[4735:3adbd30] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbd30] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 A  Jukebox[4735:3adbd30] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbd30] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 A  Jukebox[4735:3adbd30] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbd30] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 A  Jukebox[4735:3adbd30] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbd30] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 A  Jukebox[4735:3adbd30] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbd30] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 A  Jukebox[4735:3adbd30] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbd30] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 21:50:27.256 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.257 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.258 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.259 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.260 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.261 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.262 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.262 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.262 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.262 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.262 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.263 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.264 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.265 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbdf5] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.266 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adbf35] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adbf35] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adbf33] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adbf33] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.267 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adbf33] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adbf33] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.268 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adb960] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adbf36] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adbf36] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.269 Df Jukebox[4735:3adb960] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.275 A  Jukebox[4735:3adbf2f] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.288 Df Jukebox[4735:3adbd30] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
+2026-12-05 21:50:27.288 Df Jukebox[4735:3adbd30] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
+2026-12-05 21:50:27.288 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
+2026-12-05 21:50:27.288 Df Jukebox[4735:3ad7504] [com.apple.dt.xctest:Default] Sending main run loop idle reply
+2026-12-05 21:50:27.288 Df Jukebox[4735:3adbd30] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
+2026-12-05 21:50:27.288 Df Jukebox[4735:3adbd30] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
+2026-12-05 21:50:27.313 A  Jukebox[4735:3adbd30] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.369 A  Jukebox[4735:3adbf2f] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.369 Df Jukebox[4735:3adbf2f] [com.apple.runningboard:monitor] <compose failure [shared UUID]>
+2026-12-05 21:50:27.620 Df Jukebox[4735:3ad9f0c] [com.apple.coremedia:] <compose failure [shared UUID]>
+2026-12-05 21:50:27.715 Df Jukebox[4735:3adbf2f] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.716 A  Jukebox[4735:3adbf2f] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-05 21:50:27.716 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.716 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.717 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.717 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.717 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.717 Df Jukebox[4735:3adbf2f] [com.apple.securityd:SecError] <compose failure [shared UUID]>
+2026-12-05 21:50:27.718 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.718 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.718 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.718 Df Jukebox[4735:3adbd30] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.719 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.719 Df Jukebox[4735:3adbf2f] [com.apple.CFNetwork:Summary] <compose failure [shared UUID]>
+2026-12-05 21:50:27.719 Df Jukebox[4735:3adbf2f] [com.apple.CFNetwork:Default] <compose failure [shared UUID]>
+2026-12-05 21:50:27.719 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.719 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:27.719 Df Jukebox[4735:3adbd30] [com.apple.network:connection] <compose failure [shared UUID]>
+2026-12-05 21:50:28.123 Df Jukebox[4735:3ad9f0c] [com.apple.coremedia:] <compose failure [shared UUID]>
+2026-12-05 21:50:28.620 Df Jukebox[4735:3ad9f0c] [com.apple.coremedia:] <compose failure [shared UUID]>
+2026-12-05 21:50:29.123 Df Jukebox[4735:3ad9f0c] [com.apple.coremedia:] <compose failure [shared UUID]>
+2026-12-05 21:50:29.124 Df Jukebox[4735:3ad9f0c] [com.apple.coremedia:] <compose failure [shared UUID]>
+2026-12-05 21:50:29.622 Df Jukebox[4735:3ad9f0c] [com.apple.coremedia:] <compose failure [shared UUID]>
+2026-12-05 21:50:30.123 Df Jukebox[4735:3ad9f0c] [com.apple.coremedia:] <compose failure [shared UUID]>
