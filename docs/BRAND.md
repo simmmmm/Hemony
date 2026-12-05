@@ -236,8 +236,11 @@ both platforms; the SVGs above have the same numbers.
 
 ## The app icon
 
-[icon.png](brand/icon.png). The mark flat on Cabinet, its side 0.60 of the
-icon's and centred. No halo, no lit room: light means on air.
+[icon.png](brand/icon.png). The mark flat on Cabinet from edge to edge:
+its flat sides are the icon's left and right edges, and the slipped halves
+run off the top and the bottom, where the icon's shape crops them. No
+halo, no lit room: light means on air. On the welcome's sleeve the mark
+stays whole, at 0.60 of the sleeve.
 
 - Three appearances, single-size: default, dark (ground `#0E0605`),
   tinted (a grey ramp on black for the system to tint). All opaque RGB, as

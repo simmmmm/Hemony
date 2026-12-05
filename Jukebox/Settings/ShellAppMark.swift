@@ -24,10 +24,11 @@ struct ShellAppMark: View {
     }
 
     var body: some View {
-        // As icon.svg composes it: the mark's side (MarkCut.side of its
-        // 32-unit box) 0.60 of the tile's, centred. At 44 that is a 54-point
-        // box, so MarkCut.forSize gives the regular cut.
-        AppMark(size: side * 0.60 * 32 / MarkCut.regular.side)
+        // As the app icon: the mark from edge to edge, its flat sides on the
+        // tile's left and right edges, so the slipped halves run off the top
+        // and the bottom and the tile's shape crops them. At 44 the mark's
+        // box is 54 points, so MarkCut.forSize gives the regular cut.
+        AppMark(size: side * 32 / MarkCut.regular.side)
             .frame(width: side, height: side)
             .background(Theme.Arch.cabinet)
             // The Home Screen's own shape for an icon.
