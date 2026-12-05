@@ -19,7 +19,7 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.4.2"
+    MARKETING_VERSION: "1.4.3"
     # ci/app.sh sets the run number and attempt for TestFlight ("312.2").
     CURRENT_PROJECT_VERSION: "1"
     # Swift 5 mode with the main actor as the default: UI code reads as it
