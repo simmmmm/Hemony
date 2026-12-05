@@ -5,18 +5,17 @@ Everything App Store Connect asks for, ready to paste; what is still open is mar
 
 ## The listing
 
-**Name** (30 characters at most, unique on the App Store), proposed: Hemony
-for Jellyfin & Plex (26). **Open**: whether Apple accepts other products'
-names in the name field is not verified, and no trademark register has been
-searched for Hemony. The name was free on the App Store, Flathub and
-GitHub when it was chosen. The listing still says "Jukebox - Music player",
-which search shows to people without a server.
+**Name** (30 characters at most, unique on the App Store): Hemony for
+Jellyfin & Plex (26), set on 5 December 2026 with version 1.4.3. App Store
+Connect took it. Before that "Jukebox - Music player", which search showed
+to people without a server. **Open**: no trademark register has been
+searched for Hemony.
 
-**Subtitle** (30), proposed: Radio, mixes and offline music (30). With the
-servers in the name, the subtitle says what the app does with them. The
-listing still says "For Jellyfin, Plex & Navidrome"; before 30 November
-2026 "Your music server, on the air", which did not say a server of one's
-own is needed: many opened the app and went no further.
+**Subtitle** (30): Radio, mixes and offline music (30). With the servers in
+the name, the subtitle says what the app does with them. Before 5 December
+2026 "For Jellyfin, Plex & Navidrome"; before 30 November 2026 "Your music
+server, on the air", which did not say a server of one's own is needed:
+many opened the app and went no further.
 
 No em dashes in the store's texts.
 
@@ -77,11 +76,10 @@ No em dashes in the store's texts.
 
 **Keywords** (100, comma-separated, no spaces needed):
 `navidrome,emby,subsonic,opensubsonic,airsonic,gonic,self-hosted,homelab,nas,flac,server,carplay`
-(95), proposed. Servers and what goes with them. No word from the name or
-the subtitle is repeated, and the general ones (player, radio, library,
-offline) are left out: they draw searches from people without a server.
-The listing still has
-`jellyfin,navidrome,subsonic,music server,self-hosted,radio,flac,offline,library,player,nas,plex,emby`.
+(95), set on 5 December 2026; the Mac's ends in `jellyfin` where the
+iPhone's has `carplay`. Servers and what goes with them. The general words
+(player, radio, library, offline) are left out: they draw searches from
+people without a server.
 
 **Support URL**: `https://github.com/simmmmm/Jukebox`.
 
