@@ -146,7 +146,10 @@ listener's scrobbles.
   its accent still finds the right one. An artist the lookup names
   together with another (a duet), or not at all, is kept as "not found"
   for 30 days, as Last.fm's empty answers were.
-- One request a second, whichever host: MusicBrainz's rule.
+- One request a second to the labs host, one every two seconds to
+  MusicBrainz: its limit is per address, shared by the devices of a home.
+  A "busy" from MusicBrainz is asked again after 4, 8 and 16 seconds
+  before the radio rests.
 - The answers go into the same files (`lastfm-*.json`), in the same shape.
   Last.fm's answers from before stay until they are 30 days old (tags:
   half a year).

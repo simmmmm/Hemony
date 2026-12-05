@@ -15,8 +15,10 @@
 // - An artist's top songs (popularity/top-recordings-for-artist) answered
 //   401 without a ListenBrainz token on 4 December 2026: none here.
 //
-// One request a second, whichever host: MusicBrainz asks for that, and the
-// labs host is a small one. Artist names and song titles go to MetaBrainz
+// One request a second to the labs host, a small one. MusicBrainz gets its
+// own pace, one request every two seconds: its limit is per address, so the
+// devices of one home share it, and at one a second it answered 503 to
+// every other request on 5 December 2026. Artist names and song titles go to MetaBrainz
 // (docs/PRIVACY.md).
 
 import Foundation
@@ -32,7 +34,9 @@ public actor ListenBrainzClient: SimilaritySource {
     /// makes it.
     let userAgent: String
     var minimumInterval: Duration = .seconds(1)
+    var musicBrainzInterval: Duration = .seconds(2)
     private var nextSlot: ContinuousClock.Instant?
+    private var nextMusicBrainzSlot: ContinuousClock.Instant?
     /// By NameKey.artist, from `prepare`: the artist's MusicBrainz ID, or
     /// "" when the lookup did not name them alone. In memory: the service
     /// keeps the answers for a month, so an artist is looked up again only
@@ -112,7 +116,19 @@ public actor ListenBrainzClient: SimilaritySource {
     /// MusicBrainz's genres for the artist, the most voted 100.
     public func topTags(artist: String) async throws -> [ArtistTag] {
         let id = try await artistID(artist)
-        let answer = try await get(GenresAnswer.self, Self.musicBrainz + "artist/" + id, [("inc", "genres"), ("fmt", "json")])
+        // "Busy" from MusicBrainz is asked again here, a little later each
+        // time, before the service hears of it: otherwise a few in a row
+        // would rest ListenBrainz too.
+        var answer: GenresAnswer?
+        for wait in [4, 8, 16] {
+            do {
+                answer = try await get(GenresAnswer.self, Self.musicBrainz + "artist/" + id, [("inc", "genres"), ("fmt", "json")])
+                break
+            } catch SourceFailure.rateLimited {
+                holdMusicBrainz(for: musicBrainzInterval * wait / 2)
+            }
+        }
+        guard let answer else { throw SourceFailure.rateLimited }
         let genres = answer.genres ?? []
         let top = genres.map(\.count).max() ?? 0
         guard top > 0 else { return [] }
@@ -197,7 +213,7 @@ public actor ListenBrainzClient: SimilaritySource {
         request.timeoutInterval = 30
         request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        try await waitForSlot()
+        try await waitForSlot(musicBrainz: request.url?.host == "musicbrainz.org")
         let response = try await transport.send(request)
         switch response.status {
         case 200..<300: return response.body
@@ -219,15 +235,30 @@ public actor ListenBrainzClient: SimilaritySource {
         }
     }
 
-    private func waitForSlot() async throws {
+    private func waitForSlot(musicBrainz: Bool) async throws {
         let clock = ContinuousClock()
-        let slot = max(clock.now, nextSlot ?? clock.now)
-        nextSlot = slot.advanced(by: minimumInterval)
+        let slot: ContinuousClock.Instant
+        if musicBrainz {
+            slot = max(clock.now, nextMusicBrainzSlot ?? clock.now)
+            nextMusicBrainzSlot = slot.advanced(by: musicBrainzInterval)
+        } else {
+            slot = max(clock.now, nextSlot ?? clock.now)
+            nextSlot = slot.advanced(by: minimumInterval)
+        }
         if slot > clock.now { try await clock.sleep(until: slot, tolerance: nil) }
         try Task.checkCancellation()
     }
 
+    /// No MusicBrainz request before `duration` from now.
+    private func holdMusicBrainz(for duration: Duration) {
+        let until = ContinuousClock.now.advanced(by: duration)
+        nextMusicBrainzSlot = max(until, nextMusicBrainzSlot ?? until)
+    }
+
     // MARK: - For the tests
 
-    func setPacing(_ interval: Duration) { minimumInterval = interval }
+    func setPacing(_ interval: Duration) {
+        minimumInterval = interval
+        musicBrainzInterval = interval
+    }
 }

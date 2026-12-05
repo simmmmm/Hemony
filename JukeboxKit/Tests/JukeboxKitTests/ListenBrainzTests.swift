@@ -101,6 +101,19 @@ final class ListenBrainzTests: XCTestCase {
         await assertThrows(.notFound) { try await client.similarTracks(artist: "Nobody Known", title: "Nothing", limit: 2) }
     }
 
+    func testMusicBrainzBusyIsAskedAgainBeforeGivingUp() async throws {
+        let busy = Counter()
+        let mock = ListenBrainzMockTransport { request in
+            guard request.url?.host == "musicbrainz.org" else { return ListenBrainzFixtures.answer(request) }
+            return busy.next() < 2 ? ListenBrainzFixtures.respond(503, ListenBrainzFixtures.busy) : ListenBrainzFixtures.answer(request)
+        }
+        let client = await client(mock)
+        await client.prepare(artists: [("Nils Frahm", ["Says"])])
+        let tags = try await client.topTags(artist: "Nils Frahm")
+        XCTAssertFalse(tags.isEmpty)
+        XCTAssertEqual(mock.paths.filter { $0.hasPrefix("/ws/2/") }.count, 3)
+    }
+
     func testTheStatusesTheServiceTellsApart() async {
         let cases: [(Int, String, SourceFailure)] = [
             (503, ListenBrainzFixtures.busy, .rateLimited),
