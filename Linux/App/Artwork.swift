@@ -15,7 +15,7 @@ import FoundationNetworking
 /// its own reference: whoever has a Texture keeps the picture alive. It was
 /// a bare pointer, and a station's arch kept the covers it was waiting on
 /// across awaits while ArtworkLoader let the oldest go: drawing them read
-/// freed covers, and Linux Jukebox crashed on Your Station's Play (19
+/// freed covers, and Linux Hemony crashed on Your Station's Play (19
 /// November 2026).
 nonisolated final class Texture: @unchecked Sendable {
     let pointer: OpaquePointer

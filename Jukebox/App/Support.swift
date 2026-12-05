@@ -8,7 +8,7 @@ import Foundation
 import JukeboxKit
 
 enum Support {
-    /// The one thing to fill in: a support address ("jukebox@…") or a
+    /// The one thing to fill in: a support address ("hemony@…") or a
     /// page's URL. Empty, the clients show the help page and GitHub only.
     static let contact = ""
 
@@ -33,7 +33,7 @@ enum Support {
     static func diagnostics(version: String, client: String, account: ServerCredentials?, enhanceRadio: Bool) -> String {
         let server = account.map { ServerWords.product($0.kind, version: $0.serverVersion) } ?? "not signed in"
         return """
-            Jukebox \(version)
+            Hemony \(version)
             Client: \(client)
             System: \(ProcessInfo.processInfo.operatingSystemVersionString)
             Server: \(server)

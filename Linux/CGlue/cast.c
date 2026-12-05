@@ -161,7 +161,7 @@ void jb_cast_close(JbCast *cast) {
 
 // Finding Chromecasts (_googlecast._tcp) and Sonos speakers (_sonos._tcp,
 // UPnP.swift): Avahi, the system's mDNS, over D-Bus on the system bus, as
-// GNOME's own apps find printers and shares. Jukebox sends no mDNS itself.
+// GNOME's own apps find printers and shares. Hemony sends no mDNS itself.
 // No system bus, or no Avahi on it (a container, a sandbox without the
 // talk-name): nothing is found, and nothing is said.
 

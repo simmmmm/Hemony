@@ -1,4 +1,4 @@
-// Jukebox: the music of a Jellyfin, Navidrome or other Subsonic server on
+// Hemony: the music of a Jellyfin, Navidrome or other Subsonic server on
 // the iPhone, the iPad and the Mac — artists, albums, songs and playlists,
 // playlists it makes up itself, and a radio that plays on from anything and
 // listens to what is skipped.
@@ -80,7 +80,7 @@ struct JukeboxApp: App {
 #if os(macOS)
 /// Play Your Station in the Dock's menu (a right-click on the icon), as
 /// Linux has it in GNOME's launcher: the station a click from anywhere,
-/// with no button added to the window. The Dock asks only while Jukebox
+/// with no button added to the window. The Dock asks only while Hemony
 /// runs; signed out there is nothing to play, so no item.
 final class DockMenu: NSObject, NSApplicationDelegate {
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
@@ -102,7 +102,7 @@ final class DockMenu: NSObject, NSApplicationDelegate {
     }
 
     /// ⌘Q, or the Dock's Quit: what waits is written, the music saved as
-    /// left off and its song finished (AccountStores.flush), then Jukebox
+    /// left off and its song finished (AccountStores.flush), then Hemony
     /// goes once the server has heard, two seconds at most. Without the
     /// wait the requests never left: the iPhone said "Playing on Mac" for
     /// two minutes, and its Continue Here began a minute past the pause.
@@ -298,7 +298,7 @@ struct RootView: View {
 /// iPad window's when it is narrow; the Mac's window is always wide.
 ///
 /// The TabView keeps each tab's stack and where it was. Its bar is hidden:
-/// at each tab's foot sit the mini player and Jukebox's own tabs (MiniBarFoot,
+/// at each tab's foot sit the mini player and Hemony's own tabs (MiniBarFoot,
 /// NowPlaying/MiniPlayer.swift) in place of the glass bar with Home, Radio,
 /// Library and Search. No system glass under the block either, or there
 /// would be two of the same kind of thing. iOS 26's
@@ -394,7 +394,7 @@ struct MainTabView: View {
 
 /// The system's tab bar away, on every page of a tab: its visibility is a
 /// page's own, so a page pushed without this would bring it back under
-/// Jukebox's (TabRow). And the room for Jukebox's own foot (MiniBarFoot)
+/// Hemony's (TabRow). And the room for Hemony's own foot (MiniBarFoot)
 /// in the page's own safe area, so its List or ScrollView ends clear of it.
 private struct HidesSystemTabBar: ViewModifier {
     @Environment(\.miniBarFootHeight) private var footHeight

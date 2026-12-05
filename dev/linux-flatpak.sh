@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jukebox as a Flatpak: the release binary dev/linux-build.sh makes, in
+# Hemony as a Flatpak: the release binary dev/linux-build.sh makes, in
 # GNOME's runtime (Linux/data/io.github.simmmmm.Jukebox.yml), so it also runs on a
 # distribution older than the build's floor. It is attached to each release.
 #
@@ -28,7 +28,7 @@ if [[ $step == release ]]; then
   # A version is released once: a second file under its name would replace
   # the one people already have.
   if gh release view "v$version" --json assets -q '.assets[].name' 2>/dev/null | grep -qxF "${bundle##*/}"; then
-    echo "Jukebox $version already has its Flatpak: raise MARKETING_VERSION in project.yml first." >&2
+    echo "Hemony $version already has its Flatpak: raise MARKETING_VERSION in project.yml first." >&2
     exit 1
   fi
 fi
@@ -50,7 +50,7 @@ elif [[ $step == release ]]; then
   # say --reinstall: a plain install over an older one refuses, as it is
   # already installed.
   gh release view "v$version" >/dev/null 2>&1 || gh release create "v$version" --draft \
-    --target "$(git rev-parse HEAD)" --title "Jukebox $version" \
+    --target "$(git rev-parse HEAD)" --title "Hemony $version" \
     --notes "Linux: \`flatpak install --user --reinstall ${bundle##*/}\`"
   gh release upload "v$version" "$bundle"
 fi

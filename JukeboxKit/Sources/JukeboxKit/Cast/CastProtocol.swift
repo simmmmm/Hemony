@@ -2,7 +2,7 @@
 // that have no Cast SDK of Google's: Linux, and the Mac (Google's sender
 // SDKs are Android, iOS and Chrome only). A Chromecast listens on TLS port
 // 8009; every message is a 4-byte big-endian length and a protobuf
-// CastMessage, whose payload is JSON on a namespace. Jukebox needs six of
+// CastMessage, whose payload is JSON on a namespace. Hemony needs six of
 // the protobuf's fields and only string payloads, so they are encoded by
 // hand here rather than with a protobuf library.
 //
@@ -74,7 +74,7 @@ public enum CastFrame {
     /// Every whole frame off the front of `buffer`; a partial one is left
     /// there for the next bytes. Unknown fields are skipped, and a frame
     /// with a binary payload (field 7, used by device authentication) is
-    /// dropped: Jukebox sends and reads only JSON.
+    /// dropped: Hemony sends and reads only JSON.
     public static func take(from buffer: inout Data) throws -> [CastMessage] {
         var messages: [CastMessage] = []
         while buffer.count >= 4 {

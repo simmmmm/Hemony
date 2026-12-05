@@ -74,7 +74,7 @@ extension MixModel {
 
     /// Average-linkage clustering of the listener's top artists by the
     /// graph's weights, each cluster at most `maxClusterSize` artists, the
-    /// clusters by the liking they hold, biggest first. A listener Jukebox
+    /// clusters by the liking they hold, biggest first. A listener Hemony
     /// knows nothing of yet gets the library's biggest artists instead.
     func artistClusters() -> [(artists: [Int], weight: Double)] {
         var pool: [Int] = []

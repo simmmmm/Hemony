@@ -868,7 +868,7 @@ for kind in $devices; do
   [[ -n $sheet_tool ]] || break
   ls "$out/$kind"/*.png > /dev/null 2>&1 || continue
   bounded 90 "$sheet_tool" "$out/$kind" "$out/$kind-sheet.png" "$out/$kind-sheet.jpg" \
-    "Jukebox · $(cat "$out/$kind/device.txt") · $short" || problem "no contact sheet for the $kind"
+    "Hemony · $(cat "$out/$kind/device.txt") · $short" || problem "no contact sheet for the $kind"
 done
 endgroup
 
@@ -894,7 +894,7 @@ count_of() {
 }
 
 readme() {
-  echo "# Jukebox, as it looks"
+  echo "# Hemony, as it looks"
   echo
   echo "Every main screen of the app, walked in the iOS Simulator on GitHub's Mac against a made-up"
   echo "Jellyfin library (\`dev/fake-jellyfin.swift\`), by \`ci/screenshots.sh\` after each push. This branch"

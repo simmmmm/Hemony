@@ -36,6 +36,9 @@ struct PlayOnDevice: Identifiable, Hashable {
     let address: String
     /// A second line where the name alone does not say it ("Jellyfin Web").
     var detail: String? = nil
+    /// The line as a row shows it. Another device of this app is a session
+    /// whose client is still "Jukebox" to the server (ClientIdentity).
+    var shownDetail: String? { kind == .jellyfin && detail == "Jukebox" ? "Hemony" : detail }
     /// A server's own player (a Jellyfin client, a Subsonic jukebox): how
     /// its account keeps ids, tagged while several accounts are on. It is
     /// sent that server's own ids, and plays only that server's songs.
@@ -300,7 +303,7 @@ extension PlayQueue {
     /// Hand the queue to `remote`, from where it is now. The play goes on as
     /// the same play here: no skip, no second count. A Jellyfin client counts
     /// the song again at its own start when it was counted here already
-    /// (docs/ARCHITECTURE.md, "Playing on other devices"), and Jukebox as that client hears it
+    /// (docs/ARCHITECTURE.md, "Playing on other devices"), and Hemony as that client hears it
     /// from where it was handed over, so a song handed over near its end
     /// is a skip in that one's history.
     func play(on remote: any RemotePlayer) {

@@ -82,14 +82,14 @@ enum ServerWords {
     static var notThisUndo: String { String(localized: "Not This (Undo)") }
 
     /// Settings' word on Playback Reporting, under the server, on Jellyfin
-    /// and Emby only (the plugin is theirs): whether Jukebox found it and
+    /// and Emby only (the plugin is theirs): whether Hemony found it and
     /// what it is for.
     static func playbackReportingNote(_ account: ServerCredentials) -> String? {
         guard account.kind == .jellyfin || account.kind == .emby else { return nil }
         if account.capabilities.contains(.playbackReporting) {
-            return String(localized: "Playback Reporting is installed: On Your Jukebox counts every play, from every device.")
+            return String(localized: "Playback Reporting is installed: On Your Hemony counts every play, from every device.")
         }
-        return String(localized: "Playback Reporting was not found, or this account may not read it (it takes an administrator). With the plugin installed, On Your Jukebox counts every device; until then, only this one.")
+        return String(localized: "Playback Reporting was not found, or this account may not read it (it takes an administrator). With the plugin installed, On Your Hemony counts every device; until then, only this one.")
     }
 
     /// The server's own mark, as the sign-in page shows them all: on an

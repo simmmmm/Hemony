@@ -324,7 +324,7 @@ struct MergedServerTests {
         for (index, member) in server.members.enumerated() {
             let tag = AccountTag(member.credentials)
             let own = Array(tracks.filter { tag.unwrap($0.id) != nil }.shuffled().prefix(2))
-            let name = "Jukebox merged \(UUID().uuidString.prefix(8))"
+            let name = "Hemony merged \(UUID().uuidString.prefix(8))"
             let id = try await server.createPlaylist(name: name, trackIDs: own.map(\.id))
             do {
                 #expect(tag.unwrap(id) != nil && server.member(for: id).map { AccountTag($0.credentials) } == tag)
@@ -343,7 +343,7 @@ struct MergedServerTests {
             tracks.first { AccountTag(member.credentials).unwrap($0.id) != nil }!.id
         }
         await #expect(throws: MusicServerError.unsupported(nil)) {
-            _ = try await server.createPlaylist(name: "Jukebox merged: never made", trackIDs: mixed)
+            _ = try await server.createPlaylist(name: "Hemony merged: never made", trackIDs: mixed)
         }
     }
 

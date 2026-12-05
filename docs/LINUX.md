@@ -1,6 +1,6 @@
-# Jukebox for Linux
+# Hemony for Linux
 
-Jukebox on the desktop: at home on GNOME, at ease everywhere else. It
+Hemony on the desktop: at home on GNOME, at ease everywhere else. It
 shares one codebase with the Apple apps. It works best on GNOME and runs well
 on Hyprland, Xfce and KDE, without forcing GNOME's look on anyone.
 
@@ -20,7 +20,7 @@ two are written per platform, each its own way.
 | Screens | SwiftUI (`Jukebox/`) | GTK 4 and libadwaita (`Linux/App/`) |
 | Sound | AVFoundation (`Jukebox/Player/AudioPlayer.swift`) | GStreamer (`Linux/App/AudioPlayer.swift`), the same queue and rules |
 | The session's secret | the Keychain | the desktop's keyring, or a file only the user reads |
-| Songs kept | Application Support, a background URLSession (`docs/OFFLINE.md`) | `$XDG_DATA_HOME/jukebox/offline`, a URLSession while Jukebox runs |
+| Songs kept | Application Support, a background URLSession (`docs/OFFLINE.md`) | `$XDG_DATA_HOME/jukebox/offline`, a URLSession while Hemony runs |
 | System controls | lock screen, remote commands | MPRIS (`Linux/CGlue/mpris.c`) |
 
 The kit and the app's stores compile for both. Linux's own code is Swift,
@@ -74,10 +74,10 @@ release` attaches it to GitHub's release, beside the Flatpak.
 The computer brings glibc 2.38 and GCC 13's libstdc++ or newer (Ubuntu
 24.04, Debian 13, Fedora 39 and up, Arch), and what every desktop has:
 fonts, the graphics drivers, and a sound server (PulseAudio, or PipeWire's
-Pulse; without one Jukebox plays in silence).
+Pulse; without one Hemony plays in silence).
 
 What in the AppImage is not MIT, with the GPL notices (16 November 2026).
-Jukebox's own code is MIT (`LICENSE`). Beside it, the file carries:
+Hemony's own code is MIT (`LICENSE`). Beside it, the file carries:
 
 - GPL-2.0-or-later: FFmpeg's libraries (libav), Ubuntu's build with x264,
   x265 and libpostproc; the shared-mime-info database.
@@ -146,7 +146,7 @@ GNOME's Human Interface Guidelines, with libadwaita's own widgets:
   Play X Here and Dislike) · Play Next, Add to Queue · Add to Playlist…,
   the heart, Rating, Start Radio · Go to Album, Go to Artist, Credits ·
   the links and Don't Count Plays. An album's the same, with Play first
-  on its tile. Menus and dialogs sit on Jukebox's ground, a step lifted
+  on its tile. Menus and dialogs sit on Hemony's ground, a step lifted
   (`popover_bg_color`, `dialog_bg_color` in `Style.swift`);
 - on a server with ratings a song's and an album's menu have Rating, a
   submenu of None and one to five stars with GNOME's check mark
@@ -157,7 +157,7 @@ GNOME's Human Interface Guidelines, with libadwaita's own widgets:
   on checked (several on are one library, `docs/MULTI-SERVER.md`); Add Account… shows the sign-in page
   over the window with Cancel. Preferences › Accounts lists them as
   `AdwSwitchRow`s, the last one on insensitive, each with its own Sign Out…; the dialog names the
-  account and, for the one signed in, the account Jukebox goes on with;
+  account and, for the one signed in, the account Hemony goes on with;
 - Sign In with Plex under Sign In (17 November 2026, `SignInPage.swift`):
   plex.tv's page in the default browser (`gtk_uri_launcher`), the button
   Cancel while it waits, an alert to choose when the account has more than
@@ -212,23 +212,23 @@ In a list of songs Shift+F10 or the Menu key opens the song's menu, and
 in a playlist of one's own Delete removes the song.
 
 GNOME's media controls (the clock's menu, the lock screen, the keyboard's
-keys) see Jukebox through MPRIS, with the cover. The Play key (and Space)
+keys) see Hemony through MPRIS, with the cover. The Play key (and Space)
 with nothing loaded goes on where this computer, or another device, left
 off, else plays Your Station; so Play is always there in GNOME's controls.
 The icon's menu (a right-click in the dash) has Play Your Station, with
-Jukebox closed too (`jukebox --play-station`, GApplication's
+Hemony closed too (`jukebox --play-station`, GApplication's
 `play-station` action).
 
 Closing the window while the music plays hides it, and the music plays on,
 as GNOME's players do; the launcher or the media controls bring it back.
-Closed with nothing playing, Jukebox quits; paused while hidden it stays,
+Closed with nothing playing, Hemony quits; paused while hidden it stays,
 so the Play key goes on. Downloads under way (chosen songs, the keep's)
 hide it too, and hold the app while they run; done, with nothing
-playing, Jukebox ends. Ctrl+Q quits always. A Flatpak asks the
+playing, Hemony ends. Ctrl+Q quits always. A Flatpak asks the
 background portal once, so GNOME shows it under Background Apps, with a
 way to end it.
 
-Jukebox's soul is in the content, as on the iPhone (`docs/BRAND.md`,
+Hemony's soul is in the content, as on the iPhone (`docs/BRAND.md`,
 `docs/design/tells.md`): Copper by day and Glow by night as the accent,
 Paper and Night as the grounds, titles in a serif, the arch for a station
 and light for the one on air. Every measure is on the 4-point grid
@@ -258,7 +258,7 @@ A layout with influences from Spotify and Feishin: like Feishin, a panel shows t
 
 - **The bar** is 88 tall and spans the whole window. Its centre (previous, play, next, progress) takes 40% of the window, held between 304 and 640, and sits on the window's centre. The song and tools zones are equal (`ThreeZones` in PlayerBar.swift).
 - **The panel**, Now playing, at the right is 360 wide. It shows the queue (shuffle, repeat, the radio's reasons) or Lyrics (synced; click a line to seek). A song to come has a remove button while the pointer is over it, and its menu (right click, or a long press on a touch screen) has Remove from Queue and, on a station, "Don't Play X Here" and Dislike, as the iPhone's swipe and long press. The bar's toggles open, switch and close it, and the app remembers it. It sits beside the page from 1280 wide and lies over it below.
-- **The places** at the left are 240 wide, the Mac's 1:1: Home, Radio, On Your Jukebox; Albums, Artists, Songs, Playlists, Favorites, Genres, Recently Added, Downloaded; the playlists (15 November 2026). Below 900 they fold and lie over the page; F9 brings them back.
+- **The places** at the left are 240 wide, the Mac's 1:1: Home, Radio, On Your Hemony; Albums, Artists, Songs, Playlists, Favorites, Genres, Recently Added, Downloaded; the playlists (15 November 2026). Below 900 they fold and lie over the page; F9 brings them back.
 - **Preferences › Pages** takes places out (`AppSettings.hiddenPages`, shared). The place shown switched off goes Home. Every one off, there is no sidebar: Home, the panel and the bar, with the main menu at the end of the page's header.
 - **Full Player** (the cover and the title in the bar open it) covers the places and the page. The bar and the panel stay. In the bar, the artist opens the artist and a station's name the panel.
 - **Shelves** have no scrollbar over their words. Under the pointer a round
@@ -281,7 +281,7 @@ nothing else is fetched. Swift's own libraries are linked in. It installs
 the binary, the desktop file, the icon, the metainfo (the page in GNOME
 Software), the servers' marks and the licence. `Linux/App/AppKeys.swift`
 is written empty here, because this repository is public; the copy sent
-to Flathub gets Jukebox's Last.fm key in that line, as every shipped build
+to Flathub gets Hemony's Last.fm key in that line, as every shipped build
 has it (3 December 2026).
 
     dev/flathub-build.sh            # lint, then build the checkout as Flathub would

@@ -1,5 +1,5 @@
 #!/bin/sh
-# The AppImage's door (dev/linux-appimage.sh): Jukebox with the libraries,
+# The AppImage's door (dev/linux-appimage.sh): Hemony with the libraries,
 # plugins, icons and settings it carries, never the computer's own of
 # another version.
 here=$(dirname "$(readlink -f "$0")")
@@ -14,7 +14,7 @@ export GIO_MODULE_DIR="$here/usr/lib/gio/modules"
 export GSETTINGS_SCHEMA_DIR="$here/usr/share/glib-2.0/schemas"
 # GTK's own modules (input methods, the media and print backends) are not
 # carried: GTK looks where Ubuntu keeps them, so on Debian and Ubuntu it may
-# find the computer's. Jukebox uses no media or print backend, and on
+# find the computer's. Hemony uses no media or print backend, and on
 # Wayland GTK's own input method serves.
 export XDG_DATA_DIRS="$here/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 loaders="$here/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache.in"

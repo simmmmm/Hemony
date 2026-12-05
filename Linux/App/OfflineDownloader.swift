@@ -1,6 +1,6 @@
 // The downloads on Linux: the iPhone's OfflineDownloader
 // (Jukebox/Offline/OfflineDownloader.swift) by the same name and calls, so
-// the shared OfflineStore drives either. A plain URLSession while Jukebox
+// the shared OfflineStore drives either. A plain URLSession while Hemony
 // runs: a desktop has no system that fetches for an app that is closed.
 // What was still to come when it quit waits in the store's queue and starts
 // again at the next launch.
@@ -98,7 +98,7 @@ nonisolated final class OfflineDownloader: NSObject, URLSessionDownloadDelegate,
     }
 
     /// The downloads under way. At a launch none: nothing went on while
-    /// Jukebox was closed.
+    /// Hemony was closed.
     func running(_ done: @escaping @Sendable ([OfflineDownloadTag]) -> Void) {
         lock.lock()
         let tags = tasks.values.map(\.tag)

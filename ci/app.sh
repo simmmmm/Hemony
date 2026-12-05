@@ -105,7 +105,7 @@ dev/accent-check.sh
 # The Mac compiles (run 43621164893, 14 November 2026): its build is part of
 # the job's verdict. False again makes a red Mac build only a warning.
 mac_gates=true
-# A [testflight] run uploads the Mac too: App Store Connect's Jukebox has
+# A [testflight] run uploads the Mac too: App Store Connect's Hemony has
 # the macOS platform since 16 November 2026. False again uploads the
 # iPhone's build only.
 mac_upload=true
@@ -169,7 +169,7 @@ unzip -oq "$xcodegen_zip" -d "$xcodegen_run"
 export PATH="$xcodegen_run/xcodegen/bin:$PATH"
 xcodegen generate
 
-# Jukebox's own Last.fm key, so the radio knows who sounds like whom
+# Hemony's own Last.fm key, so the radio knows who sounds like whom
 # without a key typed into each device. From the runner's
 # file (docs/RELEASE.md, Last.fm's key), never from git: the repository is
 # public. Handed to the four builds below in their environment, which
@@ -252,7 +252,7 @@ source ci/sign.sh
 carplay_signed() {
   local app=$1 entitlements=build/logs/entitlements-$2.plist
   codesign -d --entitlements - --xml "$app" > "$entitlements" 2> /dev/null || true
-  # Siri too: without it "Play … in Jukebox" never reaches the app, in the
+  # Siri too: without it "Play … in Hemony" never reaches the app, in the
   # car least of all (docs/RELEASE.md, Siri).
   local key missing=0
   for key in com.apple.developer.carplay-audio com.apple.developer.siri; do

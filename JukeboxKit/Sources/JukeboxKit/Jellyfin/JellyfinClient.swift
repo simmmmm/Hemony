@@ -67,6 +67,8 @@ public struct QuickConnectState: Sendable, Hashable {
 }
 
 /// Who the client says it is, in every request's Authorization header.
+/// The name is the one servers have known the app by since it was called
+/// Jukebox. It stays, so sessions and the saved play state carry over.
 public struct ClientIdentity: Sendable, Hashable {
     public var clientName: String
     public var clientVersion: String

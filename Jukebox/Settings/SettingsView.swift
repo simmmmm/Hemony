@@ -7,7 +7,7 @@
 // Each page a Form as the system's Settings draws one, each section its own
 // view so a change in one (the library's progress, the Last.fm check)
 // redraws only that one. A section's header only where it tells something
-// the page's title does not (docs/design/tells.md, 5); nothing of Jukebox's
+// the page's title does not (docs/design/tells.md, 5); nothing of Hemony's
 // own in them (4: no tracked uppercase labels).
 //
 // In a wide window (the iPad, the Mac, the iPad app on a Mac) the rows are
@@ -30,7 +30,7 @@ import UIKit
 
 /// Settings' pages, in their order on every client. Linux's Preferences has
 /// the same ones but About, which is its own About window there, as the
-/// Mac's is its app menu's About Jukebox.
+/// Mac's is its app menu's About Hemony.
 enum SettingsPage: String, CaseIterable, Hashable {
     case accounts, playback, radio, library, downloads, privacy, about
 
@@ -109,7 +109,7 @@ struct SettingsView: View {
 
     #if os(macOS)
     /// The Mac's Settings window as its own apps have one: a toolbar of
-    /// tabs, a page each. About is the app menu's About Jukebox.
+    /// tabs, a page each. About is the app menu's About Hemony.
     private var tabs: some View {
         TabView {
             ForEach(SettingsPage.allCases.filter { $0 != .about }, id: \.self) { page in
@@ -294,7 +294,7 @@ private struct SettingsAccountSection: View {
     /// at once, one library (docs/MULTI-SERVER.md, step 4). The last
     /// one on cannot go off, as before there was always one signed in.
     /// Each card its own section, so the grouped form draws it as
-    /// one (no card of Jukebox's own in the system's: tells 6). Then Add
+    /// one (no card of Hemony's own in the system's: tells 6). Then Add
     /// Account… and Sign Out… of the first one on, as on Linux.
     var body: some View {
         ForEach(cards, id: \.self) { account in
@@ -337,7 +337,7 @@ private struct SettingsAccountSection: View {
                 }
             } footer: {
                 // Why its switch did not move; under each one on, the
-                // server's own note (On Your Jukebox is in the library now;
+                // server's own note (On Your Hemony is in the library now;
                 // whether it counts every device is the server's doing).
                 if let problem, problem.account == key {
                     Text(problem.words)
@@ -367,7 +367,7 @@ private struct SettingsAccountSection: View {
                         if let leaving { Task { await app.signOut(leaving) } }
                     }
                 } message: {
-                    Text("Jukebox forgets its library, recent stations and downloaded songs on this \(Device.model). The music plays on.")
+                    Text("Hemony forgets its library, recent stations and downloaded songs on this \(Device.model). The music plays on.")
                 }
                 // Of the first card on (app.credentials): with others kept
                 // the next one is signed in to (AppModel.signOut), with none
@@ -510,7 +510,7 @@ private struct SettingsPlaybackSection: View {
             // (HandoffStore).
             Toggle(isOn: $settings.resumeOnLaunch) {
                 SettingsDetailLabel(title: "Continue Where You Left Off",
-                                    detail: "When Jukebox opens, the song you last played, here or on another device, is ready to play.")
+                                    detail: "When Hemony opens, the song you last played, here or on another device, is ready to play.")
             }
             if isWide {
                 // Linux's order, and its lyrics row here rather than a
@@ -823,7 +823,7 @@ private struct SettingsRadioSection: View {
 /// Enhance Radio (`AppSettings.enhanceRadio`): Last.fm for who sounds like
 /// whom, MusicBrainz and AcousticBrainz for how each song sounds, one
 /// choice for both, as Better Radio asks it after signing in. Under it,
-/// when on, the listener's Last.fm name, optional. The key is Jukebox's
+/// when on, the listener's Last.fm name, optional. The key is Hemony's
 /// own, never the listener's, so there is no key to type. As Linux's Preferences › Radio.
 private struct SettingsEnhanceRadioSection: View {
     private enum Status: Equatable {
@@ -846,7 +846,7 @@ private struct SettingsEnhanceRadioSection: View {
     init() {}
 
     private var detail: LocalizedStringKey {
-        "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent."
+        "To find music that sounds alike, Hemony sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent."
     }
 
     var body: some View {
@@ -1080,7 +1080,7 @@ private struct SettingsLibrarySection: View {
             if let failure {
                 Text(failure)
             } else {
-                Text("Jukebox keeps a copy of the list of your music, so it opens at once. It reads the server again each time it starts.")
+                Text("Hemony keeps a copy of the list of your music, so it opens at once. It reads the server again each time it starts.")
             }
         }
     }
@@ -1182,7 +1182,7 @@ private struct SettingsPrivacySection: View {
         Section {
             Toggle("Share Anonymous Usage", isOn: $settings.shareUsage)
         } footer: {
-            Text("Jukebox counts which screens and features are used, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps decide what to improve.")
+            Text("Hemony counts which screens and features are used, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps decide what to improve.")
         }
     }
 }
@@ -1197,9 +1197,9 @@ private struct SettingsAboutSection: View {
             HStack(spacing: Theme.Space.m) {
                 ShellAppMark(side: 44)
                 VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                    Text("Jukebox")
+                    Text("Hemony")
                         .desktopFont(Tokens.Size.body15.size, weight: .bold, phone: .headline)
-                    // Linux's About's words, and the Mac's About Jukebox's.
+                    // Linux's About's words, and the Mac's About Hemony's.
                     Text("Music from your Jellyfin, Emby, Plex, Navidrome or other Subsonic server, with a radio that plays on from anything.")
                         .desktopFont(Tokens.Size.fact13.size, phone: .subheadline)
                         .foregroundStyle(.secondary)
@@ -1210,13 +1210,13 @@ private struct SettingsAboutSection: View {
             LabeledContent("Version", value: version)
         }
         // Help & Feedback (HelpViews.swift): the Mac's Help menu, and
-        // Linux's Help and About Jukebox.
+        // Linux's Help and About Hemony.
         Section {
             HelpItems(app: app)
         } header: {
             SettingsHeader("Help & Feedback")
         } footer: {
-            Text("Diagnostic info is Jukebox's version, your system and the kind of server, to paste into a report. It never holds your server's address, your user name or a password.")
+            Text("Diagnostic info is Hemony's version, your system and the kind of server, to paste into a report. It never holds your server's address, your user name or a password.")
         }
     }
 
@@ -1287,7 +1287,7 @@ private struct SettingsActions<Content: View>: View {
 
 extension View {
     /// On the Mac, the system's push buttons without the window's Copper
-    /// tint (JukeboxApp's appEnvironment), which drew them in Jukebox's
+    /// tint (JukeboxApp's appEnvironment), which drew them in Hemony's
     /// quiet tinted look in a settings form; switches and sliders keep it.
     /// Elsewhere nothing.
     @ViewBuilder func systemButtons() -> some View {

@@ -1,6 +1,6 @@
 // What a Subsonic server sends, as the API spells it (Child, AlbumID3,
 // ArtistID3, Playlist, Genre and the OpenSubsonic additions), and the one
-// place it becomes Jukebox's own Track, Album, Artist, Playlist and Genre
+// place it becomes Hemony's own Track, Album, Artist, Playlist and Genre
 // (Library/Models.swift). Nothing above SubsonicClient reads these.
 //
 // Read leniently, on purpose, as JellyfinDTO is: many servers speak this

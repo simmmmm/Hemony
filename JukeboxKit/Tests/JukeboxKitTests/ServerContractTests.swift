@@ -209,7 +209,7 @@ struct ServerContractTests {
         let server = try await test.open()
         let pool = Array(try await server.allTracks(progress: nil).shuffled().prefix(4))
         let (a, b, c, d) = (pool[0].id, pool[1].id, pool[2].id, pool[3].id)
-        let name = "Jukebox contract \(UUID().uuidString.prefix(8))"
+        let name = "Hemony contract \(UUID().uuidString.prefix(8))"
         let id = try await server.createPlaylist(name: name, trackIDs: [a, b])
         func entries() async throws -> [Track] { try await server.playlistTracks(playlistID: id) }
         do {

@@ -1139,7 +1139,7 @@ final class RadioController {
     // MARK: The graph
 
     /// None while no account is open (`open`). ListenBrainz says who sounds
-    /// like whom; Last.fm, with Jukebox's own key (`AppSettings.appLastFMKey`),
+    /// like whom; Last.fm, with Hemony's own key (`AppSettings.appLastFMKey`),
     /// is asked only for the scrobbles of the account's Last.fm name
     /// (`settings.account`, set in `open`), when there is one.
     private func makeService() -> SimilarityService? {

@@ -394,7 +394,7 @@ enum PlayerBar {
             var devices = player.playOn.devices
             if let elsewhere = player.playsOn, !devices.contains(elsewhere) { devices.insert(elsewhere, at: 0) }
             shown = [nil] + devices
-            let choices: [(String, String?)] = [("This Computer", nil)] + devices.map { ($0.name, $0.detail) }
+            let choices: [(String, String?)] = [("This Computer", nil)] + devices.map { ($0.name, $0.shownDetail) }
             for (index, (name, detail)) in choices.enumerated() {
                 let check = gtk_image_new_from_icon_name("object-select-symbolic")!
                 gtk_widget_set_opacity(check, shown[index]?.id == player.playsOn?.id ? 1 : 0)

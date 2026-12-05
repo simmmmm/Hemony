@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jukebox into this user's own ~/.local, so GNOME knows it: the binary, the
+# Hemony into this user's own ~/.local, so GNOME knows it: the binary, the
 # desktop entry and the icon (the dock, the overview and the media controls
 # name an app by its desktop entry). A release build first.
 #
@@ -26,4 +26,4 @@ install -Dm644 -t "$data/jukebox/servers" docs/brand/servers/*
 install -Dm644 /dev/stdin "$data/applications/$id.desktop" < <(sed "s|^Exec=jukebox|Exec=$bin/jukebox|" Linux/data/$id.desktop)
 update-desktop-database "$data/applications" 2>/dev/null || true
 gtk4-update-icon-cache -q "$data/icons/hicolor" 2>/dev/null || true
-echo "installed: Jukebox is in the overview"
+echo "installed: Hemony is in the overview"

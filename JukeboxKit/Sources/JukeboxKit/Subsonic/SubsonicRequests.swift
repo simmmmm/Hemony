@@ -1,4 +1,4 @@
-// How Jukebox talks to a Subsonic server (docs/SERVERS.md, "Talking
+// How Hemony talks to a Subsonic server (docs/SERVERS.md, "Talking
 // Subsonic"): every request is `GET {base}/rest/{endpoint}.view` with the
 // credentials, `v`, `c` and `f=json` in the query, and every answer is
 // `{"subsonic-response": {status, version, …, error?}}`, HTTP 200 even for
@@ -12,7 +12,7 @@ import FoundationNetworking
 #endif
 
 struct SubsonicConnection: Sendable {
-    /// The newest API version Jukebox speaks: what Navidrome 0.64.2 says
+    /// The newest API version Hemony speaks: what Navidrome 0.64.2 says
     /// it is (measured), OpenSubsonic's base.
     static let newestAPIVersion = "1.16.1"
 
@@ -200,7 +200,7 @@ struct SubsonicConnection: Sendable {
         return head.contains("<subsonic-response")
     }
 
-    static let tooOld = "This server is too old for Jukebox."
+    static let tooOld = "This server is too old for Hemony."
 
     // MARK: Errors
 
@@ -211,7 +211,7 @@ struct SubsonicConnection: Sendable {
         let code = error?.code ?? 0
         let message = error?.message.flatMap { $0.isEmpty ? nil : $0 }
         switch code {
-        case 20: return .server(status: 20, message: "This server is newer than Jukebox can talk to.")
+        case 20: return .server(status: 20, message: "This server is newer than Hemony can talk to.")
         case 30: return .server(status: 30, message: tooOld)
         case 40, 44: return .unauthorized
         case 50: return .notAllowed

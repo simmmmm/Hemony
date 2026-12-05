@@ -17,14 +17,14 @@
 //
 // The fields on the page's ground between hairlines, no card (docs/design/
 // tells.md, 6), under the mark on its sleeve: the first thing anyone sees
-// of Jukebox is its mark coming on, close, then the sleeve whole and its
+// of Hemony is its mark coming on, close, then the sleeve whole and its
 // record sliding out (WelcomeSleeve, in ShellAppMark.swift).
 // The address and the user name are remembered for the next sign-in (after a
 // sign-out); the password never is — the keychain's AutoFill offers it.
 //
 // In a wide window (the iPad, the Mac) it is Linux's sign-in, 1:1
 // (17-sign-in.png): a column of 420 centred in
-// the window, its words starting at its left edge, "Jukebox" at a page
+// the window, its words starting at its left edge, "Hemony" at a page
 // title's size, and one page, not two steps: the address, the user name
 // and the password in one group of rows, Sign In centred under them, as
 // wide as its word (OnboardingWideForm).
@@ -136,7 +136,7 @@ struct OnboardingView: View {
             // Every Mac window has a name (the Window menu, Mission
             // Control); the page says it again in the serif, as Linux's
             // header does over its sign-in.
-            .navigationTitle("Jukebox")
+            .navigationTitle("Hemony")
             #endif
         }
     }
@@ -183,7 +183,7 @@ struct OnboardingView: View {
             // does, once they have signed in there.
             PlexSignInButton(show: show)
                 .disabled(isConnecting)
-            Text("For Plex, sign in at plex.tv in your browser instead; Jukebox never sees your Plex password.")
+            Text("For Plex, sign in at plex.tv in your browser instead; Hemony never sees your Plex password.")
                 .desktopFont(Tokens.Size.fact13.size, phone: .footnote)
                 .foregroundStyle(.secondary)
         }
@@ -276,7 +276,7 @@ struct OnboardingView: View {
         AccessibilityNotification.Announcement(message).post()
     }
 
-    /// Jukebox guesses https for a name with dots; a home server behind
+    /// Hemony guesses https for a name with dots; a home server behind
     /// plain http fails there, and SignInFailure says the fix is one word
     /// away ("type http://").
     fileprivate static func message(for error: Error, at url: URL, typed: String) -> String {
@@ -543,7 +543,7 @@ private struct OnboardingAccountForm: View {
     /// an API key goes.
     private var plexForm: some View {
         VStack(alignment: formAlignment, spacing: Theme.Space.m) {
-            Text("Plex opens in your browser to sign in; Jukebox never sees your Plex password.")
+            Text("Plex opens in your browser to sign in; Hemony never sees your Plex password.")
                 .desktopFont(Tokens.Size.fact13.size, phone: .footnote)
                 .foregroundStyle(.secondary)
             if let errorMessage {
@@ -580,7 +580,7 @@ private struct OnboardingAccountForm: View {
                 if isPlex {
                     Text("Plex’s token for this server, for a server you reach without plex.tv.")
                 } else {
-                    Text("A key made in the server’s own settings, for Jukebox alone: it can be taken back there without changing your password.")
+                    Text("A key made in the server’s own settings, for Hemony alone: it can be taken back there without changing your password.")
                 }
             }
             .desktopFont(Tokens.Size.fact13.size, phone: .footnote)
@@ -1191,7 +1191,7 @@ private struct OnboardingWideForm: View {
 
 /// Sign In with Plex: plex.tv's own page in the browser (Apple's web
 /// sign-in, with Safari's Plex sign-in if there is one), so the password
-/// goes to Plex and never to Jukebox; meanwhile the kit asks plex.tv every
+/// goes to Plex and never to Hemony; meanwhile the kit asks plex.tv every
 /// 2 s whether it is done (JukeboxKit's PlexAccount, docs/SERVERS.md
 /// "Plex"). Then the account's server: the one found at the address typed,
 /// the only one, or the one chosen from a list when there are several.
@@ -1360,7 +1360,7 @@ private struct PlexSignInButton: View {
 // MARK: - Parts
 
 /// The mark coming on on its sleeve, the name in the serif, and what
-/// Jukebox is for: a fact, not a slogan.
+/// Hemony is for: a fact, not a slogan.
 private struct OnboardingWelcome: View {
     let animatesIn: Bool
 
@@ -1375,8 +1375,8 @@ private struct OnboardingWelcome: View {
             // 300 by 200 on the iPhone; wide, 240 by 160.
             WelcomeSleeve(width: isWide ? 240 : 300, animatesIn: animatesIn)
             VStack(spacing: isWide ? Theme.Space.xl : Theme.Space.s) {
-                // Wide, a page title's 40, as Linux's sign-in sets "Jukebox".
-                Text("Jukebox")
+                // Wide, a page title's 40, as Linux's sign-in sets "Hemony".
+                Text("Hemony")
                     .desktopFont(Tokens.Size.pageTitle.size, design: .serif, phone: .serif(.largeTitle))
                     .accessibilityAddTraits(.isHeader)
                 Text("Music from your Jellyfin, Emby, Plex, Navidrome or other Subsonic server.")
@@ -1393,7 +1393,7 @@ private struct OnboardingWelcome: View {
     }
 }
 
-/// The servers Jukebox plays from, in their own marks as the website shows
+/// The servers Hemony plays from, in their own marks as the website shows
 /// them (docs/index.html), and grey as there, so a visitor knows "this is
 /// for my Jellyfin" at a glance and the marks stay quieter than the sleeve
 /// above, the same logos as on the website. Linux's SignInPage.serverMarks.

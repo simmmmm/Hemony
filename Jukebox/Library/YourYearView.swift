@@ -1,4 +1,4 @@
-// On Your Jukebox (first Your Year) on the iPhone, the iPad and the Mac:
+// On Your Hemony (first Your Year) on the iPhone, the iPad and the Mac:
 // This Week, This Month or This Year in the system's segmented control, the
 // period in serif as on a sleeve, the minutes and plays as a fact, where
 // they come from, its days or months as bars, the artist and the song it
@@ -6,7 +6,7 @@
 // By week, month or year, and not styled like Spotify's: rows on the
 // ground, no cards. A page of the library's
 // (Route.yourYear): a row in the iPhone's Library, a place in the wide
-// window's sidebar, the Mac's Account › On Your Jukebox. The music is
+// window's sidebar, the Mac's Account › On Your Hemony. The music is
 // content, not a setting. YourYearLoader has the
 // sources and the words. Linux's is YourYearPage, in its sidebar and
 // primary menu.

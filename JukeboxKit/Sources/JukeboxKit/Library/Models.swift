@@ -1,4 +1,4 @@
-// The library as Jukebox thinks of it: tracks, albums, artists, playlists
+// The library as Hemony thinks of it: tracks, albums, artists, playlists
 // and genres, made once, at the edge, from Jellyfin's BaseItemDto
 // (Jellyfin/JellyfinDTO.swift) or Subsonic's Child, AlbumID3 and ArtistID3
 // (Subsonic/SubsonicDTO.swift), so nothing above the clients reads a

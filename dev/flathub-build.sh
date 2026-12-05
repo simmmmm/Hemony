@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jukebox as Flathub builds it (Linux/data/flathub/io.github.simmmmm.Jukebox.yml):
+# Hemony as Flathub builds it (Linux/data/flathub/io.github.simmmmm.Jukebox.yml):
 # from source, with Flathub's Swift, before the manifest goes to Flathub.
 # The checkout as it is, not the release's tag, so it can be tried first.
 #

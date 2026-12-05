@@ -1,8 +1,8 @@
-// Jukebox as a device other clients control, like Spotify Connect: from the
+// Hemony as a device other clients control, like Spotify Connect: from the
 // phone on the sofa, the computer on the speakers pauses, skips, plays
 // something else. The other side of Play On (JellyfinSessions.swift): a
 // session that tells the server it takes commands and keeps its websocket
-// open is listed in every other client's Play On (Jukebox's, Jellyfin's
+// open is listed in every other client's Play On (Hemony's, Jellyfin's
 // own), and the server passes their commands over that socket.
 //
 // The kit has what both platforms share: the socket's address, what this

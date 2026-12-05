@@ -1,4 +1,4 @@
-# Jukebox: how it is built
+# Hemony: how it is built
 
 A music app for the music on your own server: artists, albums,
 songs, playlists, playlists the app makes up itself on Home, and a radio
@@ -76,7 +76,7 @@ Mac's, is Linux's window, 1:1 (below).
   differ says `grid-ok` and why (a hairline is a pixel; the system's own
   grabber is 36 by 5).
 - **Each platform's own guidelines.** Apple's HIG on the iPhone, GNOME's on
-  Linux; Jukebox's own in the content.
+  Linux; Hemony's own in the content.
 - **Comments say why**, in plain words. Measurements rather than claims.
 - **English UI**, as Numa's. Strings as literals (`Text("Albums")`), so a
   String Catalog can pick them up once one is added; none is yet.
@@ -97,7 +97,7 @@ Mac's, is Linux's window, 1:1 (below).
   `AddToPlaylistSheet(tracks: [Track])`.
 - Offline: `DownloadedView()` (`Route.downloaded`, Library › Downloaded).
 - Now playing: on the iPhone `MiniBarFoot` on each tab's foot holds the
-  mini player and Jukebox's own tabs, the system's tab bar hidden, no
+  mini player and Hemony's own tabs, the system's tab bar hidden, no
   bottom accessory (`NowPlaying/MiniPlayer.swift`); and `NowPlayingView()`
   in a fullScreenCover. In the wide window
   `PlayerBar()`, `PanelView()`, and `NowPlayingView()` as the room.
@@ -190,7 +190,7 @@ field, the logo beside the traffic lights (14 November 2026).
   `library.can(.playlistReorder)` (`ServerCapability`).
 - Asked of the server, never from its name (docs/SERVERS.md,
   "Capabilities"): Copy Share Link in a song's and an album's menu
-  (`.share`, Navidrome); On Your Jukebox (`Route.yourYear`: a row in the
+  (`.share`, Navidrome); On Your Hemony (`Route.yourYear`: a row in the
   iPhone's Library, a place in the sidebar on the iPad, the Mac and
   Linux; This Week, This Month or This Year, `YourYear.Period`, each the
   calendar's own, the week from the device's first weekday), from
@@ -254,7 +254,7 @@ do, so music goes on where it was left when moving from one device to
 another (13 November 2026).
 
 What a device plays is kept on the listener's own server, with no service of
-Jukebox's in between, as JukeboxKit's `PlayState` (`Server/PlayState.swift`):
+Hemony's in between, as JukeboxKit's `PlayState` (`Server/PlayState.swift`):
 the queue around the current song, where it is, the device, the station if
 one played. `MusicServer.savePlayState` and `playState` keep and read it: on
 Jellyfin in the user's DisplayPreferences for the client "Jukebox", on a
@@ -266,8 +266,8 @@ platforms) saves when the song changes, on pause and resume, when Up Next
 changes, and every half minute while music plays. It reads every 15 s and
 before every save. At a quit and when the account is put away, music
 playing is saved as left off (`leaveOff`), so no device says "Playing on"
-it for two minutes after. While this device plays on another Jukebox
-(Play On, Jellyfin's sessions), it saves nothing: that Jukebox saves the
+it for two minutes after. While this device plays on another Hemony
+(Play On, Jellyfin's sessions), it saves nothing: that Hemony saves the
 queue as its own.
 
 - Another device's session is offered as "Playing on linux-pc" or "Left
@@ -297,7 +297,7 @@ queue as its own.
 More than one account kept, any number on at once as one library
 (`docs/MULTI-SERVER.md`): a home server and a shared one, or two people on
 one server (those two never on together). Added with the other players' features
-Jukebox lacked (17 November 2026).
+Hemony lacked (17 November 2026).
 
 - **Who owns the list**: `Accounts` (`Jukebox/App/Accounts.swift`, shared
   with Linux), on JukeboxKit's `SavedAccounts` (tested in the kit). The
@@ -319,7 +319,7 @@ Jukebox lacked (17 November 2026).
   mixes are made again from those.
 - **Shared**: `AppSettings` (qualities, pages, downloads' limit, the
   switches, Enhance Radio among them), and the listener's Last.fm username,
-  read only. The Last.fm key is Jukebox's own, built in.
+  read only. The Last.fm key is Hemony's own, built in.
 - **On and off** (`AppModel.setAccount`): one coming on is asked first,
   with its own session (`AccountStores.reach`, 10 s at most); silent, it
   stays off and the words say so, unless it has songs on the device. The
@@ -431,7 +431,7 @@ Plex's own players. It looks only while it is open: no local network prompt at l
   and the next ahead (SetAVTransportURI, SetNextAVTransportURI), which of
   the two plays read off TrackURI; one that faults on SetNext gets each
   song at the end. The level is the coordinator's own.
-- **Jukebox as the speaker** (18 November 2026, as in Spotify):
+- **Hemony as the speaker** (18 November 2026, as in Spotify):
   on Jellyfin and Emby (`.remoteControl`) every client keeps a websocket
   open (`Player/RemoteControl.swift`, shared; URLSession's on Apple's,
   libsoup's on Linux) and is listed in the other clients' Play On. Their
@@ -479,13 +479,13 @@ Plex's own players. It looks only while it is open: no local network prompt at l
 
 ## Scrobbling
 
-The server scrobbles, not Jukebox: Jellyfin with its Last.fm plugin,
+The server scrobbles, not Hemony: Jellyfin with its Last.fm plugin,
 Navidrome with its own Last.fm link, from the playback reports the app
 already sends (Jellyfin's start/progress/stopped; Subsonic's scrobble).
 One place for every client, and no song twice on Last.fm. The radio's
 similar artists and songs and the artists' genres come from ListenBrainz
 and MusicBrainz, no key (docs/RADIO.md, "Outside knowledge"). The Last.fm
-key is Jukebox's own, built in, and since then only for the listener's
+key is Hemony's own, built in, and since then only for the listener's
 scrobbles; Last.fm refuses it every read without Pro. Settings has no field for a key of one's own since 24
 November 2026 (docs/design/settings.md). Under Enhance Radio, while it is
 on, one optional field for the listener's Last.fm username, kept only once
@@ -504,7 +504,7 @@ and a private mode overall.
   Linux `NotCountedUI.items` in the same menus, a plain item that says
   Count Plays Again while marked, as a check would put the whole GNOME menu
   in from its edge), and Private Listening:
-  Off, On (kept), Until Jukebox Restarts (never kept). The marks are per
+  Off, On (kept), Until Hemony Restarts (never kept). The marks are per
   account in UserDefaults (`notCounted.<account>`); the mode is the
   device's. JukeboxKit's `NotCounted` holds the rule (tested,
   `NotCountedTests`); `Player/NotCountedStore.swift` (shared) keeps it as
@@ -513,7 +513,7 @@ and a private mode overall.
   server nothing (no `nowPlaying`, `played`, `progress`, `stopped`: no
   play count, no scrobble, no Playback Reporting row, also not held for
   later offline) and `deliver` keeps nothing (history, so the radio, the
-  clock, the mixes and On Your Jukebox; "Played lately"). Asked when the play
+  clock, the mixes and On Your Hemony; "Played lately"). Asked when the play
   would count, so Private Listening turned on mid-song keeps that song out;
   a song counted already stays counted. A song queued with Play Next into a
   marked playlist's queue counts by its own marks. A queue taken up again
@@ -633,7 +633,7 @@ Since 16 November 2026.
 2026); in the car, without a voice, every song
 is a tap while driving.
 
-- **"Play … in Jukebox"**, any name in the library, on the iPhone, the iPad and in the car:
+- **"Play … in Hemony"**, any name in the library, on the iPhone, the iPad and in the car:
   SiriKit's `INPlayMediaIntent`, handled in the app (`SiriMedia.swift`,
   through `JukeboxAppDelegate`), no extension. Siri hears the name and what
   it is; `Voice.find` looks in the library. No name: Your Station. A
@@ -683,7 +683,7 @@ Control Center have one): it is doors into the music.
   `WidgetCenter.reloadAllTimelines`. An account switch writes the next
   account's (the covers are named by the account's folder too); the last
   account's sign-out empties it. The widget never asks the server and
-  holds no credentials. Signed out it says "Sign in in Jukebox".
+  holds no credentials. Signed out it says "Sign in in Hemony".
 - **The mark** is drawn from `Components/ArchShapes.swift` and
   `ArtMeasures.swift`, which the widget compiles too.
 - **On the Mac**: the same Small and Medium on the desktop and in
@@ -708,7 +708,7 @@ Easier to start, with no button added to the app (18 November
   Space, the Mac's Space and Play key (F8), an iPad keyboard's Space. The
   music to go on with if there is some (HandoffStore), else Your Station
   (`HandoffStore.playWithNothingLoaded`). MPRIS's `CanPlay` stays true, so
-  GNOME keeps its buttons. The Mac's F8 reaches Jukebox only while the
+  GNOME keeps its buttons. The Mac's F8 reaches Hemony only while the
   system takes it for the Now Playing app.
 - **Not on the iPhone and the iPad's remote commands**: a car or headphones
   send Play by themselves when they connect, and Apple's HIG lets that
@@ -716,7 +716,7 @@ Easier to start, with no button added to the app (18 November
   (`RemoteCommands.swift`); CarPlay starts nothing by itself.
 - **A menu on the icon**: the Mac's Dock menu (while it runs), GNOME's
   launcher menu (the desktop entry's action, `jukebox --play-station`, also
-  with Jukebox closed). **The control** on the iPhone, the iPad and the
+  with Hemony closed). **The control** on the iPhone, the iPad and the
   Mac (The widget, above).
 - **Linux plays on with the window closed** while the music plays; the
   launcher or the media controls bring the window back. A Flatpak asks the

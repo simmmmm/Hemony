@@ -124,7 +124,7 @@ final class Navigator {
         }
     }
 
-    /// A tab tapped, in the system's tab bar or Jukebox's own (TabRow).
+    /// A tab tapped, in the system's tab bar or Hemony's own (TabRow).
     /// Another tab: that tab, as it was left; but Search on its first page,
     /// the recent searches and the genres, the keyboard down. The tab
     /// shown, tapped again: back to its first page, and on Search's first

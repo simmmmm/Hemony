@@ -106,7 +106,7 @@ public enum SourceFailure: Error, Sendable, Equatable, LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .invalidKey: "The service did not accept Jukebox's questions."
+        case .invalidKey: "The service did not accept Hemony's questions."
         case .rateLimited: "The service asks to wait a moment."
         case .notFound: "The service does not know that."
         case .hidden: "These plays are private."
@@ -120,7 +120,7 @@ public enum SourceFailure: Error, Sendable, Equatable, LocalizedError {
 /// Linux), and on a station's page. Calm, no pop-up: the radio plays on
 /// from the library and what the source said before.
 public enum SourceTrouble: Sendable, Equatable {
-    /// The source turned Jukebox down: off until the app is opened again.
+    /// The source turned Hemony down: off until the app is opened again.
     case keyRefused(source: String)
     /// "Rate limit", or no answer: asked again later, a little later each
     /// time (`SimilarityService.retryAt`).
@@ -128,7 +128,7 @@ public enum SourceTrouble: Sendable, Equatable {
 
     public var text: String {
         switch self {
-        case let .keyRefused(source): "\(source) isn’t taking Jukebox’s questions; stations use your library for now"
+        case let .keyRefused(source): "\(source) isn’t taking Hemony’s questions; stations use your library for now"
         case let .notAnswering(source): "\(source) isn’t answering; stations use your library for now"
         }
     }

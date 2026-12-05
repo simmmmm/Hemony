@@ -3,7 +3,7 @@
 // seed's music in it — one cover for a song or an album, four as panes for
 // an artist, a genre, a decade or a playlist — two bands around it, and as
 // the room the first cover's own colour, darkened. Every station is
-// recognisably Jukebox's, and recognisably its seed's. The stations made
+// recognisably Hemony's, and recognisably its seed's. The stations made
 // from the listener's own taste (Your Station, Discovery, Loved) have no
 // one seed to show: their window holds the mark's core.
 //

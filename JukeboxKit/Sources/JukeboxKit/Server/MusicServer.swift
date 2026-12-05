@@ -4,7 +4,7 @@
 // the design, the map from each member to every server's calls, and the
 // measurements behind it.
 //
-// Jukebox is for Navidrome and the other Subsonic servers too, as Feishin
+// Hemony is for Navidrome and the other Subsonic servers too, as Feishin
 // is, not only Jellyfin.
 //
 // What is here is what the app uses (docs/SERVERS.md, "What the app asks of
@@ -148,7 +148,7 @@ public enum ServerCapability: String, Hashable, Sendable, Codable, CaseIterable 
     // set by `currentCapabilities()` only when the server answered yes, and
     // dropped only when it answered no (`ServerProbe`).
 
-    /// Jukebox can be a session other clients control (Play On from the
+    /// Hemony can be a session other clients control (Play On from the
     /// phone to the computer): Jellyfin's and Emby's Sessions API answered
     /// this user. The commands then come over the session's websocket
     /// (`RemoteControlMessage`).
@@ -158,7 +158,7 @@ public enum ServerCapability: String, Hashable, Sendable, Codable, CaseIterable 
     /// 0.64.2).
     case share
     /// Jellyfin's Playback Reporting plugin answered this user's query:
-    /// every play on every device, for On Your Jukebox. Its routes need an
+    /// every play on every device, for On Your Hemony. Its routes need an
     /// administrator (403 for anyone else, measured).
     case playbackReporting
 
@@ -538,7 +538,7 @@ public enum MusicServerError: Error, Sendable, Equatable, LocalizedError {
         case .needsAPIKey: "This server signs in with an API key rather than a password."
         case .passwordNeedsHTTPS: "The connection to this server isn't secure. Use its https:// address."
         case .passwordItself: "This server needs your password itself with every request."
-        case let .movedElsewhere(host): "This address sends Jukebox on to \(host). If that is your server, type its address."
+        case let .movedElsewhere(host): "This address sends Hemony on to \(host). If that is your server, type its address."
         case .notAllowed: "The server does not allow that for this user."
         case .notFound: "The server does not have that."
         case .unsupported: "The server cannot do that."
@@ -718,7 +718,7 @@ public protocol MusicServer: Sendable {
 
     /// What this device plays, for the listener's other devices: saved when
     /// the song changes, on pause and resume, and every half minute while
-    /// it plays. Jellyfin: the user's DisplayPreferences for Jukebox;
+    /// it plays. Jellyfin: the user's DisplayPreferences for Hemony;
     /// Subsonic: savePlayQueue.
     func savePlayState(_ state: PlayState) async throws
     /// What was saved last, by any device; nil when nothing was.

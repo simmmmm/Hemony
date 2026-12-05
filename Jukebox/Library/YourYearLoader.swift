@@ -1,4 +1,4 @@
-// On Your Jukebox's plays (first Your Year), from the first source that is
+// On Your Hemony's plays (first Your Year), from the first source that is
 // really there (JukeboxKit's YourYear): Jellyfin's or Emby's Playback
 // Reporting where it answers this user (`ServerCapability.playbackReporting`),
 // every device; otherwise this device's own history, and the page says so.
@@ -11,7 +11,7 @@ import JukeboxKit
 
 enum YourYearLoader {
     /// The page's name, everywhere it is offered.
-    static var title: String { String(localized: "On Your Jukebox") }
+    static var title: String { String(localized: "On Your Hemony") }
 
     /// The page opens on the week, then month and year, in that order.
     static let firstPeriod = YourYear.Period.week

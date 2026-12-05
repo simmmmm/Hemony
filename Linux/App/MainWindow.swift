@@ -62,7 +62,7 @@ enum MainWindow {
         ("Radio", Glyphs.name("radio-place"), .radio, RadioPage.make),
         // Under Radio, out of the library's places, so those stay what is
         // on the server and the search options stay pure.
-        ("On Your Jukebox", "x-office-calendar-symbolic", nil, YourYearPage.make),
+        ("On Your Hemony", "x-office-calendar-symbolic", nil, YourYearPage.make),
         nil,
         ("Albums", "media-optical-symbolic", .albums, LibraryPages.albums),
         ("Artists", "avatar-default-symbolic", .artists, LibraryPages.artists),
@@ -75,7 +75,7 @@ enum MainWindow {
         ("Downloaded", Glyphs.name("download"), .downloaded, DownloadedPage.make),
     ]
 
-    /// On Your Jukebox's place in `sections`, for the primary menu's item.
+    /// On Your Hemony's place in `sections`, for the primary menu's item.
     private static let yourYearIndex = 2
 
     static func present(in application: UnsafeMutablePointer<AdwApplication>) {
@@ -87,7 +87,7 @@ enum MainWindow {
         Style.install()
         window = adw_application_window_new(ptr(application))!
         Style.followPlaying(window)
-        gtk_window_set_title(ptr(window), "Jukebox")
+        gtk_window_set_title(ptr(window), "Hemony")
         // The designer's default and GNOME's least (spec §1): 1440 wide, so
         // the panel opens beside the page, not over it.
         let size = Shots.windowSize ?? (1440, 900)
@@ -169,7 +169,7 @@ enum MainWindow {
         }
         action(application, "sign-out", nil) { if let account = app.credentials { confirmSignOut(of: account) } }
         action(application, "add-account", nil) { addAccount() }
-        // The primary menu's On Your Jukebox, as the Mac's Account › On Your Jukebox.
+        // The primary menu's On Your Hemony, as the Mac's Account › On Your Hemony.
         action(application, "your-year", nil) { if app.phase == .signedIn { select(yourYearIndex) } }
         // Space plays and pauses wherever the focus is, as on every desktop
         // client: seen first, in the capture phase, so the button, tile or
@@ -202,15 +202,15 @@ enum MainWindow {
         // Closed while the music plays, the window hides and the music plays
         // on, as GNOME's players do: the launcher, or the media controls'
         // Raise, bring it back as it was (present above). Closed with
-        // nothing playing, Jukebox quits. Paused while hidden it stays, so
+        // nothing playing, Hemony quits. Paused while hidden it stays, so
         // the Play key goes on; Quit (Ctrl+Q, MPRIS) always quits. Songs
         // downloading keep it too, chosen ones and the keep's: downloads
-        // go on with the window closed, as the iPhone's do. Linux downloads only while Jukebox runs.
+        // go on with the window closed, as the iPhone's do. Linux downloads only while Hemony runs.
         observe(window) {
             let downloading = Self.downloading
             gtk_window_set_hide_on_close(ptr(window), app.player.isPlaying || downloading ? 1 : 0)
             // Hidden for the downloads alone: held while they run, and let
-            // go (Jukebox ends) once they are done and nothing plays.
+            // go (Hemony ends) once they are done and nothing plays.
             if heldForDownloads, !downloading, !app.player.isPlaying, gtk_widget_get_visible(window) == 0 {
                 heldForDownloads = false
                 g_application_release(g_application_get_default())
@@ -386,7 +386,7 @@ enum MainWindow {
         guard sections.indices.contains(index), let (title, _, kind, make) = sections[index] else { return }
         current = index
         // A place is made when first chosen and kept: going back to Albums
-        // finds it where it was left. On Your Jukebox anew each time, as the
+        // finds it where it was left. On Your Hemony anew each time, as the
         // Mac's page reads it when it shows: the plays since count.
         if index == yourYearIndex, let old = pages[index] {
             g_object_unref(raw(old))
@@ -462,7 +462,7 @@ enum MainWindow {
         // The mark stands over the places' icons and the name over their
         // words: an icon
         // sits 20 in (row margin 8, padding 12), the header's own start 8.
-        let brand = hbox(spacing: 8, [brandMark(), label("Jukebox", "serif", "brand-name")])
+        let brand = hbox(spacing: 8, [brandMark(), label("Hemony", "serif", "brand-name")])
         gtk_widget_set_margin_start(brand, 12)
         adw_header_bar_pack_start(ptr(header), brand)
         adw_header_bar_pack_end(ptr(header), menu)
@@ -527,12 +527,12 @@ enum MainWindow {
         g_menu_append(items, "Preferences", "app.preferences")
         g_menu_append(items, "Keyboard Shortcuts", "win.show-help-overlay")
         g_menu_append(items, "Help", "app.help")
-        g_menu_append(items, "About Jukebox", "app.about")
+        g_menu_append(items, "About Hemony", "app.about")
         g_menu_append_section(items, nil, ptr(accountItems))
         // The account's year, after the accounts, as on the Mac and the
         // iPad: content, out of Preferences.
         let year = g_menu_new()!
-        g_menu_append(year, "On Your Jukebox", "app.your-year")
+        g_menu_append(year, "On Your Hemony", "app.your-year")
         g_menu_append_section(items, nil, ptr(year))
         g_object_unref(raw(year))
         return items
@@ -779,7 +779,7 @@ enum MainWindow {
     /// Signing out forgets that account's library on this computer: asked
     /// first, as GNOME asks before what cannot be taken back at a click.
     /// With more than one account it says which, and what stays: the others,
-    /// and the one Jukebox goes on with.
+    /// and the one Hemony goes on with.
     static func confirmSignOut(of account: ServerCredentials) {
         guard app.phase == .signedIn, let active = app.credentials else { return }
         let name = ServerWords.name(of: account)
@@ -788,11 +788,11 @@ enum MainWindow {
         // "computer" for their "Mac" or "iPhone".
         let body: String
         if !account.isSameAccount(as: active) {
-            body = "Jukebox forgets its library, recent stations and downloaded songs on this computer. The music plays on."
+            body = "Hemony forgets its library, recent stations and downloaded songs on this computer. The music plays on."
         } else if let next = others.first {
-            body = "Playback stops and Jukebox forgets this account’s library, recent stations and downloaded songs on this computer, then goes on with \(ServerWords.name(of: next)). Your music, playlists and favorites stay on the server."
+            body = "Playback stops and Hemony forgets this account’s library, recent stations and downloaded songs on this computer, then goes on with \(ServerWords.name(of: next)). Your music, playlists and favorites stay on the server."
         } else {
-            body = "Playback stops and Jukebox forgets the library, your recent stations and the downloaded songs on this computer. Your music, playlists and favorites stay on the server."
+            body = "Playback stops and Hemony forgets the library, your recent stations and the downloaded songs on this computer. Your music, playlists and favorites stay on the server."
         }
         let dialog = adw_alert_dialog_new("Sign out of \(name) as \(account.userName)?", body)!
         adw_alert_dialog_add_response(ptr(dialog), "cancel", "Cancel")
@@ -893,7 +893,7 @@ enum Shortcuts {
 enum About {
     static func present() {
         let dialog = adw_about_dialog_new()!
-        adw_about_dialog_set_application_name(ptr(dialog), "Jukebox")
+        adw_about_dialog_set_application_name(ptr(dialog), "Hemony")
         adw_about_dialog_set_version(ptr(dialog), appVersionAndBuild)
         adw_about_dialog_set_application_icon(ptr(dialog), "io.github.simmmmm.Jukebox")
         adw_about_dialog_set_developer_name(ptr(dialog), "simmmmm")

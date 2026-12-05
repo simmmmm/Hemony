@@ -252,7 +252,7 @@ struct SubsonicClientTests {
             (.json(F.failed(70, "Song not found")), .notFound),
             (.json(F.failed(10, "missing parameter: 'username'")), .server(status: 10, message: "missing parameter: 'username'")),
             (.json(F.failed(30, "Incompatible Subsonic REST protocol version")), .server(status: 30, message: SubsonicConnection.tooOld)),
-            (.json(F.failed(20, "Client must upgrade")), .server(status: 20, message: "This server is newer than Jukebox can talk to.")),
+            (.json(F.failed(20, "Client must upgrade")), .server(status: 20, message: "This server is newer than Hemony can talk to.")),
             (.json(F.failed(0, "Database is locked")), .server(status: 0, message: "Database is locked")),
             (.json(#"{"subsonic-response":{"status":"failed","version":"1.16.1"}}"#), .server(status: 0, message: nil)),
             (HTTPResponse(status: 404, body: Data("404 page not found".utf8)), .unsupported(nil)),

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jukebox for Linux, built in Docker (dev/linux/Dockerfile: Swift 6.2 on
+# Hemony for Linux, built in Docker (dev/linux/Dockerfile: Swift 6.2 on
 # Ubuntu 24.04 with GTK 4, libadwaita 1.5 and GStreamer), as the kit is
 # tested there (dev/kit-test.sh): no Swift is needed on the machine itself.
 #
@@ -33,7 +33,7 @@ config=${1:-debug}
 # in the container (/build): inside it, SwiftPM 6.2 fails every build after
 # the first with "unknown build description".
 mkdir -p .build-linux
-# Jukebox's own Last.fm key, from the environment or .env, built in as
+# Hemony's own Last.fm key, from the environment or .env, built in as
 # Linux/App/AppKeys.swift, which .gitignore keeps out: the repository is
 # public. Always written, empty without a key, so the build never
 # lacks the file; rewritten only when it changes, so it costs no rebuild.

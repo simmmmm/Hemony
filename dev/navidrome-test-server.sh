@@ -14,7 +14,7 @@
 # apart from the library, so Jellyfin's --reset leaves it be (and the play
 # counts the tests make live there until this script's --reset).
 #
-# Jukebox is for Navidrome and the other Subsonic servers too.
+# Hemony is for Navidrome and the other Subsonic servers too.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -107,7 +107,7 @@ again curl -sf "$URL/rest/ping.view?f=json" -o /dev/null
 curl -s -X POST "$URL/auth/createAdmin" -H 'Content-Type: application/json' \
   -d '{"username":"test","password":"test"}' -o /dev/null || true
 
-# Token authentication, as Jukebox signs in: t = md5(password + salt).
+# Token authentication, as Hemony signs in: t = md5(password + salt).
 SALT=jukeboxtests
 TOKEN=$(printf '%s' "test$SALT" | md5sum | cut -d' ' -f1)
 Q="u=test&t=$TOKEN&s=$SALT&v=1.16.1&c=JukeboxTests&f=json"

@@ -1,4 +1,4 @@
-# Jukebox
+# Hemony
 
 A music app for your own music server (Jellyfin, Navidrome and the other
 Subsonic servers): iPhone, iPad and Mac in SwiftUI, Linux in GTK 4 and
@@ -23,7 +23,7 @@ radio chooses, with measurements; `docs/LINUX.md` is the Linux client.
   that build to TestFlight (and skips the plain build and the screenshots).
 - Each platform at its best: Apple's HIG, SF Symbols and controls on the
   iPhone; GNOME's HIG and libadwaita's own widgets on Linux. On both,
-  Jukebox's own character from `Theme.swift` (`Linux/App/Style.swift`) and
+  Hemony's own character from `Theme.swift` (`Linux/App/Style.swift`) and
   `docs/BRAND.md`: Copper and Glow, the mark, a serif for titles as on
   sleeves, flat grounds, light for the station on air.
 - A screen should feel made by someone with taste: `docs/design/tells.md`

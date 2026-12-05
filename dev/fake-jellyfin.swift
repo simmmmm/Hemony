@@ -1541,7 +1541,7 @@ let routes: [(methods: Set<String>, pattern: NSRegularExpression, handler: Handl
      try! NSRegularExpression(pattern: "^" + pattern + "$", options: .caseInsensitive), handler)
 }
 
-/// Playback Reporting's one route, so On Your Jukebox has a listener's
+/// Playback Reporting's one route, so On Your Hemony has a listener's
 /// weeks, months and year to show: a COUNT answers the
 /// client's probe; a SELECT gets made-up plays of the demo's songs between
 /// its two DateCreated bounds, the same every run for a given moment. Most

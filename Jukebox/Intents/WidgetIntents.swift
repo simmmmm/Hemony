@@ -18,7 +18,7 @@ nonisolated struct PlayYourStationFromWidget: AudioPlaybackIntent {
     /// The Mac's widget asks the app itself: macOS is not known to launch a
     /// Mac app in the background for a widget's audio intent as iOS does,
     /// and the widget's own copy plays nothing (WIDGET_EXTENSION). So the
-    /// tap opens Jukebox, which plays; its window is where it plays anyway.
+    /// tap opens Hemony, which plays; its window is where it plays anyway.
     static let openAppWhenRun = true
     #endif
 

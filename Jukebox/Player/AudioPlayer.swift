@@ -73,7 +73,7 @@ final class AudioPlayer: PlayQueue {
         if Self.claimsSystemControls { remote = RemoteCommands(player: self) }
     }
 
-    /// The engine as Jukebox plays it, and the session's category: at
+    /// The engine as Hemony plays it, and the session's category: at
     /// launch, and again after a reset of the media services.
     private func setUpEngine() {
         engine.actionAtItemEnd = .advance
@@ -83,7 +83,7 @@ final class AudioPlayer: PlayQueue {
         engine.isMuted = UserDefaults.standard.bool(forKey: "silentWalk")
         // AirPlay as a route for the sound, streamed from this device, so
         // the session stays here and the receiver never fetches the song
-        // itself. Jukebox has no video, so nothing needs the external kind.
+        // itself. Hemony has no video, so nothing needs the external kind.
         // The Mac's picker routes this player (SystemControls), so the Mac
         // keeps the default.
         #if os(iOS)
@@ -99,7 +99,7 @@ final class AudioPlayer: PlayQueue {
     }
 
     #if os(macOS)
-    /// In front again: the Play key is Jukebox's (NowPlayingInfo.claim).
+    /// In front again: the Play key is Hemony's (NowPlayingInfo.claim).
     func claimNowPlaying() {
         nowPlaying.claim()
     }
@@ -529,7 +529,7 @@ final class AudioPlayer: PlayQueue {
     private let keepAwake = SilentKeepAwake()
     #endif
 
-    /// While the music plays on a Sonos, a TV or another Jukebox, the phone
+    /// While the music plays on a Sonos, a TV or another Hemony, the phone
     /// plays silence: iOS keeps the lock screen's player for the app that
     /// plays, and keeps that app running, so a station goes on feeding the
     /// speaker its next songs with the phone asleep.

@@ -152,7 +152,7 @@ enum HomePage {
             // The iPhone's and the Mac's words and their bar with its
             // percent once the store counts the pages (HomeLoadingView); a
             // spinner until then.
-            let page = emptyPage(name, "The first time takes a moment. After that, Jukebox opens at once.")
+            let page = emptyPage(name, "The first time takes a moment. After that, Hemony opens at once.")
             if case let .loading(progress?) = app.library.state {
                 let bar = gtk_progress_bar_new()!.size(width: 240)
                 gtk_progress_bar_set_fraction(ptr(bar), progress)

@@ -1,6 +1,6 @@
-// Jukebox's brand on GNOME (docs/BRAND.md, docs/design/tells.md): GNOME's
+// Hemony's brand on GNOME (docs/BRAND.md, docs/design/tells.md): GNOME's
 // own controls and libadwaita's own shapes, so it feels at home on GNOME,
-// and Jukebox's in the content: Copper by day and Glow by night as the
+// and Hemony's in the content: Copper by day and Glow by night as the
 // one accent, flat grounds (Paper, Night), titles in a serif, one radius
 // for artwork, the arch for a station and light only for the one on air
 // (the drawings themselves are Drawings.swift's).
@@ -113,7 +113,7 @@ enum Style {
         // one step up from raised; by day halfway back to the paper, as a
         // step past it would no longer read as a card. Theme.raisedLighter.
         let lighter = hex(Tokens.raisedLighter, dark)
-        // Menus and dialogs on Jukebox's own ground, not libadwaita's grey,
+        // Menus and dialogs on Hemony's own ground, not libadwaita's grey,
         // lifted off the page:
         // by night one step above raised, by day just lighter than the paper.
         let lifted = hex(Tokens.lifted, dark)
@@ -153,7 +153,7 @@ enum Style {
         css += """
         /* Titles as on sleeves: the system's serif, regular weight (tells.md 3). */
         .serif { font-family: serif; font-weight: 400; }
-        /* On Your Jukebox's days or months: flat bars in the accent; the
+        /* On Your Hemony's days or months: flat bars in the accent; the
            artist and the song it was most, their names in the serif. */
         .year-bar { background-color: @accent_bg_color; }
         .year-top-name { font-weight: 400; font-size: 1.35em; }

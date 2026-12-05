@@ -60,7 +60,7 @@ json() { jq -er "$1"; }
 again bash -c "curl -sf '$URL/System/Info/Public' | grep -q '\"Id\"'"
 
 # The wizard's first steps make the user. Its last step only marks the web
-# app's wizard as done: Emby 4.10 signs in and serves every route Jukebox
+# app's wizard as done: Emby 4.10 signs in and serves every route Hemony
 # uses without it (measured), so it is not taken.
 if [[ $(curl -sf "$URL/Startup/User" | jq -r '.Name // empty') != test ]]; then
   again curl -sf -X POST "$URL/Startup/Configuration" -H 'Content-Type: application/json' \

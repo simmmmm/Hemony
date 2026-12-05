@@ -1,5 +1,5 @@
 // What Jellyfin sends, as it spells it (BaseItemDto and friends), and the
-// one place it becomes Jukebox's own Track, Album, Artist, Playlist and
+// one place it becomes Hemony's own Track, Album, Artist, Playlist and
 // Genre (Library/Models.swift). Nothing above the client reads these.
 //
 // Almost every field is optional on purpose: one odd item (no name, a date
@@ -54,7 +54,7 @@ struct JellyfinUserData: Decodable, Sendable, Hashable {
     }
 }
 
-/// Jellyfin's BaseItemDto, only the fields Jukebox reads.
+/// Jellyfin's BaseItemDto, only the fields Hemony reads.
 struct JellyfinItem: Decodable, Sendable {
     var id: String?
     var name: String?
@@ -217,7 +217,7 @@ struct JellyfinQuickConnectResult: Decodable, Sendable {
 }
 
 /// GET /Audio/{id}/Lyrics (10.9+): {"Metadata": {...}, "Lyrics": [{"Start": ticks?, "Text": "..."}]}.
-/// 12.x also sends "Cues" (word timings) on a line; Jukebox shows lines.
+/// 12.x also sends "Cues" (word timings) on a line; Hemony shows lines.
 struct JellyfinLyrics: Decodable, Sendable {
     struct Line: Decodable, Sendable {
         var start: Int64?
@@ -343,7 +343,7 @@ enum JellyfinTicks {
     }
 }
 
-// MARK: Into Jukebox's models
+// MARK: Into Hemony's models
 
 extension JellyfinItem {
     /// The item's id, when it has one worth keeping.

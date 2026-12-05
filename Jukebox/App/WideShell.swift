@@ -346,7 +346,7 @@ private struct Places: View {
                     }
                     // Under Radio, out of the library's places, as on Linux,
                     // so the library's places stay purely for browsing.
-                    glyphRow(.library(.yourYear), "On Your Jukebox", symbol: "calendar")
+                    glyphRow(.library(.yourYear), "On Your Hemony", symbol: "calendar")
                     // No Search: the bar's field is its way in. A hair only
                     // before a group with rows: Home's is never empty.
                     if settings.showsLibrary {
@@ -502,7 +502,7 @@ private struct BrandMark: View {
     var body: some View {
         HStack(spacing: Theme.Space.s) {
             ArchMark(size: 20)
-            Text("Jukebox")
+            Text("Hemony")
                 .desktopFont(Tokens.Size.brandName.size, design: .serif)
                 .accessibilityAddTraits(.isHeader)
         }
@@ -607,7 +607,7 @@ private struct BrandHeadItem: ToolbarContent {
 /// a playlist's that playlist (else Playlists), a genre's Genres, a
 /// station's Radio, wherever they were opened from. Back still returns to
 /// where the listener came from: the place itself is not changed. An
-/// album opened from On Your Jukebox lights Albums. Each such page
+/// album opened from On Your Hemony lights Albums. Each such page
 /// says its kind as it shows (`lightsPlace`), as the stack's path does not
 /// tell its top.
 @Observable

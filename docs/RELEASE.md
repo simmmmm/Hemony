@@ -1,14 +1,22 @@
-# Releasing Jukebox on the App Store
+# Releasing Hemony on the App Store
 
-Jukebox is free: no in-app purchases, no ads, no account of ours.
+Hemony is free: no in-app purchases, no ads, no account of ours.
 Everything App Store Connect asks for, ready to paste; what is still open is marked **Open**.
 
 ## The listing
 
-**Name** (30 characters at most, unique on the App Store): Jukebox - Music
-player (22).
+**Name** (30 characters at most, unique on the App Store), proposed: Hemony
+for Jellyfin & Plex (26). **Open**: whether Apple accepts other products'
+names in the name field is not verified, and no trademark register has been
+searched for Hemony. The name was free on the App Store, Flathub and
+GitHub when it was chosen. The listing still says "Jukebox - Music player",
+which search shows to people without a server.
 
-**Subtitle** (30): For Jellyfin, Plex & Navidrome. Before 30 November 2026 "Your music server, on the air", which did not say a server of one's own is needed: many opened the app and went no further.
+**Subtitle** (30), proposed: Radio, mixes and offline music (30). With the
+servers in the name, the subtitle says what the app does with them. The
+listing still says "For Jellyfin, Plex & Navidrome"; before 30 November
+2026 "Your music server, on the air", which did not say a server of one's
+own is needed: many opened the app and went no further.
 
 No em dashes in the store's texts.
 
@@ -24,9 +32,9 @@ No em dashes in the store's texts.
 
 **Description** (4000):
 
-> Jukebox plays the music on your own server: Jellyfin, Plex, Emby,
+> Hemony plays the music on your own server: Jellyfin, Plex, Emby,
 > Navidrome, or any server that speaks the Subsonic API. Type its address
-> once; Jukebox finds out which server it is.
+> once; Hemony finds out which server it is.
 >
 > THE RADIO
 > Start a station from any song, album, artist or genre, or let Your Station
@@ -35,7 +43,7 @@ No em dashes in the store's texts.
 > Familiar to Adventurous. Thumbs down, and you hear less like it.
 >
 > MIXES
-> Home has playlists Jukebox makes for you from what you play: moods named
+> Home has playlists Hemony makes for you from what you play: moods named
 > after their songs ("Rock & Shoegaze", "1990s Jazz"), On Repeat,
 > Rediscover, Deep Cuts, New Arrivals, Loved Tracks, and a mix for each
 > genre and decade of your library.
@@ -46,7 +54,7 @@ No em dashes in the store's texts.
 > cover. Synced lyrics, from your server or from LRCLIB.
 >
 > OFFLINE
-> Download an album, a playlist or a mix. Jukebox also keeps what you play
+> Download an album, a playlist or a mix. Hemony also keeps what you play
 > most, up to a size you choose, so your favourite music plays without a
 > network, the radio too.
 >
@@ -56,8 +64,8 @@ No em dashes in the store's texts.
 
 (**Open**: "iPhone, iPad and Mac" once the Mac ships, below.)
 >
-> Jukebox has no account and no ads. What you play is never sent to us:
-> Jukebox counts, anonymously, which features are used and on what kind of
+> Hemony has no account and no ads. What you play is never sent to us:
+> Hemony counts, anonymously, which features are used and on what kind of
 > device, and the server that receives the counts reads a rough location
 > (country and city) from the connection. Share Anonymous Usage in Settings
 > turns that off. Lyrics you open that your server does not have are looked
@@ -68,7 +76,12 @@ No em dashes in the store's texts.
 > Radio in Settings turns all of it off.
 
 **Keywords** (100, comma-separated, no spaces needed):
-`jellyfin,navidrome,subsonic,music server,self-hosted,radio,flac,offline,library,player,nas,plex,emby`
+`navidrome,emby,subsonic,opensubsonic,airsonic,gonic,self-hosted,homelab,nas,flac,server,carplay`
+(95), proposed. Servers and what goes with them. No word from the name or
+the subtitle is repeated, and the general ones (player, radio, library,
+offline) are left out: they draw searches from people without a server.
+The listing still has
+`jellyfin,navidrome,subsonic,music server,self-hosted,radio,flac,offline,library,player,nas,plex,emby`.
 
 **Support URL**: `https://github.com/simmmmm/Jukebox`.
 
@@ -146,7 +159,7 @@ Published 16 November 2026.
   sound alike, by artist, title and album; MusicBrainz for an artist's
   genres, by their MusicBrainz ID; AcousticBrainz how each song sounds; and,
   with the listener's Last.fm username if they give one, Last.fm for their
-  scrobbles, with Jukebox's own key. None of it reaches the developer. The
+  scrobbles, with Hemony's own key. None of it reaches the developer. The
   listener chooses after signing in (Turn On or Not Now), and Settings ›
   Radio › Enhance Radio turns all of it off. The label was set when this
   was Last.fm by names alone: whether it holds with the username and the
@@ -168,7 +181,7 @@ registered URL scheme. Its callback scheme, `jukebox`, is the session's own.
 
 Every question **None / No**, except: **Unrestricted Web Access: No**;
 **User-Generated Content: No**. The music is the listener's own, from their
-own server; Jukebox shows no content of its own. Result: 4+.
+own server; Hemony shows no content of its own. Result: 4+.
 
 ## Export compliance
 
@@ -180,7 +193,7 @@ HTTPS. No questions at upload.
 **Sign-in required**: yes. Review cannot use a private server,
 so the notes point at Navidrome's public demo:
 
-> Jukebox is a player for the user's own music server (Jellyfin, Navidrome
+> Hemony is a player for the user's own music server (Jellyfin, Navidrome
 > or another Subsonic server). To review it, please sign in to Navidrome's
 > public demo server:
 >
@@ -193,7 +206,7 @@ so the notes point at Navidrome's public demo:
 > dial. Downloads (an album's ↓ button) work against the demo server too.
 >
 > NSAllowsArbitraryLoads: many people run their music server at home over
-> plain http on their own network (for example 192.168.1.10:8096); Jukebox
+> plain http on their own network (for example 192.168.1.10:8096); Hemony
 > asks for the local network for the same reason. Some people reach their
 > own server from outside over plain http too: before signing in to such an
 > address the app warns that the password and what is played would travel
@@ -205,12 +218,12 @@ play and download.
 
 ## The Mac
 
-The Mac's Jukebox is the same app: a native macOS destination of the same
+The Mac's Hemony is the same app: a native macOS destination of the same
 target (project.yml), with the same bundle ID. So it ships through the same
 App Store Connect record, one purchase for the iPhone, the iPad and the Mac
 (universal purchase).
 
-- The platform is there (Apps › Jukebox › macOS App, 16 November 2026), and
+- The platform is there (Apps › Hemony › macOS App, 16 November 2026), and
   `mac_upload=true` in `ci/app.sh`: a [testflight] run uploads the Mac's
   build after the iPhone's.
 - The Mac's version page needs its own screenshots: the store's round
@@ -236,7 +249,7 @@ Additional Capabilities), and cloud signing puts it in the store's profile.
 ## Siri
 
 `com.apple.developer.siri` is in `Jukebox/Jukebox-iOS.entitlements` since
-17 November 2026, for SiriKit's media intent ("Play … in Jukebox",
+17 November 2026, for SiriKit's media intent ("Play … in Hemony",
 `Jukebox/Intents/SiriMedia.swift`). The App ID needs it too: Certificates,
 Identifiers & Profiles › Identifiers › com.tijmen.Jukebox › Capabilities ›
 SiriKit › Save. Cloud signing then puts it in the store's profile.
@@ -253,12 +266,12 @@ name (`Jukebox/Jukebox-iOS.entitlements`,
 upload with it, in Certificates, Identifiers & Profiles:
 
 1. Identifiers › + › App Groups: `group.com.tijmen.Jukebox`, described
-   "Jukebox".
+   "Hemony".
 2. Identifiers › com.tijmen.Jukebox › Capabilities › App Groups on ›
    Configure › `group.com.tijmen.Jukebox` › Save (the profile is made again;
    CarPlay and SiriKit stay on).
 3. Identifiers › + › App IDs › App: `com.tijmen.Jukebox.Widget`, described
-   "Jukebox Widget", with App Groups on and `group.com.tijmen.Jukebox`
+   "Hemony Widget", with App Groups on and `group.com.tijmen.Jukebox`
    chosen.
 
 Cloud signing then makes both store profiles. `widget_signed` in
@@ -329,7 +342,7 @@ nothing to anyone but the listener's own server and devices.
   the keychain. Such a debug build has no provisioning profile, so it keeps
   the sign-in in the file-based keychain and stays signed in from one build
   to the next (`Jukebox/App/Keychain.swift`).
-- **Last.fm's key**: Jukebox's own (docs/RADIO.md) is read by `ci/app.sh`
+- **Last.fm's key**: Hemony's own (docs/RADIO.md) is read by `ci/app.sh`
   from `~/.config/jukebox-ci/lastfm-app-key` on the runner, never from git.
   A new runner gets it once: `mkdir -p ~/.config/jukebox-ci`, the key alone
   in that file, `chmod 600` it. The log then says its length in each build,

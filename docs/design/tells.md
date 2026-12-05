@@ -1,6 +1,6 @@
-# Jukebox: more soul
+# Hemony: more soul
 
-What makes a Jukebox screen feel made by someone: a record shop's care, not
+What makes a Hemony screen feel made by someone: a record shop's care, not
 a template's. The list says what to reach for. Sketch D first drew them, on Home, Now Playing and Radio;
 the app's own screenshots show them now.
 
@@ -19,6 +19,6 @@ Before a screen ships, walk it, then the parity checklist in `SYSTEM.md`, where 
 - Is the only light the station on air?
 - Is every heading sentence case, with one small label at most?
 - Does every line tell something not already seen?
-- Do only artwork and the one filled button carry Jukebox's radius, and what holds them a concentric one?
+- Do only artwork and the one filled button carry Hemony's radius, and what holds them a concentric one?
 - Is there one filled button?
 - Are the titles in the serif?

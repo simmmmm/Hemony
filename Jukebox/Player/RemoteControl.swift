@@ -1,7 +1,7 @@
-// Jukebox as a speaker the phone controls, like Spotify Connect: with
+// Hemony as a speaker the phone controls, like Spotify Connect: with
 // Jellyfin or Emby, this device is listed in every other client's Play On
-// (another Jukebox's, Jellyfin's own apps'), and what they send plays here.
-// From features.md's second point: control Jukebox on a computer from a
+// (another Hemony's, Jellyfin's own apps'), and what they send plays here.
+// From features.md's second point: control Hemony on a computer from a
 // phone, as Spotify Connect does. No button: it is there while the app is
 // open and signed in to a server that has it (`ServerCapability.remoteControl`).
 //

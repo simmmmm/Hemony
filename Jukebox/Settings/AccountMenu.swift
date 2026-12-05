@@ -44,10 +44,10 @@ struct AccountMenuItems: View {
         }
         // The account's year, out of Settings (it is content, not a
         // setting): its place in the sidebar, as Linux's primary menu has
-        // On Your Jukebox. A menu bar has no Library menu; this is the one about
+        // On Your Hemony. A menu bar has no Library menu; this is the one about
         // the account.
         Divider()
-        Button("On Your Jukebox") { app.navigator.place = .library(.yourYear) }
+        Button("On Your Hemony") { app.navigator.place = .library(.yourYear) }
             // The wide window's place; the iPhone's tabs have Library's row.
             .disabled(!app.navigator.isWide || app.phase != .signedIn)
     }
@@ -83,12 +83,12 @@ enum SignOutWords {
         return Text("Sign out?")
     }
 
-    /// With others kept, it says which one Jukebox goes on with.
+    /// With others kept, it says which one Hemony goes on with.
     static func message(_ app: AppModel) -> String {
         let others = app.accounts.saved.filter { app.credentials?.isSameAccount(as: $0) != true }
         if let next = others.first {
-            return String(localized: "Playback stops and Jukebox forgets this account’s library, recent stations and downloaded songs on this \(Device.model), then goes on with \(ServerWords.name(of: next)). Your music, playlists and favorites stay on the server.")
+            return String(localized: "Playback stops and Hemony forgets this account’s library, recent stations and downloaded songs on this \(Device.model), then goes on with \(ServerWords.name(of: next)). Your music, playlists and favorites stay on the server.")
         }
-        return String(localized: "Playback stops and Jukebox forgets the library, your recent stations and the downloaded songs on this \(Device.model). Your music, playlists and favorites stay on the server.")
+        return String(localized: "Playback stops and Hemony forgets the library, your recent stations and the downloaded songs on this \(Device.model). Your music, playlists and favorites stay on the server.")
     }
 }

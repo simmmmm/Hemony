@@ -432,7 +432,7 @@ nonisolated enum Draw {
         cairo_translate(cr, room, room)
         if isRecord {
             record(cr, scale: scale, center: (208 * u, 100 * u), diameter: 172 * u, bands: [],
-                   label: RecordLabel(title: "Jukebox", artist: "", disc: nil),
+                   label: RecordLabel(title: "Hemony", artist: "", disc: nil),
                    tone: AverageColor(rgb: Tokens.Arch.copper), strength: 1)
         } else {
             cairo_translate(cr, 20 * u, 10 * u)

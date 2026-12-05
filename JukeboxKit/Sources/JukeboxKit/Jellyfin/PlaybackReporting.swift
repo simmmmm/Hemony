@@ -1,5 +1,5 @@
 // Jellyfin's (and Emby's) Playback Reporting plugin: every play of every
-// client, kept on the server, so On Your Jukebox is the listener's year and not
+// client, kept on the server, so On Your Hemony is the listener's year and not
 // one device's. The app's settings and the website mention the plugin.
 //
 // Measured on Jellyfin 12.4 with the plugin 19.0.0.0 (18 November 2026):

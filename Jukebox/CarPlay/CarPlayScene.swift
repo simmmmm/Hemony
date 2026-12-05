@@ -1,5 +1,5 @@
 // CarPlay: Apple's templates, not a screen of
-// Jukebox's own: the car draws them in its own style, and an audio app may
+// Hemony's own: the car draws them in its own style, and an audio app may
 // only use lists, a tab bar and Now Playing. Three tabs, as the phone's
 // first three: Home (Your Station, the mixes, played lately, recently
 // added), Radio (the stations the Radio tab lists) and Library (playlists,
@@ -46,7 +46,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     private let library = CPListTemplate(title: String(localized: "Library"), sections: [])
     private lazy var tabs = CPTabBarTemplate(templates: [home, radio, library])
     /// Launching, or signed out: the one notice the car shows.
-    private let notice = CPListTemplate(title: "Jukebox", sections: [])
+    private let notice = CPListTemplate(title: "Hemony", sections: [])
 
     // MARK: Connecting
 
@@ -113,9 +113,9 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         guard let interface else { return }
         guard app.phase == .signedIn else {
             notice.emptyViewTitleVariants = app.phase == .signedOut
-                ? [String(localized: "Sign in on your iPhone")] : ["Jukebox"]
+                ? [String(localized: "Sign in on your iPhone")] : ["Hemony"]
             notice.emptyViewSubtitleVariants = app.phase == .signedOut
-                ? [String(localized: "Open Jukebox on your iPhone and sign in to your music server.")] : []
+                ? [String(localized: "Open Hemony on your iPhone and sign in to your music server.")] : []
             if interface.rootTemplate !== notice {
                 interface.setRootTemplate(notice, animated: false, completion: nil)
             }

@@ -1,4 +1,4 @@
-// A mix Jukebox made up, as Music shows a playlist: its collage, its title
+// A mix Hemony made up, as Music shows a playlist: its collage, its title
 // in the serif under it (not on a scrim over it), its artists and length,
 // Play and Shuffle, a station that plays on from it, and its songs. Saved as
 // a playlist it stays on the server after today's mixes have made way for

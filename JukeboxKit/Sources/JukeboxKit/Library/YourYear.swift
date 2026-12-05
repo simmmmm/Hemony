@@ -1,4 +1,4 @@
-// On Your Jukebox (first Your Year): the songs, artists, albums and genres
+// On Your Hemony (first Your Year): the songs, artists, albums and genres
 // a week, a month or a year was made of, the minutes, and how they spread
 // over its days or months, by week, month or year. The period is the calendar's own: its week starts on
 // the day the device's calendar starts one. From the server's own

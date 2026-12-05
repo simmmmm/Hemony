@@ -1,4 +1,4 @@
-// Jukebox for Linux starts here: one GTK application, one window.
+// Hemony for Linux starts here: one GTK application, one window.
 //
 // Swift's main actor runs on libdispatch's main queue, and GTK on GLib's
 // main loop, both wanting the main thread. GLib's loop has it; the main
@@ -38,7 +38,7 @@ watchMainQueue()
 if ProcessInfo.processInfo.environment["JUKEBOX_CHECK"] == "accounts" { exit(AccountCheck.run()) }
 if ProcessInfo.processInfo.environment["JUKEBOX_CHECK"] == "upnp" { exit(UPnPCheck.run()) }
 
-// What Jukebox keeps is its user's alone: the settings (plain-http
+// What Hemony keeps is its user's alone: the settings (plain-http
 // addresses and accounts among them), the libraries, covers and lyrics,
 // the songs kept. Its folders are made, or closed if an earlier build made
 // them open, at each launch, so whatever is in them is the user's only.
@@ -61,8 +61,8 @@ let application = adw_application_new("io.github.simmmmm.Jukebox", G_APPLICATION
 on(raw(application), "activate") { MainWindow.present(in: application) }
 
 // Play Your Station, the desktop entry's action (GNOME's right-click on the
-// icon), works with Jukebox closed or open: `jukebox --play-station` names
-// the application's action. GApplication sends it to the Jukebox already
+// icon), works with Hemony closed or open: `jukebox --play-station` names
+// the application's action. GApplication sends it to the Hemony already
 // running, if there is one, and then shows that window (activate); else
 // this one starts, shows its window and plays once the library is in.
 let playStation = g_simple_action_new("play-station", nil)!
@@ -77,14 +77,14 @@ if CommandLine.arguments.dropFirst().contains("--play-station") {
 // panel, the device's id) was gone at the next start on Linux (14 November
 // 2026): Foundation there
 // writes nothing to disk by itself, posts no change notification, and its
-// persistentDomain is empty (measured, swift 6.2). So Jukebox keeps its own
+// persistentDomain is empty (measured, swift 6.2). So Hemony keeps its own
 // file, ~/.config/jukebox/settings.plist: read before anything asks for a
 // setting, written every two seconds when it changed, and on the way out.
 on(raw(application), "shutdown") {
     Leaving.flush()
     DefaultsFile.save()
 }
-// Logging out ends Jukebox with SIGTERM, which GLib leaves alone: taken as
+// Logging out ends Hemony with SIGTERM, which GLib leaves alone: taken as
 // a Quit, so the shutdown above writes what waits.
 g_unix_signal_add(SIGTERM, { _ in
     g_application_quit(g_application_get_default())

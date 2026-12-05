@@ -1,4 +1,4 @@
-// What Siri and Shortcuts ask of Jukebox, answered with the calls the
+// What Siri and Shortcuts ask of Hemony, answered with the calls the
 // screens make: `player.play`, `radio.start`, `radio.like`. Nothing here
 // chooses or queues by itself, so the queue, offline and the counts behave
 // as after a tap. Above all for the car: CarPlay was just built, and without
@@ -7,7 +7,7 @@
 // Two ways in, both to here: App Intents (Intents/MusicIntents.swift: the
 // Shortcuts app, Siri's App Shortcuts, the Mac) and, on the iPhone, SiriKit's
 // INPlayMediaIntent (Intents/SiriMedia.swift), which is what turns "Play
-// <any album> in Jukebox" into a search of the library.
+// <any album> in Hemony" into a search of the library.
 //
 // An intent can launch the app in the background, without its window, as the
 // car can: `ready` restores the session as the car's scene does, and waits a
@@ -71,7 +71,7 @@ enum Voice {
         #endif
     }
 
-    static let signInFirst = String(localized: "Open Jukebox and sign in to your music server first.")
+    static let signInFirst = String(localized: "Open Hemony and sign in to your music server first.")
 
     /// What came of a request: whether music now plays, and what Siri says.
     struct Answer: Sendable {
@@ -117,7 +117,7 @@ enum Voice {
 
     /// For the Shortcuts app's list and Siri's App Shortcut phrases: Your
     /// Station and the playlists. Only these match a phrase that names them
-    /// ("Play Road Trip in Jukebox"); any other name goes through `find`,
+    /// ("Play Road Trip in Hemony"); any other name goes through `find`,
     /// when it is said. No album played lately and no favourite: the system
     /// keeps these names, and what someone plays stays in the app.
     static func suggestions(in library: LibraryStore) -> [MusicEntity] {
@@ -159,13 +159,13 @@ enum Voice {
 
     /// Plays it as its page's Play does: an album, a playlist or a song from
     /// the top; an artist's songs shuffled, as there is no one order to
-    /// them; a genre as its station, which is how Jukebox plays a genre
+    /// them; a genre as its station, which is how Hemony plays a genre
     /// asked for by voice. `asStation`: its station instead, as Start Radio.
     /// What Siri says back.
     static func play(_ entity: MusicEntity, asStation: Bool = false, shuffled: Bool = false, app: AppModel) async -> Answer {
         if let saved = MusicEntity.parse(entity.id)?.account, saved != app.credentials?.folder {
             guard let owner = account(saved, app: app) else { return .no(notFound(entity)) }
-            return .no(String(localized: "That’s on another account, \(owner.userName) on \(ServerWords.name(of: owner)). Switch to it in Jukebox first."))
+            return .no(String(localized: "That’s on another account, \(owner.userName) on \(ServerWords.name(of: owner)). Switch to it in Hemony first."))
         }
         let library = app.library
         if asStation || entity.kind == .genre || entity.kind == .station {

@@ -1,6 +1,6 @@
 // The mini player: what plays, in a block of the cover's colour just above
-// Jukebox's own tabs, on the iPhone (and a narrow iPad window). Spotify's
-// structure with Jukebox's soul.
+// Hemony's own tabs, on the iPhone (and a narrow iPad window). Spotify's
+// structure with Hemony's soul.
 //
 // Of the three bars tried on the phone (Spotify, Glas, Plaat), Spotify's
 // layout won, without the system's glass tab bar under it, which would
@@ -28,7 +28,7 @@
 // and a song that silently does not play, or a station that silently does
 // not start, reads as a broken button.
 //
-// The tabs under it are Jukebox's own (TabRow) on a fade and a blur from
+// The tabs under it are Hemony's own (TabRow) on a fade and a blur from
 // the screen's foot; the system's tab bar is hidden (MainTabView).
 //
 // The tabs' alone. The wide window, the iPad's and the Mac's, has the
@@ -339,7 +339,7 @@ struct MiniPlayer: View {
                                 .foregroundStyle(Self.quiet)
                                 .accessibilityLabel("Private Listening is on")
                         }
-                        // Playing on a Sonos, a TV or another Jukebox: its
+                        // Playing on a Sonos, a TV or another Hemony: its
                         // glyph, as Play On lists it.
                         if let device = player.playsOn {
                             Image(systemName: device.kind.symbol)
@@ -693,7 +693,7 @@ struct MiniPlayerRecord: View {
     }
 }
 
-/// The tabs, Jukebox's own: the symbol over its name, the tab shown in the
+/// The tabs, Hemony's own: the symbol over its name, the tab shown in the
 /// accent (Copper by day, Glow by night, or the playing cover's), the others quiet (secondary) on
 /// the fade. Tapped again, Navigator.select: back to the tab's first page,
 /// and on Search's first page into its field.

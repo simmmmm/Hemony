@@ -1,6 +1,6 @@
 // More than one account: a home server and a shared one, or two people on
 // one server, kept side by side with one signed in, switched between
-// without signing in again, one of the other players' features Jukebox
+// without signing in again, one of the other players' features Hemony
 // lacked. Both platforms' AppModels use this file as it is (Package.swift's
 // `shared`), so the order below is the same on the iPhone, the Mac and
 // Linux, and Linux's AccountCheck checks it after every build.
@@ -21,7 +21,7 @@
 // sign-out with the history, and Search's recent searches.
 // What is the device's, the same for every account: AppSettings (the
 // qualities, the pages, the appearance, the downloads' limit). Last.fm's
-// key is Jukebox's own, built in (AppSettings.appLastFMKey).
+// key is Hemony's own, built in (AppSettings.appLastFMKey).
 
 import Foundation
 import JukeboxKit

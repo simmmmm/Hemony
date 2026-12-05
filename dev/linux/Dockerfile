@@ -1,4 +1,4 @@
-# What dev/linux-build.sh builds Jukebox for Linux in: Swift's own image
+# What dev/linux-build.sh builds Hemony for Linux in: Swift's own image
 # (the same one dev/kit-test.sh tests the kit in) with GTK 4, libadwaita 1.5,
 # GStreamer, libsecret's and libsoup's headers. Ubuntu 24.04's versions are the floor:
 # a binary linked here runs on anything newer.

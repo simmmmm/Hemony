@@ -430,13 +430,13 @@ enum AccountCheck {
             app.history.record(PlayEvent(trackID: id, date: Date(), listened: 200, duration: 200, outcome: .completed))
             app.player.notCounted.set(.song, id: id, name: "Check", counted: false)
         }
-        // On Your Jukebox added up (section 6): each account's source named,
+        // On Your Hemony added up (section 6): each account's source named,
         // this device's plays of both counted.
         let week = wait {
             await YourYearLoader.load(period: .week, server: app.server, history: app.history.history, library: app.library)
         }
         expect(week?.sources.map(\.name) == [ServerWords.name(of: jellyfin), ServerWords.name(of: navidrome)]
-               && (week?.plays ?? 0) >= 2, "on your jukebox: both accounts added up, each one's source named")
+               && (week?.plays ?? 0) >= 2, "On Your Hemony: both accounts added up, each one's source named")
 
         let problem = wait { await app.setAccount(navidrome, on: false) }
         expect(problem == .some(nil), "two accounts: one turns off")

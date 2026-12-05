@@ -72,7 +72,7 @@ public enum SSDP {
     /// for a target that was asked for, whose description is on the address
     /// the answer came from (`sender`, as the socket says it), in the house.
     /// Anything else on the socket is nil: an unasked answer would have
-    /// Jukebox fetch an address of someone else's choosing.
+    /// Hemony fetch an address of someone else's choosing.
     public static func answer(_ text: String, searched targets: [String], from sender: String) -> Answer? {
         guard text.uppercased().hasPrefix("HTTP/1.1 200"), let answer = parse(text),
               targets.contains(answer.target), UPnPAddress.isLocal(answer.location),
@@ -561,7 +561,7 @@ public struct UPnPRenderer: Sendable {
 
     /// Play from the queue of the Sonos `udn` (RINCON_…, the coordinator),
     /// at `place`, its songs in order: the owner's shuffle or repeat in
-    /// Sonos's app would play another order than Jukebox's.
+    /// Sonos's app would play another order than Hemony's.
     public func playQueue(of udn: String, at place: Int) async throws {
         _ = try await transport("SetAVTransportURI", [("CurrentURI", "x-rincon-queue:\(udn)#0"),
                                                       ("CurrentURIMetaData", "")])

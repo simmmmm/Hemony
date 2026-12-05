@@ -95,7 +95,7 @@ final class MixesRuleTests: XCTestCase {
 
     func testOnRepeatFromJellyfinsLastPlayedToo() throws {
         // No history on this device: Jellyfin's counts of songs last played
-        // this month stand in (another device, or before Jukebox).
+        // this month stand in (another device, or before Hemony).
         var tracks = Self.library(artists: 3, perArtist: 6)
         for i in 0..<10 {
             tracks[i].playCount = 12 - i

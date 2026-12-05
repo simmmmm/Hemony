@@ -2,7 +2,7 @@
 import AVFoundation
 
 /// Silence on a loop, through the app's own audio session: what keeps
-/// Jukebox the playing app while its music plays on another device
+/// Hemony the playing app while its music plays on another device
 /// (AudioPlayer.followElsewhere). Zeros, not a quiet volume, so nothing is
 /// heard even on the phone's own speaker.
 final class SilentKeepAwake {

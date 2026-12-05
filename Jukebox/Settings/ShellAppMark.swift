@@ -87,7 +87,7 @@ struct WelcomeSleeve: View {
             // Its label Copper, as Home's small record; its one word the
             // app's name, where an album's title is printed.
             VinylDisc(diameter: 172 * unit, bands: [],
-                      label: RecordLabel(title: "Jukebox", artist: "", disc: nil),
+                      label: RecordLabel(title: "Hemony", artist: "", disc: nil),
                       tone: AverageColor(rgb: Tokens.Arch.copper))
                 .drawingGroup()
                 // Behind the sleeve, wholly, until it slides out; not there

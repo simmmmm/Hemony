@@ -254,9 +254,9 @@ nonisolated struct JukeboxShortcuts: AppShortcutsProvider {
             "Start the radio in \(.applicationName)",
         ], shortTitle: "Your Station", systemImageName: "dot.radiowaves.left.and.right")
         // Only the suggested names match a phrase with one in it (Voice's
-        // suggestions); "Play something in Jukebox" asks which, and any name
+        // suggestions); "Play something in Hemony" asks which, and any name
         // in the library answers. On the iPhone, SiriKit's media intent hears
-        // every other "Play … in Jukebox" (SiriMedia.swift).
+        // every other "Play … in Hemony" (SiriMedia.swift).
         AppShortcut(intent: PlayMusicIntent(), phrases: [
             "Play \(\.$music) in \(.applicationName)",
             "Play \(\.$music) on \(.applicationName)",

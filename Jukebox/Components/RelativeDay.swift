@@ -1,4 +1,4 @@
-// The facts Jukebox writes where it used to write slogans (docs/design/
+// The facts Hemony writes where it used to write slogans (docs/design/
 // tells.md, 5: "Facts, not slogans"): when something last played, said as a
 // person says it — "Today", "Yesterday", the weekday within the week
 // ("Thursday"), the date before that ("2 November"), with the year only when

@@ -191,7 +191,7 @@ struct HomeLoadingView: View {
             VStack(spacing: Theme.Space.xs) {
                 Text("Loading your library…")
                     .desktopFont(Tokens.Size.body17.size, weight: .semibold, phone: .headline)
-                Text("The first time takes a moment. After that, Jukebox opens at once.")
+                Text("The first time takes a moment. After that, Hemony opens at once.")
                     .desktopFont(Tokens.Size.body15.size, phone: .subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

@@ -1,4 +1,4 @@
-// Every request Jukebox makes to Jellyfin or Last.fm goes through one
+// Every request Hemony makes to Jellyfin or Last.fm goes through one
 // function, so a test can answer instead of a server (MockTransport in the
 // tests) and the real one is URLSession, on Linux too.
 

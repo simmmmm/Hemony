@@ -317,7 +317,7 @@ switch puts the folder away with its queue and its plays heard offline, and
 a switch back goes on with it. Until then a folder of any other account than
 the one signing in was removed as a leftover; now nothing is swept. Decided
 so, rather than kept and hidden, for the account signed out of: sign-out already forgets
-the library and recent stations ("Jukebox forgets the library, your recent
+the library and recent stations ("Hemony forgets the library, your recent
 stations and the downloaded songs on this iPhone", the dialog says now), and
 songs for an account nobody is signed in to would be gigabytes no Settings
 shows. The next account, perhaps on another server, never plays the last
@@ -432,7 +432,7 @@ knows is `OfflineStore+Apple.swift` on Apple's systems and
 | | iPhone, iPad, Mac | Linux |
 |---|---|---|
 | Folder | `Application Support/Offline/<account>/`, out of backups | `$XDG_DATA_HOME/jukebox/offline/<account>/` (`~/.local/share/…`) |
-| Fetching | a background URLSession, on while the app is suspended or ended | a URLSession while Jukebox runs (`Linux/App/OfflineDownloader.swift`); what waits starts again at the next launch |
+| Fetching | a background URLSession, on while the app is suspended or ended | a URLSession while Hemony runs (`Linux/App/OfflineDownloader.swift`); what waits starts again at the next launch |
 | Order | the session's priority: chosen high, the keep low | its own turns, four at a time, what was chosen first |
 | Network | NWPathMonitor; mobile data and Low Data Mode; the request waits by itself | GLib's network monitor; a metered connection (`network-metered`) as the mobile network: the store starts nothing there, and stops what is under way |
 | Low Power Mode | the system's | the desktop's power saver (GLib's power-profile monitor) |

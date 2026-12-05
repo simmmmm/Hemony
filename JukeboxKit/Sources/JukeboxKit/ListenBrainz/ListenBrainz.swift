@@ -1,6 +1,6 @@
 // ListenBrainz, the radio's source of who sounds like whom: open data from
 // MetaBrainz, no key. Since 1 December 2026 Last.fm answers no read from a
-// key whose owner has no Last.fm Pro, Jukebox's included (docs/RADIO.md,
+// key whose owner has no Last.fm Pro, Hemony's included (docs/RADIO.md,
 // "Outside knowledge").
 //
 // - acr-lookup: artist and title to MusicBrainz IDs, fifty songs a call. An

@@ -1,4 +1,4 @@
-// "Play <anything in the library> in Jukebox", on the iPhone and in the car:
+// "Play <anything in the library> in Hemony", on the iPhone and in the car:
 // SiriKit's media intent, INPlayMediaIntent, handled in the app itself
 // (iOS 14 and later), no Intents extension. Apple: "In iOS 14 and later, you
 // can set up handling for INPlayMediaIntent directly in your app"
@@ -7,7 +7,7 @@
 // Why SiriKit and not App Intents alone: an App Shortcut's phrase matches
 // only the names the app suggested beforehand, never any album of the
 // library. App Intents' own audio schema (MediaIntents' AudioSearch, which
-// hands the app what was said) is iOS 27; Jukebox is built with Xcode 26
+// hands the app what was said) is iOS 27; Hemony is built with Xcode 26
 // for iOS 26. Siri's media domain hears the name, the album, the artist and
 // the kind of thing said, and the app finds it (Voice.find).
 //
@@ -110,8 +110,8 @@ nonisolated final class SiriMedia: NSObject, INPlayMediaIntentHandling {
         }
     }
 
-    /// No name at all ("Play some music in Jukebox"): Your Station,
-    /// as Jukebox's radio is what it plays when nothing is named.
+    /// No name at all ("Play some music in Hemony"): Your Station,
+    /// as Hemony's radio is what it plays when nothing is named.
     enum Found: Sendable {
         case signedOut
         case nothing

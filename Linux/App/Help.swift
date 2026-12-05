@@ -1,5 +1,5 @@
 // Help & Feedback on Linux, GNOME's way: Help in the primary menu opens the
-// website's help page, and About Jukebox carries the rest as libadwaita's
+// website's help page, and About Hemony carries the rest as libadwaita's
 // own rows (Website, Support Questions, Report an Issue, Troubleshooting ›
 // Debugging Information with its Copy). The sign-in page has the link and
 // the copy too, where help is needed first. What they point at is the
@@ -34,6 +34,6 @@ enum Help {
         adw_about_dialog_set_issue_url(about, Support.issues.absoluteString)
         if let contact = Support.contactURL { adw_about_dialog_add_link(about, "Contact Support", contact.absoluteString) }
         adw_about_dialog_set_debug_info(about, diagnostics)
-        adw_about_dialog_set_debug_info_filename(about, "jukebox-diagnostic-info.txt")
+        adw_about_dialog_set_debug_info_filename(about, "hemony-diagnostic-info.txt")
     }
 }

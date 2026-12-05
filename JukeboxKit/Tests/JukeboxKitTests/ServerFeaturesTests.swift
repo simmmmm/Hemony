@@ -151,7 +151,7 @@ struct ServerCapabilityProbeTests {
     }
 }
 
-@Suite("Remote control: Jukebox as a controllable session", .serialized, .timeLimit(.minutes(3)))
+@Suite("Remote control: Hemony as a controllable session", .serialized, .timeLimit(.minutes(3)))
 struct RemoteControlTests {
     @Test("Messages as Jellyfin and Emby send them")
     func parse() {
@@ -272,7 +272,7 @@ struct RemoteControlTests {
     }
 }
 
-@Suite("On Your Jukebox")
+@Suite("On Your Hemony")
 struct YourYearTests {
     static func track(_ id: String, artist: String, album: String, genres: [String]) -> Track {
         Track(id: id, name: "Song \(id)", albumID: album, albumName: "Album \(album)",

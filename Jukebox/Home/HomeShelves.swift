@@ -74,7 +74,7 @@ enum HomeShelves {
     ///
     /// When the history has fewer than `limit`, the shelf is filled from
     /// Jellyfin's last-played dates, but only with albums last played before
-    /// this history begins: played on another device, or before Jukebox, and
+    /// this history begins: played on another device, or before Hemony, and
     /// so never by one of this device's stations. With no history at all
     /// (day one) that is every album the server knows was played.
     static func recentlyPlayed(events: [PlayEvent], tracks: [Track], albums: [Album],

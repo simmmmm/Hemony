@@ -1,5 +1,5 @@
 // swift-tools-version: 6.2
-// Jukebox for Linux: GTK 4 and libadwaita for the windows, GStreamer for the
+// Hemony for Linux: GTK 4 and libadwaita for the windows, GStreamer for the
 // sound, and under them the same Swift as the iPhone's app. One codebase
 // wherever it is not the screen: JukeboxKit
 // whole, and `shared` below, the app's own stores (the library, the radio,

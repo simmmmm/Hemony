@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jukebox Help</title>
-<meta name="description" content="Help with signing in to your music server from Jukebox, Last.fm and downloads.">
-<meta property="og:title" content="Jukebox Help">
-<meta property="og:description" content="Help with signing in to your music server from Jukebox, Last.fm and downloads.">
+<title>Hemony Help</title>
+<meta name="description" content="Help with signing in to your music server from Hemony, Last.fm and downloads.">
+<meta property="og:title" content="Hemony Help">
+<meta property="og:description" content="Help with signing in to your music server from Hemony, Last.fm and downloads.">
 <meta property="og:image" content="https://simmmmm.github.io/Jukebox/brand/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://simmmmm.github.io/Jukebox/help.html">
@@ -39,21 +39,21 @@
 </head>
 <body>
 <main>
-  <a href="./"><img class="mark" src="brand/mark.svg" width="48" height="48" alt="Jukebox"></a>
+  <a href="./"><img class="mark" src="brand/mark.svg" width="48" height="48" alt="Hemony"></a>
   <h1>Help</h1>
   <p class="lead">Most questions are about signing in. Start there.</p>
 
   <h2 id="sign-in">Signing in</h2>
-  <p>Jukebox asks for the address of your own music server: Jellyfin, Emby, Plex, Navidrome or another Subsonic server. When it says it cannot reach the server, walk through these.</p>
+  <p>Hemony asks for the address of your own music server: Jellyfin, Emby, Plex, Navidrome or another Subsonic server. When it says it cannot reach the server, walk through these.</p>
 
   <h3>Open the address in a browser first</h3>
-  <p>On the same device, type the address in Safari or your browser. If the server's page does not open there, Jukebox cannot reach it either, and the address or the network is the thing to fix. If it opens, type that same address in Jukebox.</p>
+  <p>On the same device, type the address in Safari or your browser. If the server's page does not open there, Hemony cannot reach it either, and the address or the network is the thing to fix. If it opens, type that same address in Hemony.</p>
 
   <h3>The port</h3>
-  <p>If the address in your browser has a number after a colon, type it too: <code>192.168.1.10:8096</code>. The usual ones are 8096 for Jellyfin and Emby, 4533 for Navidrome and 32400 for Plex. With no port typed, Jukebox tries the address as it is and then those ports.</p>
+  <p>If the address in your browser has a number after a colon, type it too: <code>192.168.1.10:8096</code>. The usual ones are 8096 for Jellyfin and Emby, 4533 for Navidrome and 32400 for Plex. With no port typed, Hemony tries the address as it is and then those ports.</p>
 
   <h3>http or https</h3>
-  <p>With nothing in front, Jukebox uses http for an IP address, a name on your home network (<code>nas</code>, <code>nas.local</code>) or a server's own port such as 8096 or 4533, and https for any other name. If yours is the other way round, type it in full: <code>https://music.example.com</code> or <code>http://nas:4533</code>.</p>
+  <p>With nothing in front, Hemony uses http for an IP address, a name on your home network (<code>nas</code>, <code>nas.local</code>) or a server's own port such as 8096 or 4533, and https for any other name. If yours is the other way round, type it in full: <code>https://music.example.com</code> or <code>http://nas:4533</code>.</p>
   <p>Over plain http, anyone on the way can read your password. Use https for a server you reach over the internet.</p>
 
   <h3>Behind a reverse proxy</h3>
@@ -66,23 +66,23 @@
   <p>Turn Tailscale on, on this device, before you sign in. Then use the server's Tailscale address, the one that starts with 100, with its port: <code>100.101.102.103:8096</code>. Its <code>ts.net</code> name works too once Tailscale serves it over https.</p>
 
   <h3>iPhone, iPad and Mac: the local network</h3>
-  <p>The first time, the system asks whether Jukebox may find devices on your local network. Without it, a server at home cannot be reached. Turn it on in Settings, Privacy &amp; Security, Local Network.</p>
+  <p>The first time, the system asks whether Hemony may find devices on your local network. Without it, a server at home cannot be reached. Turn it on in Settings, Privacy &amp; Security, Local Network.</p>
 
   <h3>The password is refused</h3>
   <p>Then the server was found. Check the user name and password in the server's own web page. Plex signs in at plex.tv: use Sign In with Plex. A server that asks for an API key or token takes that in place of the password.</p>
 
   <h2 id="lastfm">ListenBrainz and Last.fm</h2>
-  <p>The radio asks ListenBrainz which artists and songs people play together, MusicBrainz for each artist's genres, and AcousticBrainz how each song sounds. None of them needs an account. Add your Last.fm user name under Settings, Radio, and the radio also learns from your scrobbles. Jukebox writes nothing to Last.fm; scrobbling is your server's job.</p>
-  <p>To turn it off: Settings, Radio, Enhance Radio (Preferences on Linux). Jukebox then asks ListenBrainz, MusicBrainz, AcousticBrainz and Last.fm nothing, and the radio chooses from your library and from what it learned before.</p>
+  <p>The radio asks ListenBrainz which artists and songs people play together, MusicBrainz for each artist's genres, and AcousticBrainz how each song sounds. None of them needs an account. Add your Last.fm user name under Settings, Radio, and the radio also learns from your scrobbles. Hemony writes nothing to Last.fm; scrobbling is your server's job.</p>
+  <p>To turn it off: Settings, Radio, Enhance Radio (Preferences on Linux). Hemony then asks ListenBrainz, MusicBrainz, AcousticBrainz and Last.fm nothing, and the radio chooses from your library and from what it learned before.</p>
 
   <h2 id="downloads">Downloads</h2>
   <p>The arrow on an album or a playlist keeps it on the device. Keep Songs I Play, on by default, also keeps what you play often, up to the size you set in Settings, Downloads.</p>
   <p>If nothing downloads: the server may not allow downloads for your account (Settings says so), or the songs are waiting for Wi-Fi. Download over Cellular in Settings lets them come over mobile data.</p>
 
   <h2 id="contact">Still stuck?</h2>
-  <p>Open an issue on <a href="https://github.com/simmmmm/Jukebox/issues">GitHub</a>. In Jukebox, choose Copy Diagnostic Info (on the sign-in page; in Settings under About; in the Mac's Help menu; on Linux in About Jukebox under Troubleshooting) and paste it in. It holds the app's version, your system and the kind of server. It never holds your server's address, your user name or a password.</p>
+  <p>Open an issue on <a href="https://github.com/simmmmm/Jukebox/issues">GitHub</a>. In Hemony, choose Copy Diagnostic Info (on the sign-in page; in Settings under About; in the Mac's Help menu; on Linux in About Hemony under Troubleshooting) and paste it in. It holds the app's version, your system and the kind of server. It never holds your server's address, your user name or a password.</p>
 
-  <footer><a href="./">Jukebox</a>. <a href="https://github.com/simmmmm/Jukebox/blob/main/docs/PRIVACY.md">Privacy</a>.</footer>
+  <footer><a href="./">Hemony</a>. <a href="https://github.com/simmmmm/Jukebox/blob/main/docs/PRIVACY.md">Privacy</a>.</footer>
 </main>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// The screenshot walk: Jukebox used as a listener would use it, in the iOS
+// The screenshot walk: Hemony used as a listener would use it, in the iOS
 // Simulator on GitHub's Mac, against the fake Jellyfin of
 // dev/fake-jellyfin.swift on localhost. Every main screen of the iPhone in dark
 // (`testPhone`), Home and Now Playing again in light (`testPhoneLight`),
@@ -130,15 +130,15 @@ final class ScreenshotTests: XCTestCase {
         walk.picture("playlists")
         if playlists { try walk.goBack(to: "Library") }
 
-        // On Your Jukebox, the Library's last row, from the fake Jellyfin's
+        // On Your Hemony, the Library's last row, from the fake Jellyfin's
         // Playback Reporting: its week, then its month and its year by the
         // segmented control.
-        if try walk.push("On Your Jukebox") {
-            walk.picture("on-your-jukebox-week")
-            if try walk.tap(app.buttons["This Month"], "On Your Jukebox: This Month") { walk.pause(2) }
-            walk.picture("on-your-jukebox-month")
-            if try walk.tap(app.buttons["This Year"], "On Your Jukebox: This Year") { walk.pause(2) }
-            walk.picture("on-your-jukebox-year")
+        if try walk.push("On Your Hemony") {
+            walk.picture("on-your-hemony-week")
+            if try walk.tap(app.buttons["This Month"], "On Your Hemony: This Month") { walk.pause(2) }
+            walk.picture("on-your-hemony-month")
+            if try walk.tap(app.buttons["This Year"], "On Your Hemony: This Year") { walk.pause(2) }
+            walk.picture("on-your-hemony-year")
             try walk.goBack(to: "Library")
         }
 
@@ -594,7 +594,7 @@ final class Walk {
             pause(2)
             if app.state == .runningForeground { return }
         }
-        let message = "Jukebox stopped running at “\(step)” (state \(app.state.rawValue))"
+        let message = "Hemony stopped running at “\(step)” (state \(app.state.rawValue))"
         note(message)
         XCTFail(message)
         throw NSError(domain: "ScreenshotTests", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
@@ -753,7 +753,7 @@ final class Walk {
     func tab(_ label: String) throws -> Bool {
         let byLabel = NSPredicate(format: "label == %@", label)
         let candidates = [
-            // The iPhone's tabs are Jukebox's own row (TabRow), by these; a
+            // The iPhone's tabs are Hemony's own row (TabRow), by these; a
             // back button or the keyboard's key can have the same label.
             // The system's tab bar on the iPad.
             app.buttons.matching(identifier: "tab.\(label.lowercased())").firstMatch,
@@ -1014,7 +1014,7 @@ final class Walk {
 
     /// Better Radio, the step after signing in: its picture, then Turn On,
     /// so the walk's radio is the one most will have. Not there (chosen in
-    /// an earlier walk, a build without Jukebox's key): nothing to do.
+    /// an earlier walk, a build without Hemony's key): nothing to do.
     func betterRadio(takingPicture: Bool) throws {
         let turnOn = app.buttons["betterRadio.turnOn"].firstMatch
         guard turnOn.waitForExistence(timeout: 8) else { return }

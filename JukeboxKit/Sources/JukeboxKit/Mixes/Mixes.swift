@@ -1,7 +1,7 @@
 // Home's mixes. How they are made: Mixes/MixModel.swift and Mixes/MixBuilders.swift;
 // measured by MixesEvaluationTests and MixesPerformanceTests.
 //
-// Home's playlists that Jukebox makes up itself: moods around what the listener plays, new arrivals, what they have
+// Home's playlists that Hemony makes up itself: moods around what the listener plays, new arrivals, what they have
 // not heard in a while, deep cuts of artists they like, their favourites,
 // decades and genres. The same for a whole day (seeded by the date), new the
 // next morning, so a mix one liked at breakfast is still there at lunch.

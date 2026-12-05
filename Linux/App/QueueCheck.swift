@@ -58,7 +58,7 @@ enum QueueCheck {
         // The settings in a suite of the check's own, wiped after. What the
         // queue and Stats keep in the machine's own defaults (the volume's
         // cubic step, sharing usage) goes back as it was: run after
-        // every build, the check left the developer's Jukebox at 30 %, with
+        // every build, the check left the developer's Hemony at 30 %, with
         // usage sharing and Normalize Volume off.
         let suiteName = "jukebox-queue-check"
         let suite = UserDefaults(suiteName: suiteName) ?? .standard
@@ -403,7 +403,7 @@ enum QueueCheck {
 
         // Linux's engine (AudioPlayer.swift): the listener's volume is the
         // stream's, GNOME's per-app volume, both ways; the song's gain is
-        // in Jukebox's own `volume` element, never in the stream.
+        // in Hemony's own `volume` element, never in the stream.
         setenv("JUKEBOX_AUDIO_SINK", "fakesink", 1)
         let engineSettings = AppSettings(defaults: suite)
         let player = AudioPlayer(settings: engineSettings, history: HistoryStore())
@@ -414,7 +414,7 @@ enum QueueCheck {
         expect(abs(player.volume - 0.3) < 0.001, "GNOME's slider moves the listener's volume")
         engineSettings.normalizeVolume = true
         player.begin(QueueEntry(track: Track(id: "g", name: "G", normalizationGain: -6)), at: 0, playSessionID: "c")
-        expect(abs(player.effectsVolume - 0.501) < 0.001, "the song's gain in Jukebox's own volume")
+        expect(abs(player.effectsVolume - 0.501) < 0.001, "the song's gain in Hemony's own volume")
         expect(abs(player.streamVolume - 0.027) < 0.0001 && abs(player.volume - 0.3) < 0.001,
                "and never in the stream")
         engineSettings.normalizeVolume = false

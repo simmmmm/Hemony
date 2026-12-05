@@ -1,4 +1,4 @@
-// Jukebox's widget: doors into the music, not a second Now Playing. The
+// Hemony's widget: doors into the music, not a second Now Playing. The
 // lock screen and Control Center show what plays already; this gives what
 // they do not, Your Station and Home's mixes, one tap from playing.
 //
@@ -66,7 +66,7 @@ struct DoorsWidget: Widget {
         StaticConfiguration(kind: "Doors", provider: DoorsProvider()) { entry in
             DoorsView(entry: entry)
         }
-        .configurationDisplayName("Jukebox")
+        .configurationDisplayName("Hemony")
         .description("Your Station and Home's mixes.")
         .supportedFamilies(families)
     }
@@ -170,7 +170,7 @@ struct DoorsView: View {
         VStack(alignment: .leading, spacing: 0) {
             ArchDrawing(size: 32, lit: false)
             Spacer(minLength: 0)
-            Text("Sign in in Jukebox")
+            Text("Sign in in Hemony")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }

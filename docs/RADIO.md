@@ -123,7 +123,7 @@ name. With one genre, every weight is 1 and it is the station it always was.
 ### Outside knowledge: ListenBrainz
 
 Since 1 December 2026 Last.fm refuses every read from a key whose owner
-has no Last.fm Pro (HTTP 403, error 33), Jukebox's included. Since 4
+has no Last.fm Pro (HTTP 403, error 33), Hemony's included. Since 4
 December 2026 the radio asks ListenBrainz instead (`ListenBrainzClient`),
 which needs no key. `SimilarityService` asks a `SimilaritySource`; Last.fm's
 client is one too and stays in the kit, but the app gives it only the
@@ -158,7 +158,7 @@ listener's scrobbles.
 
 ### Last.fm's key
 
-Jukebox ships its own key (21 November 2026), and since 24 November 2026
+Hemony ships its own key (21 November 2026), and since 24 November 2026
 only that one. There is no field for a key
 of one's own; one kept from before is removed at launch
 (`AppSettings.lastFMKey`). The key is never in git: the Apple builds read it
@@ -183,7 +183,7 @@ client (23 November 2026), by the source's name (`SourceTrouble`):
 `SimilarityService.trouble`, one line under the switch and on a station's
 page, no pop-up.
 - Refused (401 or 403; for Last.fm a refused key): "ListenBrainz isn’t
-  taking Jukebox’s questions; stations use your library for now". Not
+  taking Hemony’s questions; stations use your library for now". Not
   asked again until the app opens again.
 - "Rate limit" (429, or MusicBrainz's 503) after three tries, no answer,
   or three of the source's own errors in a row: "ListenBrainz isn’t

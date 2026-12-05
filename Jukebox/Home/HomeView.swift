@@ -1,5 +1,5 @@
 // Home: mixes the app makes up itself and a good radio come first. The
-// listener's own station on top, one tap from playing; the mixes Jukebox
+// listener's own station on top, one tap from playing; the mixes Hemony
 // made up today; then, as Feishin's Home and Music's have them, what they
 // played lately and when, what they play most, albums to explore today,
 // and what is new. Explore needs no history, so Home is

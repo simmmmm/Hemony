@@ -248,11 +248,11 @@ final class MacWalk {
             app.activate()
             pause(2)
             if app.state != .runningForeground {
-                note("\(step): Jukebox is not in front (state \(app.state.rawValue))")
+                note("\(step): Hemony is not in front (state \(app.state.rawValue))")
             }
             return
         }
-        let message = "Jukebox stopped running at “\(step)” (state \(app.state.rawValue))"
+        let message = "Hemony stopped running at “\(step)” (state \(app.state.rawValue))"
         note(message)
         XCTFail(message)
         throw NSError(domain: "MacScreenshotTests", code: 1, userInfo: [NSLocalizedDescriptionKey: message])

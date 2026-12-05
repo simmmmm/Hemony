@@ -261,7 +261,7 @@ struct NavidromeIntegrationTests {
     func longPlaylist() async throws {
         let client = try await NavidromeTestServer.client()
         let ids = try await client.allTracks(progress: nil).map(\.id).sorted()
-        let name = "Jukebox kit long \(UUID().uuidString.prefix(8))"
+        let name = "Hemony kit long \(UUID().uuidString.prefix(8))"
         let id = try await client.createPlaylist(name: name, trackIDs: ids)
         do {
             #expect(try await client.playlistTracks(playlistID: id).map(\.id) == ids)

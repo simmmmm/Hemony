@@ -13,7 +13,7 @@
     says no less than what happens. Not linked, not tracking, Analytics.
   - Collected: Other Diagnostic Data, why a song did not play
     (playback_error) and why a sign-in failed (sign_in_failed): codes of
-    Jukebox's own, never an error message, but technical diagnostics in
+    Hemony's own, never an error message, but technical diagnostics in
     Apple's words. Not linked, not tracking, Analytics.
   - Collected: Performance Data, how long a library took to load
     (library_loaded's seconds, in buckets). Not linked, not tracking,

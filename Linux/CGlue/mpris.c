@@ -1,4 +1,4 @@
-// org.mpris.MediaPlayer2 for Jukebox: the two interfaces GNOME Shell reads
+// org.mpris.MediaPlayer2 for Hemony: the two interfaces GNOME Shell reads
 // (the specification: https://specifications.freedesktop.org/mpris-spec/).
 #include "glue.h"
 #include <math.h>
@@ -77,7 +77,7 @@ static GVariant *property(GDBusConnection *c, const char *sender, const char *pa
     if (!g_strcmp0(name, "CanQuit") || !g_strcmp0(name, "CanRaise") || !g_strcmp0(name, "CanControl"))
         return g_variant_new_boolean(TRUE);
     if (!g_strcmp0(name, "HasTrackList")) return g_variant_new_boolean(FALSE);
-    if (!g_strcmp0(name, "Identity")) return g_variant_new_string("Jukebox");
+    if (!g_strcmp0(name, "Identity")) return g_variant_new_string("Hemony");
     if (!g_strcmp0(name, "DesktopEntry")) return g_variant_new_string("io.github.simmmmm.Jukebox");
     if (!g_strcmp0(name, "SupportedUriSchemes") || !g_strcmp0(name, "SupportedMimeTypes"))
         return g_variant_new_strv(NULL, 0);

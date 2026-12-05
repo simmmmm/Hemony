@@ -151,7 +151,7 @@ final class HandoffStore {
             // music is there now. Seen is seen, playing or not: a later
             // Play here is this device's own.
             obeyedTakeover = at
-            // Not while it plays on another Jukebox: that speaker saves the
+            // Not while it plays on another Hemony: that speaker saves the
             // same music as its own, and its Continue Here would have this
             // pause it (`isControllingAClient`).
             if player.isPlaying, !isControllingAClient {
@@ -172,8 +172,8 @@ final class HandoffStore {
         return taken
     }
 
-    /// Playing on another Jukebox (Play On, Jellyfin's sessions, its client
-    /// named as this one's): that Jukebox plays the queue as its own and
+    /// Playing on another Hemony (Play On, Jellyfin's sessions, its client
+    /// named as this one's): that Hemony plays the queue as its own and
     /// saves it so, every half minute. This device keeps quiet meanwhile,
     /// or the two offered each other "Playing on …" for the same music, the
     /// single state changing hands at every save. Jellyfin's own apps save
@@ -188,11 +188,11 @@ final class HandoffStore {
             // This device's own last session, while nothing is loaded.
             return player.hasTrack ? nil : Offer(state: state, track: track, isOwn: true)
         }
-        // Not while this one plays on another Jukebox: what that saves is
+        // Not while this one plays on another Hemony: what that saves is
         // this device's own music, played there.
         if isControllingAClient { return nil }
         // Nor its song playing here already: brought back by Play Here, the
-        // other Jukebox's last save of it is this device's music.
+        // other Hemony's last save of it is this device's music.
         if player.playsOn == nil, player.isPlaying, player.currentTrack?.id == id { return nil }
         // Another device's, unless this one has done something since, or
         // has it waiting in the player: then only a newer save is news.
@@ -378,7 +378,7 @@ final class HandoffStore {
         // Nothing loaded is not saved: what was left off stays on the
         // server for the next device, or this one's next launch. Nor music
         // only waiting in the player: it is that same state still.
-        // Nor while another Jukebox plays it: that one saves it.
+        // Nor while another Hemony plays it: that one saves it.
         guard let server, !hasYielded, player.hasTrack, ready == nil, !isControllingAClient else { return }
         Task {
             // Read before writing: another device may have taken the music

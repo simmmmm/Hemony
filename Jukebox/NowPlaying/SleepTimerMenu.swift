@@ -3,7 +3,7 @@
 // stands in ⋮'s own glyph. On the iPad's and the Mac's Full Player, as on
 // Linux's (Linux/App/PlayerBar.swift), the moon stays beside ⋮ with the
 // time left. The Mac has Controls › Sleep Timer too. It came with the other
-// features other players had that Jukebox lacked.
+// features other players had that Hemony lacked.
 // The timer itself is the queue's (PlayQueue.setSleepTimer), so the
 // iPhone, the Mac and Linux keep one.
 

@@ -9,7 +9,7 @@
 // takes any request from itself, with or without a token: so the session
 // here has none, and a made-up token goes through the token's way in (the
 // library, the owner's name) without proving the token. This tests
-// Jukebox's calls, not Plex's own accounts. What the tests change they
+// Hemony's calls, not Plex's own accounts. What the tests change they
 // change back, but play counts.
 
 import Foundation

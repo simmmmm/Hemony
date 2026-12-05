@@ -2,7 +2,7 @@
 // other devices can show it and go on from it, as Spotify does: leave
 // the computer, pick up on the phone where it stopped.
 //
-// No service of Jukebox's own carries it: the music server every device is
+// No service of Hemony's own carries it: the music server every device is
 // signed in to already does.
 // - A Subsonic server has it as its API's play queue (savePlayQueue,
 //   getPlayQueue): the songs, the current one, the position, and who saved
@@ -140,7 +140,7 @@ extension PlayState {
 }
 
 public extension MusicServer {
-    /// For a server that keeps none. Both of Jukebox's do.
+    /// For a server that keeps none. Both of Hemony's do.
     func savePlayState(_ state: PlayState) async throws {
         throw MusicServerError.unsupported(nil)
     }
@@ -150,7 +150,7 @@ public extension MusicServer {
 
 // MARK: - Jellyfin
 
-/// /DisplayPreferences' body, as far as Jukebox reads and writes it.
+/// /DisplayPreferences' body, as far as Hemony reads and writes it.
 struct JellyfinDisplayPreferences: Codable, Sendable {
     var customPrefs: [String: String?]?
 
@@ -160,7 +160,7 @@ struct JellyfinDisplayPreferences: Codable, Sendable {
 }
 
 public extension JellyfinClient {
-    /// The preferences' id and client: Jukebox's own, beside jellyfin-web's
+    /// The preferences' id and client: Hemony's own, beside jellyfin-web's
     /// ("usersettings", "emby").
     private static var playStatePath: String { "/DisplayPreferences/jukebox" }
     private static var playStateKey: String { "playState" }

@@ -294,7 +294,7 @@ final class AppModel {
     /// the server again (refreshServer saves to the keychain). The snapshots
     /// run on a developer's Mac, whose keychain holds real sign-ins.
     /// What the server can do is asked here, as refreshServer would, but
-    /// kept in memory only: without it On Your Jukebox never saw the fake
+    /// kept in memory only: without it On Your Hemony never saw the fake
     /// server's Playback Reporting and the picture said "Nothing played yet".
     func openForSnapshots(_ credentials: ServerCredentials) async {
         var credentials = credentials

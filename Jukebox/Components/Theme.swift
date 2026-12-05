@@ -1,5 +1,5 @@
-// Jukebox's few tokens and styles. The chrome is Apple's own (tab bar,
-// navigation bars, lists, menus, sheets: HIG, native); what makes it Jukebox
+// Hemony's few tokens and styles. The chrome is Apple's own (tab bar,
+// navigation bars, lists, menus, sheets: HIG, native); what makes it Hemony
 // lives in the content — the Arch (docs/BRAND.md): two bands and a core,
 // the arch only ever meaning a station; one accent, Copper in light mode and
 // Glow in dark, one hue seen in two exposures; titles in New York, as on
@@ -27,7 +27,7 @@ enum Theme {
 
     enum Radius {
         /// The one radius (tells.md, 6): artwork of every size, and the one
-        /// filled button. Nothing else Jukebox draws is rounded; the
+        /// filled button. Nothing else Hemony draws is rounded; the
         /// system's own controls keep theirs.
         // grid-ok: the brand's one radius (docs/BRAND.md), not a distance.
         static let artwork = Tokens.Radius.artwork
@@ -86,7 +86,7 @@ enum Theme {
 
     /// Home's word that the server is out of reach: a soft warning, in the
     /// Arch's own amber rather than the system's yellow: a soft warning
-    /// colour in Jukebox's style. The mark core's amber, #F7A136, at
+    /// colour in Hemony's style. The mark core's amber, #F7A136, at
     /// 16% on the paper by day, #F6E6D1; Glow at 12% on the night by
     /// night, #2E2517. Copper on it 5.1:1, Glow 8.6:1. Linux's `notice`.
     static let notice = Color(Tokens.notice)

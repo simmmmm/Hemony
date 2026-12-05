@@ -1,5 +1,5 @@
 // Answers of the Jellyfin 12.4 test server (8 November 2026), trimmed to
-// the fields Jukebox reads plus a few it must ignore, and a transport that
+// the fields Hemony reads plus a few it must ignore, and a transport that
 // answers for the server in the unit tests.
 
 import Foundation

@@ -333,7 +333,7 @@ public enum PlainHTTPGuard {
                         lookup: Bool = true) -> String? {
         guard let url = request.url.map(asHTTP), url.scheme?.lowercased() == "http", let host = url.host?.lowercased(),
               ServerAddress.isHomeNetwork(url), carriesCredentials(request), !consent.isAcceptedOrigin(url) else { return nil }
-        let away = "This device isn't on the network of \(host) now, so Jukebox sends nothing there over plain http. Connect to that network, or sign in again."
+        let away = "This device isn't on the network of \(host) now, so Hemony sends nothing there over plain http. Connect to that network, or sign in again."
         guard reaches(host, lookup: lookup) == true else { return away }
         return identityRefusal(url, host: host, lookup: lookup, away: away)
     }
@@ -351,7 +351,7 @@ public enum PlainHTTPGuard {
         let network = LocalNetwork.current
         guard let identify = network.identify else { return nil }
         func verdict(_ answer: String?) -> String? {
-            guard let answer else { return "\(host) isn't answering now, so Jukebox sends nothing there yet." }
+            guard let answer else { return "\(host) isn't answering now, so Hemony sends nothing there yet." }
             return answer.lowercased() == wanted.id.lowercased() ? nil : away
         }
         // A test's own network is asked each time, as `reaches` does.

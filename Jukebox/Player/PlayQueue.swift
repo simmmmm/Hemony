@@ -1269,7 +1269,7 @@ class PlayQueue {
     }
 
     /// Songs that follow each other on their album never fade: gapless
-    /// albums are the point of Jukebox. Of the same album without track
+    /// albums are the point of Hemony. Of the same album without track
     /// numbers, neither, to be safe; shuffled, they do.
     static func crossfades(from song: Track, to next: Track) -> Bool {
         guard let album = song.albumID, album == next.albumID else { return true }

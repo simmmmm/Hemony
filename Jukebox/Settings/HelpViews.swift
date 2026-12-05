@@ -18,7 +18,7 @@ struct HelpItems: View {
     let app: AppModel
 
     var body: some View {
-        Link("Jukebox Help", destination: Support.help)
+        Link("Hemony Help", destination: Support.help)
         Link("Report a Problem", destination: Support.issues)
         if let contact = Support.contactURL {
             Link("Contact Support", destination: contact)
@@ -123,7 +123,7 @@ private extension View {
 }
 
 /// "No server yet?": what a music server is, and where to get one, for the
-/// many who open Jukebox and go no further than the sign-in. The same words as Linux's dialog
+/// many who open Hemony and go no further than the sign-in. The same words as Linux's dialog
 /// (SignInPage.explainServers); laid out as Better Radio's sheet.
 private struct NoServerView: View {
     @Environment(\.dismiss) private var dismiss
@@ -135,7 +135,7 @@ private struct NoServerView: View {
                 .desktopFont(Tokens.Size.pageTitle.size, design: .serif, phone: .serif(.largeTitle))
                 .accessibilityAddTraits(.isHeader)
             // The links in the brand's accent, as the page under the sheet.
-            Text("Jukebox plays music from your own music server: a program that runs on your computer or NAS and holds your music files. [Jellyfin](https://jellyfin.org) and [Navidrome](https://www.navidrome.org) are free, and Plex and Emby work too.")
+            Text("Hemony plays music from your own music server: a program that runs on your computer or NAS and holds your music files. [Jellyfin](https://jellyfin.org) and [Navidrome](https://www.navidrome.org) are free, and Plex and Emby work too.")
                 .desktopFont(Tokens.Size.body15.size, phone: .body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

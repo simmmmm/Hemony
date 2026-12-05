@@ -1,10 +1,10 @@
 // Play On, on Jellyfin: the user's other Jellyfin clients (the web app on a
-// TV, Jellyfin Media Player, another phone) play what Jukebox sends them,
+// TV, Jellyfin Media Player, another phone) play what Hemony sends them,
 // through the server's Sessions API. The server passes each command to the
 // client over that client's websocket, so only a client with one open is
 // listed: measured on 12.4 (17 November 2026), a session that only posted
 // /Sessions/Capabilities/Full had SupportsRemoteControl false, and true
-// once its socket was open. Another Jukebox is listed too, where it keeps
+// once its socket was open. Another Hemony is listed too, where it keeps
 // its socket open (RemoteControl.swift). The far client reports its own
 // plays to the server.
 
@@ -118,7 +118,7 @@ extension JellyfinClient {
     /// The websocket a client opens to be controllable, with its token and
     /// device: Jellyfin's `/socket?ApiKey=` (12.4 refuses `api_key` there
     /// with 403, measured), Emby's `/embywebsocket?api_key=` (what Emby's own
-    /// clients open). Jukebox opens none itself: a far client does.
+    /// clients open). Hemony opens none itself: a far client does.
     public func sessionSocketPath(deviceID: String) -> String {
         var parts = URLComponents()
         parts.path = serverURL.path + (isEmby ? "/embywebsocket" : "/socket")

@@ -184,7 +184,7 @@ final class Chooser {
 
 /// Radio's +: any artist, song, album or genre in the library as a
 /// station's seed, found as one types (the library is in memory); before
-/// anything is typed, the stations Jukebox suggests and every genre. The
+/// anything is typed, the stations Hemony suggests and every genre. The
 /// one chosen opens its page, to see what it would play before it plays,
 /// as from every station's tile.
 enum StationPicker {

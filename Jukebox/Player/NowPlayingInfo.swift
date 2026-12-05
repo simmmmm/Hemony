@@ -16,7 +16,7 @@ final class NowPlayingInfo {
     private var artworkImage: MPMediaItemArtwork?
     private var artworkTask: Task<Void, Never>?
     /// Off in the Mac's snapshots (JukeboxSnapshots), which run on a
-    /// developer Mac for every push: a second Jukebox telling
+    /// developer Mac for every push: a second Hemony telling
     /// the system it is the one playing took the Play key from the real
     /// app, and when it quit the key had no one left and opened Music.
     var isOn = true
@@ -75,13 +75,13 @@ final class NowPlayingInfo {
         #if os(macOS)
         // Paused, not stopped: the Mac's Play key with nothing loaded starts
         // the music to go on with or Your Station (RemoteCommands), so
-        // Jukebox stays the player the key goes to.
+        // Hemony stays the player the key goes to.
         MPNowPlayingInfoCenter.default().playbackState = .paused
         #endif
     }
 
     #if os(macOS)
-    /// Jukebox the Mac's Now Playing app again, when it comes to the front.
+    /// Hemony the Mac's Now Playing app again, when it comes to the front.
     /// macOS sends the Play key to the app that last told it so; one that
     /// quit (another player, or the snapshots) leaves no one, and the key
     /// opens Music. Told afresh, not the same again, which the system skips.

@@ -310,7 +310,7 @@ struct JellyfinIntegrationTests {
         let pool = try await client.tracks(TrackQuery(sort: .random, limit: 4)).items
         try #require(Set(pool.map(\.id)).count == 4)
         let (a, b, c, d) = (pool[0].id, pool[1].id, pool[2].id, pool[3].id)
-        let name = "Jukebox kit test \(UUID().uuidString.prefix(8))"
+        let name = "Hemony kit test \(UUID().uuidString.prefix(8))"
 
         let id = try await client.createPlaylist(name: name, trackIDs: [a, b])
         do {

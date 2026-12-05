@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Jukebox
+Name=Hemony
 GenericName=Music Player
 Comment=Music from your Jellyfin, Navidrome or other Subsonic server
 Exec=jukebox

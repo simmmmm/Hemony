@@ -263,7 +263,7 @@ enum SignInPage {
         keyHelpButton.isVisible = false
 
         // Sign In with Plex: plex.tv's page in the default browser, so the
-        // password goes to Plex and never to Jukebox, while the kit asks
+        // password goes to Plex and never to Hemony, while the kit asks
         // plex.tv every 2 s whether it is done (PlexAccount; docs/SERVERS.md
         // "Plex"). Then the account's server: the one at the address typed,
         // the only one, or the one chosen. The same button again cancels.
@@ -291,7 +291,7 @@ enum SignInPage {
                     let account = PlexAccount(identity: app.identity)
                     let pin = try await account.start()
                     openInBrowser(pin.authURL)
-                    say("Sign in to Plex in your browser. Jukebox waits here.")
+                    say("Sign in to Plex in your browser. Hemony waits here.")
                     let token = try await account.token(for: pin)
                     var servers = try await account.servers(token: token)
                     if let typedServer { servers = servers.filter { $0.id == typedServer.id } }
@@ -364,7 +364,7 @@ enum SignInPage {
                     // Read digit by digit, as it is typed.
                     jb_accessible_label(code, state.code.map(String.init).joined(separator: " "))
                     code.isVisible = true
-                    say("Enter this code in another Jellyfin app: Settings › Quick Connect. Jukebox waits here.")
+                    say("Enter this code in another Jellyfin app: Settings › Quick Connect. Hemony waits here.")
                     // The server says nothing by itself: asked every 3 s,
                     // as on the iPhone, for the few minutes a code lives.
                     while !state.isAuthenticated {
@@ -431,7 +431,7 @@ enum SignInPage {
         // fact, the note and the buttons on one axis, the rows the
         // column's width. Centred is what the platform does here (tells.md
         // 8), and the same on every client.
-        let title = label("Jukebox", "serif", "page-title")
+        let title = label("Hemony", "serif", "page-title")
         let fact = label("Music from your Jellyfin, Emby, Plex, Navidrome or other Subsonic server.", "fact", lines: 0)
         // Under it, the same servers in their own marks.
         let marks = serverMarks()
@@ -472,7 +472,7 @@ enum SignInPage {
         return toolbar
     }
 
-    /// The servers Jukebox plays from, in their own marks as the website
+    /// The servers Hemony plays from, in their own marks as the website
     /// shows them (docs/index.html), and grey as there (`.server-marks`,
     /// Style.swift), so a visitor knows "this is for my Jellyfin" at a
     /// glance. The Mac's ServerMarks.
@@ -520,13 +520,13 @@ enum SignInPage {
     }
 
     /// "No server yet?": what a music server is, and where to get one, for
-    /// the many who open Jukebox and go no further than the sign-in. The
+    /// the many who open Hemony and go no further than the sign-in. The
     /// Mac's words (NoServerView), in
     /// GNOME's alert; the links open in the browser.
     static func explainServers() {
         let dialog = adw_alert_dialog_new("No Server Yet?", nil)!
         adw_alert_dialog_set_body_use_markup(ptr(dialog), 1)
-        adw_alert_dialog_set_body(ptr(dialog), "Jukebox plays music from your own music server: a program that runs on your computer or NAS and holds your music files. <a href=\"https://jellyfin.org\">Jellyfin</a> and <a href=\"https://www.navidrome.org\">Navidrome</a> are free, and Plex and Emby work too.")
+        adw_alert_dialog_set_body(ptr(dialog), "Hemony plays music from your own music server: a program that runs on your computer or NAS and holds your music files. <a href=\"https://jellyfin.org\">Jellyfin</a> and <a href=\"https://www.navidrome.org\">Navidrome</a> are free, and Plex and Emby work too.")
         adw_alert_dialog_add_response(ptr(dialog), "close", "Close")
         adw_alert_dialog_set_close_response(ptr(dialog), "close")
         adw_dialog_present(ptr(dialog), MainWindow.window)
@@ -614,7 +614,7 @@ enum SignInPage {
         }
     }
 
-    /// The welcome's picture above Jukebox's name, as the Mac's and the
+    /// The welcome's picture above Hemony's name, as the Mac's and the
     /// iPhone's (WelcomeSleeve): the mark on its sleeve with the record half
     /// out, 240 wide, never lit, as the welcome plays nothing. Built up as
     /// the Mac's is, a jukebox switched on: close on the mark, the outer
@@ -641,7 +641,7 @@ enum SignInPage {
     }
 }
 
-/// The help's links (SignInPage.setHelp) are Jukebox's own: followed
+/// The help's links (SignInPage.setHelp) are Hemony's own: followed
 /// here, and true so GTK opens nothing itself.
 private let followLink: @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<CChar>?,
                                         UnsafeMutableRawPointer?) -> gboolean = { _, uri, _ in

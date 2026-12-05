@@ -1,5 +1,5 @@
-// On Your Jukebox (first Your Year) on Linux: a place in the sidebar, under Radio,
-// and the primary menu's On Your Jukebox (MainWindow). This Week, This Month
+// On Your Hemony (first Your Year) on Linux: a place in the sidebar, under Radio,
+// and the primary menu's On Your Hemony (MainWindow). This Week, This Month
 // or This Year as GNOME's linked toggle buttons (libadwaita 1.5 has no
 // AdwToggleGroup), the period in the serif, the minutes and plays, its days
 // or months as bars, the artist and the song it was most, then the songs,

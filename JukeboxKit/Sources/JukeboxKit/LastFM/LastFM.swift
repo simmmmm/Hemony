@@ -1,4 +1,4 @@
-// Last.fm, with Jukebox's own key, built in, and only while Enhance Radio
+// Last.fm, with Hemony's own key, built in, and only while Enhance Radio
 // is on (AppSettings.enhancesRadio): the radio works from the library
 // alone, and knows who sounds like whom far better with Last.fm. Artist names and track titles leave the
 // phone, and the listener's Last.fm name when they gave one, for their
@@ -160,7 +160,7 @@ public struct LastFMClient: Sendable {
             case .accepted: nil
             case .unknown: "Last.fm has no listener by this name"
             case .hidden: "This listener keeps their plays private on Last.fm"
-            case .refusedKey: "Last.fm isn’t taking Jukebox’s questions, so your scrobbles can’t be read for now"
+            case .refusedKey: "Last.fm isn’t taking Hemony’s questions, so your scrobbles can’t be read for now"
             case .unreachable: "Could not reach Last.fm; try again"
             }
         }

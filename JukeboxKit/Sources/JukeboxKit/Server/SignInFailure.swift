@@ -23,7 +23,7 @@ public enum ConnectionProblem: String, CaseIterable, Sendable {
     case offline
     case untrustedCertificate = "untrusted_certificate"
     case secureConnectionFailed = "tls_failed"
-    /// Apple's App Transport Security refused plain http. Jukebox allows
+    /// Apple's App Transport Security refused plain http. Hemony allows
     /// it (NSAllowsArbitraryLoads), so this is only kept apart in case.
     case insecureBlocked = "ats_blocked"
 
@@ -117,7 +117,7 @@ public struct SignInFailure: Sendable, Equatable {
     public var message: String
 
     /// `address` is the first address tried (`MusicServers.candidateAddresses`),
-    /// for the "type http://" hint when Jukebox guessed https; `typed`, what
+    /// for the "type http://" hint when Hemony guessed https; `typed`, what
     /// was typed, so a typed "https://" is not told to go plain http (the
     /// kit never falls back to http after one, for the password's sake).
     /// `server`, the kind found at the address, where it is known: Plex has
@@ -142,7 +142,7 @@ public struct SignInFailure: Sendable, Equatable {
         // own 401 and 403 are .unauthorized and .notAllowed.
         case let .server(status, _)? where status == 401 || status == 403:
             reason = "behind_login"
-            message = "Something in front of the server, such as a proxy's sign-in, turned Jukebox away. Use the server's own address."
+            message = "Something in front of the server, such as a proxy's sign-in, turned Hemony away. Use the server's own address."
         case .unauthorized?:
             switch step {
             case .quickConnect:
@@ -169,7 +169,7 @@ public struct SignInFailure: Sendable, Equatable {
             message = "Not signed in: the connection isn't secure. Use the server's https:// address if it has one."
         case let .movedElsewhere(host)?:
             reason = "moved_elsewhere"
-            message = "This address sends Jukebox on to \(host). If that is your server, type its address."
+            message = "This address sends Hemony on to \(host). If that is your server, type its address."
         case .passwordItself?:
             reason = "password_itself"
             message = "Not signed in: this server would get your password itself. Use an API key if it offers one."
@@ -181,7 +181,7 @@ public struct SignInFailure: Sendable, Equatable {
             message = "The code has expired. Use Quick Connect again for a new one."
         case let .server(status: 30, message: text)?:
             reason = "server_too_old"
-            message = text ?? "This server is too old for Jukebox."
+            message = text ?? "This server is too old for Hemony."
         case let .server(status, _)?:
             reason = "server_error"
             message = "The server answered with error \(status). Try again, or check the server."

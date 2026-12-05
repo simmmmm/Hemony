@@ -1,6 +1,6 @@
 // "Start a Station": any artist, song, album or genre in the library as a
 // station's seed, found as one types — the library is in memory, so the
-// answer is instant — with the stations Jukebox suggests and every genre
+// answer is instant — with the stations Hemony suggests and every genre
 // before anything is typed. Choosing one closes the sheet and opens the
 // station's page on the Radio tab, where what it would play is to see
 // before it plays, as from every station's tile (StationDetailView). Section

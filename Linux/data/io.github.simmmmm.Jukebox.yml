@@ -1,4 +1,4 @@
-# Jukebox as a Flatpak (dev/linux-flatpak.sh builds it), attached to each
+# Hemony as a Flatpak (dev/linux-flatpak.sh builds it), attached to each
 # release.
 #
 # The binary is the one dev/linux-build.sh makes, put in as it is, not built
@@ -24,7 +24,7 @@ finish-args:
   # its key from the desktop's Secret portal (Platform.swift's Keychain,
   # CGlue/glue.c). The whole keyring (org.freedesktop.secrets) stays shut.
   # Chromecasts on the network, found by the system's Avahi (CGlue/cast.c):
-  # Jukebox sends no mDNS of its own, so the sandbox needs Avahi's bus name.
+  # Hemony sends no mDNS of its own, so the sandbox needs Avahi's bus name.
   - --system-talk-name=org.freedesktop.Avahi
   # The desktop's media controls (CGlue/mpris.c).
   - --own-name=org.mpris.MediaPlayer2.Jukebox

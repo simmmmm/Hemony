@@ -13,16 +13,16 @@ sign-in page.
   network permission), Last.fm, downloads.
 - **Trouble signing in?** under the sign-in form on every client. It opens
   the help page at Signing in.
-- **Help & Feedback**: Jukebox Help, Report a Problem (GitHub's issues),
+- **Help & Feedback**: Hemony Help, Report a Problem (GitHub's issues),
   Copy Diagnostic Info.
   - iPhone, iPad: Settings › About.
   - Mac: the Help menu.
-  - Linux: Help (F1) in the primary menu; About Jukebox has Website,
+  - Linux: Help (F1) in the primary menu; About Hemony has Website,
     Support Questions, Report an Issue and Troubleshooting.
 - **Copy Diagnostic Info**, on the sign-in page too. It copies:
 
   ```
-  Jukebox 1.3 (163)
+  Hemony 1.3 (163)
   Client: iPhone
   System: Version 18.1 (Build 22B83)
   Server: Jellyfin 10.11.0
@@ -48,7 +48,7 @@ templates can ask for the diagnostic info. Against it: many listeners have
 no GitHub account, and a report there is public, so an address pasted into
 one is public too.
 
-**A support address.** `jukebox@` or `support@` on a domain of the
+**A support address.** `hemony@` or `support@` on a domain of the
 project's, forwarding to a private inbox, or an alias from SimpleLogin,
 Addy.io or iCloud's Hide My Email. The private address is never shown. When
 spam finds the alias, make another and change the one constant. A reply
@@ -78,7 +78,7 @@ better answer, once it is on main. A Marketing URL is optional. App Review
 also has the developer's contact details, which are never shown.
 
 The App Store shows no email address of the developer. Only a trader under
-the Digital Services Act has an address and a phone number shown, and Jukebox's
+the Digital Services Act has an address and a phone number shown, and Hemony's
 developer is listed as not a trader.
 
 ## What others do
@@ -99,7 +99,7 @@ in the app is the paid one, with a forum behind it.
 ## Recommendation
 
 1. **The help page first, GitHub Issues for bugs, and an alias address for
-   everyone else.** Make `jukebox@` on the project's domain (or a SimpleLogin alias)
+   everyone else.** Make `hemony@` on the project's domain (or a SimpleLogin alias)
    that forwards to the maintainer, and put it in `Support.contact`. Point the App
    Store's Support URL at the help page. It costs nothing, shows nothing
    personal, and takes ten minutes.

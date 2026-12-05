@@ -396,7 +396,7 @@ struct RadioEngine: Sendable {
                 artistAffinity[$0] * artistTime($0)
             }.prefix(30)
             if liked.isEmpty {
-                // A listener Jukebox knows nothing of yet: the library's
+                // A listener Hemony knows nothing of yet: the library's
                 // biggest artists and genres stand in for their taste.
                 // Ties (artists of one size) in the session's own order, not
                 // the library's: of 500 artists of three albums each, the

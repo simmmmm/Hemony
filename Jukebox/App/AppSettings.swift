@@ -7,7 +7,7 @@
 // downloaded (Settings › Downloads), and which pages the sidebar and the tabs
 // show (Settings › Pages). Observable, so a change shows at once.
 // A change of a choice is itself counted (Stats, `setting_changed`): its
-// name and its new value, which are Jukebox's own words, never the key.
+// name and its new value, which are Hemony's own words, never the key.
 
 import Foundation
 import JukeboxKit
@@ -55,7 +55,7 @@ final class AppSettings {
 
     /// Enhance Radio: on, the radio asks Last.fm who sounds like whom and
     /// MusicBrainz and AcousticBrainz how each song sounds; off, it calls
-    /// none of them, with no key, Jukebox's or the listener's, and plays
+    /// none of them, with no key, Hemony's or the listener's, and plays
     /// from the library alone. One choice for both, Last.fm and the rest
     /// on or both off, named briefly during onboarding. On by default, and
     /// asked once after signing in (Better Radio). What they said before
@@ -78,7 +78,7 @@ final class AppSettings {
         didSet { defaults.set(radioChoiceMade, forKey: Keys.radioChoiceMade) }
     }
 
-    /// Jukebox's own Last.fm key, built in, for the listener's scrobbles
+    /// Hemony's own Last.fm key, built in, for the listener's scrobbles
     /// (`lastFMUser`); the radio's similar artists come from ListenBrainz
     /// since Last.fm wants Pro for every read. Never in git: ci/app.sh puts it in the Info.plist from the
     /// runner's file, dev/linux-build.sh in Linux/App/AppKeys.swift from

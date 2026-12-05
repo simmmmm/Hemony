@@ -5,7 +5,7 @@
 // the tab's one filled button, as on Home; then "Stations", the three made
 // from the listener's own taste (Your Station, Discovery, Loved) and the
 // ones played lately, as a list on hairlines with when each last played;
-// then the stations Jukebox suggests by artist, genre and decade. Start a
+// then the stations Hemony suggests by artist, genre and decade. Start a
 // Station is the toolbar's "+". A station's row or tile opens its page, to
 // see what it would play before it plays; Your Station's Play, and every long press's
 // Play Station, play at once.

@@ -13,7 +13,7 @@ import JukeboxKit
 
 enum NotCountedUI {
     static let modes: [(PrivateListening, String)] = [
-        (.off, "Off"), (.on, "On"), (.untilRestart, "Until Jukebox Restarts"),
+        (.off, "Off"), (.on, "On"), (.untilRestart, "Until Hemony Restarts"),
     ]
 
     /// The menus' item, a plain one whose words say what it does: Don't
@@ -30,7 +30,7 @@ enum NotCountedUI {
     /// The primary menu's Private Listening: three radio items of one
     /// action with the mode as its state, followed as the store changes.
     /// The action is the window's own, in a group of its own on `owner`,
-    /// not the application's: whether plays count is changed in Jukebox,
+    /// not the application's: whether plays count is changed in Hemony,
     /// where the listener sees it, and from nowhere else.
     static func install(owner: Widget, in menu: OpaquePointer) {
         let store = app.player.notCounted
@@ -80,7 +80,7 @@ enum NotCountedUI {
         let group = adw_preferences_group_new()!
         adw_preferences_group_set_title(ptr(group), "Not Counted")
         adw_preferences_group_set_description(
-            ptr(group), "Plays without a count: your server is not told, so no play count and no scrobble, and Jukebox does not learn from them for the radio, the mixes or On Your Jukebox. Mark a song, an album or a playlist with Don't Count Plays in its menu.")
+            ptr(group), "Plays without a count: your server is not told, so no play count and no scrobble, and Hemony does not learn from them for the radio, the mixes or On Your Hemony. Mark a song, an album or a playlist with Don't Count Plays in its menu.")
         adw_preferences_page_add(ptr(page), ptr(group))
 
         let mode = adw_combo_row_new()!

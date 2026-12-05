@@ -134,7 +134,7 @@ final class AudioPlayer: PlayQueue {
             return sink
         }
         guard let sink = gst_element_factory_make("pulsesink", "sink") else { return nil }
-        jb_pulse_name(sink, "Jukebox", "io.github.simmmmm.Jukebox")
+        jb_pulse_name(sink, "Hemony", "io.github.simmmmm.Jukebox")
         return sink
     }
 

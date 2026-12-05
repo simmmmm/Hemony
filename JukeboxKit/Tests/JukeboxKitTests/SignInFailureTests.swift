@@ -95,7 +95,7 @@ struct SignInFailureTests {
         #expect(!SignInFailure(error, step: .password, server: .jellyfin).message.contains("plex.tv"))
     }
 
-    @Test("Jukebox's https guess that reached nothing says to type http://")
+    @Test("Hemony's https guess that reached nothing says to type http://")
     func httpHint() throws {
         let error = MusicServerError.transport(ConnectionProblem.describe(URLError(.cannotConnectToHost)))
         let guessed = SignInFailure(error, step: .address, address: URL(string: "https://music.example.com"))

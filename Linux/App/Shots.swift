@@ -250,7 +250,7 @@ enum Shots {
                 await shown(dialog, .privacy, "16e-preferences-privacy")
                 adw_dialog_force_close(dialog)
             }
-            // About Jukebox, with Help & Feedback's rows (Help.swift).
+            // About Hemony, with Help & Feedback's rows (Help.swift).
             About.present()
             await step("16f-about", wait: 1.5)
             if let dialog = adw_application_window_get_visible_dialog(ptr(MainWindow.window)) {
@@ -761,19 +761,19 @@ enum Shots {
         await step(name, wait: 1)
     }
 
-    /// On Your Jukebox from the primary menu's item, on its week, then its
+    /// On Your Hemony from the primary menu's item, on its week, then its
     /// month and its year by their buttons, each from the fake Jellyfin's
     /// Playback Reporting; the year's end too.
     private static func onYourJukebox() async {
         gtk_widget_activate_action_variant(MainWindow.window, "app.your-year", nil)
-        await step("26a-on-your-jukebox-week", wait: 3)
-        for (period, name) in [("This Month", "26b-on-your-jukebox-month"), ("This Year", "26c-on-your-jukebox-year")] {
+        await step("26a-on-your-hemony-week", wait: 3)
+        for (period, name) in [("This Month", "26b-on-your-hemony-month"), ("This Year", "26c-on-your-hemony-year")] {
             if let button = find(visiblePage(), { isA($0, gtk_toggle_button_get_type()) && label(of: $0) == period }) {
                 gtk_toggle_button_set_active(ptr(button), 1)
             }
             await step(name, wait: 3)
         }
-        await scrolled(visiblePage(), to: 1, "26d-on-your-jukebox-year-end")
+        await scrolled(visiblePage(), to: 1, "26d-on-your-hemony-year-end")
     }
 
     /// One of Preferences' pages, chosen as its view switcher would.

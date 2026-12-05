@@ -975,7 +975,7 @@ private extension LibraryStore {
         case .unauthorized?:
             return String(localized: "\(name) no longer accepts this sign-in.")
         case .decoding?:
-            return String(localized: "\(name) sent an answer Jukebox couldn’t read. Try again, or check the server.")
+            return String(localized: "\(name) sent an answer Hemony couldn’t read. Try again, or check the server.")
         default:
             return error.localizedDescription
         }

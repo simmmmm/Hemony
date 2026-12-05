@@ -2,7 +2,7 @@
 //
 // A Plex server has no user names or passwords of its own: its people are
 // plex.tv accounts. So the way in is plex.tv's own, in the browser, where
-// Plex asks for the password and never Jukebox (Plex's documented PIN flow,
+// Plex asks for the password and never Hemony (Plex's documented PIN flow,
 // "Authenticating with Plex"):
 //
 // 1. POST https://plex.tv/api/v2/pins with strong=true: an id and a code.

@@ -5,7 +5,7 @@
 // In pages, the dialog's own view switcher over them and its search, the
 // GNOME HIG's form of Apple's settings pages. The pages and their order
 // are the iPhone's, the iPad's and the Mac's (SettingsView.swift's
-// SettingsPage); About is the main menu's About Jukebox. A group's title
+// SettingsPage); About is the main menu's About Hemony. A group's title
 // only where it tells something the page's does not. Every row, its words,
 // its order and its group's note, as the other clients have them:
 // docs/design/settings.md.
@@ -74,7 +74,7 @@ enum Preferences {
         adw_action_row_set_subtitle(ptr(crossfade), "A song fades out and the next fades in. Songs that follow each other on an album never fade.")
         adw_preferences_group_add(ptr(playing), crossfade)
         adw_preferences_group_add(ptr(playing), toggle(
-            "Continue Where You Left Off", "When Jukebox opens, the song you last played, here or on another device, is ready to play.",
+            "Continue Where You Left Off", "When Hemony opens, the song you last played, here or on another device, is ready to play.",
             settings.resumeOnLaunch) { settings.resumeOnLaunch = $0 })
         // Where the server gives songs no loudness the switch would do
         // nothing: shown off and dimmed, saying why, as the Mac's.
@@ -110,7 +110,7 @@ enum Preferences {
         let user = lastFMUser(in: dialog)
         adw_preferences_group_add(ptr(enhance), toggle(
             "Enhance Radio",
-            "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent.",
+            "To find music that sounds alike, Hemony sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent.",
             settings.enhanceRadio) {
             settings.enhanceRadio = $0
             user.row.isVisible = $0 && AppSettings.offersLastFMUser
@@ -156,7 +156,7 @@ enum Preferences {
         adw_switch_row_set_active(ptr(usage), settings.shareUsage ? 1 : 0)
         on(usage, "notify::active") { settings.shareUsage = adw_switch_row_get_active(ptr(usage)) != 0 }
         adw_preferences_group_add(ptr(privacy), usage)
-        adw_preferences_group_set_description(ptr(privacy), "Jukebox counts which screens and features are used, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps decide what to improve.")
+        adw_preferences_group_set_description(ptr(privacy), "Hemony counts which screens and features are used, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps decide what to improve.")
 
         accounts(on: accountsPage, in: dialog)
         downloads(on: downloadsPage)
@@ -167,7 +167,7 @@ enum Preferences {
 
     /// The listener's Last.fm name, optional, for the clock's scrobbles: ✓
     /// or Enter, Last.fm asked, kept only when it knows them. Emptied, it
-    /// is gone. Not a secret, so shown as typed. The key is Jukebox's own
+    /// is gone. Not a secret, so shown as typed. The key is Hemony's own
     /// alone, so the app asks for no API key. Gives back the row, and what
     /// the dialog
     /// does on closing: a name typed and left without ✓ is checked all the
@@ -249,7 +249,7 @@ enum Preferences {
             let accountsOn = app.accounts.on
             // Whether Playback Reporting answers, on Jellyfin and Emby: the
             // group's own description, where GNOME puts a group's note.
-            // About the server, so beside its cards; On Your Jukebox itself is in
+            // About the server, so beside its cards; On Your Hemony itself is in
             // the sidebar now.
             adw_preferences_group_set_description(ptr(group), active.flatMap(ServerWords.playbackReportingNote))
             let saved = app.accounts.saved.isEmpty ? (active.map { [$0] } ?? []) : app.accounts.saved
@@ -526,7 +526,7 @@ enum Preferences {
             gtk_widget_set_sensitive(refresh, isLoading ? 0 : 1)
             // A group's description is Pango markup, and a failure's words
             // can be the server's: escaped, so they show as they are.
-            let escaped = g_markup_escape_text(failure ?? "Jukebox keeps a copy of the list of your music, so it opens at once. It reads the server again each time it starts.", -1)
+            let escaped = g_markup_escape_text(failure ?? "Hemony keeps a copy of the list of your music, so it opens at once. It reads the server again each time it starts.", -1)
             adw_preferences_group_set_description(ptr(group), escaped)
             g_free(escaped)
         }

@@ -1,6 +1,6 @@
 # Usage counts (Stats)
 
-Anonymous counts of which screens and features of Jukebox are used, sent to
+Anonymous counts of which screens and features of Hemony are used, sent to
 a self-hosted OpenPanel server (`https://stats.numa.photo`, open source).
 
 - `Jukebox/App/Stats.swift` is all of it. Every event is one line where it
@@ -20,14 +20,14 @@ what someone does in one visit and where a visit ends; Aptabase only counts.
 ## Rules
 
 1. **On by default, without asking**, within what needs no cookie notice.
-   - Jukebox sets no cookie, stores nothing on the device for the counts, and
+   - Hemony sets no cookie, stores nothing on the device for the counts, and
      sends no id.
    - The server ties one visit's events together itself: a salted hash of the
      request's address and user agent (OpenPanel's `device-id.ts`). The salt
      changes, so the hash does not follow someone over time.
    - The server also reads a rough place (country, city) from the address.
    - Numa asks first and is off by default, because Numa had promised no
-     analytics until then. Jukebox never did.
+     analytics until then. Hemony never did.
    - Not yet checked on the running server: how often the salt changes, and
      that the address itself is not kept with an event.
 2. **The switch**: Settings › Privacy › Share Anonymous Usage
@@ -196,8 +196,8 @@ anonymous counts of features used, on the developer's own server, no cookies,
 no id kept on the device, a rough place read from the address, off in
 Settings › Privacy.
 
-Sign In with Plex (17 November 2026) makes Jukebox talk to plex.tv while
+Sign In with Plex (17 November 2026) makes Hemony talk to plex.tv while
 someone signs in: the PIN, the list of their servers, their account's id
 and name. That is the listener's own service, asked for them, as their
-server is; Jukebox collects none of it, so the published App Privacy label
+server is; Hemony collects none of it, so the published App Privacy label
 stays as it is.

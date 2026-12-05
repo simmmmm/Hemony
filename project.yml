@@ -1,4 +1,4 @@
-# Jukebox's Xcode project, made by XcodeGen on the Mac that builds it (CI:
+# Hemony's Xcode project, made by XcodeGen on the Mac that builds it (CI:
 # .github/workflows/ci.yml, through ci/app.sh), so no .xcodeproj is kept
 # in git. Every Swift file under Jukebox/ is in the app; JukeboxKit is a
 # local Swift package; JukeboxUITests is the screenshot walk.
@@ -58,8 +58,8 @@ targets:
     info:
       path: Jukebox/Info.plist
       properties:
-        CFBundleDisplayName: Jukebox
-        CFBundleName: Jukebox
+        CFBundleDisplayName: Hemony
+        CFBundleName: Hemony
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.music
@@ -92,20 +92,20 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         # A home server is often plain http on the local network, or a
-        # certificate the phone does not know: Jukebox goes where it is told.
+        # certificate the phone does not know: Hemony goes where it is told.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
-        NSLocalNetworkUsageDescription: Jukebox plays music from your Jellyfin, Navidrome or other music server on this network, and on the speakers and TVs you choose in Play On.
+        NSLocalNetworkUsageDescription: Hemony plays music from your Jellyfin, Navidrome or other music server on this network, and on the speakers and TVs you choose in Play On.
         # Chromecasts and the Sonos rooms, looked for by Bonjour only while
         # Play On's list is open (Player/CastNetwork.swift, SonosNetwork.swift).
         NSBonjourServices: [_googlecast._tcp, _sonos._tcp]
-        # "Play <album> in Jukebox" by voice, in the car above all: SiriKit's
+        # "Play <album> in Hemony" by voice, in the car above all: SiriKit's
         # media intent, handled in the app (Intents/SiriMedia.swift). The Mac
         # has no media intents and ignores these.
         INIntentsSupported: [INPlayMediaIntent]
         INSupportedMediaCategories: [INMediaCategoryMusic]
         NSSiriUsageDescription: Siri plays the albums, artists, playlists and stations of your library when you ask for them by name.
-        # Jukebox's own Last.fm key (AppSettings.appLastFMKey), from the
+        # Hemony's own Last.fm key (AppSettings.appLastFMKey), from the
         # build's environment: ci/app.sh reads it from the runner's file.
         # Empty without one. Never set in this file: the repository is
         # public, and a setting here would beat the environment.
@@ -157,7 +157,7 @@ targets:
     info:
       path: JukeboxWidget/Info.plist
       properties:
-        CFBundleDisplayName: Jukebox
+        CFBundleDisplayName: Hemony
         # The store refuses an extension whose version is not its app's.
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)

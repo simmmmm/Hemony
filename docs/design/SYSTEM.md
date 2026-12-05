@@ -1,7 +1,7 @@
-# Jukebox's design system
+# Hemony's design system
 
 One app on every client. The iPhone follows Apple's HIG, Linux GNOME's, and
-the iPad and the Mac in a wide window copy Linux's window 1:1. Jukebox's own
+the iPad and the Mac in a wide window copy Linux's window 1:1. Hemony's own
 soul sits on top of all of them: the Arch, Copper and Glow, the serif, flat
 grounds (`docs/BRAND.md`, `tells.md`). Where the two HIGs disagree, or say
 something odd, this page decides.
@@ -312,7 +312,7 @@ slides back, its links moving with it. Lines that fit stay still, and nothing
 moves under Reduce Motion or GNOME's animations off. The Mini Player
 window on the Mac and Linux.
 
-The iPhone: Spotify's structure, Jukebox's soul (21 November 2026). A
+The iPhone: Spotify's structure, Hemony's soul (21 November 2026). A
 block 58 tall, 8 in from the screen's edges, 8 pt corners, in the cover's
 colour darkened until Glow on it is 4.5:1 (dark glass tinted with it on
 iOS 26). On the left a 44 pt record, the cover as its label, turning while
@@ -322,7 +322,7 @@ name in Glow. On the right the heart (filled in Glow), next and play or
 pause, 44 each; next gives way first when the title would keep less than
 120, and past Large type. A 2 pt Glow line on a faint track along the
 block's foot. Swipe left for next, right for previous. No AirPlay: Now
-Playing has it. Under it Jukebox's own tabs on a fade and a blur from the
+Playing has it. Under it Hemony's own tabs on a fade and a blur from the
 screen's foot; no system tab bar, so one glass, not two.
 - Apple: `PlayerBar` (`NowPlaying/PlayerBar.swift`), `MiniPlayer`
   (`NowPlaying/MiniPlayer.swift`), `MacMiniPlayer.swift`.
@@ -365,7 +365,7 @@ help's grey words, which says in two sentences what a music server is.
 Then Better Radio, once, right after the first sign-in (and once after the
 update for whoever never chose): on by default, named briefly as part of
 the welcome (24 November 2026). The title "Better Radio"; "To find music
-that sounds alike, Jukebox sends the artist, song and album names in your
+that sounds alike, Hemony sends the artist, song and album names in your
 library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz
 how each song sounds. Nothing about your music server, your sign-in or this device is sent."
 (Settings › Radio says
@@ -388,7 +388,7 @@ December 2026). Several artists: each name its own link.
 | The player bar | opens the artist | opens the album |
 | Now Playing, the Full Player | opens the artist | opens the album |
 | The mini player | opens the artist | opens the album |
-| On Your Jukebox: Most played, Songs | opens the artist | opens the album |
+| On Your Hemony: Most played, Songs | opens the artist | opens the album |
 | Every song list and row | opens the artist | opens the album |
 | Search results | opens the artist | opens the album |
 | The album page's head (the artist under the title) | opens the artist | |
@@ -405,7 +405,7 @@ December 2026). Several artists: each name its own link.
 
 The kind of page open, not where it was opened from (2 December 2026): an album
 lights Albums, an artist Artists, a playlist that playlist in the sidebar
-(else Playlists), a genre Genres, a station Radio, On Your Jukebox its
+(else Playlists), a genre Genres, a station Radio, On Your Hemony its
 own. Back still returns to where you came from.
 
 ## The rest of round Golf 2 (2 December 2026)
@@ -424,9 +424,9 @@ own. Back still returns to where you came from.
 
 ## Where the HIGs differ
 
-| Question | Jukebox decides | Why |
+| Question | Hemony decides | Why |
 |---|---|---|
-| Heading case | Sentence case for every heading and empty state; Title Case for buttons, tabs and menu items | Headings are Jukebox's voice (tells 4); controls are the platform's |
+| Heading case | Sentence case for every heading and empty state; Title Case for buttons, tabs and menu items | Headings are Hemony's voice (tells 4); controls are the platform's |
 | A song's queue word | "Play Last" on Apple, "Add to Queue" on GNOME; same place in the menu | Each platform's own music app's word |
 | The heart's word | "Favorite" / "Undo Favorite" on Apple, "Add to" / "Remove from Favorites" on GNOME | The same |
 | More | "…" on Apple, "⋮" on GNOME | Each platform's glyph |
@@ -434,7 +434,7 @@ own. Back still returns to where you came from.
 | Playing a song from a list | A double-click or Enter on the Mac and Linux, a click picks; a tap on the iPhone and the iPad | The desktop's own convention; a click never stops the song by mistake (24 November 2026) |
 | Alignment | Left, on the margin; centred only where the platform centres (the transport, the iPhone's page head, a welcome) | Editorial (tells 8) |
 | Accent | Copper and Glow, or the playing cover's (the preview, above); never the system's blue or GNOME's | One app |
-| Grounds | Jukebox's flat grounds, menus `lifted`; the system's where it draws a list (Settings, Preferences) | Flat grounds (tells 2) |
+| Grounds | Hemony's flat grounds, menus `lifted`; the system's where it draws a list (Settings, Preferences) | Flat grounds (tells 2) |
 | Filled buttons | One a screen, plain; 6 corners on Apple, GNOME's own on Linux; never a pill or capsule | One radius (tells 6) |
 | Menus' ground | Linux's on `lifted`; Apple's the system's | GNOME's grey popovers read as another app's; Apple's menus are glass, drawn by the system |
 | Menu icons | SF Symbols in Apple's menus, the Mac's too from macOS 26 (`.menuIcons()`); none in GNOME's | Each platform's menus as its own apps draw them (24 November 2026) |
@@ -526,7 +526,7 @@ the iPhone against 400×800. The menus read in the code on both.
 - **Recent searches**: Remove on Linux too (`Pages.swift`).
 - **In-page empty states**: one line at the margin on Apple too, Linux's
   words (`EmptyLine`; Favorites, Downloaded, Playlists, a playlist, Genres,
-  Songs, On Your Jukebox, Lyrics).
+  Songs, On Your Hemony, Lyrics).
 - **The iPhone's album page**: the artist plain. **Played lately**: the artist
   under the album, the day at the row's end, on every client
   (`HomeView.swift`, `Pages.swift`).

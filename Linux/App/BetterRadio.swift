@@ -26,7 +26,7 @@ enum BetterRadio {
               app.credentials?.serverURL.host != "demo.navidrome.org" else { return }
         isShowing = true
         let dialog = adw_alert_dialog_new("Better Radio",
-                                          "To find music that sounds alike, Jukebox sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent.")!
+                                          "To find music that sounds alike, Hemony sends the artist, song and album names in your library to ListenBrainz, and asks MusicBrainz for genres and AcousticBrainz how each song sounds. Nothing about your music server, your sign-in or this device is sent.")!
         adw_alert_dialog_add_response(ptr(dialog), "not-now", "Not Now")
         adw_alert_dialog_add_response(ptr(dialog), "turn-on", "Turn On")
         adw_alert_dialog_set_response_appearance(ptr(dialog), "turn-on", ADW_RESPONSE_SUGGESTED)

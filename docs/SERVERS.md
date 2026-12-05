@@ -1,6 +1,6 @@
 # Servers: Jellyfin, Emby, Plex, Navidrome and the other Subsonic servers
 
-Jukebox, made first for Jellyfin, also plays from Navidrome and
+Hemony, made first for Jellyfin, also plays from Navidrome and
 the other servers that speak the Subsonic API (OpenSubsonic: Navidrome, Gonic,
 Airsonic-Advanced, Ampache's Subsonic API, LMS), as Feishin, the reference
 player, does.
@@ -74,7 +74,7 @@ The servers, in `JukeboxKit/Sources/JukeboxKit/`:
    for every Subsonic server is one set of answers to read and test. Feishin
    uses Navidrome's own API for Navidrome (`/auth/login`, a JWT in
    `x-nd-authorization`, `/api/song` and `/api/album`, sorted and filtered on
-   the server); Jukebox needs none of it, as `search3` gives every song in one
+   the server); Hemony needs none of it, as `search3` gives every song in one
    request (25 ms for 358).
 4. **Token authentication, made once.** `t = md5(password + salt)` with one
    random salt for the session, kept in the keychain; never the password
@@ -148,7 +148,7 @@ itself: corelibs Foundation crashes when two requests at once are redirected.
    it knows: it has still proved itself, and its `version` is what we send
    from then on). Without `f=json` Navidrome answers the same in XML. An
    answer starting `<subsonic-response` is a Subsonic server without JSON
-   (before API 1.4.0): "This server is too old for Jukebox".
+   (before API 1.4.0): "This server is too old for Hemony".
 3. An OpenSubsonic server (`openSubsonic: true`):
    `GET {base}/rest/getOpenSubsonicExtensions.view?v=…&c=Jukebox&f=json`,
    which answers without credentials (the spec; measured on Navidrome). Its
@@ -280,7 +280,7 @@ serverVersion, openSubsonic, error?: {code, message, helpUrl?}, …}}`, HTTP
 |---|---|---|
 | 0 | generic | `.server(status: 0, message:)` |
 | 10 | a parameter missing | `.server` (a bug of ours) |
-| 20, 30 | the API versions do not fit | `.server`, "This server is too old/new for Jukebox" |
+| 20, 30 | the API versions do not fit | `.server`, "This server is too old/new for Hemony" |
 | 40 | wrong user or password | `.unauthorized` |
 | 41, 42 | tokens (or this way) not supported | `.needsAPIKey` or the password (signing in) |
 | 43 | conflicting ways of signing in | `.server` (a bug of ours) |
@@ -400,7 +400,7 @@ read what came):
 | `maxBitRate=320` | the file | the file | the file |
 
 - Navidrome, like Jellyfin, sends the file under the cap and converts only
-  above it, to Ogg Opus, which AVPlayer cannot play. So Jukebox always says
+  above it, to Ogg Opus, which AVPlayer cannot play. So Hemony always says
   `format=mp3` with a cap: AAC came out right on Navidrome too, but MP3 is the
   format every Subsonic server converts to (Navidrome's, Gonic's, Airsonic's
   and LMS's documented conversions; only Navidrome's is measured), and at
@@ -576,12 +576,12 @@ once, at the moment the app decides (decision 8), as Feishin sends it
 (`reportPlayback` with `ignoreScrobble: true`, starting then playing at a
 start; `scrobble submission` for the count). Jellyfin counts at the start
 report (measured on 12.4): the same moment. A play heard for 31 s of a
-four-minute song counts in Jukebox and would not by Navidrome's rule; one
+four-minute song counts in Hemony and would not by Navidrome's rule; one
 rule for the radio's taste on every server outweighs that, and Jellyfin
 counts it too.
 
 A server that also scrobbles to Last.fm or
-ListenBrainz (Navidrome can) forwards what Jukebox counts. For a listener who
+ListenBrainz (Navidrome can) forwards what Hemony counts. For a listener who
 scrobbles there and wants Last.fm's own rule, `.played` for Subsonic can move
 to "half or 4 minutes": not decided here.
 
@@ -775,7 +775,7 @@ answer 50. False on Jellyfin.
 | `rating` | never | API 1.6.0+ (`setRating`) | yes, songs and albums | no Rating in the menus |
 | `remoteControl` | `/Sessions?controllableByUserId=` answers (Emby too) | never | no | not listed in others' Play On |
 | `share` | never | `getShares` answers | yes; 501 with `ND_ENABLESHARING=false` | no Copy Share Link |
-| `playbackReporting` | the plugin's query answers this user (Emby: the same route; only its 404 without the plugin measured) | never | no | On Your Jukebox from this device only |
+| `playbackReporting` | the plugin's query answers this user (Emby: the same route; only its 404 without the plugin measured) | never | no | On Your Hemony from this device only |
 
 The last three (18 November 2026) are asked, not known, so an option shows
 only where the server is sure to have it: `currentCapabilities()` tries each (`ServerProbe`). A yes
@@ -791,10 +791,10 @@ by the kit's `ServerFeaturesTests` and Linux's `JUKEBOX_CHECK=remote`.
   other sessions; `Play`, `Playstate` and `GeneralCommand` messages arrive
   (Emby's ids as numbers). A progress report alone sets the session's
   NowPlayingItem, position, IsPaused and VolumeLevel without counting a
-  play (12.4: PlayCount 0 → 0), so a controlled Jukebox says what it plays
+  play (12.4: PlayCount 0 → 0), so a controlled Hemony says what it plays
   that way. It does set the song's Played and LastPlayedDate
   (`JellyfinClient.reportStart`'s measurement), from the song's first
-  second: a song skipped on a controlled Jukebox shows as played lately
+  second: a song skipped on a controlled Hemony shows as played lately
   (Recently Played, the Mixes' "heard"). Kept so: the controller reads
   what plays from these reports, and held back until the play counts it
   would see nothing for half a song.
@@ -821,7 +821,7 @@ DELETE /UserItems/{id}/Rating did (measured). /UserItems/{id}/Rating itself
 takes only `likes`. No sort by it (`ItemSortBy` has none), and none of
 Jellyfin's own clients shows it: jellyfin-web's rating button
 (`src/elements/emby-ratingbutton/emby-ratingbutton.js`) is the heart, which
-reads `Likes` and sets the favourite. Stars only Jukebox could see are not
+reads `Likes` and sets the favourite. Stars only Hemony could see are not
 offered there.
 
 Navidrome 0.64.2's `getOpenSubsonicExtensions`, without credentials:
@@ -844,7 +844,7 @@ Emby is Jellyfin's
 ancestor, so it is no third client: `JellyfinClient` with `isEmby`, inside
 `JellyfinServer`, `ServerKind.emby`. Measured on Emby 4.10.2
 (`dev/emby-test-server.sh`, `emby/embyserver:4.10.2.0`, the made-up library),
-without Emby Premiere: nothing Jukebox uses asks for it, transcoding
+without Emby Premiere: nothing Hemony uses asks for it, transcoding
 included.
 
 | | Jellyfin 12.4 | Emby 4.10 | So |
@@ -964,7 +964,7 @@ of the fallback ports, and plain http when typed.
 
 **Streaming.** The file as it is: `Part.key`
 (`/library/parts/123/…/file.mp3`, `Track.fileKey`) and the token: 200 with
-Content-Length, 206 for a range (measured). That is what Jukebox's gapless
+Content-Length, 206 for a range (measured). That is what Hemony's gapless
 and normalisation want, as on every server. Capped, or a file the player
 cannot play (Ogg, Opus, …, as Subsonic's rule): the universal music
 transcoder as one progressive MP3, never HLS:

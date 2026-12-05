@@ -36,7 +36,7 @@ enum Snapshots {
         // Mac.
         let application = NSApplication.shared
         application.setActivationPolicy(.prohibited)
-        // Not the Mac's Now Playing: the real Jukebox open beside it keeps
+        // Not the Mac's Now Playing: the real Hemony open beside it keeps
         // the Play key (NowPlayingInfo.isOn).
         AudioPlayer.claimsSystemControls = false
         Task {
@@ -116,9 +116,9 @@ private struct Round {
                 app.navigator.place = .radio
             }
             await shot("artists") { app.navigator.place = .library(.artists) }
-            // On Your Jukebox on its week, from the fake Jellyfin's Playback
+            // On Your Hemony on its week, from the fake Jellyfin's Playback
             // Reporting; the page reads it when it shows.
-            await shot("on-your-jukebox", settle: 4) { app.navigator.place = .library(.yourYear) }
+            await shot("on-your-hemony", settle: 4) { app.navigator.place = .library(.yourYear) }
             await shot("search") {
                 app.navigator.searchQuery = app.library.artistsByName.first.map { String($0.name.prefix(4)) } ?? "a"
                 app.navigator.place = .search

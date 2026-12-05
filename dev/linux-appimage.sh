@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Jukebox as an AppImage: the release binary dev/linux-build.sh makes, with
+# Hemony as an AppImage: the release binary dev/linux-build.sh makes, with
 # every library it needs beside it (GTK 4, libadwaita, GStreamer and the
 # plugins the player uses, the icons), in one file that runs without
 # installing anything. The second file on a release, for people without
@@ -32,7 +32,7 @@ if [[ $step == release ]]; then
   git fetch -q origin
   [[ -n $(git branch -r --contains HEAD) ]] || { echo "HEAD is not on GitHub: push first." >&2; exit 1; }
   if gh release view "v$version" --json assets -q '.assets[].name' 2>/dev/null | grep -qxF "${out##*/}"; then
-    echo "Jukebox $version already has its AppImage: raise MARKETING_VERSION in project.yml first." >&2
+    echo "Hemony $version already has its AppImage: raise MARKETING_VERSION in project.yml first." >&2
     exit 1
   fi
 fi
@@ -145,7 +145,7 @@ shared="^(libdrm[_a-z]*|libelf|libexpat|libffi|libwayland-[a-z]+|libX11(-xcb)?|l
 mkdir -p $L/fallback
 for f in $L/*.so*; do if [[ ${f##*/} =~ $shared ]]; then mv $f $L/fallback/; fi; done
 # Each finds its own beside it, not the host'"'"'s (LD_LIBRARY_PATH would
-# hand them to the drivers and to every program Jukebox opens too).
+# hand them to the drivers and to every program Hemony opens too).
 for f in $(elves); do
   patchelf --set-rpath "\$ORIGIN/$(realpath --relative-to=${f%/*} $L)" $f
 done
@@ -189,7 +189,7 @@ if [[ $step == release ]]; then
   # A new release is a draft: the maintainer publishes it, and so
   # chooses the day, as with the App Store's (docs/RELEASE.md).
   gh release view "v$version" >/dev/null 2>&1 || gh release create "v$version" --draft \
-    --target "$(git rev-parse HEAD)" --title "Jukebox $version" \
+    --target "$(git rev-parse HEAD)" --title "Hemony $version" \
     --notes "Linux: \`chmod +x ${out##*/}\` and run it"
   gh release upload "v$version" "$out"
 fi

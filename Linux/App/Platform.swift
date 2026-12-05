@@ -151,7 +151,7 @@ extension OfflineDisk {
 }
 
 /// On the iPhone, the system's news of downloads made while the app was not
-/// running; Linux downloads only while Jukebox runs, so there is none.
+/// running; Linux downloads only while Hemony runs, so there is none.
 enum OfflineBackgroundEvents {
     static weak var store: OfflineStore?
     static func tellSystem() {}
@@ -213,7 +213,7 @@ extension Stats {
 }
 
 extension String {
-    /// Foundation on Linux has no `String(localized:)`, and Jukebox is in
+    /// Foundation on Linux has no `String(localized:)`, and Hemony is in
     /// English only: the words as written. The shared files call it as the
     /// iPhone's String Catalog needs them to.
     init(localized words: String) { self = words }

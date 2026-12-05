@@ -166,7 +166,7 @@ enum ServerAddress {
                     }
                 }
             }
-            // A server that sent Jukebox elsewhere says so before "nothing
+            // A server that sent Hemony elsewhere says so before "nothing
             // answered here".
             let moved = results.first { if case .failure(.movedElsewhere)? = $0 { true } else { false } }
             return moved.flatMap { $0 } ?? results.first.flatMap { $0 } ?? .failure(.invalidServerAddress)
@@ -221,7 +221,7 @@ enum ServerAddress {
         let wall = Redirects.wall(of: [jr, sr, pr])
         for result in [j, s, p] {
             // Every answer a 401 or 403: something in front of the server
-            // (a proxy's sign-in, a login page) turned Jukebox away, which
+            // (a proxy's sign-in, a login page) turned Hemony away, which
             // "no server at this address" would hide.
             if case let .failure(error) = result, !error.isTransport, let status = wall {
                 return (.failure(.server(status: status, message: nil)), nil)

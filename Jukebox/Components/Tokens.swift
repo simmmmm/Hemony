@@ -1,4 +1,4 @@
-// Jukebox's tokens: every colour, distance, size and duration the clients
+// Hemony's tokens: every colour, distance, size and duration the clients
 // share, as plain numbers, in one place. Foundation only, so the iPhone,
 // the iPad and the Mac (Theme.swift), the widget (JukeboxWidget.swift) and
 // Linux (Linux/App/Style.swift, Drawings.swift) all read these same values:
@@ -39,7 +39,7 @@ nonisolated enum Tokens {
     /// A step lighter than raised: Home's music to go on with.
     static let raisedLighter = ColorPair(light: 0xF1EDE6, dark: 0x242120)
     /// Menus, popovers and dialogs, lifted off the page: just lighter than
-    /// the paper by day, raisedLighter by night, in Jukebox's own colours
+    /// the paper by day, raisedLighter by night, in Hemony's own colours
     /// rather than the system's.
     static let lifted = ColorPair(light: 0xFBF9F5, dark: 0x242120)
     /// A soft warning (the server out of reach), in the Arch's amber: the

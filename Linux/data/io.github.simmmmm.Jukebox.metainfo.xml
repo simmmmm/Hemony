@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- What GNOME Software and Flathub show of Jukebox, in the README's words.
+<!-- What GNOME Software and Flathub show of Hemony, in the README's words.
      A release adds its line under <releases>, with the version of
      Linux/App/Version.swift. -->
 <component type="desktop-application">
   <id>io.github.simmmmm.Jukebox</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <name>Jukebox</name>
+  <name>Hemony</name>
   <summary>The music on your Jellyfin, Emby, Plex, Navidrome or other Subsonic server</summary>
   <developer id="io.github.simmmmm">
     <name>simmmmm</name>
   </developer>
   <description>
     <p>
-      Artists, albums, songs and playlists; playlists Jukebox makes up for you on Home;
+      Artists, albums, songs and playlists; playlists Hemony makes up for you on Home;
       and a radio that plays on from any song, artist, album, genre or decade and learns
       from what you skip.
     </p>

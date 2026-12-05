@@ -158,7 +158,7 @@ Later: the map's table, the listener's own listening as a station's memory, the
 
 ## The Last.fm key, as it is today
 
-- Jukebox's own, built into every client since 21 November 2026
+- Hemony's own, built into every client since 21 November 2026
   (docs/RADIO.md, Last.fm's key), so no device needs one typed in.
 - No key of the listener's own since 24 November 2026: the app's key is
   enough, so the field went.

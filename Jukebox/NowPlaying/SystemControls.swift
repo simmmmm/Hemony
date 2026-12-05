@@ -300,7 +300,7 @@ private struct PlayOnList: View {
             // Here first, under the name of what it plays through now.
             row(nil, name: Self.hereName, symbol: Self.hereSymbol)
             ForEach(devices) { device in
-                row(device, name: device.name, detail: device.detail, symbol: Self.symbol(of: device.kind))
+                row(device, name: device.name, detail: device.shownDetail, symbol: Self.symbol(of: device.kind))
             }
             if player.playOn.devices.isEmpty {
                 Text("Looking for devices on this network")

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pictures of Jukebox for Linux at its true size, without a desktop: the app
+# Pictures of Hemony for Linux at its true size, without a desktop: the app
 # walks its own screens (Linux/App/Shots.swift) under Xvfb, against the demo
 # library the iPhone's screenshots use (dev/fake-jellyfin.swift, dev/demo),
 # with sound to nowhere. Dark and light, wide and narrow.

@@ -1,11 +1,28 @@
-# Jukebox's brand: the Arch
+# Hemony's brand: the Arch
 
 The cabinet's arch frames everything: two bands around a window, and in the
 window the one thing that changes, the music.
 
+## The name
+
+Hemony is named after Pieter and François Hemony, the bell founders who
+cast the first well-tuned carillon, for Zutphen in 1644. A carillon plays
+its tunes by itself from a pinned drum, which makes it an early jukebox.
+
+Until December 2026 the app was called Jukebox. On the App Store that name,
+with "Music player" beside it, was found mostly by people looking for a
+music player who have no server of their own: nearly all impressions came
+from search, under 1% of them led to a download, and few who downloaded
+signed in. The store's name line is to say which servers the app is for
+(`docs/RELEASE.md`).
+
+The identifiers kept the old name, so installed copies go on updating: the
+bundle and Flatpak ids, the repository, the `Jukebox/` and `JukeboxKit/`
+folders, and the name the app gives a server (`Client="Jukebox"`).
+
 ## Where it came from
 
-Jukebox first wore Numa's look, eclipse and all, with little branding of
+Hemony first wore Numa's look, eclipse and all, with little branding of
 its own. Of four directions, Arch, Tonearm, Selector and Dial
 ([comparison.png](brand/comparison.png)), the Arch was chosen. What was built is the judge's synthesis, "Arch, sharpened". It takes:
 
@@ -29,7 +46,7 @@ to watch.
 
 Its rules, said as what to reach for, are [design/tells.md](design/tells.md), the
 reference for every screen: walk its checklist before a screen ships, and a
-screen that differs says why. Jukebox stays Numa's sibling in restraint
+screen that differs says why. Hemony stays Numa's sibling in restraint
 and care (Apple's controls, one filled button a screen); its shapes and
 labels are its own.
 
@@ -115,7 +132,7 @@ accent pair. Contrast is WCAG 2's.
 | Name | Hex | Use | Contrast |
 |---|---|---|---|
 | Copper | `#A84A17` | Light-mode accent: tint, selection, the filled button, text buttons; outer band of a flat arch | 5.74:1 on white, 5.15:1 on `#F2F2F7`; white on it 5.74:1 |
-| Glow | `#FFB54D` | Dark-mode accent, and where Jukebox is always dark (Now Playing, the art); inner band of a flat arch | 11.97:1 on black, 9.70:1 on `#1C1C1E`, 10.86:1 on Cabinet |
+| Glow | `#FFB54D` | Dark-mode accent, and where Hemony is always dark (Now Playing, the art); inner band of a flat arch | 11.97:1 on black, 9.70:1 on `#1C1C1E`, 10.86:1 on Cabinet |
 | Ink | `#2A1505` | Words and glyphs on Glow (`Theme.onAccent`, dark) | 9.91:1 on Glow |
 | Paper | `#F6F3EE` | Main screens' ground by day | |
 | Night | `#121110` | Main screens' ground by night | |
