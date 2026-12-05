@@ -417,6 +417,47 @@ nonisolated enum Draw {
         cairo_restore(cr)
     }
 
+    /// The app's own mark, the cut disc (MarkCut), flat, `size` points square
+    /// at the origin: each ring a half disc on either side, outermost first,
+    /// its colour from Tokens.Mark at `levels[ring]` (all 1 when nil).
+    /// Stations keep the arch (`mark`).
+    static func appMark(_ cr: OpaquePointer, size: Double, levels: [Double]? = nil) {
+        let cut = MarkCut.forSize(size)
+        let colors = Tokens.Mark.rings(cut.rings.count)
+        cairo_save(cr)
+        cairo_scale(cr, size / 32, size / 32)
+        for ring in cut.rings.indices {
+            let alpha = levels.map { ring < $0.count ? $0[ring] : 1 } ?? 1
+            guard alpha > 0 else { continue }
+            let r = Double(cut.radius(ring)), c = ring < cut.roundedRings ? Double(cut.corner) : 0
+            for left in [true, false] {
+                let center = cut.center(left: left)
+                cairo_save(cr)
+                // Drawn bulging right from its flat side; the right half
+                // is the same shape turned to bulge left.
+                cairo_translate(cr, Double(center.x), Double(center.y))
+                cairo_scale(cr, left ? 1 : -1, 1)
+                cairo_new_sub_path(cr)
+                if c > 0 {
+                    // Each corner circle touches the flat side and the ring
+                    // from inside: its centre c in from the side, r - c from
+                    // the ring's centre (gen.py's half_disc).
+                    let dy = ((r - c) * (r - c) - c * c).squareRoot(), theta = atan2(-dy, c)
+                    cairo_arc(cr, c, -dy, c, .pi, 2 * .pi + theta)
+                    cairo_arc(cr, 0, 0, r, theta, -theta)
+                    cairo_arc(cr, c, dy, c, -theta, .pi)
+                } else {
+                    cairo_arc(cr, 0, 0, r, -.pi / 2, .pi / 2)
+                }
+                cairo_close_path(cr)
+                cairo_restore(cr)
+            }
+            color(cr, colors[ring], alpha)
+            cairo_fill(cr)
+        }
+        cairo_restore(cr)
+    }
+
     /// One of the welcome's two pictures for its build-up (SignInPage), the
     /// Mac's WelcomeSleeve, `room` round it: the record alone, or the
     /// sleeve's card alone, without its mark, which the build-up draws as it
@@ -442,40 +483,17 @@ nonisolated enum Draw {
         return surface
     }
 
-    /// The welcome's mark as the Mac's WelcomeSleeve builds it up, on the
-    /// sleeve's place (`width` as welcomeLayer's): each band drawn up its
-    /// left leg, over the top and down the right as far as `outer` and
-    /// `inner` (0 to 1, ArchLine's trim), the core on at `core`, its colour
-    /// from `pageCore` (on the page alone) to the sleeve's at `onSleeve`.
-    static func welcomeMark(_ cr: OpaquePointer, width: Double, outer: Double, inner: Double, core: Double,
-                            pageCore: UInt32, onSleeve: Double) {
-        let u = width / 300, side = 180 * u, size = side * 0.7
-        let cut = ArchCut.forSize(size)
+    /// The welcome's mark as it builds up, on the sleeve's place (`width` as
+    /// welcomeLayer's): the regular cut, its side 0.60 of the sleeve's and
+    /// centred on it. `outer` brings the outermost ring on, `inner` the two
+    /// middle ones, `core` the innermost, each an alpha from 0 to 1.
+    static func welcomeMark(_ cr: OpaquePointer, width: Double, outer: Double, inner: Double, core: Double) {
+        let u = width / 300, side = 180 * u
+        // appMark's size is the 32-unit box; the mark itself is `cut.side` of it.
+        let size = side * 0.6 * 32 / Double(MarkCut.regular.side)
         cairo_save(cr)
-        cairo_translate(cr, 20 * u + (side - size) / 2, 10 * u + (side - size) / 2 + side * 12 / 1024)
-        cairo_scale(cr, size / 32, size / 32)
-        cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND)
-        cairo_set_line_width(cr, cut.stroke)
-        for (r, hex, drawn) in [(Double(cut.outerRadius), copper, outer), (Double(cut.innerRadius), glow, inner)] where drawn > 0 {
-            let leg = Double(cut.leg - cut.spring), arc = Double.pi * r
-            var left = drawn * (2 * leg + arc)
-            cairo_move_to(cr, 16 - r, Double(cut.leg))
-            cairo_line_to(cr, 16 - r, Double(cut.leg) - min(left, leg))
-            left -= leg
-            if left > 0 { cairo_arc(cr, 16, Double(cut.spring), r, .pi, .pi + min(left, arc) / r) }
-            left -= arc
-            if left > 0 { cairo_line_to(cr, 16 + r, Double(cut.spring) + min(left, leg)) }
-            color(cr, hex)
-            cairo_stroke(cr)
-        }
-        if core > 0 {
-            let rc = Double(cut.coreRadius)
-            for (hex, alpha) in [(pageCore, core), (Tokens.Arch.markCore.dark, core * onSleeve)] where alpha > 0 {
-                roundedRect(cr, 16 - rc, Double(cut.spring) - rc, 2 * rc, Double(cut.base - cut.spring) + rc, rc)
-                color(cr, hex, alpha)
-                cairo_fill(cr)
-            }
-        }
+        cairo_translate(cr, 20 * u + (side - size) / 2, 10 * u + (side - size) / 2)
+        appMark(cr, size: size, levels: [outer, inner, inner, core])
         cairo_restore(cr)
     }
 

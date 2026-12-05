@@ -187,7 +187,7 @@ struct HomeLoadingView: View {
 
     var body: some View {
         VStack(spacing: Theme.Space.l) {
-            ArchMark(size: 48)
+            AppMark(size: 48)
             VStack(spacing: Theme.Space.xs) {
                 Text("Loading your library…")
                     .desktopFont(Tokens.Size.body17.size, weight: .semibold, phone: .headline)

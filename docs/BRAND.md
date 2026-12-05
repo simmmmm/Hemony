@@ -1,7 +1,8 @@
-# Hemony's brand: the Arch
+# Hemony's brand: the cut disc and the Arch
 
-The cabinet's arch frames everything: two bands around a window, and in the
-window the one thing that changes, the music.
+The mark is a record cut through the middle, its halves turned back to
+back. A station's sign is the cabinet's arch: two bands around a window,
+and in the window the one thing that changes, the music.
 
 ## The name
 
@@ -27,7 +28,8 @@ its own. Of four directions, Arch, Tonearm, Selector and Dial
 ([comparison.png](brand/comparison.png)), the Arch was chosen. What was built is the judge's synthesis, "Arch, sharpened". It takes:
 
 - from Arch: the mark, icon, colours, station art and motion
-  ([board.png](brand/board.png) is the board, redrawn to today's rules;
+  ([board.png](brand/board.png) is the board, drawn before the cut disc
+  became the mark;
   where the app differs, this file says so);
 - from Tonearm: Copper as the light-mode accent, the heavy cut of the mark,
   and the station's name in the art only from 200 pt (later dropped);
@@ -52,11 +54,12 @@ labels are its own.
 
 ## The rules
 
-1. **The arch means a station:** the mark, a station's art, the mark before
-   a station's name in Now Playing and the mini player. Nothing else.
+1. **The arch means a station:** a station's art, and the arch before a
+   station's name in Now Playing and the mini player. Nothing else. The
+   app's own mark is the cut disc (see The mark).
 2. **Light means on air.** Only the station playing is lit: tubes in their
    oranges, one soft glow on its room (`StationArtwork`, by
-   `RadioController.stationOnAir`). Every other arch, the mark too, is
+   `RadioController.stationOnAir`). Every other arch is
    flat: Copper outside, Glow inside, flat core, with no blur or bloom.
    Buttons, cards and grounds are unlit. Home's mixes, which end, are square collages; albums and
    playlists square and uncropped.
@@ -138,7 +141,9 @@ accent pair. Contrast is WCAG 2's.
 | Night | `#121110` | Main screens' ground by night | |
 | Land | `#131010`, `#211A17`, `#3F3127` | D2's ground, grooves, grooves played | white on grooves played 12.50:1 |
 | Cabinet | `#1E0A07` | Now Playing without a cover; the app icon; the welcome mark's tile; a station's room until its colour is known; the launch screen | white on it 19.06:1 |
-| Mark core | `#F7A136` / `#FFF1D6` | The flat mark's core, day / night; decoration only (amber on white 2.08:1) | |
+| Bark | `#863B12` | The mark's outermost ring: Copper at 80 %. The mark and the icon only | |
+| Amber | `#D48032` | The mark's third ring: halfway between Copper and Glow. The mark and the icon only | |
+| Arch core | `#F7A136` / `#FFF1D6` | The flat arch's core, day / night; decoration only (amber on white 2.08:1) | |
 | Outer tube | `#F07E36` | On air only: outer tube and its glow | |
 | Inner tube | `#FFB44C` | On air only: inner tube and its glow | |
 
@@ -173,10 +178,40 @@ Elsewhere Copper and Glow stay.
 
 ## The mark
 
+A record cut through the middle, its halves turned back to back and
+slipped past each other. Each half is a nest of four half discs, flat
+side out: Bark, Copper, Amber and Glow, outermost first. The two flat
+sides stand as an H's uprights and the halves meet where its bar would
+be. It is built the way the sleeves are: flat shapes cut from flat
+shapes. [mark.svg](brand/mark.svg),
+[mark-template.svg](brand/mark-template.svg).
+
+- **In its 32-unit box:** 26 from flat side to flat side, each half 26
+  tall; the left half sits 1.15 above the middle line and the right half
+  1.15 below. Ring radii 13, 10.7, 8.4 and 5.9. The two outer rings'
+  corners are rounded by 0.32.
+- **Flat:** the same four colours by day and by night.
+- **Template:** one colour, so the rings read as two half discs.
+- **Heavy cut, 20 pt and below:** two rings, Copper and Glow, the inner
+  one half the radius ([mark-small.svg](brand/mark-small.svg),
+  [mark-small-template.svg](brand/mark-small-template.svg)).
+- **Warm-up:** the welcome opens close on the mark on its sleeve; its
+  rings come on from the outside in, the outermost, the two between, then
+  the core. Then the picture draws back to the whole sleeve and the
+  record slides out. About 4 s; the record stays still, as the welcome
+  plays nothing. At once under Reduce Motion.
+
+`MarkCut` in `Components/ArtMeasures.swift` is the geometry's one source
+and `Tokens.Mark` the colours', for both platforms; the SVGs above have
+the same numbers.
+
+## The Arch, a station's sign
+
 Two round-capped bands and a core, concentric about (16, 14) in a 32-unit
 box: width 24, height 28, baseline 30, stroke 2.6, gaps 2.2.
-[mark.svg](brand/mark.svg), [mark-dark.svg](brand/mark-dark.svg),
-[mark-template.svg](brand/mark-template.svg).
+[arch.svg](brand/arch.svg), [arch-dark.svg](brand/arch-dark.svg),
+[arch-template.svg](brand/arch-template.svg). It was the app's mark until
+5 December 2026 and stays where a station is meant.
 
 - **Flat:** Copper outside, Glow inside, core amber by day, warm white by
   night. Never on air, so never lit.
@@ -184,38 +219,31 @@ box: width 24, height 28, baseline 30, stroke 2.6, gaps 2.2.
   station's name (Now Playing, the mini player).
 - **Heavy cut, 20 pt and below:** stroke 3.2, gaps 1.9, core 5.6 wide,
   width 26, so the parts stay three at 16 and 11 pt
-  ([mark-small-template.svg](brand/mark-small-template.svg)).
-- **Warm-up:** the welcome opens close on the mark on its sleeve; the
-  bands are drawn one by one, outer, inner, then the core comes on. Then
-  the picture draws back to the whole sleeve and the record slides out
-  (17 November 2026). About 4 s; the
-  record stays still, as the welcome plays nothing. At once under Reduce
-  Motion.
+  ([arch-small-template.svg](brand/arch-small-template.svg)).
 - **Still while playing.** It once breathed; sketch D stilled it. Endless
   motion is a glow by other means, and beside the record it would run the
   screen at 60 fps where the record needs 30.
 
-**Radio's glyph** is the mark broadcasting: two bands and a round core.
+**Radio's glyph** is the arch broadcasting: two bands and a round core.
 It marks the Radio place: the tab, the sidebar row and the Radio settings
 page, on every client. Apple: the `RadioGlyph` asset, a template vector at
 20 pt in the regular weight. Linux: the `radio-place` glyph in
-`Linux/App/Style.swift`. The mark's template cut stays for a station's
+`Linux/App/Style.swift`. The arch's template cut stays for a station's
 name.
 
-`ArchCut` in `Components/ArtMeasures.swift` is the geometry's one source,
-for both platforms; the SVGs above have the same numbers.
+`ArchCut` in `Components/ArtMeasures.swift` is the arch's one source, for
+both platforms; the SVGs above have the same numbers.
 
 ## The app icon
 
-[icon.png](brand/icon.png). The mark flat on Cabinet, larger than the
-mark elsewhere: the regular cut in the tubes' oranges (`#F07E36` outside,
-`#FFB44C` inside) and a warm white core (`#FFF1D6`), 0.74 of the icon's
-height and centred. No halo, no lit room: light means on air.
+[icon.png](brand/icon.png). The mark flat on Cabinet, its side 0.60 of the
+icon's and centred. No halo, no lit room: light means on air.
 
 - Three appearances, single-size: default, dark (ground `#0E0605`),
   tinted (a grey ramp on black for the system to tint). All opaque RGB, as
   App Store Connect wants.
-- The Mac's sizes are the same picture in the Mac's inset rounded square.
+- The Mac's sizes are the same picture in the Mac's inset rounded square;
+  at 16 and 32 pixels they use the heavy cut.
 - Linux's icon (`Linux/data/io.github.simmmmm.Jukebox.svg`) and the About
   tile in Settings (`ShellAppMark`) draw the same.
 - The PNGs in `AppIcon.appiconset` are the icon's source.
@@ -423,7 +451,8 @@ The same brand on GNOME, in GTK 4 and libadwaita's own controls
 |---|---|
 | Colours, grounds, type, radius, headings, buttons, hairlines | `Tokens.swift` (the values), `Theme.swift` (`Theme.Arch`, `Theme.accent`, `Theme.onAccent`, `Theme.ground`, `Font.serif`, `SectionHeader`, `ListHeading`, `Eyebrow`, `Hairline`, `.prominent`, `.secondary`), `Assets.xcassets/AccentColor` |
 | Facts in words | `Components/RelativeDay.swift`; a station's kind, `StationText` in `Home/HomeParts.swift`; last played, `HomeShelves.stationDates` |
-| The mark | `Components/ArchMark.swift` (`ArchMark`, `ArchMarkFace`); its shapes `ArchLine`, `ArchCore`, `ArchWindow` in `Components/ArchShapes.swift`, the widget's too; its numbers, `ArchCut`, in `Components/ArtMeasures.swift` |
+| The mark | `Components/AppMark.swift` (`AppMark`, `AppMarkFace`, its shape `MarkHalf`); its numbers, `MarkCut`, in `Components/ArtMeasures.swift`; its colours, `Tokens.Mark` |
+| The arch | `Components/ArchMark.swift` (`ArchMark`, `ArchMarkFace`); its shapes `ArchLine`, `ArchCore`, `ArchWindow` in `Components/ArchShapes.swift`, the widget's too; its numbers, `ArchCut`, in `Components/ArtMeasures.swift` |
 | Station artwork | `Components/StationArtwork.swift`; cover colour in `ArtworkView.swift` (`ImagePipeline.averageColor`) |
 | Home: "Tonight", Your Station, Mixes, Played lately | `Home/HomeView.swift` (`HomeStationHero`, also on Radio while nothing plays) |
 | Radio: on air, Stations, the dial | `Radio/RadioView.swift`; `Radio/RadioOnAirCard.swift` (`RadioOnAirCard`, `RadioThumbs`, `RadioDial`, also on a station's page and Now Playing) |
@@ -433,7 +462,7 @@ The same brand on GNOME, in GTK 4 and libadwaita's own controls
 | Mixes: square, artists under them | `Components/Tiles.swift` (`MixCard`) |
 | Launch screen | `Assets.xcassets/LaunchBackground`, `RootView`'s launching phase |
 | Icon | `Assets.xcassets/AppIcon.appiconset` |
-| The brand's pictures | `docs/brand/`: the mark's SVGs, the board, the four directions, the stations |
+| The brand's pictures | `docs/brand/`: the mark's and the arch's SVGs, the board and the four directions (both from before the cut disc), the stations |
 
 ## Next
 

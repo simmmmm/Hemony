@@ -672,15 +672,15 @@ enum MainWindow {
         return row
     }
 
-    /// The flat mark, 20: Copper outside, Glow inside, the core light.
+    /// The app's mark, 20: the heavy cut, Copper outside, Glow inside.
     private static func brandMark() -> Widget {
         let mark = gtk_image_new()!
         gtk_image_set_pixel_size(ptr(mark), 20)
         observe(mark) {
             let scale = Screen.shared.scale
             Task {
-                guard let texture = await drawn("flat mark 20", width: 20, height: 20, scale: scale, { cr, _ in
-                    Draw.mark(cr, size: 20, outer: Tokens.Arch.copper, inner: Tokens.Arch.glow, core: Tokens.Arch.markCore.dark)
+                guard let texture = await drawn("app mark 20", width: 20, height: 20, scale: scale, { cr, _ in
+                    Draw.appMark(cr, size: 20)
                 }) else { return }
                 gtk_image_set_from_paintable(ptr(mark), texture.pointer)
             }

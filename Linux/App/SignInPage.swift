@@ -618,8 +618,8 @@ enum SignInPage {
     /// iPhone's (WelcomeSleeve): the mark on its sleeve with the record half
     /// out, 240 wide, never lit, as the welcome plays nothing. Built up as
     /// the Mac's is, a jukebox switched on: close on the mark, the outer
-    /// band drawn, then the inner, then the core; drawn back to the whole
-    /// sleeve, and the record slides out. Each time the welcome shows; at rest when an account is added,
+    /// ring on, then the two middle ones, then the innermost; drawn back to
+    /// the whole sleeve, and the record slides out. Each time the welcome shows; at rest when an account is added,
     /// which is no first sight, and where GNOME asks for no animations
     /// (gtk-enable-animations off: an AdwAnimation ends at once).
     private static func markTile() -> Widget {
@@ -654,7 +654,7 @@ private let followLink: @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<
 /// The welcome's build-up with the Mac's WelcomeSleeve's stages and timing.
 @MainActor
 private final class WelcomeBuild {
-    /// 1 the outer band drawn, 2 the inner, 3 the core on, 4 drawn back to
+    /// 1 the outer ring on, 2 the middle two, 3 the innermost, 4 drawn back to
     /// the whole sleeve, 5 the record out: each step's wait after the one
     /// before it began, how long it moves, and how (SwiftUI's easeOut and
     /// easeInOut, as libadwaita's cubic ones).
@@ -724,9 +724,10 @@ private final class WelcomeBuild {
         let drawBack = reached(4), out = reached(5)
         cairo_translate(cr, room, room)
         cairo_push_group(cr)
-        // Close: 2.4 times as large about the mark's crown, drawing back to
-        // the whole picture.
-        let zoom = 2.4 + (1 - 2.4) * drawBack, anchor = (x: 0.2714 * width, y: 0.3536 * height)
+        // Close: 2.4 times as large about the sleeve's centre, (110, 100)
+        // of the 300 by 200 picture, so the mark stays in the middle,
+        // drawing back to the whole picture.
+        let zoom = 2.4 + (1 - 2.4) * drawBack, anchor = (x: 110 * u, y: height / 2)
         cairo_translate(cr, anchor.x, anchor.y)
         cairo_scale(cr, zoom, zoom)
         cairo_translate(cr, -anchor.x, -anchor.y)
@@ -736,21 +737,19 @@ private final class WelcomeBuild {
             cairo_set_source_surface(cr, layers.record, -room - (1 - out) * 98 * u, -room)
             cairo_paint_with_alpha(cr, out)
         }
-        // The sleeve only as the mark draws back: first the arches alone on
-        // the page, then the sleeve round them, then the record.
+        // The sleeve only as the mark draws back: first the mark alone on
+        // the page, then the sleeve round it, then the record.
         if drawBack > 0 {
             cairo_set_source_surface(cr, layers.sleeve, -room, -room)
             cairo_paint_with_alpha(cr, drawBack)
         }
-        // On the page the page's own core; on the sleeve the night's.
-        let dark = adw_style_manager_get_dark(adw_style_manager_get_default()) != 0
-        Draw.welcomeMark(cr, width: width, outer: reached(1), inner: reached(2), core: reached(3),
-                         pageCore: dark ? Tokens.Arch.markCore.dark : Tokens.Arch.markCore.light, onSleeve: drawBack)
+        Draw.welcomeMark(cr, width: width, outer: reached(1), inner: reached(2), core: reached(3))
         cairo_pop_group_to_source(cr)
-        // Close, the legs run on below the picture: they fade out there
-        // rather than end on a line, which would read as a box.
+        // Close, the mark runs past the picture's top and bottom: it fades
+        // out at both rather than end on a line, which would read as a box.
         let fade = cairo_pattern_create_linear(0, 0, 0, height)!
-        cairo_pattern_add_color_stop_rgba(fade, 0, 0, 0, 0, 1)
+        cairo_pattern_add_color_stop_rgba(fade, 0, 0, 0, 0, drawBack)
+        cairo_pattern_add_color_stop_rgba(fade, 0.3 * (1 - drawBack), 0, 0, 0, 1)
         cairo_pattern_add_color_stop_rgba(fade, 0.7 + 0.3 * drawBack, 0, 0, 0, 1)
         cairo_pattern_add_color_stop_rgba(fade, 1, 0, 0, 0, drawBack)
         cairo_mask(cr, fade)

@@ -61,6 +61,18 @@ nonisolated enum Tokens {
         static let innerTube: UInt32 = 0xFFB44C
     }
 
+    /// The mark's colours (docs/BRAND.md), from its outermost ring to its
+    /// core: Bark, Copper, Amber, Glow. For the mark and the icon only.
+    enum Mark {
+        static let bark: UInt32 = 0x863B12
+        static let amber: UInt32 = 0xD48032
+        /// A cut's rings, outermost first: four in the regular cut, Copper
+        /// and Glow in the heavy one.
+        static func rings(_ count: Int) -> [UInt32] {
+            count <= 2 ? [Arch.copper, Arch.glow] : [bark, Arch.copper, amber, Arch.glow]
+        }
+    }
+
     // MARK: Space and shape
 
     /// The 4-point grid: everything fits on it.

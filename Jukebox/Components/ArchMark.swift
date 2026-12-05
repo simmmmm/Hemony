@@ -1,16 +1,18 @@
-// Jukebox's mark, the Arch (docs/BRAND.md): two bands and a core,
-// concentric — a jukebox cabinet's arch, and nothing more of a real cabinet
-// (no bubble tubes, no chrome), chosen from four directions drawn.
+// A station's sign, the Arch (docs/BRAND.md): two bands and a core,
+// concentric, a jukebox cabinet's arch and nothing more of a real cabinet
+// (no bubble tubes, no chrome). The app's own mark is the cut disc,
+// AppMark (AppMark.swift).
 //
-// The arch only ever means a station: the mark, a station's artwork
-// (StationArtwork.swift), the station's name in Now Playing and the mini
-// player. And light means on air (docs/design/tells.md, 1): the mark is
-// drawn flat — Copper outside, Glow inside, a flat core, no blur, no bloom.
-// Only a station's artwork, while that station is on the air, is lit.
+// The arch only ever means a station: a station's artwork
+// (StationArtwork.swift), the station's name in Now Playing, the queue and
+// the mini player, Better Radio's page. And light means on air
+// (docs/design/tells.md, 1): the sign is drawn flat, Copper outside, Glow
+// inside, a flat core, no blur, no bloom. Only a station's artwork, while
+// that station is on the air, is lit.
 //
-// The geometry is ArchCut's (ArtMeasures.swift), the mark's one source,
+// The geometry is ArchCut's (ArtMeasures.swift), the sign's one source,
 // which Linux's Drawings.swift reads too. Drawn with Path so it can tint,
-// template and fade — the bands come on one by one on the welcome screen.
+// template and fade.
 
 import SwiftUI
 
@@ -22,7 +24,7 @@ import SwiftUI
 /// The mark at `size` points square: 20 and below in the heavy cut.
 ///
 /// `.flat`: the outer band Copper, the inner Glow, the core a warm white by
-/// night and amber by day — the loading screen, the welcome's icon.
+/// night and amber by day: Better Radio's page.
 /// `.template`: every part in the foreground style, for a line of text or a
 /// glyph's place (Now Playing's and the mini player's station, in the accent).
 struct ArchMark: View {

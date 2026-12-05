@@ -501,7 +501,7 @@ private struct PageBar: ViewModifier {
 private struct BrandMark: View {
     var body: some View {
         HStack(spacing: Theme.Space.s) {
-            ArchMark(size: 20)
+            AppMark(size: 20)
             Text("Hemony")
                 .desktopFont(Tokens.Size.brandName.size, design: .serif)
                 .accessibilityAddTraits(.isHeader)

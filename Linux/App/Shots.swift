@@ -261,8 +261,8 @@ enum Shots {
             await pages()
             await stationClicks()
             MainWindow.showSignIn()
-            // The welcome's build-up (SignInPage.markTile): the outer band
-            // being drawn, the core on before the draw back, the record
+            // The welcome's build-up (SignInPage.markTile): the outer ring
+            // coming on, the innermost on before the draw back, the record
             // sliding out; then at rest.
             await step("17a-welcome-0.6s", wait: 0.6)
             await step("17a-welcome-2.3s", wait: 1.7)

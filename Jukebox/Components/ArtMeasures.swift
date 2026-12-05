@@ -44,6 +44,50 @@ nonisolated struct ArchCut: Equatable, Sendable {
     }
 }
 
+// MARK: - The app's mark
+
+/// Hemony's mark in its 32-unit box (docs/BRAND.md): a record cut through
+/// the middle, its halves turned back to back. Each half is a nest of half
+/// discs, flat side out, so the two flat sides stand as an H's uprights and
+/// the halves meet where its bar would be. The arch (ArchCut) stays a
+/// station's sign.
+///
+/// The left half's flat side is at `16 - half`, the right half's at
+/// `16 + half`. The halves have slipped past each other: the left one is
+/// centred `slip` above the box's middle line, the right one `slip` below
+/// it. A ring's colour is `Tokens.Mark.rings(_:)`, outermost first.
+nonisolated struct MarkCut: Equatable, Sendable {
+    /// The mark's side, from flat side to flat side and each half's height.
+    var side: CGFloat
+    /// Each ring's radius as a share of half the side, outermost first.
+    var rings: [CGFloat]
+    /// The radius of the two corners where a ring's curve meets its flat
+    /// side, for the outermost `roundedRings`; the inner ones stay sharp,
+    /// as their corners lie on the ring outside them.
+    var corner: CGFloat
+    var roundedRings: Int
+    /// How far each half sits off the middle line: the left up, the right
+    /// down.
+    var slip: CGFloat
+
+    var half: CGFloat { side / 2 }
+    /// The middle of a half's flat side: the centre its rings share.
+    func center(left: Bool) -> CGPoint {
+        CGPoint(x: left ? 16 - half : 16 + half, y: left ? 16 - slip : 16 + slip)
+    }
+    func radius(_ ring: Int) -> CGFloat { rings[ring] * half }
+
+    /// Above 20 pt: four rings.
+    static let regular = MarkCut(side: 26, rings: [1, 0.824, 0.648, 0.455], corner: 0.32, roundedRings: 2, slip: 1.15)
+    /// 20 pt and below: two rings, so the parts stay apart at 16 and 11
+    /// points.
+    static let heavy = MarkCut(side: 26, rings: [1, 0.5], corner: 0.5, roundedRings: 1, slip: 1.15)
+
+    static func forSize(_ size: CGFloat) -> MarkCut {
+        size <= 20 ? .heavy : .regular
+    }
+}
+
 /// A square of `box` units, the largest the rect holds, centred in it.
 nonisolated struct ArchSquare: Sendable {
     let origin: CGPoint
