@@ -76,12 +76,11 @@ nonisolated struct MarkHalf: Shape {
 
 // MARK: - The mark
 
-/// The app's mark at `size` points square: 20 and below in the heavy cut.
+/// The app's mark at `size` points square, the same cut at every size.
 ///
 /// `.flat`: each ring in its own colour (Tokens.Mark.rings): by night and
 /// on a dark ground Copper, Amber, Glow and a warm white core, by day Bark,
-/// Copper, Amber and Glow; Copper and Glow in the heavy cut. `.template`:
-/// every ring in the foreground style.
+/// Copper, Amber and Glow. `.template`: every ring in the foreground style.
 struct AppMark: View {
     enum Style {
         case flat
@@ -122,7 +121,7 @@ struct AppMarkFace: View {
 
     var body: some View {
         let cut = MarkCut.forSize(size)
-        let colours = Tokens.Mark.rings(cut.rings.count, onDark: scheme == .dark)
+        let colours = Tokens.Mark.rings(onDark: scheme == .dark)
         ZStack {
             ForEach(cut.rings.indices, id: \.self) { ring in
                 let fill = paint(colours[ring])

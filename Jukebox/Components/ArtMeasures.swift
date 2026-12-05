@@ -82,15 +82,12 @@ nonisolated struct MarkCut: Equatable, Sendable {
     }
     func radius(_ ring: Int) -> CGFloat { rings[ring] * (half + overlap / 2) }
 
-    /// Above 20 pt: four rings.
+    /// The one cut, four rings, at every size: the mark beside the name is
+    /// the mark on the icon. A simpler cut for small sizes, two rings, read
+    /// as a different sign.
     static let regular = MarkCut(side: 26, rings: [1, 0.824, 0.648, 0.455], overlap: 2.3, corner: 0.32, roundedRings: 2, slip: 1.15)
-    /// 20 pt and below: two rings, so the parts stay apart at 16 and 11
-    /// points.
-    static let heavy = MarkCut(side: 26, rings: [1, 0.5], overlap: 2.3, corner: 0.5, roundedRings: 1, slip: 1.15)
 
-    static func forSize(_ size: CGFloat) -> MarkCut {
-        size <= 20 ? .heavy : .regular
-    }
+    static func forSize(_ size: CGFloat) -> MarkCut { .regular }
 }
 
 /// A square of `box` units, the largest the rect holds, centred in it.

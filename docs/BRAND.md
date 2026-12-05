@@ -198,9 +198,9 @@ It is built the way the sleeves are: flat shapes cut from flat shapes.
 - **Flat, on a light ground:** Bark, Copper, Amber and Glow, where a warm
   white core would be lost against the paper.
 - **Template:** one colour, so the rings read as two half discs.
-- **Heavy cut, 20 pt and below:** two rings, Copper and Glow on either
-  ground, the inner one half the radius, joined the same way ([mark-small.svg](brand/mark-small.svg),
-  [mark-small-template.svg](brand/mark-small-template.svg)).
+- **One cut at every size.** The mark beside the name at 20 pt is the
+  mark on the icon. A two-ring cut for small sizes was tried and read as a
+  different sign.
 - **Warm-up:** the welcome opens close on the mark on its sleeve; its
   rings come on from the outside in, the outermost, the two between, then
   the core. Then the picture draws back to the whole sleeve and the
@@ -252,8 +252,7 @@ stays whole, at 0.60 of the sleeve.
 - Three appearances, single-size: default, dark (ground `#0E0605`),
   tinted (a grey ramp on black for the system to tint). All opaque RGB, as
   App Store Connect wants.
-- The Mac's sizes are the same picture in the Mac's inset rounded square;
-  at 16 and 32 pixels they use the heavy cut.
+- The Mac's sizes are the same picture in the Mac's inset rounded square.
 - Linux's icon (`Linux/data/io.github.simmmmm.Jukebox.svg`) and the About
   tile in Settings (`ShellAppMark`) draw the same.
 - The PNGs in `AppIcon.appiconset` are the icon's source.

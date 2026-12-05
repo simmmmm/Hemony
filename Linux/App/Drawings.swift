@@ -423,7 +423,7 @@ nonisolated enum Draw {
     /// Stations keep the arch (`mark`).
     static func appMark(_ cr: OpaquePointer, size: Double, onDark: Bool = true, levels: [Double]? = nil) {
         let cut = MarkCut.forSize(size)
-        let colors = Tokens.Mark.rings(cut.rings.count, onDark: onDark)
+        let colors = Tokens.Mark.rings(onDark: onDark)
         cairo_save(cr)
         cairo_scale(cr, size / 32, size / 32)
         for ring in cut.rings.indices {

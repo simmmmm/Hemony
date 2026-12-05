@@ -672,7 +672,7 @@ enum MainWindow {
         return row
     }
 
-    /// The app's mark, 20: the heavy cut, Copper outside, Glow inside.
+    /// The app's mark, 20: the same four rings as the icon.
     private static func brandMark() -> Widget {
         let mark = gtk_image_new()!
         gtk_image_set_pixel_size(ptr(mark), 20)

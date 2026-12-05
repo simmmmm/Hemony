@@ -71,11 +71,9 @@ nonisolated enum Tokens {
         /// sleeve, the night) Copper, Amber, Glow and a warm white core: Bark
         /// is lost against the dark, and four close browns ran together on
         /// the Home Screen. On a light ground Bark, Copper, Amber and Glow,
-        /// where a warm white core would be lost against the paper. The
-        /// heavy cut is Copper and Glow on both.
-        static func rings(_ count: Int, onDark: Bool) -> [UInt32] {
-            if count <= 2 { return [Arch.copper, Arch.glow] }
-            return onDark ? [Arch.copper, amber, Arch.glow, warmWhite] : [bark, Arch.copper, amber, Arch.glow]
+        /// where a warm white core would be lost against the paper.
+        static func rings(onDark: Bool) -> [UInt32] {
+            onDark ? [Arch.copper, amber, Arch.glow, warmWhite] : [bark, Arch.copper, amber, Arch.glow]
         }
     }
 

@@ -27,7 +27,7 @@ struct ShellAppMark: View {
         // As the app icon: the mark from edge to edge, its flat sides on the
         // tile's left and right edges, so the slipped halves run off the top
         // and the bottom and the tile's shape crops them. At 44 the mark's
-        // box is 54 points, so MarkCut.forSize gives the regular cut.
+        // box is 54 points.
         AppMark(size: side * 32 / MarkCut.regular.side)
             // On Cabinet in either appearance: the dark ground's colours.
             .environment(\.colorScheme, .dark)
@@ -134,7 +134,7 @@ struct WelcomeSleeve: View {
 
     /// The sleeve: Cabinet card with the mark printed on it, its side 0.60
     /// of the sleeve's and centred, as on the app icon. The sleeve is 144
-    /// points or more, so MarkCut.forSize gives the regular cut's four rings.
+    /// points or more.
     private func sleeve(side: CGFloat) -> some View {
         AppMarkFace(size: side * 0.60 * 32 / MarkCut.regular.side, style: .flat,
                     levels: [level(1), level(2), level(2), level(3)])
