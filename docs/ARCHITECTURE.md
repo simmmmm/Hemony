@@ -752,10 +752,10 @@ Worth having (18 November 2026), each in a menu that was there, so no new button
 
 ## Usage counts
 
-Anonymous counts of which screens and features are used go to a
+Anonymous counts of starts and problems (`Stats.sent`) go to a
 self-hosted OpenPanel (stats.numa.photo) through
-`Jukebox/App/Stats.swift`, on unless Settings › Privacy turns them off;
-everything that needs no cookie notice (8 November 2026). A closed
+`Jukebox/App/Stats.swift`, on unless Settings › Privacy turns them off
+(7 December 2026). A closed
 list of events with coarse properties, never a title, an artist, a search or
 a server: `docs/STATS.md`.
 

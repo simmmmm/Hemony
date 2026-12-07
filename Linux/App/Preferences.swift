@@ -156,7 +156,7 @@ enum Preferences {
         adw_switch_row_set_active(ptr(usage), settings.shareUsage ? 1 : 0)
         on(usage, "notify::active") { settings.shareUsage = adw_switch_row_get_active(ptr(usage)) != 0 }
         adw_preferences_group_add(ptr(privacy), usage)
-        adw_preferences_group_set_description(ptr(privacy), "Hemony counts which screens and features are used, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps decide what to improve.")
+        adw_preferences_group_set_description(ptr(privacy), "Hemony counts starts and problems, such as a sign-in or a song that fails, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps fix what goes wrong.")
 
         accounts(on: accountsPage, in: dialog)
         downloads(on: downloadsPage)

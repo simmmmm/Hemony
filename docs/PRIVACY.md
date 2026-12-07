@@ -43,15 +43,14 @@ password gets no Play On to a device: the password stays on yours. A Sonos is gi
 
 ## Anonymous usage counts
 
-Hemony counts which screens and features are used, so the developer can see
-what is worth working on. It is on by default. **To turn it off: Settings ›
+Hemony counts starts and problems (a sign-in that fails, a song that does
+not play), so the developer can see what goes wrong. It is on by default. **To turn it off: Settings ›
 Privacy › Share Anonymous Usage.** Off, nothing is sent.
 
 - **Where:** the developer's own server (`stats.numa.photo`), running
   OpenPanel, which is open source. No other company receives it.
 - **What a count holds:** the name of an event from a fixed list ("a
-  station was started"), a coarse property from a fixed list (the kind of
-  screen, a size in buckets), the app's version, the system and its
+  song did not play"), a coarse property from a fixed list (why, in a word), the app's version, the system and its
   version, the language, the device model and the time.
 - **What it never holds:** a title, an artist, an album, a playlist's name,
   what you searched for, your server's address or name, your user name, or

@@ -137,7 +137,7 @@ under the choices it explains.
 | 2 | History: Plays Remembered, Clear Listening History (asked first) | ✓ | ✓ | ✓ | ✓ (added) | |
 | | *Footer*: "What you play, skip and give a thumbs up or down to is how the radio and your mixes learn your taste. It stays on this Mac." | ✓ | ✓ | ✓ | ✓ | |
 | 3 | Share Anonymous Usage | ✓ | ✓ | ✓ | ✓ | on |
-| | *Footer*: "Hemony counts which screens and features are used, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps decide what to improve." | ✓ | ✓ | ✓ | ✓ (now the same words) | |
+| | *Footer*: "Hemony counts starts and problems, such as a sign-in or a song that fails, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps fix what goes wrong." | ✓ | ✓ | ✓ | ✓ (now the same words) | |
 
 ## About
 

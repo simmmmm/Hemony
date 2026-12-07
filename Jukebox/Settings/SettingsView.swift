@@ -1182,7 +1182,7 @@ private struct SettingsPrivacySection: View {
         Section {
             Toggle("Share Anonymous Usage", isOn: $settings.shareUsage)
         } footer: {
-            Text("Hemony counts which screens and features are used, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps decide what to improve.")
+            Text("Hemony counts starts and problems, such as a sign-in or a song that fails, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps fix what goes wrong.")
         }
     }
 }

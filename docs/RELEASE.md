@@ -64,7 +64,7 @@ No em dashes in the store's texts.
 (**Open**: "iPhone, iPad and Mac" once the Mac ships, below.)
 >
 > Hemony has no account and no ads. What you play is never sent to us:
-> Hemony counts, anonymously, which features are used and on what kind of
+> Hemony counts, anonymously, starts and problems and on what kind of
 > device, and the server that receives the counts reads a rough location
 > (country and city) from the connection. Share Anonymous Usage in Settings
 > turns that off. Lyrics you open that your server does not have are looked

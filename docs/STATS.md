@@ -1,7 +1,8 @@
 # Usage counts (Stats)
 
-Anonymous counts of which screens and features of Hemony are used, sent to
-a self-hosted OpenPanel server (`https://stats.numa.photo`, open source).
+Anonymous counts of starts and of problems (a failed sign-in, a song that
+does not play), sent to a self-hosted OpenPanel server
+(`https://stats.numa.photo`, open source).
 
 - `Jukebox/App/Stats.swift` is all of it. Every event is one line where it
   happens.
@@ -12,7 +13,9 @@ a self-hosted OpenPanel server (`https://stats.numa.photo`, open source).
 - Numa-mac's counts (`app/Numa/Stats.swift`, `docs/STATS_PLAN.md`) are the
   pattern, with one difference (rule 1).
 
-The aim is to count everything that can be counted without a cookie notice.
+Only `app_open`, `sign_in_failed` and `playback_error` are sent
+(`Stats.sent`), since 7 December 2026. The other events below stay in the
+code and send nothing.
 
 OpenPanel replaced Aptabase on 13 November 2026. OpenPanel shows the order of
 what someone does in one visit and where a visit ends; Aptabase only counts.

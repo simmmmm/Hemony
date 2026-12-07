@@ -67,6 +67,10 @@ enum Stats {
         case playOn = "play_on"
     }
 
+    /// The events that are sent: starts, to count against, and problems.
+    /// The rest stay in the code and send nothing.
+    static let sent: Set<Name> = [.appOpen, .signInFailed, .playbackError]
+
     /// On unless turned off. Read with `bool(forKey:)` once the key is
     /// there, so a launch argument ("-shareUsage NO") turns it off too.
     static var on: Bool {
@@ -93,7 +97,7 @@ enum Stats {
     }
 
     static func track(_ name: Name, _ props: [String: Value] = [:]) {
-        guard on, !clientID.isEmpty else { return }
+        guard on, !clientID.isEmpty, sent.contains(name) else { return }
         var properties: [String: Any] = props
         properties["__version"] = version
         properties["__buildNumber"] = build
