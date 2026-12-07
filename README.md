@@ -1,6 +1,6 @@
 # Hemony
 
-[![CI](https://github.com/simmmmm/Jukebox/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/simmmmm/Jukebox/actions/workflows/ci.yml)
+[![CI](https://github.com/simmmmm/Hemony/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/simmmmm/Hemony/actions/workflows/ci.yml)
 [![App Store](https://img.shields.io/itunes/v/6832197407?label=App%20Store&logo=apple)](https://apps.apple.com/app/id6832197407)
 [![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20macOS%20%7C%20Linux-lightgrey)](#requirements)
 [![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](https://swift.org)
@@ -19,7 +19,7 @@ devices it also works with CarPlay, Siri and Shortcuts.
 <p align="center">
   <a href="https://apps.apple.com/app/id6832197407"><img src="docs/badges/download-on-the-app-store.svg" height="44" alt="Download on the App Store"></a>
   <a href="https://apps.apple.com/app/id6832197407?platform=mac"><img src="docs/badges/download-on-the-mac-app-store.svg" height="44" alt="Download on the Mac App Store"></a>
-  <a href="https://github.com/simmmmm/Jukebox/releases/latest"><img src="docs/badges/download-for-linux.svg" height="44" alt="Download for Linux: Flatpak and AppImage"></a>
+  <a href="https://github.com/simmmmm/Hemony/releases/latest"><img src="docs/badges/download-for-linux.svg" height="44" alt="Download for Linux: Flatpak and AppImage"></a>
 </p>
 
 <p align="center">
@@ -40,10 +40,10 @@ devices it also works with CarPlay, Siri and Shortcuts.
 ## Install on Linux
 
 The Flatpak and the AppImage are on the
-[Releases](https://github.com/simmmmm/Jukebox/releases) page:
+[Releases](https://github.com/simmmmm/Hemony/releases) page:
 
-    flatpak install --user --reinstall Jukebox-*-x86_64.flatpak
-    chmod +x Jukebox-*-x86_64.AppImage && ./Jukebox-*-x86_64.AppImage
+    flatpak install --user --reinstall Hemony-*-x86_64.flatpak
+    chmod +x Hemony-*-x86_64.AppImage && ./Hemony-*-x86_64.AppImage
 
 To build from source and install into `~/.local` (needs Docker, not Swift):
 

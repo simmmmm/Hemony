@@ -13,9 +13,9 @@ enum Support {
     static let contact = ""
 
     /// docs/help.html, as GitHub Pages serves it.
-    static let help = URL(string: "https://simmmmm.github.io/Jukebox/help.html")!
-    static let signInHelp = URL(string: "https://simmmmm.github.io/Jukebox/help.html#sign-in")!
-    static let issues = URL(string: "https://github.com/simmmmm/Jukebox/issues")!
+    static let help = URL(string: "https://simmmmm.github.io/Hemony/help.html")!
+    static let signInHelp = URL(string: "https://simmmmm.github.io/Hemony/help.html#sign-in")!
+    static let issues = URL(string: "https://github.com/simmmmm/Hemony/issues")!
 
     /// `contact` as a link: an address becomes a mailto. Nil while empty.
     static var contactURL: URL? { contactURL(contact) }

@@ -81,10 +81,10 @@ iPhone's has `carplay`. Servers and what goes with them. The general words
 (player, radio, library, offline) are left out: they draw searches from
 people without a server.
 
-**Support URL**: `https://github.com/simmmmm/Jukebox`.
+**Support URL**: `https://github.com/simmmmm/Hemony`.
 
 **Privacy Policy URL**:
-`https://github.com/simmmmm/Jukebox/blob/main/docs/PRIVACY.md`
+`https://github.com/simmmmm/Hemony/blob/main/docs/PRIVACY.md`
 ([PRIVACY.md](PRIVACY.md); it answers once that file is on main).
 
 **Copyright**: 2026 simmmmm.

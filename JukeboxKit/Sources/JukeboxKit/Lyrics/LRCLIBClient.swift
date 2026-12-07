@@ -11,7 +11,7 @@
 //   "duration", "instrumental", "plainLyrics", "syncedLyrics"}.
 //
 // LRCLIB asks every client to name itself, its version and a link in the
-// User-Agent: "Jukebox/1.0 (https://github.com/simmmmm/Jukebox)".
+// User-Agent: "Hemony/1.0 (https://github.com/simmmmm/Hemony)".
 
 import Foundation
 #if canImport(FoundationNetworking)
@@ -64,9 +64,9 @@ public final class LRCLIBClient: Sendable {
         self.endpoint = endpoint
     }
 
-    /// "Jukebox/1.0 (https://github.com/simmmmm/Jukebox)", as LRCLIB asks.
+    /// "Hemony/1.0 (https://github.com/simmmmm/Hemony)", as LRCLIB asks.
     public static func userAgent(appVersion: String) -> String {
-        "Jukebox/\(appVersion) (https://github.com/simmmmm/Jukebox)"
+        "Hemony/\(appVersion) (https://github.com/simmmmm/Hemony)"
     }
 
     /// The song's lyrics: /api/get with all four fields, and when LRCLIB

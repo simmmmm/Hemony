@@ -75,7 +75,7 @@ public struct ClientIdentity: Sendable, Hashable {
     public var deviceName: String
     public var deviceID: String
 
-    public init(clientName: String = "Jukebox", clientVersion: String, deviceName: String, deviceID: String) {
+    public init(clientName: String = "Hemony", clientVersion: String, deviceName: String, deviceID: String) {
         self.clientName = clientName
         self.clientVersion = clientVersion
         self.deviceName = deviceName

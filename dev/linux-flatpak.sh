@@ -3,7 +3,7 @@
 # GNOME's runtime (Linux/data/io.github.simmmmm.Jukebox.yml), so it also runs on a
 # distribution older than the build's floor. It is attached to each release.
 #
-#   dev/linux-flatpak.sh            build  -> build/flatpak/Jukebox-<version>-x86_64.flatpak
+#   dev/linux-flatpak.sh            build  -> build/flatpak/Hemony-<version>-x86_64.flatpak
 #   dev/linux-flatpak.sh install    and install it for this user
 #   dev/linux-flatpak.sh release    and attach it to GitHub's release v<version>
 #
@@ -17,7 +17,7 @@ step=${1:-build}
 # One number for every platform: the App Store's.
 version=$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"$/\1/p' project.yml)
 work=.build-linux/flatpak
-bundle=build/flatpak/Jukebox-$version-x86_64.flatpak
+bundle=build/flatpak/Hemony-$version-x86_64.flatpak
 
 if [[ $step == release ]]; then
   # The release's tag names a commit, and the file is built from the tree:

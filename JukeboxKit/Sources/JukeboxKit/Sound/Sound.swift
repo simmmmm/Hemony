@@ -84,7 +84,7 @@ public actor SoundService {
     public init(directory: URL, appVersion: String = "1", transport: any HTTPTransport = URLSessionTransport()) {
         self.directory = directory
         self.transport = transport
-        userAgent = "Jukebox/\(appVersion) (music player; radio)"
+        userAgent = "Hemony/\(appVersion) (music player; radio)"
     }
 
     /// What is known of the library's songs, by track: every recording of

@@ -179,7 +179,7 @@ final class HandoffStore {
     /// single state changing hands at every save. Jellyfin's own apps save
     /// no state: playing on them, this device goes on saving.
     private var isControllingAClient: Bool {
-        player.playsOn?.kind == .jellyfin && player.playsOn?.detail == identity.clientName
+        player.playsOn?.kind == .jellyfin && [identity.clientName, "Jukebox"].contains(player.playsOn?.detail ?? "")
     }
 
     private func makeOffer(_ state: PlayState, isOwn: Bool) -> Offer? {

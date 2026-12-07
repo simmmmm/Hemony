@@ -30,16 +30,16 @@
   <provides>
     <binary>jukebox</binary>
   </provides>
-  <url type="homepage">https://github.com/simmmmm/Jukebox</url>
-  <url type="bugtracker">https://github.com/simmmmm/Jukebox/issues</url>
+  <url type="homepage">https://github.com/simmmmm/Hemony</url>
+  <url type="bugtracker">https://github.com/simmmmm/Hemony/issues</url>
   <screenshots>
     <screenshot type="default">
       <caption>An album open, with Now Playing and what plays next beside it</caption>
-      <image>https://raw.githubusercontent.com/simmmmm/Jukebox/main/docs/screenshots/linux-album.png</image>
+      <image>https://raw.githubusercontent.com/simmmmm/Hemony/main/docs/screenshots/linux-album.png</image>
     </screenshot>
     <screenshot>
       <caption>Radio, with Your Station on air under its arch</caption>
-      <image>https://raw.githubusercontent.com/simmmmm/Jukebox/main/docs/screenshots/linux-radio.png</image>
+      <image>https://raw.githubusercontent.com/simmmmm/Hemony/main/docs/screenshots/linux-radio.png</image>
     </screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>

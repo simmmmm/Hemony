@@ -36,8 +36,9 @@ struct PlayOnDevice: Identifiable, Hashable {
     let address: String
     /// A second line where the name alone does not say it ("Jellyfin Web").
     var detail: String? = nil
-    /// The line as a row shows it. Another device of this app is a session
-    /// whose client is still "Jukebox" to the server (ClientIdentity).
+    /// The line as a row shows it. Another device of this app on a version
+    /// from before the name is a session whose client is "Jukebox"
+    /// (ClientIdentity).
     var shownDetail: String? { kind == .jellyfin && detail == "Jukebox" ? "Hemony" : detail }
     /// A server's own player (a Jellyfin client, a Subsonic jukebox): how
     /// its account keeps ids, tagged while several accounts are on. It is

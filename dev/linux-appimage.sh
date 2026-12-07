@@ -5,7 +5,7 @@
 # installing anything. The second file on a release, for people without
 # Flatpak; the Flatpak stays the first.
 #
-#   dev/linux-appimage.sh           build  -> build/appimage/Jukebox-<version>-x86_64.AppImage
+#   dev/linux-appimage.sh           build  -> build/appimage/Hemony-<version>-x86_64.AppImage
 #   dev/linux-appimage.sh release   and attach it to GitHub's release v<version>,
 #                                   on Ubuntu's packages as they are that day
 #
@@ -21,7 +21,7 @@ step=${1:-build}
 # One number for every platform: the App Store's.
 version=$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"$/\1/p' project.yml)
 work=.build-linux/appimage
-out=build/appimage/Jukebox-$version-x86_64.AppImage
+out=build/appimage/Hemony-$version-x86_64.AppImage
 
 # As dev/linux-flatpak.sh release: the tag names a commit and the file is
 # built from the tree, the same only when everything is committed and
@@ -179,7 +179,7 @@ floor() { elves | xargs objdump -T 2>/dev/null | grep -o "$1_[0-9.]*" | sort -uV
 echo "floor: $(floor GLIBC) $(floor GLIBCXX)"
 
 ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 /work/tools/appimagetool \
-  --runtime-file /work/tools/runtime $A /out/Jukebox-$VERSION-x86_64.AppImage >/work/appimagetool.log 2>&1 \
+  --runtime-file /work/tools/runtime $A /out/Hemony-$VERSION-x86_64.AppImage >/work/appimagetool.log 2>&1 \
   || { cat /work/appimagetool.log; exit 1; }
 '
 ls -lh "$out" | awk '{print $5}'

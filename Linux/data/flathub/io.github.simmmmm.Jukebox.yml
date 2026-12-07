@@ -45,5 +45,5 @@ modules:
     sources:
       # The release's tag and its commit (git rev-parse v<version>).
       - type: git
-        url: https://github.com/simmmmm/Jukebox.git
+        url: https://github.com/simmmmm/Hemony.git
         tag: v1.4

@@ -62,7 +62,7 @@ final class AppModel {
 
     init() {
         identity = ClientIdentity(
-            clientName: "Jukebox",
+            clientName: "Hemony",
             clientVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0",
             deviceName: Device.name,
             deviceID: Self.deviceID()

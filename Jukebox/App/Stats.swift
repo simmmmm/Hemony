@@ -283,7 +283,7 @@ enum Stats {
         #else
         let device = model.hasPrefix("iPad") ? "iPad; CPU OS \(system) like Mac OS X" : "iPhone; CPU iPhone OS \(system) like Mac OS X"
         #endif
-        return "Mozilla/5.0 (\(device)) AppleWebKit/605.1.15 (KHTML, like Gecko) Jukebox/\(version)"
+        return "Mozilla/5.0 (\(device)) AppleWebKit/605.1.15 (KHTML, like Gecko) Hemony/\(version)"
     }()
 }
 

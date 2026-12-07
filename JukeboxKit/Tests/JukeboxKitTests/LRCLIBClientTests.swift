@@ -37,7 +37,7 @@ struct LRCLIBClientTests {
         #expect(get.url?.absoluteString ==
             "https://lrclib.net/api/get?track_name=Rain%20%26%20Shine&artist_name=Simon%20%2B%20Garfunkel&album_name=Wet%20%2F%20Dry&duration=202")
         #expect(get.httpMethod == "GET")
-        #expect(get.value(forHTTPHeaderField: "User-Agent") == "Jukebox/1.0 (https://github.com/simmmmm/Jukebox)")
+        #expect(get.value(forHTTPHeaderField: "User-Agent") == "Hemony/1.0 (https://github.com/simmmmm/Hemony)")
         #expect(get.timeoutInterval == 8)
         #expect(get.lrclibQuery == ["track_name": "Rain & Shine", "artist_name": "Simon + Garfunkel",
                                     "album_name": "Wet / Dry", "duration": "202"])
@@ -45,7 +45,7 @@ struct LRCLIBClientTests {
         let search = sent[1]
         #expect(search.url?.absoluteString ==
             "https://lrclib.net/api/search?track_name=Rain%20%26%20Shine&artist_name=Simon%20%2B%20Garfunkel")
-        #expect(search.value(forHTTPHeaderField: "User-Agent") == "Jukebox/1.0 (https://github.com/simmmmm/Jukebox)")
+        #expect(search.value(forHTTPHeaderField: "User-Agent") == "Hemony/1.0 (https://github.com/simmmmm/Hemony)")
     }
 
     @Test("/api/get finds the song: its synced lyrics, nothing searched")

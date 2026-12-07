@@ -226,13 +226,16 @@ struct SubsonicPlayQueue: Decodable {
 
 public extension SubsonicClient {
     /// The name the queue is saved under: `c`, which the server gives back
-    /// as `changedBy`. "Jukebox (studio-pc)", so the other device can say
-    /// where; every other call stays plain "Jukebox".
-    private static func savedBy(_ deviceName: String) -> String { "Jukebox (\(deviceName))" }
+    /// as `changedBy`. "Hemony (studio-pc)", so the other device can say
+    /// where; every other call stays plain "Hemony". Versions before the
+    /// name saved as "Jukebox (…)".
+    private static func savedBy(_ deviceName: String) -> String { "Hemony (\(deviceName))" }
 
     private static func deviceName(from changedBy: String) -> String {
-        guard changedBy.hasPrefix("Jukebox ("), changedBy.hasSuffix(")") else { return changedBy }
-        return String(changedBy.dropFirst("Jukebox (".count).dropLast())
+        for name in ["Hemony", "Jukebox"] where changedBy.hasPrefix(name + " (") && changedBy.hasSuffix(")") {
+            return String(changedBy.dropFirst(name.count + 2).dropLast())
+        }
+        return changedBy
     }
 
     /// savePlayQueue: the songs, the current one and where it is.

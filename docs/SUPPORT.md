@@ -8,7 +8,7 @@ sign-in page.
 ## What is built, whichever option is picked
 
 - **The help page**, `docs/help.html`, on the site:
-  <https://simmmmm.github.io/Jukebox/help.html>. Signing in (the port, http
+  <https://simmmmm.github.io/Hemony/help.html>. Signing in (the port, http
   or https, a reverse proxy's path, away from home, Tailscale, the local
   network permission), Last.fm, downloads.
 - **Trouble signing in?** under the sign-in form on every client. It opens
@@ -73,7 +73,7 @@ The friendliest for the listener, and the most work:
 
 A **Support URL** is required for the iPhone's and the Mac's listing, and
 it must lead to a way to get help. Today it is
-`https://github.com/simmmmm/Jukebox` (`RELEASE.md`). The help page is the
+`https://github.com/simmmmm/Hemony` (`RELEASE.md`). The help page is the
 better answer, once it is on main. A Marketing URL is optional. App Review
 also has the developer's contact details, which are never shown.
 

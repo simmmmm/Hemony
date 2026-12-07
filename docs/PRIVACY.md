@@ -120,7 +120,7 @@ keeps.
 
 ## This website
 
-The site (`tijmen.me/jukebox`) counts visits on the same server,
+The site (`tijmen.me/hemony`) counts visits on the same server,
 `stats.numa.photo`: the page and its title, the site you came from, the
 `utm_source` of the link if it had one, the window's size (phone, tablet or
 desktop) and the site of a link you click. No cookie, and nothing stored in
@@ -130,5 +130,5 @@ counts. The copy on GitHub Pages counts nothing.
 ## Questions
 
 Hemony is made in the Netherlands. Its source is public:
-<https://github.com/simmmmm/Jukebox>. Questions about this page or your
+<https://github.com/simmmmm/Hemony>. Questions about this page or your
 data: open an issue there.

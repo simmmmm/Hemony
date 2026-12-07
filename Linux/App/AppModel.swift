@@ -49,7 +49,7 @@ final class AppModel {
     let panel = PanelState()
 
     init() {
-        identity = ClientIdentity(clientName: "Jukebox", clientVersion: appVersion,
+        identity = ClientIdentity(clientName: "Hemony", clientVersion: appVersion,
                                   // Not the host's name, which would go to every server asked.
                                   deviceName: "Linux", deviceID: Self.deviceID())
         settings = AppSettings()

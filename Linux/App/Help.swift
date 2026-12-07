@@ -29,7 +29,7 @@ enum Help {
 
     /// About's rows, under its version.
     static func add(to about: OpaquePointer) {
-        adw_about_dialog_set_website(about, "https://tijmen.me/jukebox")
+        adw_about_dialog_set_website(about, "https://tijmen.me/hemony")
         adw_about_dialog_set_support_url(about, Support.help.absoluteString)
         adw_about_dialog_set_issue_url(about, Support.issues.absoluteString)
         if let contact = Support.contactURL { adw_about_dialog_add_link(about, "Contact Support", contact.absoluteString) }

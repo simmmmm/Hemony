@@ -32,7 +32,7 @@ struct SubsonicConnection: Sendable {
         self.baseURL = baseURL
         self.auth = auth
         self.apiVersion = Self.lower(serverAPIVersion, Self.newestAPIVersion)
-        self.clientName = clientName.isEmpty ? "Jukebox" : clientName
+        self.clientName = clientName.isEmpty ? "Hemony" : clientName
         self.transport = transport
     }
 
