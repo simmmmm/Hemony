@@ -309,13 +309,13 @@ if [[ ${TESTFLIGHT:-false} != true ]]; then
     > build/logs/build.log 2>&1
   status=$?
   if [[ $status == 0 ]]; then
-    adhoc_sign build/derived/Build/Products/Debug-iphoneos/Jukebox.app || status=1
+    adhoc_sign build/derived/Build/Products/Debug-iphoneos/Hemony.app || status=1
   fi
   if [[ $status == 0 ]]; then
-    carplay_signed build/derived/Build/Products/Debug-iphoneos/Jukebox.app build
+    carplay_signed build/derived/Build/Products/Debug-iphoneos/Hemony.app build
     status=$?
-    widget_signed build/derived/Build/Products/Debug-iphoneos/Jukebox.app build || status=1
-    lastfm_in build/derived/Build/Products/Debug-iphoneos/Jukebox.app build || status=1
+    widget_signed build/derived/Build/Products/Debug-iphoneos/Hemony.app build || status=1
+    lastfm_in build/derived/Build/Products/Debug-iphoneos/Hemony.app build || status=1
   fi
   set -e
   { grep -E 'error:|BUILD (SUCCEEDED|FAILED)' build/logs/build.log || true; } | sed "s#$PWD/##g" | sort -u > build/logs/errors.txt
@@ -340,11 +340,11 @@ if [[ ${TESTFLIGHT:-false} != true ]]; then
     > build/logs/build-mac.log 2>&1
   mac_status=$?
   if [[ $mac_status == 0 ]]; then
-    adhoc_sign build/derived-mac/Build/Products/Debug/Jukebox.app || mac_status=1
+    adhoc_sign build/derived-mac/Build/Products/Debug/Hemony.app || mac_status=1
   fi
   if [[ $mac_status == 0 ]]; then
-    widget_signed build/derived-mac/Build/Products/Debug/Jukebox.app "Mac build" || mac_status=1
-    lastfm_in build/derived-mac/Build/Products/Debug/Jukebox.app "Mac build" || mac_status=1
+    widget_signed build/derived-mac/Build/Products/Debug/Hemony.app "Mac build" || mac_status=1
+    lastfm_in build/derived-mac/Build/Products/Debug/Hemony.app "Mac build" || mac_status=1
   fi
   set -e
   { grep -E 'error:|BUILD (SUCCEEDED|FAILED)' build/logs/build-mac.log || true; } \
@@ -413,16 +413,16 @@ LASTFM_APP_KEY=$lastfm_key xcodebuild archive -project Jukebox.xcodeproj -scheme
   > build/logs/archive.log 2>&1
 status=$?
 if [[ $status == 0 ]]; then
-  adhoc_sign build/Jukebox.xcarchive/Products/Applications/Jukebox.app || status=1
+  adhoc_sign build/Jukebox.xcarchive/Products/Applications/Hemony.app || status=1
 fi
 set -e
 { grep -E 'error:|ARCHIVE (SUCCEEDED|FAILED)' build/logs/archive.log || true; } | sed "s#$PWD/##g" | sort -u > build/logs/archive-errors.txt
 head -200 build/logs/archive-errors.txt
 report build/logs/archive.log "Archive errors"
 [[ $status == 0 ]] || exit $status
-carplay_signed build/Jukebox.xcarchive/Products/Applications/Jukebox.app archive
-widget_signed build/Jukebox.xcarchive/Products/Applications/Jukebox.app archive
-lastfm_in build/Jukebox.xcarchive/Products/Applications/Jukebox.app archive
+carplay_signed build/Jukebox.xcarchive/Products/Applications/Hemony.app archive
+widget_signed build/Jukebox.xcarchive/Products/Applications/Hemony.app archive
+lastfm_in build/Jukebox.xcarchive/Products/Applications/Hemony.app archive
 
 # destination export leaves the ipa on the runner; upload sends it.
 export_options() {
@@ -458,8 +458,8 @@ if [[ $status != 0 ]]; then
 fi
 ipa=$(ls build/export-ipa/*.ipa | head -1)
 rm -rf build/ipa && mkdir -p build/ipa && unzip -q "$ipa" -d build/ipa
-carplay_signed build/ipa/Payload/Jukebox.app ipa
-widget_signed build/ipa/Payload/Jukebox.app ipa
+carplay_signed build/ipa/Payload/Hemony.app ipa
+widget_signed build/ipa/Payload/Hemony.app ipa
 
 set +e
 xcodebuild -exportArchive -archivePath build/Jukebox.xcarchive \
@@ -494,11 +494,11 @@ else
     > build/logs/archive-mac.log 2>&1
   mac_status=$?
   if [[ $mac_status == 0 ]]; then
-    adhoc_sign build/Jukebox-mac.xcarchive/Products/Applications/Jukebox.app || mac_status=1
+    adhoc_sign build/Jukebox-mac.xcarchive/Products/Applications/Hemony.app || mac_status=1
   fi
   if [[ $mac_status == 0 ]]; then
-    widget_signed build/Jukebox-mac.xcarchive/Products/Applications/Jukebox.app "Mac archive" || mac_status=1
-    lastfm_in build/Jukebox-mac.xcarchive/Products/Applications/Jukebox.app "Mac archive" || mac_status=1
+    widget_signed build/Jukebox-mac.xcarchive/Products/Applications/Hemony.app "Mac archive" || mac_status=1
+    lastfm_in build/Jukebox-mac.xcarchive/Products/Applications/Hemony.app "Mac archive" || mac_status=1
   fi
   if [[ $mac_status == 0 ]]; then
     xcodebuild -exportArchive -archivePath build/Jukebox-mac.xcarchive \
@@ -513,8 +513,8 @@ else
   if [[ $mac_status == 0 ]]; then
     pkg=$(ls build/export-mac-pkg/*.pkg | head -1)
     rm -rf build/pkg && pkgutil --expand-full "$pkg" build/pkg
-    mac_app=$(find build/pkg -name Jukebox.app -type d -prune | head -1)
-    widget_signed "${mac_app:-build/pkg/Jukebox.app}" "Mac pkg" || mac_status=1
+    mac_app=$(find build/pkg -name Hemony.app -type d -prune | head -1)
+    widget_signed "${mac_app:-build/pkg/Hemony.app}" "Mac pkg" || mac_status=1
   fi
   if [[ $mac_status == 0 ]]; then
     xcodebuild -exportArchive -archivePath build/Jukebox-mac.xcarchive \

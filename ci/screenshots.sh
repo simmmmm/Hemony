@@ -449,7 +449,7 @@ if [[ " $ready " == *" mac "* ]]; then
   if bounded "$(allow 1200)" xcodebuild build-for-testing -project Jukebox.xcodeproj -scheme Jukebox \
       -configuration Debug -destination 'platform=macOS' -derivedDataPath "$work/derived-mac" \
       CODE_SIGNING_ALLOWED=NO > "$out/build-for-testing-mac.log" 2>&1 \
-      && adhoc_sign "$products/Jukebox.app" >> "$out/build-for-testing-mac.log" 2>&1 \
+      && adhoc_sign "$products/Hemony.app" >> "$out/build-for-testing-mac.log" 2>&1 \
       && adhoc_sign_tests "$products/JukeboxUITests-Runner.app" >> "$out/build-for-testing-mac.log" 2>&1; then
     built_mac=true
   else
@@ -568,7 +568,7 @@ crashes() {
   done < <(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 -name 'Jukebox*.ips' \
     -newer "$work/started-$label" 2> /dev/null)
   if [[ $kind != mac ]]; then
-    bounded 120 xcrun simctl spawn "$udid" log show --predicate 'process == "Jukebox"' \
+    bounded 120 xcrun simctl spawn "$udid" log show --predicate 'process == "Hemony"' \
       --last 5m --style compact 2> /dev/null | tail -600 > "$out/$label-device.log"
   fi
 }
