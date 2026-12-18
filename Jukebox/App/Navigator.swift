@@ -58,6 +58,15 @@ struct AddToPlaylistRequest: Identifiable {
     let tracks: [Track]
 }
 
+/// "Play On…" from an album's, a playlist's, a mix's or an artist's menu:
+/// where to play it, chosen before it plays (PlayOnSheet). `start` plays it
+/// as the menu's Play does.
+struct PlayOnRequest: Identifiable {
+    let id = UUID()
+    let title: String
+    let start: () -> Void
+}
+
 @Observable
 final class Navigator {
     var tab: AppTab = .home
@@ -80,6 +89,8 @@ final class Navigator {
     var isNowPlayingPresented = false
     /// "Add to Playlist…" from any menu: the sheet MainTabView shows.
     var addToPlaylist: AddToPlaylistRequest?
+    /// "Play On…" from a menu: the list, in a sheet over the window.
+    var playOn: PlayOnRequest?
     /// Settings over the wide window on an iPad (the sidebar's menu, ⌘,).
     /// The Mac has its Settings window.
     var isSettingsPresented = false

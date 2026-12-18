@@ -251,6 +251,12 @@ struct LibraryAlbumMenu: View {
                 player.addToQueue(songs)
             }
             .disabled(songs.isEmpty)
+            Button("Play On…", systemImage: "airplay.audio") {
+                navigator.playOn = PlayOnRequest(title: album.name) {
+                    player.play(songs, context: QueueContext(.album(album.id), title: album.name))
+                }
+            }
+            .disabled(songs.isEmpty)
         }
         Section {
             Button("Add to Playlist…", systemImage: "text.badge.plus") {

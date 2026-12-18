@@ -393,6 +393,10 @@ struct MainTabView: View {
                              set: { self.navigator.addToPlaylist = $0 })) { request in
             AddToPlaylistSheet(tracks: request.tracks)
         }
+        .sheet(item: Binding(get: { self.navigator.isNowPlayingPresented ? nil : self.navigator.playOn },
+                             set: { self.navigator.playOn = $0 })) { request in
+            PlayOnSheet(request: request)
+        }
     }
 }
 

@@ -460,6 +460,13 @@ Plex's own players. It looks only while it is open: no local network prompt at l
   Plex's do not), the queue goes back to it at that song and place
   (`PlayQueue.rejoinSpeaker`), with a second's gap as it is given its songs
   again. Only a UPnP renderer: a Chromecast's session ends with the app.
+- **Chosen before it plays** (18 December 2026): "Play On…" in the menu
+  of an album, a playlist, a mix and an artist opens the same list,
+  headed with what it plays ("Play “Rumours” On"). A row starts the music
+  and hands it to that device at once (`PlayOnSheet`), so nothing sits idle
+  on a device first. A menu item, not a new button. On Linux the bar and
+  its Play On menu show with nothing playing, so there it was already
+  possible.
 - **Siri and Shortcuts** (18 December 2026): Play On (`PlayOnIntent`)
   moves what plays to a speaker or a TV chosen in Play On before, or back
   here. Those are kept on the device, eight at most, newest first, with the

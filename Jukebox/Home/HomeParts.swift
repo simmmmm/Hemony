@@ -402,6 +402,9 @@ struct HomeMixMenu: View {
             Button("Play Last", systemImage: "text.line.last.and.arrowtriangle.forward") {
                 player.addToQueue(mix.tracks)
             }
+            Button("Play On…", systemImage: "airplay.audio") {
+                navigator.playOn = PlayOnRequest(title: mix.title) { player.playMix(mix) }
+            }
         }
         Section {
             Button("Add to Playlist…", systemImage: "text.badge.plus") {

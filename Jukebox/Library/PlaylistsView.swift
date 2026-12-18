@@ -206,6 +206,7 @@ struct PlaylistDetailView: View {
 
     @Environment(LibraryStore.self) private var library
     @Environment(AudioPlayer.self) private var player
+    @Environment(Navigator.self) private var navigator
     @Environment(RadioController.self) private var radio
     @Environment(OfflineStore.self) private var offline
     @Environment(\.dismiss) private var dismiss
@@ -490,6 +491,12 @@ struct PlaylistDetailView: View {
             Button("Play Last", systemImage: "text.line.last.and.arrowtriangle.forward") {
                 player.addToQueue(tracks)
             }
+            Button("Play On…", systemImage: "airplay.audio") {
+                navigator.playOn = PlayOnRequest(title: shown.name) {
+                    play(tracks, from: 0, playlist: shown, shuffled: false)
+                }
+            }
+            .disabled(tracks.isEmpty)
             .disabled(tracks.isEmpty)
         }
         Section {

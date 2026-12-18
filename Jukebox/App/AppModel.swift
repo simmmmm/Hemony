@@ -322,6 +322,7 @@ final class AppModel {
     /// pages behind held the old set's ids.
     private func popToRoot() {
         navigator.addToPlaylist = nil
+        navigator.playOn = nil
         navigator.homePath = NavigationPath()
         navigator.radioPath = NavigationPath()
         navigator.libraryPath = NavigationPath()

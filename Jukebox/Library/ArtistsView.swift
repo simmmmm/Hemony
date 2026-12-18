@@ -397,6 +397,10 @@ struct ArtistDetailView: View {
                 player.addToQueue(tracks)
             }
             .disabled(tracks.isEmpty)
+            Button("Play On…", systemImage: "airplay.audio") {
+                navigator.playOn = PlayOnRequest(title: shown.name) { playAll(shown, shuffled: false) }
+            }
+            .disabled(tracks.isEmpty)
         }
         Section {
             Button(favorite ? "Undo Favorite" : "Favorite", systemImage: favorite ? "heart.slash" : "heart") {

@@ -275,6 +275,8 @@ struct RoutePicker: View {
 /// the local network.
 private struct PlayOnList: View {
     @Binding var isOpen: Bool
+    /// From a menu's "Play On…" (PlayOnSheet): what the row starts there.
+    var request: PlayOnRequest? = nil
 
     @Environment(AudioPlayer.self) private var player
 
@@ -292,7 +294,7 @@ private struct PlayOnList: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Play On")
+            Text(request.map { "Play “\($0.title)” On" } ?? "Play On")
                 .font(.serif(.title3))
                 .padding(.horizontal, Theme.Space.l)
                 .padding(.top, Theme.Space.l)
@@ -317,6 +319,17 @@ private struct PlayOnList: View {
         }
         .padding(.bottom, Theme.Space.s)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The menu's music, started where it was chosen: here, it plays as from
+    /// the menu's Play; elsewhere, it starts and is handed over at once,
+    /// as when the device is chosen while it plays.
+    // ponytail: on Plex the device's token comes first (prepareCast), so
+    // the first moment plays here.
+    static func start(_ request: PlayOnRequest, on device: PlayOnDevice?, _ player: AudioPlayer) {
+        if device == nil { player.playOn.choose(nil) }
+        request.start()
+        if let device { player.playOn.choose(device) }
     }
 
     /// What plays the music now, for VoiceOver on the button.
@@ -362,7 +375,7 @@ private struct PlayOnList: View {
     private func row(_ device: PlayOnDevice?, name: String, detail: String? = nil, symbol: String) -> some View {
         let chosen = device?.id == player.playsOn?.id
         return Button {
-            player.playOn.choose(device)
+            if let request { Self.start(request, on: device, player) } else { player.playOn.choose(device) }
             isOpen = false
         } label: {
             label(name, detail: detail, symbol: symbol, checked: chosen)
@@ -411,7 +424,11 @@ private struct PlayOnList: View {
                     // what played elsewhere comes back first. The list
                     // closed without a choice leaves it playing there; the
                     // row above, this device's, brings it back.
-                    if player.playsOn != nil { player.playOn.choose(nil) }
+                    if let request {
+                        Self.start(request, on: nil, player)
+                    } else if player.playsOn != nil {
+                        player.playOn.choose(nil)
+                    }
                 }
             }
             .accessibilityElement(children: .combine)
@@ -535,5 +552,18 @@ extension PlayOnDevice.Kind {
         case .upnp, .subsonicJukebox: "hifispeaker"
         case .jellyfin: "display"
         }
+    }
+}
+
+/// "Play On…" from a menu (Navigator.playOn): the same list, its rows
+/// starting the menu's music there, so a speaker is chosen before it plays.
+struct PlayOnSheet: View {
+    let request: PlayOnRequest
+    @Environment(Navigator.self) private var navigator
+
+    var body: some View {
+        PlayOnList(isOpen: Binding(get: { true }, set: { if !$0 { navigator.playOn = nil } }), request: request)
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
     }
 }
