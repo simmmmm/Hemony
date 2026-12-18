@@ -57,6 +57,18 @@ struct PlayOnDevice: Identifiable, Hashable {
 }
 
 extension PlayOnDevice {
+    /// As kept on this device (`PlayOn.kept`).
+    init?(kept: [String: String]) {
+        guard let id = kept["id"], let name = kept["name"], let address = kept["address"],
+              let kind = kept["kind"].flatMap(Kind.init(rawValue:)) else { return nil }
+        self.init(id: id, name: name, kind: kind, address: address,
+                  detail: kept["detail"].flatMap { $0.isEmpty ? nil : $0 })
+    }
+
+    var kept: [String: String] {
+        ["id": id, "name": name, "kind": kind.rawValue, "address": address, "detail": detail ?? ""]
+    }
+
     /// The id its server knows the entry's song by.
     func serverID(_ entry: RemoteEntry) -> ItemID {
         ids.save(entry.track.id) ?? entry.track.id
@@ -177,6 +189,7 @@ final class PlayOn {
                 guard let self else { return }
                 self.found[key] = devices
                 self.devices = self.finders.flatMap { self.found[ObjectIdentifier($0)] ?? [] }
+                Self.refreshKept(devices)
             }
         }
     }
@@ -193,9 +206,11 @@ final class PlayOn {
         guard let player, device?.id != player.playsOn?.id else { return }
         guard let device else {
             Stats.track(.playOn, ["target": "this_device"])
+            UserDefaults.standard.removeObject(forKey: Self.lastKey)
             player.playHere()
             return
         }
+        Self.keep(device)
         // No question before a TV or a speaker is handed the account's
         // token or key; the notice added nothing. docs/PRIVACY.md says what
         // the device gets.
@@ -220,6 +235,52 @@ final class PlayOn {
             }
             player?.play(on: remote)
         }
+    }
+
+    // MARK: Kept
+
+    private static let keptKey = "playOn.kept"
+    private static let lastKey = "playOn.last"
+
+    /// The TVs and speakers chosen before, newest first, kept on this
+    /// device: Siri and Shortcuts name them without a look (PlayOnIntent),
+    /// and the last one is taken up again after a relaunch
+    /// (`PlayQueue.rejoinSpeaker`). A Jellyfin session's id ends with the
+    /// session, so those are not kept.
+    // ponytail: the address as last found; a speaker given another one
+    // by the router is right again at the next look.
+    static var kept: [PlayOnDevice] {
+        get { (UserDefaults.standard.array(forKey: keptKey) as? [[String: String]] ?? []).compactMap(PlayOnDevice.init(kept:)) }
+        set { UserDefaults.standard.set(newValue.prefix(8).map(\.kept), forKey: keptKey) }
+    }
+
+    /// Where the music was sent last, unless it came back here since.
+    static var last: PlayOnDevice? {
+        guard let id = UserDefaults.standard.string(forKey: lastKey) else { return nil }
+        return kept.first { $0.id == id }
+    }
+
+    private static func keep(_ device: PlayOnDevice) {
+        UserDefaults.standard.set(device.id, forKey: lastKey)
+        guard handsAddresses(device) else { return }
+        kept = [device] + kept.filter { $0.id != device.id }
+    }
+
+    /// A kept device found again, perhaps at another address or name.
+    private static func refreshKept(_ devices: [PlayOnDevice]) {
+        let old = kept
+        let new = old.map { kept in devices.first { $0.id == kept.id } ?? kept }
+        if new != old { kept = new }
+    }
+
+    /// Whether a speaker's song address is the song `id`'s: Jellyfin's
+    /// and Emby's carry it in the path, Subsonic's as `id`. Plex's carry
+    /// the file's part, so a Plex queue is never taken up again.
+    static func names(_ uri: String, _ id: ItemID) -> Bool {
+        let id = AccountTag.split(id)?.bare ?? id
+        guard let address = URLComponents(string: uri) else { return false }
+        return address.path.split(separator: "/").contains { $0 == id }
+            || address.queryItems?.contains { $0.name == "id" && $0.value == id } == true
     }
 
     /// A TV or a speaker: it is handed addresses to fetch the songs itself.
@@ -611,6 +672,38 @@ extension PlayQueue {
         playHere()
         pause()
         showError("Lost the connection to \(name).")
+        // A Sonos holds the songs after this one and may play on, out of
+        // reach for a moment only (the phone waking): taken up again then,
+        // or Play here starts the same song a second time.
+        if remote.device.kind == .upnp {
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(10))
+                self?.rejoinSpeaker()
+            }
+        }
+    }
+
+    /// The speaker chosen last (`PlayOn.last`) plays this queue's songs by
+    /// itself: the app was closed, or lost it for a moment, while it played
+    /// its own queue on. The queue goes back to it, at the song and the
+    /// place it is at, rather than playing the same song here too. Only a
+    /// UPnP renderer: a Chromecast's session ends with the app.
+    // ponytail: the speaker is given its songs again from where it is, a
+    // second's gap; reading its own queue (Browse Q:0) would spare it.
+    func rejoinSpeaker() {
+        guard playingElsewhere == nil, !isPlaying, let device = PlayOn.last, device.kind == .upnp,
+              let renderer = UPnPRooms.renderer(for: device) else { return }
+        Task { [weak self] in
+            guard let state = try? await renderer.state(), state == .playing,
+                  let position = try? await renderer.position(), let uri = position.trackURI,
+                  let self, self.playingElsewhere == nil, !self.isPlaying,
+                  let index = self.queue.firstIndex(where: { PlayOn.names(uri, $0.track.id) }),
+                  let remote = self.playOn.rendererPlayer?(device) else { return }
+            if index != self.currentIndex { self.load(index, play: false) }
+            self.elapsed = position.elapsed
+            self.wantsToPlay = true
+            self.play(on: remote)
+        }
     }
 }
 

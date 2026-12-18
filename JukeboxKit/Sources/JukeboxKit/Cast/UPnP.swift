@@ -444,6 +444,9 @@ public enum DIDLLite {
             + element("upnp:album", album) + element("upnp:albumArtURI", artworkURL?.absoluteString)
             + "<upnp:class>object.item.audioItem.musicTrack</upnp:class>"
             + "<res protocolInfo=\"http-get:*:\(UPnPXML.escape(contentType)):*\"\(length)>\(UPnPXML.escape(url.absoluteString))</res>"
+            // Sonos's own app shows a queued song's title, artist and sleeve
+            // only with this desc, as SoCo sends it; without it, an empty row.
+            + "<desc id=\"cdudn\" nameSpace=\"urn:schemas-rinconnetworks-com:metadata-1-0/\">RINCON_AssociatedZPUDN</desc>"
             + "</item></DIDL-Lite>"
     }
 }

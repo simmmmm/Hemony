@@ -244,6 +244,75 @@ nonisolated struct LikeSongIntent: AppIntent {
     }
 }
 
+// MARK: Where it plays
+
+/// A speaker or a TV chosen in Play On before (`PlayOn.kept`), or this
+/// device: no look on the network, so no prompt, and Siri knows them by
+/// name.
+nonisolated struct PlayOnEntity: AppEntity, Hashable {
+    static let here = "here"
+    let id: String
+    let name: String
+
+    static var typeDisplayRepresentation: TypeDisplayRepresentation { TypeDisplayRepresentation(name: "Speaker") }
+    var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)") }
+    static var defaultQuery: PlayOnQuery { PlayOnQuery() }
+}
+
+nonisolated struct PlayOnQuery: EntityStringQuery {
+    func entities(for identifiers: [PlayOnEntity.ID]) async throws -> [PlayOnEntity] {
+        await Self.all().filter { identifiers.contains($0.id) }
+    }
+
+    func entities(matching string: String) async throws -> [PlayOnEntity] {
+        await Self.all().filter { $0.name.localizedStandardContains(string) }
+    }
+
+    func suggestedEntities() async throws -> [PlayOnEntity] { await Self.all() }
+
+    @MainActor private static func all() -> [PlayOnEntity] {
+        [PlayOnEntity(id: PlayOnEntity.here, name: "This \(Device.model)")]
+            + PlayOn.kept.map { PlayOnEntity(id: $0.id, name: $0.name) }
+    }
+}
+
+/// What plays, moved to a speaker, a TV or back here: the queue goes on
+/// there from where it is, as when it is chosen in Play On.
+nonisolated struct PlayOnIntent: AudioPlaybackIntent {
+    static let title: LocalizedStringResource = "Play On"
+    static let description = IntentDescription("Moves the music to a speaker or a TV chosen in Play On before, or back to this device.")
+
+    @Parameter(title: "Speaker", requestValueDialog: "Where should it play?")
+    var device: PlayOnEntity
+
+    init() {}
+
+    static var parameterSummary: some ParameterSummary {
+        Summary("Play on \(\.$device)")
+    }
+
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let said = await Self.run(device.id)
+        return .result(dialog: "\(said)")
+    }
+
+    @MainActor private static func run(_ id: String) async -> String {
+        guard let app = await Voice.ready() else { return Voice.signInFirst }
+        guard id != PlayOnEntity.here else {
+            app.player.playOn.choose(nil)
+            return String(localized: "Playing here.")
+        }
+        guard let device = PlayOn.kept.first(where: { $0.id == id }) else {
+            return String(localized: "That speaker isn't known any more. Choose it once in Play On.")
+        }
+        guard app.player.hasTrack else { return String(localized: "Nothing is playing.") }
+        // Paused here, it starts there: the tag was tapped to hear it.
+        app.player.wantsToPlay = true
+        app.player.playOn.choose(device)
+        return String(localized: "Moving the music to \(device.name).")
+    }
+}
+
 // MARK: Siri's phrases, without setting anything up
 
 nonisolated struct JukeboxShortcuts: AppShortcutsProvider {
@@ -271,6 +340,11 @@ nonisolated struct JukeboxShortcuts: AppShortcutsProvider {
             "Shuffle \(\.$scope) in \(.applicationName)",
             "Shuffle \(.applicationName)",
         ], shortTitle: "Shuffle", systemImageName: "shuffle")
+        AppShortcut(intent: PlayOnIntent(), phrases: [
+            "Play on \(\.$device) in \(.applicationName)",
+            "Move the music to \(\.$device) in \(.applicationName)",
+            "Play on a speaker in \(.applicationName)",
+        ], shortTitle: "Play On", systemImageName: "hifispeaker")
         AppShortcut(intent: LikeSongIntent(), phrases: [
             "Like this song in \(.applicationName)",
             "I like this song in \(.applicationName)",

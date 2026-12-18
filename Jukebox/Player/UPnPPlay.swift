@@ -136,6 +136,10 @@ final class UPnPPlayer: RemotePlayer {
     /// faulted at a load: it plays on with the next ahead.
     private var sonos: String?
     private var wantsToPlay = false
+    /// Told to stop: a load still under way sends no Play after it. The
+    /// stop is not in line behind the load (`PlayQueue.play(on:)`), so a
+    /// quick switch to another speaker left this one playing the same song.
+    private var stopped = false
     /// It played the song it holds: STOPPED is its end, not its start.
     private var sawPlaying = false
     private var loadFailed = false
@@ -200,6 +204,7 @@ final class UPnPPlayer: RemotePlayer {
         }
         do {
             if sonos == nil { try await renderer.load(entry.stream.url, metadata: Self.metadata(entry)) }
+            guard !stopped else { return }
             if play { try await renderer.play() }
         } catch {
             loadFailed = true
@@ -209,7 +214,7 @@ final class UPnPPlayer: RemotePlayer {
         // song starts from its start.
         if position > 1 { try? await renderer.seek(to: position) }
         let rest = Array(entries.dropFirst().prefix(capacity - 1))
-        guard !rest.isEmpty else { return }
+        guard !rest.isEmpty, !stopped else { return }
         // Held once the speaker has them: its queue and `held` stay one to
         // one, so a song it never got is never skipped to.
         if sonos != nil { try await renderer.enqueue(Self.songs(rest)) }
@@ -269,6 +274,7 @@ final class UPnPPlayer: RemotePlayer {
     func setVolume(_ level: Double) async throws { try await renderer.setVolume(Int((level * 100).rounded())) }
 
     func stop() async {
+        stopped = true
         wantsToPlay = false
         try? await renderer.stop()
         // The songs' addresses, the account's token in each, do not stay

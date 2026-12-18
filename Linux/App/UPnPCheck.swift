@@ -22,6 +22,14 @@ enum UPnPCheck {
     private static let finder = UPnPFinder()
 
     static func run() -> Int32 {
+        // A speaker's address read back as the queue's song (rejoinSpeaker).
+        guard PlayOn.names("http://h:8096/Audio/abc/universal?api_key=t", "abc"),
+              PlayOn.names("http://h/rest/stream?id=123&t=x", "123"),
+              !PlayOn.names("http://h/rest/stream?id=123&t=x", "12"),
+              !PlayOn.names("http://h:8096/Audio/abcd/universal", "abc") else {
+            print("upnp check: a song's address misread")
+            return 1
+        }
         loop = g_main_loop_new(nil, 0)
         if UPnPFinder.testLocation == nil {
             finder.start { devices in

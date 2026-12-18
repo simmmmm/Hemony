@@ -451,6 +451,24 @@ Plex's own players. It looks only while it is open: no local network prompt at l
   where it is and follows (a Sonos, and goes on); a Chromecast's socket is
   gone by then, and the queue comes back here paused ("Lost the
   connection"), the TV playing on. CarPlay plays on the phone.
+- **Taken up again** (18 December 2026): a Sonos plays its own queue on
+  while the app is closed, or out of reach for a moment, and Play here then
+  started the same song a second time. The speaker chosen last
+  (`PlayOn.last`) is asked at launch, when the app comes to the front, and
+  10 s after "Lost the connection": playing a song of the queue (its
+  address names the song's id: Jellyfin's, Emby's and Subsonic's do,
+  Plex's do not), the queue goes back to it at that song and place
+  (`PlayQueue.rejoinSpeaker`), with a second's gap as it is given its songs
+  again. Only a UPnP renderer: a Chromecast's session ends with the app.
+- **Siri and Shortcuts** (18 December 2026): Play On (`PlayOnIntent`)
+  moves what plays to a speaker or a TV chosen in Play On before, or back
+  here. Those are kept on the device, eight at most, newest first, with the
+  address they were last found at (`PlayOn.kept`), so no look on the
+  network and no prompt. A Jellyfin session ends with its app and is not
+  kept. Linux has no Shortcuts: there it is Play On's menu alone.
+- **What a Sonos shows**: Sonos's own app was reported to list the queue
+  without titles. Each song's DIDL-Lite now ends in Sonos's `desc`
+  (`RINCON_AssociatedZPUDN`), as SoCo sends it. Not measured on a Sonos.
 - **Two devices, one saved place**: the handoff keeps one PlayState a user
   (HandoffStore). Two devices playing at once each overwrite it every half
   minute, so "Playing on …" on each comes and goes with the other's saves,

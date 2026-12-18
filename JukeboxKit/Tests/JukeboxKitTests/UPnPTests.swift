@@ -164,6 +164,7 @@ import Testing
         #expect(didl.contains("<upnp:albumArtURI>http://h/i?a=1&amp;b=2</upnp:albumArtURI>"))
         #expect(didl.contains("protocolInfo=\"http-get:*:audio/mpeg:*\" duration=\"0:03:21.000\""))
         #expect(didl.contains("<upnp:class>object.item.audioItem.musicTrack</upnp:class>"))
+        #expect(didl.contains("<desc id=\"cdudn\" nameSpace=\"urn:schemas-rinconnetworks-com:metadata-1-0/\">RINCON_AssociatedZPUDN</desc></item>"))
 
         let envelope = UPnPSOAP.envelope("SetAVTransportURI", service: UPnPSOAP.avTransport,
                                          [("InstanceID", "0"), ("CurrentURI", url.absoluteString),

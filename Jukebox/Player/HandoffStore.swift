@@ -166,7 +166,11 @@ final class HandoffStore {
         if let first = made, mayMakeReady, settings.resumeOnLaunch, !player.hasTrack,
            first.isOwn || !first.state.isLive() {
             mayMakeReady = false
-            if goOn(with: first, playing: false) { made = nil }
+            if goOn(with: first, playing: false) {
+                made = nil
+                // A Sonos may have played this queue on while the app was closed.
+                player.rejoinSpeaker()
+            }
         }
         offer = made
         return taken

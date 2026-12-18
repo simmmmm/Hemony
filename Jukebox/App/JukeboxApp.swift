@@ -207,6 +207,10 @@ struct RootView: View {
                 if phase == .background { _ = AccountStores(app: app).flush(quitting: false) }
                 guard phase == .active else { return }
                 app.offline.appBecameActive()
+                // The Sonos played on while the app was away from it.
+                app.player.rejoinSpeaker()
+                // Siri's phrases name the speakers chosen since.
+                JukeboxShortcuts.updateAppShortcutParameters()
                 // The hour may have moved on: Your Station's fact for now.
                 app.radio.refreshYourStationFact()
                 // Music added on the server since, without a relaunch
