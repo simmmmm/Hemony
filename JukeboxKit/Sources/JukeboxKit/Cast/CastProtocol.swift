@@ -197,6 +197,17 @@ public struct CastMediaStatus: Sendable, Hashable {
     /// two songs: an IDLE then is no end).
     public var itemID: Int?
     public var loadingItemID: Int?
+    /// When the receiver said it. A receiver tells its place only when
+    /// something changes, so a sender counts the time on from here.
+    public var heardAt = Date()
+
+    /// Where it is at `now`: `currentTime` and the time since, while it
+    /// plays; never past the song's end.
+    public func position(at now: Date = Date()) -> TimeInterval {
+        guard state == .playing else { return currentTime }
+        let counted = currentTime + max(0, now.timeIntervalSince(heardAt))
+        return duration.map { min(counted, $0) } ?? counted
+    }
 }
 
 /// One sender's conversation with a receiver, without I/O: the platform
@@ -225,6 +236,8 @@ public struct CastSession: Sendable {
     let senderID: String
     /// The Default Media Receiver's session, once RECEIVER_STATUS named it.
     var transportID: String?
+    /// The Default Media Receiver's session id, for the receiver's STOP.
+    var appSessionID: String?
     var requestID = 0
     /// A LOAD asked for before the receiver's app was up.
     var waitingLoad: [String: any Sendable]?
@@ -378,7 +391,14 @@ public struct CastSession: Sendable {
 
     public mutating func play() -> [CastMessage] { mediaCommand(["type": "PLAY"]) }
     public mutating func pause() -> [CastMessage] { mediaCommand(["type": "PAUSE"]) }
-    public mutating func stop() -> [CastMessage] { mediaCommand(["type": "STOP"]) }
+    /// The media's STOP, and the receiver's, which closes the app: a media
+    /// STOP waits while a LOAD is unanswered, and goes nowhere without a
+    /// media session, and the speaker played on.
+    public mutating func stop() -> [CastMessage] {
+        var out = mediaCommand(["type": "STOP"])
+        if let appSessionID { out.append(request(to: "receiver-0", Self.receiver, ["type": "STOP", "sessionId": appSessionID])) }
+        return out
+    }
 
     public mutating func seek(to position: TimeInterval) -> [CastMessage] {
         mediaCommand(["type": "SEEK", "currentTime": max(0, position)])
@@ -419,6 +439,7 @@ public struct CastSession: Sendable {
             if transportID != nil || rejoining { isClosed = true }
             return []
         }
+        if let id = ours?["sessionId"] as? String { appSessionID = id }
         guard transport != transportID else { return [] }
         transportID = transport
         var out = [message(to: transport, Self.connection, ["type": "CONNECT"])]

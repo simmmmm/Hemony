@@ -311,4 +311,23 @@ import Testing
                                      #"{"type":"MEDIA_STATUS","status":[{"mediaSessionId":2,"playerState":"PLAYING"}]}"#))
         #expect(!session.isLoading && session.media?.state == .playing && !session.loadIsOverdue())
     }
+
+    @Test func countsThePlaceOnAndStopsTheApp() throws {
+        var session = CastSession()
+        _ = session.start()
+        let app = #"{"type":"RECEIVER_STATUS","status":{"applications":[{"appId":"CC1AD845","transportId":"web-7","sessionId":"s-1"}]}}"#
+        _ = session.receive(incoming("receiver-0", CastSession.receiver, app))
+        let playing = #"{"type":"MEDIA_STATUS","status":[{"mediaSessionId":9,"playerState":"PLAYING","currentTime":30,"#
+            + #""currentItemId":1,"media":{"contentId":"http://music.local/a.mp3","duration":200}}]}"#
+        _ = session.receive(incoming("web-7", CastSession.mediaNamespace, playing))
+        let media = try #require(session.media)
+        // Said once at 30: ten seconds on, it is at 40, and never past the end.
+        #expect(media.position(at: media.heardAt.addingTimeInterval(10)) == 40)
+        #expect(media.position(at: media.heardAt.addingTimeInterval(500)) == 200)
+        // The media's STOP and the receiver's, which closes the app.
+        let stop = session.stop().map(json)
+        #expect(stop.map { $0["type"] as? String } == ["STOP", "STOP"])
+        #expect(stop[0]["mediaSessionId"] as? Int == 9)
+        #expect(stop[1]["sessionId"] as? String == "s-1")
+    }
 }

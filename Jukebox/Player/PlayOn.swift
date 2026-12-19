@@ -1053,6 +1053,8 @@ final class CastPlayer: RemotePlayer {
 
     func stop() async {
         send(session.stop())
+        // A connection cancelled at once drops what it has not sent yet.
+        try? await Task.sleep(for: .seconds(1))
         drop()
     }
 
@@ -1086,7 +1088,7 @@ final class CastPlayer: RemotePlayer {
         if let content = media.contentID, index < held.count,
            let found = held[index...].firstIndex(of: content) { index = found }
         status.index = index
-        status.position = media.currentTime
+        status.position = media.position()
         switch media.state {
         case .playing: status.isPlaying = true
         case .buffering: status.isBuffering = true
