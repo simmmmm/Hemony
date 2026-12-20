@@ -3,7 +3,7 @@
 // slides left at a calm pace until its end shows, rests a second there and
 // slides back, again and again while the pointer stays. A line that fits
 // never moves, and nothing moves where the desktop asks for no animations.
-// The Mac's bar does the same (Jukebox/NowPlaying/PlayerBar.swift, Marquee).
+// The Mac's bar does the same (Hemony/NowPlaying/PlayerBar.swift, Marquee).
 //
 // A follower is the same line's links, laid over it in the song's overlay
 // (so the song's button stays the click target): it moves and fades with

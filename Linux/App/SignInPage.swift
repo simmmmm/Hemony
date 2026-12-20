@@ -1,5 +1,5 @@
 // Signing in: the server's address, a user name and a password, on one
-// page. JukeboxKit finds what is at the address (Jellyfin, Navidrome or
+// page. HemonyKit finds what is at the address (Jellyfin, Navidrome or
 // another Subsonic server) and signs in to it; a server that takes an API
 // key instead of a password is asked for that in the same field (a Plex
 // server's token too), or given one with Use an API Key and the server's
@@ -14,7 +14,7 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum SignInPage {
     /// The address, the user name and Use Quick Connect: the screenshot
@@ -235,7 +235,7 @@ enum SignInPage {
                         if let help { keyHelp = help }
                         setKeyMode(true)
                     }
-                    // The Mac's and the iPhone's words (JukeboxKit's SignInFailure).
+                    // The Mac's and the iPhone's words (HemonyKit's SignInFailure).
                     let first = MusicServers.candidateAddresses(for: typed).first
                     say(SignInFailure(error, step: step, address: first, typed: typed, server: kind).message)
                 }
@@ -497,7 +497,7 @@ enum SignInPage {
     }
 
     /// Where the marks are (docs/brand/servers, the website's): installed
-    /// in <data dir>/jukebox/servers (the Flatpak's /app/share, the
+    /// in <data dir>/hemony/servers (the Flatpak's /app/share, the
     /// AppImage's usr/share, dev/linux-install.sh's ~/.local/share), else
     /// the checkout's own above a debug build (the screenshot walk's).
     private static func serversFolder() -> String? {
@@ -508,7 +508,7 @@ enum SignInPage {
                 dirs += 1
             }
         }
-        folders = folders.map { $0 + "/jukebox/servers" }
+        folders = folders.map { $0 + "/hemony/servers" }
         if let exe = try? FileManager.default.destinationOfSymbolicLink(atPath: "/proc/self/exe") {
             var up = URL(fileURLWithPath: exe)
             for _ in 0..<5 {
@@ -542,7 +542,7 @@ enum SignInPage {
     /// "This Server Isn't Secure", asked once per address before a password
     /// or a key goes over plain http away from home: GNOME's alert, Cancel
     /// the default, Sign In Anyway in the destructive red. The same words
-    /// as the Mac's alert (JukeboxKit's InsecureServerWords); the answer
+    /// as the Mac's alert (HemonyKit's InsecureServerWords); the answer
     /// kept by PlainHTTPConsent. Plain http servers are allowed, behind a
     /// clear warning.
     static func mayGoInsecure(to url: URL) async -> Bool {
@@ -561,7 +561,7 @@ enum SignInPage {
     }
 
     /// A sign-in with the password that asks "This Server Gets Your
-    /// Password" (the Mac's words, JukeboxKit's PasswordItselfWords) when
+    /// Password" (the Mac's words, HemonyKit's PasswordItselfWords) when
     /// the server takes nothing else, over https too, and tries once more
     /// after Sign In Anyway. Cancel: `passwordItself`, said as a failure.
     static func signInAsking(_ way: any ServerSignIn, username: String, password: String) async throws -> ServerCredentials {

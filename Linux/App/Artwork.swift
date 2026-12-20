@@ -6,7 +6,7 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
@@ -463,8 +463,8 @@ final class StationArt {
     }
 }
 
-/// Now Playing's sleeve with its record half out (BRAND.md, "The sleeve",
-/// "The record"), its label turning while the music plays: the cover as
+/// Now Playing's sleeve with its record half out (BRAND.md,
+/// Now Playing), its label turning while the music plays: the cover as
 /// printed card, the black record with the album's songs as bands and its
 /// label. The whole record shows, as on the iPad sideways (SleeveLayout,
 /// wide). The shadows fall past the box onto the page.

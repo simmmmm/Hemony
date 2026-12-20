@@ -5,7 +5,7 @@
 #
 #   dev/grid-check.sh
 #
-# Looked at: spacing, padding, margins, widths and heights in Jukebox/ (SwiftUI)
+# Looked at: spacing, padding, margins, widths and heights in Hemony/ (SwiftUI)
 # and Linux/App (GTK, and its CSS). Not looked at: what is drawn in its own
 # units (the mark, a station's art, the sleeve and its record, Now Playing's
 # ground), radii and font sizes. A line that says `grid-ok`, or follows one
@@ -21,7 +21,7 @@ measure+='|margins\(|margin_(?:top|bottom|start|end)\(\w+, |static let \w+: CGFl
 measure+='|(?:padding|min-height|margin): )(-?[0-9]+(?:\.[0-9]+)?(?:px(?: [0-9]+px)*)?)'
 
 off=$(
-  { find Jukebox -name '*.swift'; ls Linux/App/*.swift; } | LC_ALL=C sort | { grep -Ev "$drawn" || true; } \
+  { find Hemony -name '*.swift'; ls Linux/App/*.swift; } | LC_ALL=C sort | { grep -Ev "$drawn" || true; } \
     | while IFS= read -r path; do
         # The grid-ok lines and the ones after them blanked, so the numbers stay.
         awk '{ ok = index($0, "grid-ok") > 0; print (ok || was) ? "" : $0; was = ok }' "$path" \

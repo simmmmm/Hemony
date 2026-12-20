@@ -1,12 +1,12 @@
 // Linux's root object: the session and the stores every screen reads. The
-// iPhone's AppModel (Jukebox/App/AppModel.swift) without SwiftUI's
+// iPhone's AppModel (Hemony/App/AppModel.swift) without SwiftUI's
 // navigation paths, and with the same stores, which are the same files
 // (Package.swift's `shared`), the songs kept on the machine among them, and
 // the same accounts (Accounts.swift): MainWindow goes Home when the account
 // changes.
 
 import Foundation
-import JukeboxKit
+import HemonyKit
 import Observation
 
 /// The one there is, for every screen.

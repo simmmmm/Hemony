@@ -2,8 +2,8 @@
 /build/
 *.xcodeproj/
 xcuserdata/
-JukeboxKit/.build/
-JukeboxKit/.swiftpm/
+HemonyKit/.build/
+HemonyKit/.swiftpm/
 /.build-linux/
 
 # Local settings of this machine (the Mac to build on, keys): never in git.
@@ -11,3 +11,8 @@ JukeboxKit/.swiftpm/
 # Hemony's own Last.fm key for Linux, written from .env by dev/linux-build.sh.
 /Linux/App/AppKeys.swift
 __pycache__/
+
+# Internal notes: kept on disk, not published. Only the privacy policy is public.
+/docs/*.md
+!/docs/PRIVACY.md
+/docs/design/

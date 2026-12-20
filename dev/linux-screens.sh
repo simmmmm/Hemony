@@ -20,9 +20,9 @@ work=$(mktemp -d)
 # The fake Jellyfin, built in the image dev/linux-build.sh builds the app in,
 # again only when its source is newer than it.
 fake=.build-linux/fake-jellyfin
-sources=(dev/fake-jellyfin.swift JukeboxKit/Sources/JukeboxKit/Subsonic/MD5.swift)
+sources=(dev/fake-jellyfin.swift HemonyKit/Sources/HemonyKit/Subsonic/MD5.swift)
 if [[ ! -x $fake || ${sources[0]} -nt $fake || ${sources[1]} -nt $fake ]]; then
-  docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src" -w /src jukebox-linux-build \
+  docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src" -w /src hemony-linux-build \
     swiftc -O -static-stdlib -parse-as-library "${sources[@]}" -o "$fake" 2>&1 | { grep -v mktemp || true; }
 fi
 # HANDOFF=Studio: music playing on "Studio", offered on Home beside Your Station.
@@ -52,7 +52,7 @@ for _ in $(seq 1 40); do curl -fs "http://localhost:$port/System/Info/Public" >/
 mkdir -p "$work/data/Jukebox"
 base=http://localhost:$port
 answer=$(curl -fs -X POST "$base/Users/AuthenticateByName" -H 'Content-Type: application/json' \
-  -H 'Authorization: MediaBrowser Client="Jukebox", Device="screens", DeviceId="jukebox-screens", Version="1.0"' \
+  -H 'Authorization: MediaBrowser Client="Hemony", Device="screens", DeviceId="hemony-screens", Version="1.0"' \
   -d '{"Username":"test","Pw":"test"}')
 info=$(curl -fs "$base/System/Info/Public")
 jq -n --arg url "$base" --argjson answer "$answer" --argjson info "$info" \
@@ -117,9 +117,9 @@ BUS
   env -u WAYLAND_DISPLAY -u DBUS_SESSION_BUS_ADDRESS -u PULSE_SERVER -u SSH_AUTH_SOCK \
     HOME="$work/home" XDG_RUNTIME_DIR="$work/runtime" GSETTINGS_BACKEND=memory GIO_USE_VFS=local \
     GTK_USE_PORTAL=0 GDK_BACKEND=x11 GSK_RENDERER=cairo ADW_DEBUG_COLOR_SCHEME=prefer-$scheme \
-    JUKEBOX_AUDIO_SINK=fakesink JUKEBOX_SHOTS="$out/$shot" ${second:+JUKEBOX_SHOTS_SECOND="$second"} JUKEBOX_WINDOW="$size" \
+    HEMONY_AUDIO_SINK=fakesink HEMONY_SHOTS="$out/$shot" ${second:+HEMONY_SHOTS_SECOND="$second"} HEMONY_WINDOW="$size" \
     XDG_CONFIG_HOME="$work/config" XDG_DATA_HOME="$work/data" XDG_CACHE_HOME="$work/cache" \
-    timeout 300 dbus-run-session --config-file="$work/bus.conf" -- xvfb-run -a -n 321 -f "$work/xauth" -s "-ac -screen 0 ${size}x24" .build-linux/debug/Jukebox \
+    timeout 300 dbus-run-session --config-file="$work/bus.conf" -- xvfb-run -a -n 321 -f "$work/xauth" -s "-ac -screen 0 ${size}x24" .build-linux/debug/Hemony \
     >"$work/app-$shot.log" 2>&1 || { echo "$shot: the walk did not finish"; tail -5 "$work/app-$shot.log"; }
   kill $watcher 2>/dev/null || true
   echo "$shot: $(ls "$out/$shot" | wc -l) pictures"

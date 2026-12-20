@@ -1,5 +1,5 @@
-// A check of Play On's UPnP side (UPnP.swift), JUKEBOX_CHECK=upnp:
-// - with JUKEBOX_UPNP_DEVICE (a fake renderer's description on this
+// A check of Play On's UPnP side (UPnP.swift), HEMONY_CHECK=upnp:
+// - with HEMONY_UPNP_DEVICE (a fake renderer's description on this
 //   computer, dev/fake-upnp-renderer.py): found as a Sonos room, then a
 //   song loaded with the next ahead, paused, played, sought, its volume
 //   set; then not asked for 12 s, as an iPhone asleep, and one look must
@@ -14,7 +14,7 @@
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum UPnPCheck {
     private static var result: Int32 = 1
@@ -59,7 +59,7 @@ enum UPnPCheck {
 
     private static func play(on device: PlayOnDevice) async {
         guard let player = UPnPPlayer(device: device) else { return finish("no control address", 1) }
-        let track = Track(id: "check", name: "Check & Co", albumName: "Checks", artists: [ArtistRef(id: "a", name: "Jukebox")], duration: 6)
+        let track = Track(id: "check", name: "Check & Co", albumName: "Checks", artists: [ArtistRef(id: "a", name: "Hemony")], duration: 6)
         let url = URL(string: "http://192.0.2.1:8096/Audio/check/universal?Container=mp3&api_key=t")!
         let entry = RemoteEntry(track: track, stream: CastStream(url: url, contentType: "audio/mpeg"), artworkURL: nil)
         func song(_ name: String) -> RemoteEntry {

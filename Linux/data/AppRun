@@ -3,7 +3,7 @@
 # plugins, icons and settings it carries, never the computer's own of
 # another version.
 here=$(dirname "$(readlink -f "$0")")
-cache=${XDG_CACHE_HOME:-$HOME/.cache}/jukebox
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/hemony
 mkdir -p "$cache"
 
 export GST_PLUGIN_SYSTEM_PATH_1_0="$here/usr/lib/gstreamer-1.0"
@@ -36,4 +36,4 @@ done
 # the image's library folder comes along.
 [ -z "$(ls -A "$lent")" ] || export LD_LIBRARY_PATH="$lent:$here/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-exec "$here/usr/bin/jukebox" "$@"
+exec "$here/usr/bin/hemony" "$@"

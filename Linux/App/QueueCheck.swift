@@ -1,6 +1,6 @@
-// A check of the queue's rules (Jukebox/Player/PlayQueue.swift), the ones
+// A check of the queue's rules (Hemony/Player/PlayQueue.swift), the ones
 // both players share, run with an engine that does nothing:
-// dev/linux-errors.sh runs it after every build (JUKEBOX_CHECK=queue). Next
+// dev/linux-errors.sh runs it after every build (HEMONY_CHECK=queue). Next
 // and previous, repeat, Play Next and Add to Queue with Up Next's "Then",
 // move and remove, shuffle and back, a station chosen again and trimmed,
 // the sleep timer, album gain; and Linux's volume, the stream's.
@@ -11,7 +11,7 @@
 
 import CGst
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 /// A device elsewhere that takes everything and says nothing.
 private final class SilentRemote: RemotePlayer {
@@ -60,7 +60,7 @@ enum QueueCheck {
         // cubic step, sharing usage) goes back as it was: run after
         // every build, the check left the developer's Hemony at 30 %, with
         // usage sharing and Normalize Volume off.
-        let suiteName = "jukebox-queue-check"
+        let suiteName = "hemony-queue-check"
         let suite = UserDefaults(suiteName: suiteName) ?? .standard
         let machineKeys = [Stats.key, "volumeIsCubic"]
         let machine = machineKeys.map { UserDefaults.standard.object(forKey: $0) }
@@ -385,7 +385,7 @@ enum QueueCheck {
             ServerCredentials(kind: .jellyfin, serverURL: URL(string: "http://\(server).local:8096")!, serverID: server,
                               serverName: server, userID: "anna", userName: "anna", secret: .jellyfinToken("t"))
         }
-        let identity = ClientIdentity(clientName: "Jukebox", clientVersion: "check", deviceName: "Queue check", deviceID: "queue-check")
+        let identity = ClientIdentity(clientName: "Hemony", clientVersion: "check", deviceName: "Queue check", deviceID: "queue-check")
         let one = MusicServers.open(account("home0123"), identity: identity)
         let two = MergedServer(members: [one, MusicServers.open(account("shared45"), identity: identity)])
         let r = Bench(settings: AppSettings(defaults: suite), history: HistoryStore())
@@ -404,7 +404,7 @@ enum QueueCheck {
         // Linux's engine (AudioPlayer.swift): the listener's volume is the
         // stream's, GNOME's per-app volume, both ways; the song's gain is
         // in Hemony's own `volume` element, never in the stream.
-        setenv("JUKEBOX_AUDIO_SINK", "fakesink", 1)
+        setenv("HEMONY_AUDIO_SINK", "fakesink", 1)
         let engineSettings = AppSettings(defaults: suite)
         let player = AudioPlayer(settings: engineSettings, history: HistoryStore())
         player.volume = 0.5

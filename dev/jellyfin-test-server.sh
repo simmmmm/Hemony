@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A real Jellyfin in Docker with a small made-up music library
 # (dev/test-library.tsv), set up through the API the way the web wizard
-# does it, for JukeboxKit's integration tests (dev/kit-test.sh) and for
+# does it, for HemonyKit's integration tests (dev/kit-test.sh) and for
 # measuring the radio. Idempotent: a second run keeps what is there.
 #
 #   dev/jellyfin-test-server.sh          start, set up, print the URL
@@ -9,7 +9,7 @@
 #
 # User "test", password "test" (and "second", "second" for a second
 # account). The server is "jellyfin" on the Docker network
-# "jukebox" (port 8096), and localhost:8096 from here, this machine only
+# "hemony" (port 8096), and localhost:8096 from here, this machine only
 # (an administrator test/test on the Wi-Fi is anyone's): TEST_SERVER_BIND=0.0.0.0
 # for a phone on the same network.
 set -euo pipefail
@@ -21,12 +21,12 @@ cd "$(dirname "$0")/.."
 # purpose, with dev/fake-jellyfin.swift, which answers as this one does.
 # Jellyfin 12.4.0: the image tags it by its build.
 IMAGE=jellyfin/jellyfin:12.4.20261026-211555
-DATA=${JUKEBOX_TEST_DATA:-$HOME/.cache/jukebox-test}
+DATA=${HEMONY_TEST_DATA:-$HOME/.cache/hemony-test}
 # Another name and port for a second, fresh server beside the usual one.
-NAME=${JUKEBOX_TEST_CONTAINER:-jukebox-jellyfin}
-PORT=${JUKEBOX_TEST_PORT:-8096}
+NAME=${HEMONY_TEST_CONTAINER:-hemony-jellyfin}
+PORT=${HEMONY_TEST_PORT:-8096}
 URL=http://localhost:$PORT
-AUTH='MediaBrowser Client="JukeboxTests", Device="Linux", DeviceId="jukebox-tests", Version="1.0"'
+AUTH='MediaBrowser Client="HemonyTests", Device="Linux", DeviceId="hemony-tests", Version="1.0"'
 
 # A container made from another image (an older pin, or :latest before the
 # pin) is made again, or the pin would change nothing where one runs. Its
@@ -48,7 +48,7 @@ elif [[ -n $running && $running != "$IMAGE" ]]; then
   fi
 fi
 mkdir -p "$DATA/media" "$DATA/config" "$DATA/cache"
-docker network inspect jukebox >/dev/null 2>&1 || docker network create jukebox >/dev/null
+docker network inspect hemony >/dev/null 2>&1 || docker network create hemony >/dev/null
 
 # The made-up library, a row a song in dev/test-library.tsv: tagged tones in
 # the formats a real library has (MP3, FLAC, AAC in M4A), with album covers,
@@ -90,12 +90,12 @@ fi
 
 if ! docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
   docker rm -f "$NAME" >/dev/null 2>&1 || true
-  alias=jellyfin; [[ $NAME == jukebox-jellyfin ]] || alias=$NAME
+  alias=jellyfin; [[ $NAME == hemony-jellyfin ]] || alias=$NAME
   # --dns at the container's own loopback, as Plex's: MusicBrainz and the
   # other outside lookups fail at once, where answered they took the
   # scan past 30 minutes (MusicBrainz "busy", 30 November 2026). The
   # library is made up; its genres and artists come from its own tags.
-  docker run -d --name "$NAME" --network jukebox --network-alias "$alias" --dns 127.0.0.1 \
+  docker run -d --name "$NAME" --network hemony --network-alias "$alias" --dns 127.0.0.1 \
     -p "${TEST_SERVER_BIND:-127.0.0.1}:$PORT:8096" -v "$DATA/config:/config" -v "$DATA/cache:/cache" -v "$DATA/media:/media:ro" \
     "$IMAGE" >/dev/null
 fi
@@ -185,7 +185,7 @@ if [[ $settled != yes || $have -lt $want ]]; then
 fi
 
 # A second user, second/second, on the same library: two accounts on one
-# server, as the app keeps them (JukeboxKit's SavedAccountsTests, the
+# server, as the app keeps them (HemonyKit's SavedAccountsTests, the
 # Linux client's switch).
 if ! curl -sf "${H[@]}" "$URL/Users" | jq -e '.[] | select(.Name == "second")' >/dev/null; then
   curl -sf -X POST "${H[@]}" -H 'Content-Type: application/json' "$URL/Users/New" \

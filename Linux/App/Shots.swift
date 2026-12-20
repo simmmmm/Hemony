@@ -1,5 +1,5 @@
-// The screenshot walk, Linux's own (the iPhone's is JukeboxUITests): with
-// JUKEBOX_SHOTS=<folder> the app walks its main screens by itself, saves a
+// The screenshot walk, Linux's own (the iPhone's is HemonyUITests): with
+// HEMONY_SHOTS=<folder> the app walks its main screens by itself, saves a
 // picture of each at the window's true size, and quits. dev/linux-screens.sh
 // runs it without a desktop (Xvfb) against the demo library.
 //
@@ -9,14 +9,14 @@
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum Shots {
-    static var folder: String? { ProcessInfo.processInfo.environment["JUKEBOX_SHOTS"] }
+    static var folder: String? { ProcessInfo.processInfo.environment["HEMONY_SHOTS"] }
 
-    /// "1440x900" in JUKEBOX_WINDOW: the window's size for the walk.
+    /// "1440x900" in HEMONY_WINDOW: the window's size for the walk.
     static var windowSize: (Int32, Int32)? {
-        guard let text = ProcessInfo.processInfo.environment["JUKEBOX_WINDOW"] else { return nil }
+        guard let text = ProcessInfo.processInfo.environment["HEMONY_WINDOW"] else { return nil }
         let parts = text.split(separator: "x").compactMap { Int32($0) }
         return parts.count == 2 ? (parts[0], parts[1]) : nil
     }
@@ -42,7 +42,7 @@ enum Shots {
                 BetterRadio.answer(true)
             }
             // ACCOUNTS=2: a walk of its own, short, then the end.
-            if let second = ProcessInfo.processInfo.environment["JUKEBOX_SHOTS_SECOND"] {
+            if let second = ProcessInfo.processInfo.environment["HEMONY_SHOTS_SECOND"] {
                 await twoAccounts(second)
                 gtk_window_close(ptr(MainWindow.window))
                 exit(0)
@@ -256,7 +256,7 @@ enum Shots {
             if let dialog = adw_application_window_get_visible_dialog(ptr(MainWindow.window)) {
                 adw_dialog_force_close(dialog)
             }
-            await onYourJukebox()
+            await onYourHemony()
             await notCounted(albums)
             await pages()
             await stationClicks()
@@ -275,7 +275,7 @@ enum Shots {
             // Quick Connect shows once the address is left, only where the
             // server says it is on: the fake Jellyfin's is off, so the walk
             // can be pointed at one with it on (the test Jellyfin).
-            let quickServer = ProcessInfo.processInfo.environment["JUKEBOX_SHOTS_QUICK_CONNECT"]
+            let quickServer = ProcessInfo.processInfo.environment["HEMONY_SHOTS_QUICK_CONNECT"]
             gtk_editable_set_text(ptr(SignInPage.address), quickServer ?? app.credentials?.serverURL.absoluteString ?? "")
             gtk_widget_grab_focus(SignInPage.address)
             // Still in the address: the server recognised once the typing
@@ -764,7 +764,7 @@ enum Shots {
     /// On Your Hemony from the primary menu's item, on its week, then its
     /// month and its year by their buttons, each from the fake Jellyfin's
     /// Playback Reporting; the year's end too.
-    private static func onYourJukebox() async {
+    private static func onYourHemony() async {
         gtk_widget_activate_action_variant(MainWindow.window, "app.your-year", nil)
         await step("26a-on-your-hemony-week", wait: 3)
         for (period, name) in [("This Month", "26b-on-your-hemony-month"), ("This Year", "26c-on-your-hemony-year")] {
@@ -906,12 +906,12 @@ enum Shots {
         try? await Task.sleep(for: .seconds(1))
     }
 
-    /// JUKEBOX_SHOTS_PLAY_ON=<file.png>: the bar's Play On open, as it is
+    /// HEMONY_SHOTS_PLAY_ON=<file.png>: the bar's Play On open, as it is
     /// after a few seconds of looking, its popover alone to the file; and
     /// "<file>.ready" while it is open, for a picture of the screen from
     /// outside. Then the app quits.
     static func playOn() {
-        guard let path = ProcessInfo.processInfo.environment["JUKEBOX_SHOTS_PLAY_ON"] else { return }
+        guard let path = ProcessInfo.processInfo.environment["HEMONY_SHOTS_PLAY_ON"] else { return }
         Task {
             // A song in the bar, paused: the bar shows with something in it.
             for _ in 0..<40 where app.library.tracks.isEmpty { try? await Task.sleep(for: .milliseconds(250)) }
@@ -932,12 +932,12 @@ enum Shots {
             FileManager.default.createFile(atPath: path + ".ready", contents: nil)
             try? await Task.sleep(for: .seconds(4))
             try? FileManager.default.removeItem(atPath: path + ".ready")
-            // JUKEBOX_SHOTS_PLAY_ON_SECONDS: then the fake renderer of
-            // JUKEBOX_UPNP_DEVICE chosen (never a speaker in the house: the
+            // HEMONY_SHOTS_PLAY_ON_SECONDS: then the fake renderer of
+            // HEMONY_UPNP_DEVICE chosen (never a speaker in the house: the
             // network is not asked then) and played on for so long, Next
             // pressed 3 s into its first song, the queue's songs printed as
             // they go.
-            if let seconds = ProcessInfo.processInfo.environment["JUKEBOX_SHOTS_PLAY_ON_SECONDS"].flatMap(Int.init),
+            if let seconds = ProcessInfo.processInfo.environment["HEMONY_SHOTS_PLAY_ON_SECONDS"].flatMap(Int.init),
                UPnPFinder.testLocation != nil,
                let device = app.player.playOn.devices.first(where: { $0.kind == .upnp }) {
                 app.player.playOn.choose(device)

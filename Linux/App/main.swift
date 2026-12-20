@@ -29,14 +29,14 @@ private func watchMainQueue() {
 
 // dev/linux-errors.sh's checks of the queue's rules and of the accounts:
 // no window, no settings.
-if ProcessInfo.processInfo.environment["JUKEBOX_CHECK"] == "queue" { exit(QueueCheck.run()) }
-if ProcessInfo.processInfo.environment["JUKEBOX_CHECK"] == "cast" { exit(CastCheck.run()) }
-if ProcessInfo.processInfo.environment["JUKEBOX_CHECK"] == "remote" { exit(RemoteCheck.run()) }
+if ProcessInfo.processInfo.environment["HEMONY_CHECK"] == "queue" { exit(QueueCheck.run()) }
+if ProcessInfo.processInfo.environment["HEMONY_CHECK"] == "cast" { exit(CastCheck.run()) }
+if ProcessInfo.processInfo.environment["HEMONY_CHECK"] == "remote" { exit(RemoteCheck.run()) }
 watchMainQueue()
 // After it: the accounts' check awaits the history's read, the UPnP check
 // its speaker, on the main actor.
-if ProcessInfo.processInfo.environment["JUKEBOX_CHECK"] == "accounts" { exit(AccountCheck.run()) }
-if ProcessInfo.processInfo.environment["JUKEBOX_CHECK"] == "upnp" { exit(UPnPCheck.run()) }
+if ProcessInfo.processInfo.environment["HEMONY_CHECK"] == "accounts" { exit(AccountCheck.run()) }
+if ProcessInfo.processInfo.environment["HEMONY_CHECK"] == "upnp" { exit(UPnPCheck.run()) }
 
 // What Hemony keeps is its user's alone: the settings (plain-http
 // addresses and accounts among them), the libraries, covers and lyrics,
@@ -61,7 +61,7 @@ let application = adw_application_new("io.github.simmmmm.Jukebox", G_APPLICATION
 on(raw(application), "activate") { MainWindow.present(in: application) }
 
 // Play Your Station, the desktop entry's action (GNOME's right-click on the
-// icon), works with Hemony closed or open: `jukebox --play-station` names
+// icon), works with Hemony closed or open: `hemony --play-station` names
 // the application's action. GApplication sends it to the Hemony already
 // running, if there is one, and then shows that window (activate); else
 // this one starts, shows its window and plays once the library is in.

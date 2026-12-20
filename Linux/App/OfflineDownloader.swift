@@ -1,5 +1,5 @@
 // The downloads on Linux: the iPhone's OfflineDownloader
-// (Jukebox/Offline/OfflineDownloader.swift) by the same name and calls, so
+// (Hemony/Offline/OfflineDownloader.swift) by the same name and calls, so
 // the shared OfflineStore drives either. A plain URLSession while Hemony
 // runs: a desktop has no system that fetches for an app that is closed.
 // What was still to come when it quit waits in the store's queue and starts
@@ -15,7 +15,7 @@ import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
-import JukeboxKit
+import HemonyKit
 
 nonisolated final class OfflineDownloader: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
     static let shared = OfflineDownloader()
@@ -46,7 +46,7 @@ nonisolated final class OfflineDownloader: NSObject, URLSessionDownloadDelegate,
         let configuration = URLSessionConfiguration.default
         configuration.httpMaximumConnectionsPerHost = 4
         let queue = OperationQueue()
-        queue.name = "Jukebox.downloads"
+        queue.name = "Hemony.downloads"
         queue.maxConcurrentOperationCount = 1
         session = URLSession(configuration: configuration, delegate: self, delegateQueue: queue)
     }

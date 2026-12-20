@@ -3,7 +3,7 @@ Type=Application
 Name=Hemony
 GenericName=Music Player
 Comment=Music from your Jellyfin, Navidrome or other Subsonic server
-Exec=jukebox
+Exec=hemony
 Icon=io.github.simmmmm.Jukebox
 Terminal=false
 Categories=GNOME;GTK;AudioVideo;Audio;Player;
@@ -13,4 +13,4 @@ Actions=play-station;
 
 [Desktop Action play-station]
 Name=Play Your Station
-Exec=jukebox --play-station
+Exec=hemony --play-station

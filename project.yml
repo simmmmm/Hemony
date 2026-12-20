@@ -1,8 +1,8 @@
 # Hemony's Xcode project, made by XcodeGen on the Mac that builds it (CI:
 # .github/workflows/ci.yml, through ci/app.sh), so no .xcodeproj is kept
-# in git. Every Swift file under Jukebox/ is in the app; JukeboxKit is a
-# local Swift package; JukeboxUITests is the screenshot walk.
-name: Jukebox
+# in git. Every Swift file under Hemony/ is in the app; HemonyKit is a
+# local Swift package; HemonyUITests is the screenshot walk.
+name: Hemony
 options:
   bundleIdPrefix: com.tijmen
   deploymentTarget:
@@ -33,13 +33,13 @@ settings:
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
 packages:
-  JukeboxKit:
-    path: JukeboxKit
+  HemonyKit:
+    path: HemonyKit
 targets:
   # One target for the iPhone, the iPad and the Mac (a native macOS
   # destination, not Catalyst): one bundle ID, so one App Store record and one
   # purchase.
-  Jukebox:
+  Hemony:
     type: application
     platform: auto
     supportedDestinations: [iOS, macOS]
@@ -47,16 +47,16 @@ targets:
       # The Swift files, and as resources the asset catalog and
       # Resources/PrivacyInfo.xcprivacy: XcodeGen gives a file of a type it
       # has no rule for the Copy Bundle Resources phase (2.40.1 and later).
-      - path: Jukebox
+      - path: Hemony
     # Swift links the system frameworks it imports itself.
     dependencies:
-      - package: JukeboxKit
+      - package: HemonyKit
       # The widget, in PlugIns/ (Contents/PlugIns/ on the Mac): the
       # iPhone's, the iPad's and the Mac's.
-      - target: JukeboxWidget
+      - target: HemonyWidget
     # One Info.plist for both: the Mac ignores the UI* keys.
     info:
-      path: Jukebox/Info.plist
+      path: Hemony/Info.plist
       properties:
         CFBundleDisplayName: Hemony
         CFBundleName: Hemony
@@ -112,11 +112,9 @@ targets:
         LastFMAppKey: $(LASTFM_APP_KEY)
     settings:
       base:
+        # The bundle IDs keep the app's first name: the App Store record, the
+        # Keychain and the app group are tied to them.
         PRODUCT_BUNDLE_IDENTIFIER: com.tijmen.Jukebox
-        # The bundle's file name is what the Mac's Dock and Finder show:
-        # Hemony.app. The Swift module keeps its name, so no import moves.
-        PRODUCT_NAME: Hemony
-        PRODUCT_MODULE_NAME: Jukebox
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -127,39 +125,39 @@ targets:
         # The Mac's alone: the Mac App Store asks for the sandbox (the
         # iPhone's is built in), and the hardened runtime is Xcode's default
         # for a Mac app.
-        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Jukebox/Jukebox-macOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Hemony/Hemony-macOS.entitlements
         # The iPhone's: CarPlay audio, granted to the App ID on 16 November
         # 2026. ci/app.sh signs the archive ad hoc so the upload carries it,
         # and stops an upload without it (docs/RELEASE.md, CarPlay).
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Jukebox/Jukebox-iOS.entitlements
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Jukebox/Jukebox-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Hemony/Hemony-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Hemony/Hemony-iOS.entitlements
         "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": YES
 
-  # The widget (JukeboxWidget/JukeboxWidget.swift, docs/ARCHITECTURE.md):
+  # The widget (HemonyWidget/HemonyWidget.swift, docs/ARCHITECTURE.md):
   # Your Station and Home's mixes, read from what the app writes into the
   # App Group. One target for the iPhone, the iPad and the Mac, as the app
   # is: one bundle ID, so one App ID and one set of portal steps
   # (docs/RELEASE.md, The widget), the same sources, and the app embeds
   # it on both by the same dependency. A second Mac-only target would copy
   # all of this for no gain; what differs is the Mac's entitlements alone.
-  JukeboxWidget:
+  HemonyWidget:
     type: app-extension
     platform: auto
     supportedDestinations: [iOS, macOS]
     sources:
-      - path: JukeboxWidget
+      - path: HemonyWidget
       # The app's files the widget needs too, each Foundation or SwiftUI
       # alone: the snapshot it reads, its buttons' intents, the mark.
-      - path: Jukebox/App/WidgetSnapshot.swift
-      - path: Jukebox/Intents/WidgetIntents.swift
-      - path: Jukebox/Components/ArchShapes.swift
-      - path: Jukebox/Components/ArtMeasures.swift
-      - path: Jukebox/Components/Tokens.swift
+      - path: Hemony/App/WidgetSnapshot.swift
+      - path: Hemony/Intents/WidgetIntents.swift
+      - path: Hemony/Components/ArchShapes.swift
+      - path: Hemony/Components/ArtMeasures.swift
+      - path: Hemony/Components/Tokens.swift
     # ArtMeasures.swift's Station.
     dependencies:
-      - package: JukeboxKit
+      - package: HemonyKit
     info:
-      path: JukeboxWidget/Info.plist
+      path: HemonyWidget/Info.plist
       properties:
         CFBundleDisplayName: Hemony
         # The store refuses an extension whose version is not its app's.
@@ -174,19 +172,19 @@ targets:
         CODE_SIGN_STYLE: Automatic
         SUPPORTS_MACCATALYST: NO
         # The App Group it reads from, as the app's entitlements have it.
-        CODE_SIGN_ENTITLEMENTS: JukeboxWidget/JukeboxWidget.entitlements
+        CODE_SIGN_ENTITLEMENTS: HemonyWidget/HemonyWidget.entitlements
         # The Mac's: a Mac widget loads only sandboxed, and the group is the
         # same iOS-style `group.` one. macOS 15 and later let a Mac app reach
         # such a group's container when the Mac App Store or TestFlight
         # deployed it, or its profile authorises the group (Apple's
         # forums, thread 721701): the store's profile, made by cloud
         # signing once the App IDs carry the group.
-        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": JukeboxWidget/JukeboxWidget-macOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": HemonyWidget/HemonyWidget-macOS.entitlements
         "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": YES
         # WidgetIntents.swift leaves the app's world out of the widget.
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) WIDGET_EXTENSION
 
-  # The screenshot walk (JukeboxUITests/ScreenshotTests.swift), run in the
+  # The screenshot walk (HemonyUITests/ScreenshotTests.swift), run in the
   # simulator by ci/screenshots.sh. Built only by build-for-testing: the
   # scheme's build action has it for testing alone, so the device build
   # (`xcodebuild build`) and the TestFlight archive build the app as before.
@@ -195,18 +193,18 @@ targets:
   # For the Mac too, as the app's target is: the Mac's own walk
   # (MacScreenshotTests.swift) drives the Mac app's window for the App
   # Store's pictures. Each file is one platform's, whole, by `#if os`.
-  JukeboxUITests:
+  HemonyUITests:
     type: bundle.ui-testing
     platform: auto
     supportedDestinations: [iOS, macOS]
     sources:
-      - path: JukeboxUITests
+      - path: HemonyUITests
     dependencies:
-      - target: Jukebox
+      - target: Hemony
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.tijmen.Jukebox.UITests
-        TEST_TARGET_NAME: Jukebox
+        TEST_TARGET_NAME: Hemony
         # The iPhone and the iPad are both walked.
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
@@ -216,30 +214,30 @@ targets:
         # Xcode's own Mac UI test target says.
         "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": ["$(inherited)", "@executable_path/../Frameworks", "@loader_path/../Frameworks"]
 
-  # The Mac's snapshots (JukeboxSnapshots/Snapshots.swift): the app's own
+  # The Mac's snapshots (HemonySnapshots/Snapshots.swift): the app's own
   # views and stores, drawn offscreen against the fake Jellyfin, for the
   # self-hosted Mac's runs, where the Mac's walk does not run. A Mac app of
   # its own and not the app with an argument: its own bundle ID keeps its
   # files and settings out of the real app's container on that Mac.
   # Not sandboxed and signed by the linker alone: it is run from the
   # command line, never installed. Built only by ci/screenshots.sh.
-  JukeboxSnapshots:
+  HemonySnapshots:
     type: application
     platform: macOS
     sources:
-      - path: Jukebox
+      - path: Hemony
         excludes:
           # Its @main and its windows; the snapshots have their own main.
-          - App/JukeboxApp.swift
+          - App/HemonyApp.swift
           - Info.plist
           - "*.entitlements"
-      - path: JukeboxSnapshots
+      - path: HemonySnapshots
     dependencies:
-      - package: JukeboxKit
+      - package: HemonyKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.tijmen.Jukebox.Snapshots
-        PRODUCT_NAME: JukeboxSnapshots
+        PRODUCT_NAME: HemonySnapshots
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSUIElement: YES
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
@@ -247,24 +245,24 @@ targets:
         ENABLE_PREVIEWS: NO
         CODE_SIGN_STYLE: Automatic
 schemes:
-  Jukebox:
+  Hemony:
     build:
       targets:
-        Jukebox: all
-        JukeboxUITests: [test]
+        Hemony: all
+        HemonyUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
-      targets: [JukeboxUITests]
+      targets: [HemonyUITests]
       # The walk takes its own pictures; XCTest's automatic ones at every
       # step would only slow it and fill the result bundle.
       captureScreenshotsAutomatically: false
     archive:
       config: Release
-  JukeboxSnapshots:
+  HemonySnapshots:
     build:
       targets:
-        JukeboxSnapshots: all
+        HemonySnapshots: all
     run:
       config: Debug

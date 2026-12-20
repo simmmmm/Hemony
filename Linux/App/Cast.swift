@@ -1,5 +1,5 @@
 // Chromecasts on Linux: the socket (TLS with GIO) and finding them (Avahi),
-// in C in CGlue/cast.c. Google has no Cast SDK for Linux; JukeboxKit's
+// in C in CGlue/cast.c. Google has no Cast SDK for Linux; HemonyKit's
 // CastSession speaks the protocol over this socket, as on the Mac.
 
 import CGlue
@@ -44,9 +44,9 @@ final class GioCastSocket: CastSocket {
     }
 }
 
-/// The Chromecasts Avahi sees, by their mDNS name. JUKEBOX_CAST_DEVICE
+/// The Chromecasts Avahi sees, by their mDNS name. HEMONY_CAST_DEVICE
 /// ("Name@host:port") lists one more at once, for a test against a fake
-/// receiver (as JUKEBOX_AUDIO_SINK is for the sound): then Avahi is not
+/// receiver (as HEMONY_AUDIO_SINK is for the sound): then Avahi is not
 /// asked at all.
 final class AvahiCastFinder: PlayOnFinder {
     private var avahi: OpaquePointer?
@@ -102,9 +102,9 @@ final class AvahiCastFinder: PlayOnFinder {
         host.contains(":") ? "[\(host)]:\(port)" : "\(host):\(port)"
     }
 
-    /// "Name@host:port" from JUKEBOX_CAST_DEVICE.
+    /// "Name@host:port" from HEMONY_CAST_DEVICE.
     static var testDevice: PlayOnDevice? {
-        guard let value = ProcessInfo.processInfo.environment["JUKEBOX_CAST_DEVICE"],
+        guard let value = ProcessInfo.processInfo.environment["HEMONY_CAST_DEVICE"],
               let at = value.lastIndex(of: "@") else { return nil }
         let address = String(value[value.index(after: at)...])
         return PlayOnDevice(id: "test-" + address, name: String(value[..<at]), kind: .chromecast, address: address)

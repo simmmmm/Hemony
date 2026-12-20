@@ -1,7 +1,7 @@
-// A check of what keeps two accounts apart on one device (Jukebox/App/
+// A check of what keeps two accounts apart on one device (Hemony/App/
 // Accounts.swift), run without a server but for its last part, two
 // accounts on at once against the test servers: dev/linux-errors.sh runs it after
-// every build (JUKEBOX_CHECK=accounts), as the queue's. The migration of an
+// every build (HEMONY_CHECK=accounts), as the queue's. The migration of an
 // install from before the list (its history and recent stations become its
 // one account's, and a second run moves nothing), each account's history
 // and stations read back after a switch, every saved account's songs kept
@@ -10,17 +10,17 @@
 // It runs in a folder of its own: XDG_DATA_HOME and XDG_CACHE_HOME are set
 // to a fresh one before anything asks where to write, and the check stops
 // if Foundation would still write elsewhere. The keyring is never asked
-// (Accounts.restore is the kit's SavedAccounts, tested in JukeboxKit).
+// (Accounts.restore is the kit's SavedAccounts, tested in HemonyKit).
 
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum AccountCheck {
     static func run() -> Int32 {
         let root = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
-            .appendingPathComponent("jukebox-account-check-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("hemony-account-check-\(UUID().uuidString)", isDirectory: true)
         setenv("XDG_DATA_HOME", root.appendingPathComponent("data").path, 1)
         setenv("XDG_CACHE_HOME", root.appendingPathComponent("cache").path, 1)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -50,7 +50,7 @@ enum AccountCheck {
         let machineKeys = [Stats.key, "volumeIsCubic", "recentStations", AccountFiles.recentStationsKey(home),
                            AccountFiles.recentStationsKey(shared)]
         let machine = machineKeys.map { UserDefaults.standard.object(forKey: $0) }
-        let suiteName = "jukebox-account-check-settings"
+        let suiteName = "hemony-account-check-settings"
         defer {
             for (key, value) in zip(machineKeys, machine) {
                 if let value { UserDefaults.standard.set(value, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
@@ -128,13 +128,13 @@ enum AccountCheck {
 
         let settings = AppSettings(defaults: UserDefaults(suiteName: suiteName) ?? .standard)
         // An engine that plays nothing, and nothing is played.
-        setenv("JUKEBOX_AUDIO_SINK", "fakesink", 1)
+        setenv("HEMONY_AUDIO_SINK", "fakesink", 1)
         let player = AudioPlayer(settings: settings, history: history)
         let radio = RadioController(player: player, library: LibraryStore(), history: history, settings: settings)
         // The radio opens a server now (one account's, or several merged);
         // these are only opened, never asked.
-        let identity = ClientIdentity(clientName: "Jukebox", clientVersion: "check", deviceName: "Account check",
-                                      deviceID: "jukebox-account-check")
+        let identity = ClientIdentity(clientName: "Hemony", clientVersion: "check", deviceName: "Account check",
+                                      deviceID: "hemony-account-check")
         func server(_ account: ServerCredentials) -> any MusicServer { MusicServers.open(account, identity: identity) }
         radio.open(server(home))
         expect(radio.recentStations.map { $0.id } == [station.id], "the account's recent stations")
@@ -184,9 +184,9 @@ enum AccountCheck {
 
         // Enhance Radio is on by default, yet asks nothing of
         // ListenBrainz, MusicBrainz or AcousticBrainz before it is answered.
-        let fresh = UserDefaults(suiteName: "jukebox-account-check")!
-        fresh.removePersistentDomain(forName: "jukebox-account-check")
-        defer { fresh.removePersistentDomain(forName: "jukebox-account-check") }
+        let fresh = UserDefaults(suiteName: "hemony-account-check")!
+        fresh.removePersistentDomain(forName: "hemony-account-check")
+        defer { fresh.removePersistentDomain(forName: "hemony-account-check") }
         let unasked = AppSettings(defaults: fresh)
         expect(unasked.enhanceRadio && !unasked.radioChoiceMade && !unasked.enhancesRadio,
                "Enhance Radio waits for its answer")
@@ -386,8 +386,8 @@ enum AccountCheck {
         // Being controlled (section 6): Jellyfin lists this device to
         // another of its clients, whose Play of Jellyfin's own id plays
         // here, tagged.
-        let phoneIdentity = ClientIdentity(clientName: "Jukebox", clientVersion: "check", deviceName: "Account check phone",
-                                           deviceID: "jukebox-account-check-phone")
+        let phoneIdentity = ClientIdentity(clientName: "Hemony", clientVersion: "check", deviceName: "Account check phone",
+                                           deviceID: "hemony-account-check-phone")
         let phone = wait { () async -> JellyfinServer? in
             guard let found = try? await MusicServers.detect(jellyfinURL, identity: phoneIdentity),
                   let signed = try? await MusicServers.signIn(to: found, identity: phoneIdentity)

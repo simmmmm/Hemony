@@ -10,7 +10,7 @@ app-id: io.github.simmmmm.Jukebox
 runtime: org.gnome.Platform
 runtime-version: '50'
 sdk: org.gnome.Sdk
-command: jukebox
+command: hemony
 finish-args:
   - --share=ipc
   - --socket=wayland
@@ -27,20 +27,20 @@ finish-args:
   # Hemony sends no mDNS of its own, so the sandbox needs Avahi's bus name.
   - --system-talk-name=org.freedesktop.Avahi
   # The desktop's media controls (CGlue/mpris.c).
-  - --own-name=org.mpris.MediaPlayer2.Jukebox
+  - --own-name=org.mpris.MediaPlayer2.Hemony
 modules:
-  - name: jukebox
+  - name: hemony
     buildsystem: simple
     build-commands:
-      - install -Dm755 Jukebox /app/bin/jukebox
+      - install -Dm755 Hemony /app/bin/hemony
       - install -Dm644 -t /app/share/applications io.github.simmmmm.Jukebox.desktop
       - install -Dm644 -t /app/share/icons/hicolor/scalable/apps io.github.simmmmm.Jukebox.svg
       - install -Dm644 -t /app/share/metainfo io.github.simmmmm.Jukebox.metainfo.xml
       # The servers' own marks on the sign-in page (SignInPage.serverMarks).
-      - install -Dm644 -t /app/share/jukebox/servers servers/*
+      - install -Dm644 -t /app/share/hemony/servers servers/*
     sources:
       - type: file
-        path: ../../.build-linux/release/Jukebox
+        path: ../../.build-linux/release/Hemony
       - type: file
         path: io.github.simmmmm.Jukebox.desktop
       - type: file

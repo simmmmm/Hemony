@@ -8,11 +8,11 @@
 // SettingsPage); About is the main menu's About Hemony. A group's title
 // only where it tells something the page's does not. Every row, its words,
 // its order and its group's note, as the other clients have them:
-// docs/design/settings.md.
+// docs/design/SYSTEM.md, Settings.
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum Preferences {
     /// The pages' names, for the walk (Shots.swift) to open one.

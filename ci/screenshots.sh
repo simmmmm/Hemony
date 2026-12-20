@@ -8,7 +8,7 @@
 #   - every main screen walked on an iPhone in dark, Home and Now Playing
 #     again in light, Linux's walk on a 13-inch iPad held sideways (each
 #     picture named as its Linux twin), and the narrowest wide window on an
-#     11-inch iPad held upright (JukeboxUITests/ScreenshotTests.swift);
+#     11-inch iPad held upright (HemonyUITests/ScreenshotTests.swift);
 #   - the pictures, named, in build/logs/screenshots/<device>/, which the
 #     workflow uploads with build/logs;
 #   - one contact sheet per device;
@@ -20,7 +20,7 @@
 # the store's round, a push of `store-walk`, ci/app.sh), on the runner
 # itself, for the Mac App Store's pictures (MacScreenshotTests.swift).
 # On the self-hosted Mac the walk is left out and the Mac's snapshots
-# ("mac-snap", JukeboxSnapshots/Snapshots.swift) are made instead, on every
+# ("mac-snap", HemonySnapshots/Snapshots.swift) are made instead, on every
 # push: the main screens drawn offscreen, nothing on the Mac's screen.
 #
 # Why: the app is developed without a Mac at hand, so the pictures are how
@@ -71,13 +71,13 @@ iphone=${SHOTS_IPHONE:-iPhone 17 Pro}
 # two runners walk at once (mac-5, mac-6): each its own pair, from its
 # name, so neither signs in to the other's server (run 44759219953: mac-6's
 # server held 8096, and this run's walks found nothing to sign in to). The
-# walks are told it (JUKEBOX_SERVER in the tests).
+# walks are told it (HEMONY_SERVER in the tests).
 port=8096
 if [[ ${RUNNER_ENVIRONMENT:-} == self-hosted ]]; then
   port=$(( 18000 + $(printf '%s' "${RUNNER_NAME:-local}" | cksum | cut -d' ' -f1) % 400 * 2 ))
 fi
 snap_port=$(( port + 1 ))
-export TEST_RUNNER_JUKEBOX_SERVER=localhost:$port
+export TEST_RUNNER_HEMONY_SERVER=localhost:$port
 out=build/logs/screenshots
 # Result bundles, exports, the derived data and the branch: not uploaded.
 work=build/screenshots
@@ -91,7 +91,7 @@ mkdir -p "$out" "$work"
 : > "$work/problems.txt"
 if [[ -n ${SEARCH_TERM:-} ]]; then
   # xcodebuild hands TEST_RUNNER_ variables to the tests, without the prefix.
-  export TEST_RUNNER_JUKEBOX_SEARCH=$SEARCH_TERM
+  export TEST_RUNNER_HEMONY_SEARCH=$SEARCH_TERM
 fi
 
 group() { echo "::group::$*"; }
@@ -234,7 +234,7 @@ else
   tail -20 "$work/contact-sheet-build.log"
 fi
 if bounded "$(allow 300)" xcrun swiftc -O -parse-as-library dev/fake-jellyfin.swift \
-    JukeboxKit/Sources/JukeboxKit/Subsonic/MD5.swift -o "$work/fake-jellyfin" > "$out/fake-jellyfin-build.log" 2>&1; then
+    HemonyKit/Sources/HemonyKit/Subsonic/MD5.swift -o "$work/fake-jellyfin" > "$out/fake-jellyfin-build.log" 2>&1; then
   # Its log is written a line at a time, so it is whole when it is stopped.
   # --song-lengths: songs of 2:30 to 5:30, as a real library has, not the
   # test library's few seconds, so the album pages and the scrubber look
@@ -423,14 +423,14 @@ endgroup
 
 group "The app and its UI tests, built for the simulator"
 built=false
-[[ -d Jukebox.xcodeproj ]] || xcodegen generate
+[[ -d Hemony.xcodeproj ]] || xcodegen generate
 sims=
 for kind in $ready; do [[ $kind == mac* ]] || sims="${sims:+$sims }$kind"; done
 if [[ -n $sims ]]; then
   first="udid_${sims%% *}"
   # For the first simulator's architecture only; the products serve the
   # other simulator as well (the same SDK, the same Mac).
-  if bounded "$(allow 1500)" xcodebuild build-for-testing -project Jukebox.xcodeproj -scheme Jukebox \
+  if bounded "$(allow 1500)" xcodebuild build-for-testing -project Hemony.xcodeproj -scheme Hemony \
       -configuration Debug -destination "id=${!first}" -derivedDataPath "$work/derived" \
       CODE_SIGNING_ALLOWED=NO > "$out/build-for-testing.log" 2>&1; then
     built=true
@@ -446,11 +446,11 @@ fi
 built_mac=false
 if [[ " $ready " == *" mac "* ]]; then
   products=$work/derived-mac/Build/Products/Debug
-  if bounded "$(allow 1200)" xcodebuild build-for-testing -project Jukebox.xcodeproj -scheme Jukebox \
+  if bounded "$(allow 1200)" xcodebuild build-for-testing -project Hemony.xcodeproj -scheme Hemony \
       -configuration Debug -destination 'platform=macOS' -derivedDataPath "$work/derived-mac" \
       CODE_SIGNING_ALLOWED=NO > "$out/build-for-testing-mac.log" 2>&1 \
       && adhoc_sign "$products/Hemony.app" >> "$out/build-for-testing-mac.log" 2>&1 \
-      && adhoc_sign_tests "$products/JukeboxUITests-Runner.app" >> "$out/build-for-testing-mac.log" 2>&1; then
+      && adhoc_sign_tests "$products/HemonyUITests-Runner.app" >> "$out/build-for-testing-mac.log" 2>&1; then
     built_mac=true
   else
     problem "the build for the Mac's walk failed (build-for-testing-mac.log)"
@@ -461,7 +461,7 @@ fi
 # linker alone: it runs from the command line, not sandboxed.
 built_snap=false
 if [[ " $ready " == *" mac-snap "* ]]; then
-  if bounded "$(allow 600)" xcodebuild build -project Jukebox.xcodeproj -scheme JukeboxSnapshots \
+  if bounded "$(allow 600)" xcodebuild build -project Hemony.xcodeproj -scheme HemonySnapshots \
       -configuration Debug -destination 'platform=macOS' -derivedDataPath "$work/derived-snap" \
       CODE_SIGNING_ALLOWED=NO > "$out/build-snapshots.log" 2>&1; then
     built_snap=true
@@ -496,7 +496,7 @@ is_picture() {
 
 # The pictures of one walk, named as the test named them, into the device's
 # folder; its missed list into the folder's missed.txt. Prints how many.
-# Two sources: the files the walk wrote itself (JUKEBOX_SHOTS), there even
+# Two sources: the files the walk wrote itself (HEMONY_SHOTS), there even
 # when the runner was stopped, and the result's exported attachments
 # (manifest.json), there when the files could not be written. The files win.
 collect() {
@@ -565,7 +565,7 @@ crashes() {
     # The decisive lines in the run's log too: the exception and the
     # crashed thread's first frames of the report's readable half.
     grep -E '"(type|signal|subtype|codes|indicator|message)"|"symbol"' "$report" | head -40
-  done < <(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 -name 'Jukebox*.ips' \
+  done < <(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 -name 'Hemony*.ips' \
     -newer "$work/started-$label" 2> /dev/null)
   if [[ $kind != mac ]]; then
     bounded 120 xcrun simctl spawn "$udid" log show --predicate 'process == "Hemony"' \
@@ -594,15 +594,15 @@ walk() {
   fi
   allowance=$(( limit - 150 ))
   mkdir -p "$direct"
-  # The walk writes each picture here as it takes it (JUKEBOX_SHOTS in the
+  # The walk writes each picture here as it takes it (HEMONY_SHOTS in the
   # test: xcodebuild hands TEST_RUNNER_ variables over without the prefix).
-  export TEST_RUNNER_JUKEBOX_SHOTS=$direct
+  export TEST_RUNNER_HEMONY_SHOTS=$direct
   echo "$label: $test on the $kind, at most $limit s"
   # Crash reports written after this moment are this walk's (crashes, below).
   touch "$work/started-$label"
-  bounded "$limit" xcodebuild test-without-building -project Jukebox.xcodeproj -scheme Jukebox \
+  bounded "$limit" xcodebuild test-without-building -project Hemony.xcodeproj -scheme Hemony \
     -destination "$destination" -derivedDataPath "$derived" \
-    -only-testing:"JukeboxUITests/$class/$test" -resultBundlePath "$result" \
+    -only-testing:"HemonyUITests/$class/$test" -resultBundlePath "$result" \
     -parallel-testing-enabled NO -test-timeouts-enabled YES \
     -default-test-execution-time-allowance "$allowance" \
     -maximum-test-execution-time-allowance "$allowance" \
@@ -665,7 +665,7 @@ snapshots_round() {
     sleep 0.5
   done
   CFFIXED_USER_HOME="$PWD/$work/snap-home" bounded "$limit" \
-    "$work/derived-snap/Build/Products/Debug/JukeboxSnapshots.app/Contents/MacOS/JukeboxSnapshots" \
+    "$work/derived-snap/Build/Products/Debug/HemonySnapshots.app/Contents/MacOS/HemonySnapshots" \
     "$PWD/$out/mac-snap" "localhost:$snap_port" -deviceID snapshots > "$out/mac-snap.log" 2>&1
   kill "$snap_server" 2> /dev/null
   wait "$snap_server" 2> /dev/null
@@ -685,7 +685,7 @@ snapshots_round() {
 # Foundation ("Library missing"), and it crashed again and again, each crash
 # a dialog on the Mac's screen. A directory is the lock: mkdir
 # is atomic. A lock older than 15 minutes is a cancelled run's, and is taken.
-boot_lock=/tmp/jukebox-simulator-boot.lock
+boot_lock=/tmp/hemony-simulator-boot.lock
 take_boot_lock() {
   local waited=0 holder
   until mkdir "$boot_lock" 2> /dev/null; do

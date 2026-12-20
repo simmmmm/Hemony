@@ -14,7 +14,7 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 import Observation
 
 enum MainWindow {
@@ -784,7 +784,7 @@ enum MainWindow {
         guard app.phase == .signedIn, let active = app.credentials else { return }
         let name = ServerWords.name(of: account)
         let others = app.accounts.saved.filter { !$0.isSameAccount(as: account) }
-        // The Mac's and the iPhone's words (docs/design/settings.md), with
+        // The Mac's and the iPhone's words (docs/design/SYSTEM.md, Settings), with
         // "computer" for their "Mac" or "iPhone".
         let body: String
         if !account.isSameAccount(as: active) {

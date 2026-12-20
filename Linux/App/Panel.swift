@@ -7,9 +7,9 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 
-// Whether the panel is open and on what: PanelState (Jukebox/App), shared
+// Whether the panel is open and on what: PanelState (Hemony/App), shared
 // with the iPad and the Mac.
 
 /// Whether there are lyrics to be had at all: the server's (Jellyfin 10.9
@@ -97,7 +97,7 @@ enum Panel {
 /// a hairline, then the song playing and the ones to come in one list, and
 /// on a station why the radio chose each, here and nowhere else (tells.md
 /// 5). The designer's spec, §3: shuffle, repeat and the dial sit next to the
-/// list they change. Its rows are UpNextList's (Jukebox/NowPlaying), shared
+/// list they change. Its rows are UpNextList's (Hemony/NowPlaying), shared
 /// with the iPad and the Mac; drawn here as numbered rows of 48 for an album
 /// or playlist, rows of 64 with their cover for songs queued from
 /// elsewhere, rows of 72 with the reason on a station.

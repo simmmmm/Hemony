@@ -4,13 +4,13 @@
 // Jellyfin, and to Linux's walk (dev/linux-screens.sh).
 //
 //   swiftc -O -parse-as-library dev/fake-jellyfin.swift \
-//     JukeboxKit/Sources/JukeboxKit/Subsonic/MD5.swift -o build/fake-jellyfin
+//     HemonyKit/Sources/HemonyKit/Subsonic/MD5.swift -o build/fake-jellyfin
 //   build/fake-jellyfin --port 8096 --data dev/demo
 //   build/fake-jellyfin --song-lengths    2:30–5:30 songs, for the pictures
 //   build/fake-jellyfin --slow-downloads  0.4–2 s a song downloaded, so its ring shows
 //   build/fake-jellyfin --handoff Studio  "Playing on Studio" offered on Home
 //   build/fake-jellyfin --host 0.0.0.0    every address, for a fake in a container
-//                                         on the Docker network "jukebox"
+//                                         on the Docker network "hemony"
 //
 // This machine only unless told (127.0.0.1 and ::1): it takes any token and
 // its user is an administrator, and the real test servers bind 127.0.0.1
@@ -22,7 +22,7 @@
 // until 15 November 2026, when the repository dropped its Python; it answers
 // as that did, request for request.
 //
-// It answers every route JukeboxKit's JellyfinClient uses, the way Jellyfin
+// It answers every route HemonyKit's JellyfinClient uses, the way Jellyfin
 // 12.4 does where the client depends on it (each measured on the test server;
 // the client's own comments say how): filters, sorts and pages as /Items does;
 // only the fields asked for; the play count going up at the start report; the
@@ -32,7 +32,7 @@
 // Connect is off. A route it does not know is logged as UNKNOWN ROUTE and
 // answered 404, so what is missing shows in the log.
 //
-// The sign-in screen asks every address both ways at once (JukeboxKit's
+// The sign-in screen asks every address both ways at once (HemonyKit's
 // MusicServers.detect): Jellyfin's /System/Info/Public and Subsonic's
 // /rest/ping.view. The fake answers the second as Jellyfin 12.4 does, measured
 // on the test server: 404 with no body, which the kit reads as "not a Subsonic
@@ -1402,7 +1402,7 @@ func capabilities(_ request: Request, _ q: Query, _ groups: [String?]) throws ->
 }
 
 /// --handoff NAME: another device, NAME, playing Quiet Rooms right now, as
-/// JukeboxKit's PlayState keeps it in a user's DisplayPreferences, so Home
+/// HemonyKit's PlayState keeps it in a user's DisplayPreferences, so Home
 /// offers "Playing on NAME" and its card shows in the walks. Saved again
 /// at every look (always live); what the app saves is answered and dropped,
 /// so every walk, and every device of a round, sees the same offer.

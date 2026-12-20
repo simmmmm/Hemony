@@ -1,7 +1,7 @@
 // What Swift cannot call in C as it is: functions with "..." and macros.
 // One small function each, nothing more.
-#ifndef JUKEBOX_GLUE_H
-#define JUKEBOX_GLUE_H
+#ifndef HEMONY_GLUE_H
+#define HEMONY_GLUE_H
 
 #include <adwaita.h>
 #include <gst/gst.h>
