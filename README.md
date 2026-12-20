@@ -52,9 +52,9 @@ To build from source and install into `~/.local` (needs Docker, not Swift):
 ## Build and test
 
 - `dev/linux-build.sh` builds the Linux client in Docker; run it with
-  `.build-linux/debug/Jukebox`.
+  `.build-linux/debug/Hemony`.
 - `dev/jellyfin-test-server.sh` starts a Jellyfin with a test library in
-  Docker, and `dev/kit-test.sh` builds and tests `JukeboxKit` against it.
+  Docker, and `dev/kit-test.sh` builds and tests `HemonyKit` against it.
 - The Apple app builds on GitHub's macOS runners through `ci/app.sh`. A
   commit message containing `[testflight]` uploads the build to TestFlight.
 

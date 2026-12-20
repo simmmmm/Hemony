@@ -6,17 +6,17 @@ libadwaita, one Swift codebase under both. `docs/ARCHITECTURE.md` is how
 it is built and who owns what; read it first. `docs/RADIO.md` is how the
 radio chooses, with measurements; `docs/LINUX.md` is the Linux client.
 
-- `JukeboxKit/` is Foundation only and is tested on Linux: `dev/jellyfin-test-server.sh`
+- `HemonyKit/` is Foundation only and is tested on Linux: `dev/jellyfin-test-server.sh`
   starts a real Jellyfin with a made-up library in Docker, `dev/kit-test.sh`
   builds and tests the package against it.
-- `Jukebox/` (the app for the iPhone, the iPad and the Mac) compiles on CI,
+- `Hemony/` (the app for the iPhone, the iPad and the Mac) compiles on CI,
   GitHub's macOS (`ci/app.sh`), and on the owner's Mac: built over SSH,
   signed from a Terminal session there (`docs/RELEASE.md`). This machine
   has no Xcode, so read Swift twice before pushing it.
   The files named in `Package.swift`'s `shared` are Linux's too: those do
   compile here, so build Linux after changing one.
 - `Linux/` is the Linux client, built and run here: `dev/linux-build.sh`
-  (Docker, no Swift needed on the machine), then `.build-linux/debug/Jukebox`.
+  (Docker, no Swift needed on the machine), then `.build-linux/debug/Hemony`.
 - The workflow file is generic and calls `ci/*.sh`: the session's token may not
   push workflow files, so change the scripts, not the workflow.
 - A commit message with `[testflight]` anywhere in it, body included, uploads
