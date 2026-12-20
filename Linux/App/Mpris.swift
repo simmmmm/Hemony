@@ -5,7 +5,7 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum Mpris {
     private static var lastElapsed: TimeInterval = 0
@@ -88,7 +88,7 @@ enum Mpris {
             }
         }
         // D-Bus object paths take letters, digits and "_" only.
-        let id = "/com/tijmen/Jukebox/track/" + entry.id.uuidString.replacingOccurrences(of: "-", with: "_")
+        let id = "/io/github/simmmmm/Hemony/track/" + entry.id.uuidString.replacingOccurrences(of: "-", with: "_")
         jb_mpris_update(player.isPlaying ? "Playing" : "Paused", id, track.name, track.artistLine,
                         track.albumName ?? "", file?.absoluteString ?? "",
                         gint64(player.duration * 1_000_000), player.upNext.isEmpty ? 0 : 1, 1)

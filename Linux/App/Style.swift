@@ -11,7 +11,7 @@
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum Style {
     private static let provider = gtk_css_provider_new()!
@@ -412,11 +412,11 @@ enum Glyphs {
         "radio-place": #"<g transform="scale(.5)"><path d="M3 28.6V14.5A13 13 0 0 1 29 14.5V28.6A1.4 1.4 0 0 1 26.2 28.6V14.5A10.2 10.2 0 0 0 5.8 14.5V28.6A1.4 1.4 0 0 1 3 28.6ZM7.7 28.6V14.5A8.3 8.3 0 0 1 24.3 14.5V28.6A1.4 1.4 0 0 1 21.5 28.6V14.5A5.5 5.5 0 0 0 10.5 14.5V28.6A1.4 1.4 0 0 1 7.7 28.6ZM12.76 26.26A3.24 3.24 0 0 1 19.24 26.26A3.24 3.24 0 0 1 12.76 26.26Z"/></g>"#,
     ]
 
-    /// The icon's name for `shape`: "jukebox-heart-symbolic".
-    static func name(_ shape: String) -> String { "jukebox-\(shape)-symbolic" }
+    /// The icon's name for `shape`: "hemony-heart-symbolic".
+    static func name(_ shape: String) -> String { "hemony-\(shape)-symbolic" }
 
     static func install() {
-        let folder = String(cString: g_get_user_cache_dir()) + "/jukebox/glyphs"
+        let folder = String(cString: g_get_user_cache_dir()) + "/hemony/glyphs"
         try? FileManager.default.createDirectory(atPath: folder, withIntermediateDirectories: true)
         for (shape, body) in shapes {
             let svg = #"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">"# + body + "</svg>"

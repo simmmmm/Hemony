@@ -30,7 +30,7 @@ mkdir -p "$work"
 sed "/^      - type: git\$/,/^        tag:/c\\
       - type: dir\\
         path: $PWD\\
-        skip: [.git, .build-linux, build, .claude, JukeboxKit/.build, dev/__pycache__]" \
+        skip: [.git, .build-linux, build, .claude, HemonyKit/.build, dev/__pycache__]" \
   "$manifest" > "$work/$id.yml"
 
 "${builder[@]}" --user --install-deps-from=flathub --force-clean --disable-rofiles-fuse \

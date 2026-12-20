@@ -6,7 +6,7 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 /// The sessions in the desktop's keyring (libsecret: GNOME Keyring,
 /// KWallet): a server's token is as good as a password to it. The

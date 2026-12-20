@@ -6,7 +6,7 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 import Observation
 
 // MARK: Navigation
@@ -48,7 +48,7 @@ enum Nav {
         adw_toolbar_view_add_top_bar(ptr(toolbar), header)
         adw_toolbar_view_set_content(ptr(toolbar), content)
         let page = adw_navigation_page_new(toolbar, title)!
-        g_object_set_data(ptr(raw(page)), "jukebox-search", raw(search))
+        g_object_set_data(ptr(raw(page)), "hemony-search", raw(search))
         if let shows { keep(ShownBox(shows), on: raw(page), as: "shown") }
         return page
     }
@@ -77,7 +77,7 @@ enum Nav {
 
     /// The search field in `page`'s header.
     static func searchField(of page: NavPage) -> Widget? {
-        g_object_get_data(ptr(raw(page)), "jukebox-search").map { $0.assumingMemoryBound(to: GtkWidget.self) }
+        g_object_get_data(ptr(raw(page)), "hemony-search").map { $0.assumingMemoryBound(to: GtkWidget.self) }
     }
 
     /// A page opened from anywhere, Now Playing too: Now Playing makes way.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A real Emby in Docker on the made-up library dev/jellyfin-test-server.sh
 # makes (read-only, so run that first), set up through the API, for
-# JukeboxKit's Emby tests (dev/kit-test.sh runs them when it is up) and the
+# HemonyKit's Emby tests (dev/kit-test.sh runs them when it is up) and the
 # Linux client. Idempotent: a second run keeps what is there.
 #
 #   dev/emby-test-server.sh          start, set up, print the URL
@@ -9,7 +9,7 @@
 #                                    folder only; the library stays)
 #
 # User "test", password "test". The server is "emby" on the Docker network
-# "jukebox" (port 8096), and localhost:8097 from here: Emby's own port is
+# "hemony" (port 8096), and localhost:8097 from here: Emby's own port is
 # Jellyfin's, which the Jellyfin test server has.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,12 +17,12 @@ cd "$(dirname "$0")/.."
 # Emby 4.10.2, the version docs/SERVERS.md measured, not :latest (which a
 # machine keeps at its first pull): raised on purpose.
 IMAGE=emby/embyserver:4.10.2.0
-DATA=${JUKEBOX_EMBY_DATA:-$HOME/.cache/jukebox-emby-test}
-MEDIA=${JUKEBOX_TEST_DATA:-$HOME/.cache/jukebox-test}/media
-NAME=${JUKEBOX_EMBY_CONTAINER:-jukebox-emby}
-PORT=${JUKEBOX_EMBY_PORT:-8097}
+DATA=${HEMONY_EMBY_DATA:-$HOME/.cache/hemony-emby-test}
+MEDIA=${HEMONY_TEST_DATA:-$HOME/.cache/hemony-test}/media
+NAME=${HEMONY_EMBY_CONTAINER:-hemony-emby}
+PORT=${HEMONY_EMBY_PORT:-8097}
 URL=http://localhost:$PORT
-AUTH='MediaBrowser Client="JukeboxTests", Device="Linux", DeviceId="jukebox-tests", Version="1.0"'
+AUTH='MediaBrowser Client="HemonyTests", Device="Linux", DeviceId="hemony-tests", Version="1.0"'
 
 [[ -d $MEDIA/music ]] || { echo "No library at $MEDIA/music: dev/jellyfin-test-server.sh makes it." >&2; exit 1; }
 # A container made from another image (an older pin, or :latest before the
@@ -36,14 +36,14 @@ if [[ ${1:-} == --reset || ( -n $running && $running != "$IMAGE" ) ]]; then
   rm -rf "$DATA"
 fi
 mkdir -p "$DATA/config"
-docker network inspect jukebox >/dev/null 2>&1 || docker network create jukebox >/dev/null
+docker network inspect hemony >/dev/null 2>&1 || docker network create hemony >/dev/null
 
 if ! docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
   docker rm -f "$NAME" >/dev/null 2>&1 || true
-  alias=emby; [[ $NAME == jukebox-emby ]] || alias=$NAME
+  alias=emby; [[ $NAME == hemony-emby ]] || alias=$NAME
   # As whoever runs this, so --reset can remove what it writes (as root
   # otherwise, measured).
-  docker run -d --name "$NAME" --network jukebox --network-alias "$alias" \
+  docker run -d --name "$NAME" --network hemony --network-alias "$alias" \
     -e UID="$(id -u)" -e GID="$(id -g)" \
     -p "${TEST_SERVER_BIND:-127.0.0.1}:$PORT:8096" -v "$DATA/config:/config" -v "$MEDIA:/media:ro" "$IMAGE" >/dev/null
 fi

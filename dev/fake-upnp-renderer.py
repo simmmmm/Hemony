@@ -17,8 +17,8 @@
 # FAKE_NO_QUEUE=1 faults on the queue's actions.
 #
 #   dev/fake-upnp-renderer.py 1400
-#   JUKEBOX_UPNP_DEVICE=http://127.0.0.1:1400/xml/device_description.xml \
-#     JUKEBOX_CHECK=upnp .build-linux/debug/Jukebox
+#   HEMONY_UPNP_DEVICE=http://127.0.0.1:1400/xml/device_description.xml \
+#     HEMONY_CHECK=upnp .build-linux/debug/Hemony
 # The plain renderer: …/xml/renderer.xml instead.
 import html
 import os
@@ -51,7 +51,7 @@ DESCRIPTION = f"""<?xml version="1.0" encoding="utf-8" ?>
 RENDERER = f"""<?xml version="1.0"?>
 <root xmlns="urn:schemas-upnp-org:device-1-0"><device>
 <deviceType>urn:schemas-upnp-org:device:MediaRenderer:1</deviceType>
-<friendlyName>Fake Speaker</friendlyName><manufacturer>Jukebox</manufacturer><modelName>Fake Renderer</modelName>
+<friendlyName>Fake Speaker</friendlyName><manufacturer>Hemony</manufacturer><modelName>Fake Renderer</modelName>
 <UDN>uuid:fake-renderer-1</UDN><serviceList>
 <service><serviceType>urn:schemas-upnp-org:service:RenderingControl:1</serviceType>
 <controlURL>/MediaRenderer/RenderingControl/Control</controlURL></service>

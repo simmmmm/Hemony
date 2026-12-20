@@ -1,6 +1,6 @@
 // Better Radio: the one step after the first sign-in, and once after the
 // update for those who never chose, as the iPhone's, the iPad's and the
-// Mac's sheet (Jukebox/Settings/BetterRadioView.swift). On by default, asked
+// Mac's sheet (Hemony/Settings/BetterRadioView.swift). On by default, asked
 // briefly during onboarding: ListenBrainz and this together, on or off. GNOME's
 // form for one question: an alert
 // dialog, Turn On the suggested response and the default, Not Now beside
@@ -8,7 +8,7 @@
 // changes it later.
 
 import CAdw
-import JukeboxKit
+import HemonyKit
 
 enum BetterRadio {
     private static var isShowing = false

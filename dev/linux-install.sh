@@ -11,19 +11,19 @@ bin=${XDG_BIN_HOME:-$HOME/.local/bin}
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 id=io.github.simmmmm.Jukebox
 if [[ ${1:-} == --remove ]]; then
-  rm -f "$bin/jukebox" "$data/applications/$id.desktop" "$data/icons/hicolor/scalable/apps/$id.svg"
-  rm -rf "$data/jukebox/servers"
+  rm -f "$bin/hemony" "$data/applications/$id.desktop" "$data/icons/hicolor/scalable/apps/$id.svg"
+  rm -rf "$data/hemony/servers"
   echo "removed"
   exit 0
 fi
 dev/linux-build.sh release
-install -Dm755 .build-linux/release/Jukebox "$bin/jukebox"
+install -Dm755 .build-linux/release/Hemony "$bin/hemony"
 install -Dm644 Linux/data/$id.svg "$data/icons/hicolor/scalable/apps/$id.svg"
 # The servers' own marks on the sign-in page (SignInPage.serverMarks).
-install -Dm644 -t "$data/jukebox/servers" docs/brand/servers/*
+install -Dm644 -t "$data/hemony/servers" docs/brand/servers/*
 # The entry starts the binary by its whole path: ~/.local/bin is not on
 # every session's PATH.
-install -Dm644 /dev/stdin "$data/applications/$id.desktop" < <(sed "s|^Exec=jukebox|Exec=$bin/jukebox|" Linux/data/$id.desktop)
+install -Dm644 /dev/stdin "$data/applications/$id.desktop" < <(sed "s|^Exec=hemony|Exec=$bin/hemony|" Linux/data/$id.desktop)
 update-desktop-database "$data/applications" 2>/dev/null || true
 gtk4-update-icon-cache -q "$data/icons/hicolor" 2>/dev/null || true
 echo "installed: Hemony is in the overview"

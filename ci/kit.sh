@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # CI's kit job (.github/workflows/ci.yml, on GitHub's Linux): a real Jellyfin
 # with the made-up library, a real Navidrome and a real Plex (unclaimed, with
-# no way out) on the same library, then JukeboxKit's build and every test
+# no way out) on the same library, then HemonyKit's build and every test
 # against them — the same scripts as on a
 # developer's machine. Jellyfin first: its script makes the library.
 # Then the Linux client's two checks that need no window.
@@ -45,8 +45,8 @@ timeout 10m dev/kit-test.sh --no-parallel
 # thirty.
 if [[ $(ldconfig -p 2> /dev/null) == *libadwaita-1.so.0* ]]; then
   dev/linux-build.sh
-  JUKEBOX_CHECK=queue timeout 5m .build-linux/debug/Jukebox
-  DBUS_SESSION_BUS_ADDRESS=disabled: JUKEBOX_CHECK=accounts timeout 5m .build-linux/debug/Jukebox
+  HEMONY_CHECK=queue timeout 5m .build-linux/debug/Hemony
+  DBUS_SESSION_BUS_ADDRESS=disabled: HEMONY_CHECK=accounts timeout 5m .build-linux/debug/Hemony
 else
   echo "::warning::No libadwaita on this runner: the queue's and the accounts' checks did not run (dev/linux-errors.sh)."
 fi

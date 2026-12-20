@@ -10,7 +10,7 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum PlayerBar {
     /// What a narrow window changes (MainWindow's breakpoints): the volume
@@ -300,7 +300,7 @@ enum PlayerBar {
     /// show (Style's `covered`).
     private static func over(_ line: Widget, _ links: Widget) -> Widget {
         let follower = jb_marquee_new(links, line)!
-        g_object_set_data(ptr(raw(follower)), "jukebox-over", raw(line))
+        g_object_set_data(ptr(raw(follower)), "hemony-over", raw(line))
         return follower
     }
 
@@ -309,7 +309,7 @@ enum PlayerBar {
     private static let placeLink: @convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?,
                                                   UnsafeMutablePointer<GdkRectangle>?, UnsafeMutableRawPointer?) -> gboolean = { overlay, link, place, _ in
         guard let overlay, let link, let place,
-              let words = g_object_get_data(ptr(link), "jukebox-over") else { return 0 }
+              let words = g_object_get_data(ptr(link), "hemony-over") else { return 0 }
         var bounds = graphene_rect_t()
         guard gtk_widget_compute_bounds(ptr(words), ptr(overlay), &bounds) != 0 else { return 0 }
         place.pointee = GdkRectangle(x: Int32(bounds.origin.x.rounded()), y: Int32(bounds.origin.y.rounded()),
@@ -441,7 +441,7 @@ enum PlayerBar {
 /// Three zones in a row: the middle one a share of the row, in the row's
 /// own middle; the two outer ones what is left, half each. So the middle is
 /// the window's middle and not the middle of the room the song's title
-/// leaves. The widths are DesktopMeasures.zones (Jukebox/Components), the
+/// leaves. The widths are DesktopMeasures.zones (Hemony/Components), the
 /// iPad's and the Mac's bar's too. Narrower than the outer zones' least
 /// allows (below 600, where the spec has the iPhone's mini player, not
 /// built yet), the middle gives way, down to its own least; narrower than
@@ -740,7 +740,7 @@ enum NowPlayingPage {
     /// Lying over the page, the panel keeps its ground: the room shows
     /// under it otherwise.
     /// The sleep timer, a moon beside ⋮, as the iPhone's and the Mac's
-    /// (Jukebox/NowPlaying/SleepTimerMenu.swift): before it the time left,
+    /// (Hemony/NowPlaying/SleepTimerMenu.swift): before it the time left,
     /// or what it waits for ("End of Album"). The timer is the queue's.
     private static func sleepTimer() -> Widget {
         let left = label("", "t15", "times")

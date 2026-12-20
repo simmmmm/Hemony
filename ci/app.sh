@@ -41,9 +41,9 @@ trap finish EXIT
 # the redactor, a line at a time so the log still streams, and ends with
 # the script's own status. GitHub's ::group:: and ::error:: lines pass as
 # they are.
-if [[ -z ${JUKEBOX_REDACTED:-} ]]; then
+if [[ -z ${HEMONY_REDACTED:-} ]]; then
   set +e
-  JUKEBOX_REDACTED=1 bash ci/app.sh "$@" 2>&1 \
+  HEMONY_REDACTED=1 bash ci/app.sh "$@" 2>&1 \
     | (unset GH_TOKEN ASC_KEY_P8 ASC_KEY_ID ASC_ISSUER_ID; REDACT_SECRETS=$redact_secrets bash ci/redact.sh -)
   exit "${PIPESTATUS[0]}"
 fi
@@ -53,7 +53,7 @@ fi
 # which slowed the runs down further. The lock is a
 # directory with the holder's PID: one left by a cancelled job is taken over.
 if [[ ${RUNNER_ENVIRONMENT:-} == self-hosted && $(uname) == Darwin ]]; then
-  job_lock=/tmp/jukebox-app-job.lock
+  job_lock=/tmp/hemony-app-job.lock
   until mkdir "$job_lock" 2> /dev/null; do
     holder=$(cat "$job_lock/pid" 2> /dev/null || true)
     if [[ -n $holder ]] && kill -0 "$holder" 2> /dev/null; then
@@ -177,7 +177,7 @@ xcodegen generate
 # xcodebuild repeats its arguments at the top of the log, which is uploaded.
 # Not exported, so the screenshots' builds have none. GitHub's own runners
 # have no file, and build without a key.
-lastfm_file=$HOME/.config/jukebox-ci/lastfm-app-key
+lastfm_file=$HOME/.config/hemony-ci/lastfm-app-key
 lastfm_key=
 if [[ -r $lastfm_file ]]; then
   lastfm_key=$(tr -d ' \t\r\n' < "$lastfm_file")
@@ -267,7 +267,7 @@ carplay_signed() {
   return $missing
 }
 
-# Whether the widget is in the app (PlugIns/JukeboxWidget.appex, on the Mac
+# Whether the widget is in the app (PlugIns/HemonyWidget.appex, on the Mac
 # Contents/PlugIns/), and the app and the widget both carry the App Group the
 # snapshot is written into (docs/RELEASE.md, The widget): without it in
 # either signature the widget shows nothing but "Sign in". The Mac's widget
@@ -276,7 +276,7 @@ carplay_signed() {
 widget_signed() {
   local app=$1 bundle part signed missing=0 plugins=$1/PlugIns mac=false
   if [[ -d $app/Contents ]]; then plugins=$app/Contents/PlugIns mac=true; fi
-  for bundle in "$app" "$plugins/JukeboxWidget.appex"; do
+  for bundle in "$app" "$plugins/HemonyWidget.appex"; do
     part=widget
     if [[ $bundle == "$app" ]]; then part=app; fi
     if [[ ! -d $bundle ]]; then
@@ -304,7 +304,7 @@ widget_signed() {
 
 if [[ ${TESTFLIGHT:-false} != true ]]; then
   set +e
-  LASTFM_APP_KEY=$lastfm_key xcodebuild build -project Jukebox.xcodeproj -scheme Jukebox -configuration Debug \
+  LASTFM_APP_KEY=$lastfm_key xcodebuild build -project Hemony.xcodeproj -scheme Hemony -configuration Debug \
     -destination 'generic/platform=iOS' -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO \
     > build/logs/build.log 2>&1
   status=$?
@@ -334,7 +334,7 @@ if [[ ${TESTFLIGHT:-false} != true ]]; then
   # Mac-only error never hides the iPhone's. Signed ad hoc, as its archive
   # is, so the signatures carry the entitlements widget_signed reads.
   set +e
-  LASTFM_APP_KEY=$lastfm_key xcodebuild build -project Jukebox.xcodeproj -scheme Jukebox -configuration Debug \
+  LASTFM_APP_KEY=$lastfm_key xcodebuild build -project Hemony.xcodeproj -scheme Hemony -configuration Debug \
     -destination 'generic/platform=macOS' -derivedDataPath build/derived-mac \
     CODE_SIGNING_ALLOWED=NO \
     > build/logs/build-mac.log 2>&1
@@ -407,22 +407,22 @@ auth=(-allowProvisioningUpdates
 # the account had as many as Apple allows: "Your account has reached the
 # maximum number of certificates" (run 28). Ad hoc needs no certificate.
 set +e
-LASTFM_APP_KEY=$lastfm_key xcodebuild archive -project Jukebox.xcodeproj -scheme Jukebox -configuration Release \
-  -destination 'generic/platform=iOS' -archivePath build/Jukebox.xcarchive \
+LASTFM_APP_KEY=$lastfm_key xcodebuild archive -project Hemony.xcodeproj -scheme Hemony -configuration Release \
+  -destination 'generic/platform=iOS' -archivePath build/Hemony.xcarchive \
   DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$build_number" CODE_SIGNING_ALLOWED=NO \
   > build/logs/archive.log 2>&1
 status=$?
 if [[ $status == 0 ]]; then
-  adhoc_sign build/Jukebox.xcarchive/Products/Applications/Hemony.app || status=1
+  adhoc_sign build/Hemony.xcarchive/Products/Applications/Hemony.app || status=1
 fi
 set -e
 { grep -E 'error:|ARCHIVE (SUCCEEDED|FAILED)' build/logs/archive.log || true; } | sed "s#$PWD/##g" | sort -u > build/logs/archive-errors.txt
 head -200 build/logs/archive-errors.txt
 report build/logs/archive.log "Archive errors"
 [[ $status == 0 ]] || exit $status
-carplay_signed build/Jukebox.xcarchive/Products/Applications/Hemony.app archive
-widget_signed build/Jukebox.xcarchive/Products/Applications/Hemony.app archive
-lastfm_in build/Jukebox.xcarchive/Products/Applications/Hemony.app archive
+carplay_signed build/Hemony.xcarchive/Products/Applications/Hemony.app archive
+widget_signed build/Hemony.xcarchive/Products/Applications/Hemony.app archive
+lastfm_in build/Hemony.xcarchive/Products/Applications/Hemony.app archive
 
 # destination export leaves the ipa on the runner; upload sends it.
 export_options() {
@@ -446,7 +446,7 @@ export_options export > build/ExportOptions-ipa.plist
 # first, so this export is checked, and only then does the second upload.
 # A build whose store signature lacks CarPlay is never uploaded.
 set +e
-xcodebuild -exportArchive -archivePath build/Jukebox.xcarchive \
+xcodebuild -exportArchive -archivePath build/Hemony.xcarchive \
   -exportOptionsPlist build/ExportOptions-ipa.plist -exportPath build/export-ipa "${auth[@]}" \
   > build/logs/export-ipa.log 2>&1
 status=$?
@@ -462,7 +462,7 @@ carplay_signed build/ipa/Payload/Hemony.app ipa
 widget_signed build/ipa/Payload/Hemony.app ipa
 
 set +e
-xcodebuild -exportArchive -archivePath build/Jukebox.xcarchive \
+xcodebuild -exportArchive -archivePath build/Hemony.xcarchive \
   -exportOptionsPlist build/ExportOptions.plist -exportPath build/export "${auth[@]}" \
   > build/logs/export.log 2>&1
 status=$?
@@ -487,21 +487,21 @@ else
   # that shows the portal's App Group (docs/RELEASE.md, The widget); a Mac
   # build without the widget and the group is never uploaded.
   set +e
-  LASTFM_APP_KEY=$lastfm_key xcodebuild archive -project Jukebox.xcodeproj -scheme Jukebox -configuration Release \
-    -destination 'generic/platform=macOS' -archivePath build/Jukebox-mac.xcarchive \
+  LASTFM_APP_KEY=$lastfm_key xcodebuild archive -project Hemony.xcodeproj -scheme Hemony -configuration Release \
+    -destination 'generic/platform=macOS' -archivePath build/Hemony-mac.xcarchive \
     DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$build_number" \
     CODE_SIGNING_ALLOWED=NO \
     > build/logs/archive-mac.log 2>&1
   mac_status=$?
   if [[ $mac_status == 0 ]]; then
-    adhoc_sign build/Jukebox-mac.xcarchive/Products/Applications/Hemony.app || mac_status=1
+    adhoc_sign build/Hemony-mac.xcarchive/Products/Applications/Hemony.app || mac_status=1
   fi
   if [[ $mac_status == 0 ]]; then
-    widget_signed build/Jukebox-mac.xcarchive/Products/Applications/Hemony.app "Mac archive" || mac_status=1
-    lastfm_in build/Jukebox-mac.xcarchive/Products/Applications/Hemony.app "Mac archive" || mac_status=1
+    widget_signed build/Hemony-mac.xcarchive/Products/Applications/Hemony.app "Mac archive" || mac_status=1
+    lastfm_in build/Hemony-mac.xcarchive/Products/Applications/Hemony.app "Mac archive" || mac_status=1
   fi
   if [[ $mac_status == 0 ]]; then
-    xcodebuild -exportArchive -archivePath build/Jukebox-mac.xcarchive \
+    xcodebuild -exportArchive -archivePath build/Hemony-mac.xcarchive \
       -exportOptionsPlist build/ExportOptions-ipa.plist -exportPath build/export-mac-pkg "${auth[@]}" \
       > build/logs/export-mac-pkg.log 2>&1
     mac_status=$?
@@ -517,7 +517,7 @@ else
     widget_signed "${mac_app:-build/pkg/Hemony.app}" "Mac pkg" || mac_status=1
   fi
   if [[ $mac_status == 0 ]]; then
-    xcodebuild -exportArchive -archivePath build/Jukebox-mac.xcarchive \
+    xcodebuild -exportArchive -archivePath build/Hemony-mac.xcarchive \
       -exportOptionsPlist build/ExportOptions.plist -exportPath build/export-mac "${auth[@]}" \
       > build/logs/export-mac.log 2>&1
     mac_status=$?

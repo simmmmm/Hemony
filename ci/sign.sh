@@ -16,19 +16,19 @@
 # widget_signed read the same thing on both runners. Inside out, without
 # --deep, so the widget keeps its own entitlements.
 adhoc_sign() {
-  local app=$1 code plugins=$1/PlugIns app_entitlements=Jukebox/Jukebox-iOS.entitlements
-  local widget_entitlements=JukeboxWidget/JukeboxWidget.entitlements
+  local app=$1 code plugins=$1/PlugIns app_entitlements=Hemony/Hemony-iOS.entitlements
+  local widget_entitlements=HemonyWidget/HemonyWidget.entitlements
   if [[ -d $app/Contents ]]; then
     plugins=$app/Contents/PlugIns
-    app_entitlements=Jukebox/Jukebox-macOS.entitlements
-    widget_entitlements=JukeboxWidget/JukeboxWidget-macOS.entitlements
+    app_entitlements=Hemony/Hemony-macOS.entitlements
+    widget_entitlements=HemonyWidget/HemonyWidget-macOS.entitlements
   fi
   while IFS= read -r code; do
     codesign --force --sign - --timestamp=none "$code" || return 1
   done < <(find "$app" -name '*.framework' -prune -print -o -name '*.dylib' -print)
-  if [[ -d $plugins/JukeboxWidget.appex ]]; then
+  if [[ -d $plugins/HemonyWidget.appex ]]; then
     codesign --force --sign - --timestamp=none --entitlements "$widget_entitlements" \
-      "$plugins/JukeboxWidget.appex" || return 1
+      "$plugins/HemonyWidget.appex" || return 1
   fi
   codesign --force --sign - --timestamp=none --entitlements "$app_entitlements" "$app"
 }

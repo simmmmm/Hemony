@@ -18,5 +18,5 @@ if grep -nE 'g_object_(un)?ref\([^)]*\.pointer' Linux/App/*.swift; then
   echo "A Texture's reference is its own: no g_object_ref or g_object_unref of its .pointer"
   built=1
 fi
-[[ $built == 0 ]] && JUKEBOX_CHECK=queue ".build-linux/${1:-debug}/Jukebox" \
-  && DBUS_SESSION_BUS_ADDRESS=disabled: JUKEBOX_CHECK=accounts ".build-linux/${1:-debug}/Jukebox"
+[[ $built == 0 ]] && HEMONY_CHECK=queue ".build-linux/${1:-debug}/Hemony" \
+  && DBUS_SESSION_BUS_ADDRESS=disabled: HEMONY_CHECK=accounts ".build-linux/${1:-debug}/Hemony"

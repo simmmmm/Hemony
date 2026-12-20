@@ -3,7 +3,7 @@
 # Ubuntu 24.04 with GTK 4, libadwaita 1.5 and GStreamer), as the kit is
 # tested there (dev/kit-test.sh): no Swift is needed on the machine itself.
 #
-#   dev/linux-build.sh            debug build  -> .build-linux/debug/Jukebox
+#   dev/linux-build.sh            debug build  -> .build-linux/debug/Hemony
 #   dev/linux-build.sh release    release build
 #
 # Swift's own libraries are linked in (--static-swift-stdlib), so the binary
@@ -23,9 +23,9 @@ fi
 # Tagged by the Dockerfile itself: a package added there (libsoup, 18
 # November 2026) builds a new image rather than using the old one; the
 # plain name follows the newest, for dev/linux-screens.sh.
-image=jukebox-linux-build:$(cksum < dev/linux/Dockerfile | cut -d" " -f1)
+image=hemony-linux-build:$(cksum < dev/linux/Dockerfile | cut -d" " -f1)
 if ! docker image inspect "$image" >/dev/null 2>&1; then
-  docker build -t "$image" -t jukebox-linux-build dev/linux
+  docker build -t "$image" -t hemony-linux-build dev/linux
 fi
 config=${1:-debug}
 # .build-linux is on the host (so the binary can be run there), owned by
@@ -43,7 +43,7 @@ key=${LASTFM_APP_KEY:-$( { sed -n 's/^LASTFM_APP_KEY=//p' .env 2>/dev/null || tr
 # The build number, the same as the Apple build of this commit: CI's run
 # number and attempt, as ci/app.sh gives TestFlight. Empty for a commit
 # CI has not seen (not pushed yet) or without gh.
-build=${JUKEBOX_BUILD:-$(gh run list --commit "$(git rev-parse HEAD)" --workflow CI -L 1 \
+build=${HEMONY_BUILD:-$(gh run list --commit "$(git rev-parse HEAD)" --workflow CI -L 1 \
   --json number,attempt -q '.[0] | "\(.number).\(.attempt)"' 2>/dev/null || true)}
 [[ $build =~ ^[0-9.]*$ ]] || build=
 keys="// Written by dev/linux-build.sh from .env and CI; not in git.
@@ -56,4 +56,4 @@ echo "Last.fm app key: ${#key} characters; build ${build:-none}"
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/src" -v "$PWD/.build-linux:/build" \
   -w /src "$image" \
   swift build -c "$config" --static-swift-stdlib --scratch-path /build
-echo ".build-linux/$config/Jukebox"
+echo ".build-linux/$config/Hemony"

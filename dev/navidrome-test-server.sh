@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A real Navidrome in Docker on the same made-up library as
 # dev/jellyfin-test-server.sh (the library is that script's to make), for
-# JukeboxKit's Subsonic tests (dev/kit-test.sh passes NAVIDROME_URL when it
+# HemonyKit's Subsonic tests (dev/kit-test.sh passes NAVIDROME_URL when it
 # runs) and for measuring the Subsonic API (docs/SERVERS.md). Idempotent: a
 # second run keeps what is there.
 #
@@ -9,8 +9,8 @@
 #   dev/navidrome-test-server.sh --reset  throw Navidrome's database away first
 #
 # User "test", password "test" (the first user Navidrome makes is its admin).
-# The server is "navidrome" on the Docker network "jukebox" (port 4533), and
-# localhost:4533 from here. Its database is in ~/.cache/jukebox-test-navidrome,
+# The server is "navidrome" on the Docker network "hemony" (port 4533), and
+# localhost:4533 from here. Its database is in ~/.cache/hemony-test-navidrome,
 # apart from the library, so Jellyfin's --reset leaves it be (and the play
 # counts the tests make live there until this script's --reset).
 #
@@ -21,10 +21,10 @@ cd "$(dirname "$0")/.."
 # The version docs/SERVERS.md measured, not :latest (which a machine keeps
 # at its first pull): raised on purpose.
 IMAGE=deluan/navidrome:0.64.2
-LIBRARY=${JUKEBOX_TEST_DATA:-$HOME/.cache/jukebox-test}/media/music
-DATA=${JUKEBOX_NAVIDROME_DATA:-$HOME/.cache/jukebox-test-navidrome}
-NAME=${JUKEBOX_NAVIDROME_CONTAINER:-jukebox-navidrome}
-PORT=${JUKEBOX_NAVIDROME_PORT:-4533}
+LIBRARY=${HEMONY_TEST_DATA:-$HOME/.cache/hemony-test}/media/music
+DATA=${HEMONY_NAVIDROME_DATA:-$HOME/.cache/hemony-test-navidrome}
+NAME=${HEMONY_NAVIDROME_CONTAINER:-hemony-navidrome}
+PORT=${HEMONY_NAVIDROME_PORT:-4533}
 URL=http://localhost:$PORT
 
 # A container made from another image (an older pin, or :latest before the
@@ -44,7 +44,7 @@ if [[ ! -d $LIBRARY ]]; then
   exit 1
 fi
 mkdir -p "$DATA"
-docker network inspect jukebox >/dev/null 2>&1 || docker network create jukebox >/dev/null
+docker network inspect hemony >/dev/null 2>&1 || docker network create hemony >/dev/null
 
 # A container that runs but keeps its database elsewhere (an older version
 # of this script put it beside the library) is made again.
@@ -62,7 +62,7 @@ if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
   for i in 1 2 3 4; do docker pull -q "$IMAGE" >/dev/null && break; (( i == 4 )) && exit 1; sleep $((i * 5)); done
 fi
 
-alias=navidrome; [[ $NAME == jukebox-navidrome ]] || alias=$NAME
+alias=navidrome; [[ $NAME == hemony-navidrome ]] || alias=$NAME
 if ! docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
   docker rm -f "$NAME" >/dev/null 2>&1 || true
   # No Last.fm, Spotify, Deezer or ListenBrainz: the made-up artists are not
@@ -70,10 +70,10 @@ if ! docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
   # without its agents is measured in docs/SERVERS.md ("Navidrome without
   # its agents"). No scheduled scans: the library does not change.
   # -u: the library under ~/.cache is this user's; Navidrome writes only /data.
-  # JUKEBOX_NAVIDROME_SHARING=false: a server whose owner turned sharing
+  # HEMONY_NAVIDROME_SHARING=false: a server whose owner turned sharing
   # off, for the kit's test that Share is then not offered.
-  sharing=(); [[ -n ${JUKEBOX_NAVIDROME_SHARING:-} ]] && sharing=(-e "ND_ENABLESHARING=$JUKEBOX_NAVIDROME_SHARING")
-  docker run -d --name "$NAME" --network jukebox --network-alias "$alias" \
+  sharing=(); [[ -n ${HEMONY_NAVIDROME_SHARING:-} ]] && sharing=(-e "ND_ENABLESHARING=$HEMONY_NAVIDROME_SHARING")
+  docker run -d --name "$NAME" --network hemony --network-alias "$alias" \
     -u "$(id -u):$(id -g)" -p "${TEST_SERVER_BIND:-127.0.0.1}:$PORT:4533" "${sharing[@]}" \
     -e ND_LOGLEVEL=warn -e ND_AGENTS="" -e ND_LASTFM_ENABLED=false -e ND_SPOTIFY_ID="" \
     -e ND_DEEZER_ENABLED=false -e ND_LISTENBRAINZ_ENABLED=false -e ND_ENABLEINSIGHTSCOLLECTOR=false \
@@ -108,9 +108,9 @@ curl -s -X POST "$URL/auth/createAdmin" -H 'Content-Type: application/json' \
   -d '{"username":"test","password":"test"}' -o /dev/null || true
 
 # Token authentication, as Hemony signs in: t = md5(password + salt).
-SALT=jukeboxtests
+SALT=hemonytests
 TOKEN=$(printf '%s' "test$SALT" | md5sum | cut -d' ' -f1)
-Q="u=test&t=$TOKEN&s=$SALT&v=1.16.1&c=JukeboxTests&f=json"
+Q="u=test&t=$TOKEN&s=$SALT&v=1.16.1&c=HemonyTests&f=json"
 rest() { curl -sf "$URL/rest/$1.view?$Q${2:+&$2}"; }
 
 ping_ok() { rest ping | grep -q '"status":"ok"'; }

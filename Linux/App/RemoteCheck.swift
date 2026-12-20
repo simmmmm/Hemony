@@ -1,7 +1,7 @@
 // A check of this device as a speaker the phone controls (RemoteControl),
 // end to end through libsoup's socket, against the Jellyfin or Emby in
-// JUKEBOX_REMOTE_URL (user test/test; never one with anyone's music on it):
-// JUKEBOX_CHECK=remote. A speaker session opens its socket and is listed to
+// HEMONY_REMOTE_URL (user test/test; never one with anyone's music on it):
+// HEMONY_CHECK=remote. A speaker session opens its socket and is listed to
 // a second session, the "phone", which plays three songs from the second,
 // skips, pauses, sets the volume; the speaker's queue must follow, and the
 // phone must read back what the speaker plays. Exit 0 when it all came.
@@ -9,7 +9,7 @@
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 /// The queue with no engine: every song has an address, none plays.
 private final class SilentQueue: PlayQueue {
@@ -19,11 +19,11 @@ private final class SilentQueue: PlayQueue {
 }
 
 enum RemoteCheck {
-    static let idleSeconds = Int(ProcessInfo.processInfo.environment["JUKEBOX_REMOTE_IDLE"] ?? "") ?? 0
+    static let idleSeconds = Int(ProcessInfo.processInfo.environment["HEMONY_REMOTE_IDLE"] ?? "") ?? 0
 
     static func run() -> Int32 {
-        guard let typed = ProcessInfo.processInfo.environment["JUKEBOX_REMOTE_URL"] else {
-            print("remote check: set JUKEBOX_REMOTE_URL to a test Jellyfin or Emby")
+        guard let typed = ProcessInfo.processInfo.environment["HEMONY_REMOTE_URL"] else {
+            print("remote check: set HEMONY_REMOTE_URL to a test Jellyfin or Emby")
             return 1
         }
         UserDefaults.standard.set(false, forKey: Stats.key)
@@ -52,8 +52,8 @@ enum RemoteCheck {
 
     private static func check(_ typed: String) async -> Int32 {
         func identity(_ name: String) -> ClientIdentity {
-            ClientIdentity(clientName: "Jukebox", clientVersion: "check", deviceName: "Remote check: \(name)",
-                           deviceID: "jukebox-remote-check-\(name)")
+            ClientIdentity(clientName: "Hemony", clientVersion: "check", deviceName: "Remote check: \(name)",
+                           deviceID: "hemony-remote-check-\(name)")
         }
         var opened: [any MusicServer] = []
         let code = await body(typed, identity: identity, opened: &opened)
@@ -90,7 +90,7 @@ enum RemoteCheck {
 
             var session: RemoteSession?
             for _ in 0..<50 where session == nil {
-                session = try await phoneClient.remoteSessions().first { $0.deviceID == "jukebox-remote-check-speaker" }
+                session = try await phoneClient.remoteSessions().first { $0.deviceID == "hemony-remote-check-speaker" }
                 if session == nil { try await Task.sleep(for: .milliseconds(200)) }
             }
             guard let session else {
@@ -99,7 +99,7 @@ enum RemoteCheck {
             }
             print("remote check: listed as \(session.deviceName) (\(session.client))")
             if idleSeconds > 0 {
-                // JUKEBOX_REMOTE_IDLE: the socket left alone past the server's
+                // HEMONY_REMOTE_IDLE: the socket left alone past the server's
                 // lost-socket time (about 60 s), kept by the keep-alives alone.
                 print("remote check: idle for \(idleSeconds) s")
                 try await Task.sleep(for: .seconds(idleSeconds))

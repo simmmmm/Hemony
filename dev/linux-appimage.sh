@@ -72,7 +72,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 DOCKERFILE
 )
-image=jukebox-appimage:$(printf '%s\n' "$dockerfile" | cksum | cut -d" " -f1)
+image=hemony-appimage:$(printf '%s\n' "$dockerfile" | cksum | cut -d" " -f1)
 if [[ $step == release ]]; then
   docker build --pull --no-cache -t "$image" - <<< "$dockerfile"
 elif ! docker image inspect "$image" >/dev/null 2>&1; then
@@ -86,7 +86,7 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e VERSION="$version" \
 sys=/usr/lib/x86_64-linux-gnu
 A=/work/AppDir L=/work/AppDir/usr/lib
 mkdir -p $A/usr/bin $L/gstreamer-1.0 $L/gio/modules $A/usr/libexec $A/usr/share/glib-2.0/schemas $A/usr/share/icons
-install -m755 /src/.build-linux/release/Jukebox $A/usr/bin/jukebox
+install -m755 /src/.build-linux/release/Hemony $A/usr/bin/hemony
 
 # What the player asks of GStreamer (Linux/App/AudioPlayer.swift): playbin3
 # over http(s) and files; MP3, FLAC, AAC and ALAC in M4A, WAV and AIFF as
@@ -123,7 +123,7 @@ install -Dm644 /src/Linux/data/io.github.simmmmm.Jukebox.desktop $A/usr/share/ap
 # it with appstreamcli (the appstream package above) and stops on a fault.
 install -Dm644 /src/Linux/data/io.github.simmmmm.Jukebox.metainfo.xml $A/usr/share/metainfo/io.github.simmmmm.Jukebox.metainfo.xml
 # The marks of the servers on the sign-in page (SignInPage.serverMarks).
-install -Dm644 -t $A/usr/share/jukebox/servers /src/docs/brand/servers/*
+install -Dm644 -t $A/usr/share/hemony/servers /src/docs/brand/servers/*
 cp /src/Linux/data/io.github.simmmmm.Jukebox.desktop /src/Linux/data/io.github.simmmmm.Jukebox.svg $A/
 ln -s io.github.simmmmm.Jukebox.svg $A/.DirIcon
 
@@ -155,11 +155,11 @@ cp /src/Linux/data/AppRun $A/AppRun
 
 # Which of Ubuntu'"'"'s packages are inside, at which version, and their
 # source packages: where the corresponding source is (docs/LINUX.md).
-doc=$A/usr/share/doc/jukebox
+doc=$A/usr/share/doc/hemony
 mkdir -p $doc
 cp /src/LICENSE $doc/
 { echo "# Ubuntu 24.04 (noble) packages in this AppImage: package version source source-version"
-  { for f in $(elves); do [[ $f == $A/usr/bin/jukebox ]] || echo "*/${f##*/}"; done
+  { for f in $(elves); do [[ $f == $A/usr/bin/hemony ]] || echo "*/${f##*/}"; done
     echo /usr/share/icons/Adwaita/index.theme /usr/share/mime/packages/freedesktop.org.xml
     ls /usr/share/glib-2.0/schemas/*.xml; } | xargs dpkg -S 2>/dev/null | cut -d: -f1 | tr , "\n" \
     | sed "s/ //g" | sort -u | xargs dpkg-query -W -f "\${Package} \${Version} \${source:Package} \${source:Version}\n"

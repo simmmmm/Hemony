@@ -1,13 +1,13 @@
 // A check of the Chromecast's socket and conversation end to end, against a
-// receiver given in JUKEBOX_CAST_DEVICE ("Name@host:port"; a fake one, as
-// no Chromecast is on the machine that builds): JUKEBOX_CHECK=cast. It
+// receiver given in HEMONY_CAST_DEVICE ("Name@host:port"; a fake one, as
+// no Chromecast is on the machine that builds): HEMONY_CHECK=cast. It
 // connects over TLS (GioCastSocket), launches the Default Media Receiver,
-// loads JUKEBOX_CAST_URL, pauses, plays, seeks, sets the volume, and waits
+// loads HEMONY_CAST_URL, pauses, plays, seeks, sets the volume, and waits
 // for the receiver to say the song finished. Exit 0 when all of that came.
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum CastCheck {
     private static var session = CastSession()
@@ -19,8 +19,8 @@ enum CastCheck {
 
     static func run() -> Int32 {
         guard let device = AvahiCastFinder.testDevice, let (host, port) = AvahiCastFinder.split(device.address),
-              let url = ProcessInfo.processInfo.environment["JUKEBOX_CAST_URL"].flatMap(URL.init(string:)) else {
-            print("cast check: set JUKEBOX_CAST_DEVICE=Name@host:port and JUKEBOX_CAST_URL")
+              let url = ProcessInfo.processInfo.environment["HEMONY_CAST_URL"].flatMap(URL.init(string:)) else {
+            print("cast check: set HEMONY_CAST_DEVICE=Name@host:port and HEMONY_CAST_URL")
             return 1
         }
         let socket = GioCastSocket(host: host, port: port)
@@ -39,7 +39,7 @@ enum CastCheck {
             }
         }
         send(session.start())
-        send(session.load(CastMedia(url: url, contentType: "audio/mpeg", title: "Check", artist: "Jukebox"),
+        send(session.load(CastMedia(url: url, contentType: "audio/mpeg", title: "Check", artist: "Hemony"),
                           at: 0, autoplay: true))
         g_timeout_add_seconds(5, { _ in
             MainActor.assumeIsolated { CastCheck.send([CastCheck.session.ping()]) }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # A real Plex Media Server in Docker on the same made-up library as
-# dev/jellyfin-test-server.sh (that script makes it), for JukeboxKit's Plex
+# dev/jellyfin-test-server.sh (that script makes it), for HemonyKit's Plex
 # tests (dev/kit-test.sh passes PLEX_URL when it runs). Idempotent: a second
 # run keeps what is there.
 #
@@ -13,7 +13,7 @@
 # machine); another container on its network got 401 (measured), so
 # dev/kit-test.sh runs the Plex tests inside its network namespace.
 #
-# It runs on an internal Docker network of its own, "jukebox-plex", with no
+# It runs on an internal Docker network of its own, "hemony-plex", with no
 # way out: a Plex server calls plex.tv by itself (an unclaimed one asked
 # servers.plex.tv a dozen times in its first minute, 17 November 2026), and
 # fetches its converters from there. So here it converts only what needs no
@@ -26,10 +26,10 @@ cd "$(dirname "$0")/.."
 # runners tested different servers): the newest of 29 November 2026,
 # raised on purpose.
 IMAGE=plexinc/pms-docker:1.43.5.11079-b3b13e506
-LIBRARY=${JUKEBOX_TEST_DATA:-$HOME/.cache/jukebox-test}/media/music
-DATA=${JUKEBOX_PLEX_DATA:-$HOME/.cache/jukebox-test-plex}
-NAME=${JUKEBOX_PLEX_CONTAINER:-jukebox-plex}
-NETWORK=${JUKEBOX_PLEX_NETWORK:-jukebox-plex}
+LIBRARY=${HEMONY_TEST_DATA:-$HOME/.cache/hemony-test}/media/music
+DATA=${HEMONY_PLEX_DATA:-$HOME/.cache/hemony-test-plex}
+NAME=${HEMONY_PLEX_CONTAINER:-hemony-plex}
+NETWORK=${HEMONY_PLEX_NETWORK:-hemony-plex}
 
 # A container made from another image (an older pin, or :latest before the
 # pin) is made again, or the pin would change nothing where one runs. Its

@@ -98,12 +98,12 @@ private let releaseObject: @convention(c) (UnsafeMutableRawPointer?) -> Void = {
 }
 
 /// `object` lives as long as `owner` does (a row's labels, a page's state).
-func keep(_ object: AnyObject, on owner: UnsafeMutableRawPointer, as key: String = "jukebox") {
+func keep(_ object: AnyObject, on owner: UnsafeMutableRawPointer, as key: String = "hemony") {
     g_object_set_data_full(ptr(owner.assumingMemoryBound(to: GObject.self)), key,
                            Unmanaged.passRetained(object).toOpaque(), releaseObject)
 }
 
-func kept<T: AnyObject>(on owner: UnsafeMutableRawPointer, as key: String = "jukebox") -> T? {
+func kept<T: AnyObject>(on owner: UnsafeMutableRawPointer, as key: String = "hemony") -> T? {
     guard let data = g_object_get_data(ptr(owner.assumingMemoryBound(to: GObject.self)), key) else { return nil }
     return Unmanaged<AnyObject>.fromOpaque(data).takeUnretainedValue() as? T
 }
@@ -135,7 +135,7 @@ func observe(_ owner: Widget, _ apply: @escaping () -> Void) {
     let observer = Observer()
     observer.apply = apply
     observerCount += 1
-    keep(observer, on: raw(owner), as: "jukebox-observer-\(observerCount)")
+    keep(observer, on: raw(owner), as: "hemony-observer-\(observerCount)")
     observer.run()
 }
 
@@ -336,7 +336,7 @@ final class ItemList<Item, Row: AnyObject> {
             activate(self.items[position], position, self.items)
         })
         // The list lives as long as its widget.
-        keep(self, on: raw(widget), as: "jukebox-list")
+        keep(self, on: raw(widget), as: "hemony-list")
     }
 
     /// Told when the items change, before the rows show them (a list's

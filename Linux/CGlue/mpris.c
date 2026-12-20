@@ -168,7 +168,7 @@ void jb_mpris_set_volume(double volume) {
 void jb_mpris_start(JbMprisHandler h, JbMprisVolumeHandler v) {
     handler = h;
     volume_handler = v;
-    g_bus_own_name(G_BUS_TYPE_SESSION, "org.mpris.MediaPlayer2.Jukebox", G_BUS_NAME_OWNER_FLAGS_NONE,
+    g_bus_own_name(G_BUS_TYPE_SESSION, "org.mpris.MediaPlayer2.Hemony", G_BUS_NAME_OWNER_FLAGS_NONE,
                    acquired, NULL, NULL, NULL, NULL);
 }
 

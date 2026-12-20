@@ -1,4 +1,4 @@
-// Linux's player: the shared queue (Jukebox/Player/PlayQueue.swift) with
+// Linux's player: the shared queue (Hemony/Player/PlayQueue.swift) with
 // GStreamer for its engine, as the iPhone's is with AVQueuePlayer. The
 // queue's rules — what plays next, shuffle and repeat, the radio's feed,
 // what the server is told and when, what a play is — are that file's, so
@@ -17,7 +17,7 @@
 import CGlue
 import CGst
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 /// The next song's address, for GStreamer's thread to take when it asks.
 nonisolated final class Handover: @unchecked Sendable {
@@ -125,10 +125,10 @@ final class AudioPlayer: PlayQueue {
     /// Flatpak has (--socket=pulseaudio): one stream, named as the app, its
     /// volume the per-app one in GNOME's sound settings and the shell. It
     /// is what autoaudiosink would choose; made by name, it carries the
-    /// app's id and role. JUKEBOX_AUDIO_SINK=fakesink plays to nowhere, in
+    /// app's id and role. HEMONY_AUDIO_SINK=fakesink plays to nowhere, in
     /// time (the tests).
     private static func makeSink() -> UnsafeMutablePointer<GstElement>? {
-        if let name = ProcessInfo.processInfo.environment["JUKEBOX_AUDIO_SINK"],
+        if let name = ProcessInfo.processInfo.environment["HEMONY_AUDIO_SINK"],
            let sink = gst_element_factory_make(name, "sink") {
             jb_set_bool(sink, "sync", 1)
             return sink

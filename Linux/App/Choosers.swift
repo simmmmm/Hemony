@@ -6,7 +6,7 @@
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 import Observation
 
 // MARK: - A dialog of rows

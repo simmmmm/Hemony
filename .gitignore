@@ -2,8 +2,8 @@
 /build/
 *.xcodeproj/
 xcuserdata/
-JukeboxKit/.build/
-JukeboxKit/.swiftpm/
+HemonyKit/.build/
+HemonyKit/.swiftpm/
 /.build-linux/
 
 # Local settings of this machine (the Mac to build on, keys): never in git.

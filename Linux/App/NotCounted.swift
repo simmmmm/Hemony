@@ -1,5 +1,5 @@
 // Don't Count Plays and Private Listening on Linux, as the Mac's
-// (Jukebox/Library/NotCountedViews.swift; the store is the shared
+// (Hemony/Library/NotCountedViews.swift; the store is the shared
 // NotCountedStore): songs, albums and playlists kept out of scrobbling and
 // the stats (Christmas music, say), and a private mode for everything. An
 // item in the song's, album's and playlist's menus (Don't Count
@@ -9,7 +9,7 @@
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum NotCountedUI {
     static let modes: [(PrivateListening, String)] = [

@@ -5,7 +5,7 @@
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 /// The download control at the end of a page's header, where the Mac has
 /// it in its bar: the arrow to download; while the songs come, a ring in

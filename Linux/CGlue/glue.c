@@ -192,7 +192,7 @@ void jb_on_secondary_click(GtkWidget *widget, JbPointHandler handler, gpointer d
     gtk_widget_add_controller(widget, GTK_EVENT_CONTROLLER(press));
 }
 
-// A click on a song's row, for picking songs (Jukebox/Library/TrackPicks.swift):
+// A click on a song's row, for picking songs (Hemony/Library/TrackPicks.swift):
 // with Ctrl or Shift held it is claimed, so the list does not also play the
 // row; a plain one is told too, and left to the list, which plays it.
 typedef struct {

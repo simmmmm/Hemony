@@ -6,7 +6,7 @@
 # no -P.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-hex() { sed -n "s/.*static let $1: UInt32 = 0x\([0-9A-F]\{6\}\).*/\1/p" Jukebox/Components/Tokens.swift; }
+hex() { sed -n "s/.*static let $1: UInt32 = 0x\([0-9A-F]\{6\}\).*/\1/p" Hemony/Components/Tokens.swift; }
 want="$(hex copper) $(hex glow)"
 # Each colour's red, green and blue (0 to 1) as hex, day first.
 got=$(awk -F'"' '/"components"/ {
@@ -14,7 +14,7 @@ got=$(awk -F'"' '/"components"/ {
           if ($i == "red") r = $(i + 2); if ($i == "green") g = $(i + 2); if ($i == "blue") b = $(i + 2)
         }
         out = out sprintf("%s%02X%02X%02X", (out == "" ? "" : " "), int(r * 255 + 0.5), int(g * 255 + 0.5), int(b * 255 + 0.5))
-      } END { print out }' Jukebox/Resources/Assets.xcassets/AccentColor.colorset/Contents.json)
+      } END { print out }' Hemony/Resources/Assets.xcassets/AccentColor.colorset/Contents.json)
 if [[ $got != "$want" ]]; then
   echo "AccentColor is $got, Tokens.swift's accent $want: make them equal" >&2
   exit 1

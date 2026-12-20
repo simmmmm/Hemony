@@ -6,7 +6,7 @@
 import CAdw
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif

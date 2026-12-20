@@ -12,7 +12,7 @@
 
 import CAdw
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 enum Preferences {
     /// The pages' names, for the walk (Shots.swift) to open one.

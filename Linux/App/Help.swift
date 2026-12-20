@@ -3,7 +3,7 @@
 // own rows (Website, Support Questions, Report an Issue, Troubleshooting ›
 // Debugging Information with its Copy). The sign-in page has the link and
 // the copy too, where help is needed first. What they point at is the
-// same on every client: Jukebox/App/Support.swift.
+// same on every client: Hemony/App/Support.swift.
 
 import CAdw
 import Foundation

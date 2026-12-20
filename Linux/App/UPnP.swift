@@ -1,5 +1,5 @@
 // A Sonos, and any UPnP (DLNA) renderer, found on Linux. What a speaker
-// is, and playing on it, every client shares (Jukebox/Player/UPnPPlay.swift);
+// is, and playing on it, every client shares (Hemony/Player/UPnPPlay.swift);
 // this is Linux's way of finding them.
 //
 // Found two ways at once: Avahi's mDNS (`_sonos._tcp`, as the Chromecasts
@@ -10,10 +10,10 @@
 
 import CGlue
 import Foundation
-import JukeboxKit
+import HemonyKit
 
 /// The Sonos rooms and the renderers on the network, while the list is
-/// open (UPnPRooms makes the rows). JUKEBOX_UPNP_DEVICE (a
+/// open (UPnPRooms makes the rows). HEMONY_UPNP_DEVICE (a
 /// description's URL, on this computer) lists that one instead, for a test
 /// against a fake renderer (dev/fake-upnp-renderer.py): then nothing on
 /// the network is asked.
@@ -82,13 +82,13 @@ final class UPnPFinder: PlayOnFinder {
     /// Its control addresses, for UPnPCheck.
     static func renderer(for device: PlayOnDevice) -> UPnPRenderer? { UPnPRooms.renderer(for: device) }
 
-    /// JUKEBOX_UPNP_DEVICE: a fake renderer's description, on this computer
+    /// HEMONY_UPNP_DEVICE: a fake renderer's description, on this computer
     /// only, so a test never plays on a real speaker in the house.
     static var testLocation: URL? {
-        guard let value = ProcessInfo.processInfo.environment["JUKEBOX_UPNP_DEVICE"],
+        guard let value = ProcessInfo.processInfo.environment["HEMONY_UPNP_DEVICE"],
               let url = URL(string: value), let host = url.host else { return nil }
         guard host == "127.0.0.1" || host == "localhost" || host == "::1" else {
-            print("JUKEBOX_UPNP_DEVICE: only a renderer on this computer (127.0.0.1)")
+            print("HEMONY_UPNP_DEVICE: only a renderer on this computer (127.0.0.1)")
             return nil
         }
         return url
