@@ -11,3 +11,8 @@ HemonyKit/.swiftpm/
 # Hemony's own Last.fm key for Linux, written from .env by dev/linux-build.sh.
 /Linux/App/AppKeys.swift
 __pycache__/
+
+# Internal notes: kept on disk, not published. Only the privacy policy is public.
+/docs/*.md
+!/docs/PRIVACY.md
+/docs/design/

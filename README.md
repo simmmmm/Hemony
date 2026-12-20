@@ -55,20 +55,11 @@ To build from source and install into `~/.local` (needs Docker, not Swift):
   `.build-linux/debug/Hemony`.
 - `dev/jellyfin-test-server.sh` starts a Jellyfin with a test library in
   Docker, and `dev/kit-test.sh` builds and tests `HemonyKit` against it.
-- The Apple app builds on GitHub's macOS runners through `ci/app.sh`. A
-  commit message containing `[testflight]` uploads the build to TestFlight.
+- The Apple app builds on GitHub's macOS runners through `ci/app.sh`.
 
-## Documentation
+## Privacy
 
-- [ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code is organised.
-- [LINUX.md](docs/LINUX.md): the Linux client.
-- [RADIO.md](docs/RADIO.md): how the radio picks songs.
-- [SERVERS.md](docs/SERVERS.md) and [MULTI-SERVER.md](docs/MULTI-SERVER.md): supported servers and multiple accounts.
-- [OFFLINE.md](docs/OFFLINE.md): downloads.
-- [RELEASE.md](docs/RELEASE.md): App Store, TestFlight and Linux releases.
-- [PRIVACY.md](docs/PRIVACY.md): what leaves the device. With Enhance Radio
-  on, the radio asks ListenBrainz, MusicBrainz and AcousticBrainz about
-  artists and songs; Settings › Radio › Enhance Radio turns that off.
+[PRIVACY.md](docs/PRIVACY.md) says what leaves the device.
 
 ## Licence
 
