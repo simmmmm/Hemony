@@ -1,7 +1,7 @@
 // Signed out: the welcome, then signing in to a server in two steps — where
 // the server is, then who is listening. One address field for any server:
 // what answers there is found, not asked ("Jellyfin or Subsonic?" is no
-// question a listener should get; docs/SERVERS.md, decision 5).
+// question a listener should get; docs/SERVERS.md, "Which server is at an address").
 // MusicServers.detect asks the address both ways at once, Jellyfin's
 // /System/Info/Public and Subsonic's /rest/ping.view, without a password, so
 // a typing mistake shows at once and the second step can say "Signing in to

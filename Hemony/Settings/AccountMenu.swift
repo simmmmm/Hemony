@@ -1,7 +1,7 @@
 // The accounts kept (Accounts.swift), in a menu: the iPad's ≡ menu, as
 // Linux's primary menu has it, and the Mac's menu bar, where Music has its
 // own Account menu. Each a check item, several checked: the ones on, one
-// library (docs/MULTI-SERVER.md, step 4, "Ja"). The last one on cannot be
+// library (docs/MULTI-SERVER.md, step 4). The last one on cannot be
 // unchecked. A server that refuses or is silent says why in RootView's
 // alert (AppModel.switchProblem): a menu has no place of its own to say
 // it. Add Account… opens the sign-in in a sheet over the window
@@ -75,7 +75,7 @@ extension View {
 /// Settings' words for signing out of the account signed in.
 enum SignOutWords {
     /// The server and the user, as Linux asks: which of several accounts
-    /// goes is never a guess (docs/design/settings.md).
+    /// goes is never a guess (docs/design/SYSTEM.md, Settings).
     static func title(_ app: AppModel) -> Text {
         if let credentials = app.credentials {
             return Text("Sign out of \(ServerWords.name(of: credentials)) as \(credentials.userName)?")

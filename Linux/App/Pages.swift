@@ -697,7 +697,7 @@ enum SearchPage {
     /// across, each its name on the ground over a hairline, no tile and no
     /// colour of its own (tells 6); See All at the heading's end opens
     /// Genres, Start Radio on the secondary button. Search's genres were
-    /// Apple's alone (SYSTEM.md's audit).
+    /// Apple's alone.
     private static func genreNames(_ genres: [Genre], in content: Widget) {
         let heading = sectionTitle("Genres", below: 8)
         let all = button("See All", "flat", "plain", "t15", "accent") { MainWindow.select(.genres) }
@@ -1095,7 +1095,7 @@ enum Pages {
         gtk_widget_set_margin_top(top, 24)
         // A narrow page (under 720) has the words under the cover, as the
         // iPhone's head: beside it a long title was cut off, and Shuffle
-        // with it, past the window's edge (SYSTEM.md's audit).
+        // with it, past the window's edge.
         observe(top) {
             let narrow = PageMeasure.shared.margin == 24
             gtk_orientable_set_orientation(ptr(top), narrow ? GTK_ORIENTATION_VERTICAL : GTK_ORIENTATION_HORIZONTAL)

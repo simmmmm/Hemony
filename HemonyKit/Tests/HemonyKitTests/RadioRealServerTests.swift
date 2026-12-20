@@ -1,6 +1,6 @@
 // The radio on the test server's real library (RadioRealLibraryFixture: 358
 // tracks as Jellyfin 12.4 gives them), with listings to judge by eye
-// (docs/RADIO.md, "On the test server"). And, when JELLYFIN_URL is set
+// (docs/RADIO.md, "Measured"). And, when JELLYFIN_URL is set
 // (dev/kit-test.sh beside dev/jellyfin-test-server.sh), the same against
 // the live server, to check the fixture still is what the server has.
 
@@ -122,7 +122,7 @@ final class RadioRealServerTests: XCTestCase {
 
     /// Genre stations from the genres as the server lists them: /MusicGenres
     /// has a joined tag as one genre ("Rock; Shoegaze", 19 of 23), which the
-    /// snapshot splits (docs/RADIO.md, "A genre the server lists joined").
+    /// snapshot splits (docs/RADIO.md, "The library").
     /// Each opens in its tag, and plays its parts.
     func testGenreStationsFromTheServersJoinedGenres() {
         let tracks = RadioRealLibraryFixture.tracks

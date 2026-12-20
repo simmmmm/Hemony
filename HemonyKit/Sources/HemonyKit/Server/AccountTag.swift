@@ -48,7 +48,7 @@ public struct AccountTag: Hashable, Sendable, CustomStringConvertible {
 /// One account's ids as a store keeps them in memory: tagged while several
 /// accounts are on, bare with one, so one account on stays today's path.
 /// Its files and its server keep the bare id (docs/MULTI-SERVER.md,
-/// "Identity": "nothing on disk changes shape").
+/// "Identity").
 public struct AccountIDs: Hashable, Sendable {
     /// Nil with one account on: nothing is tagged.
     public let tag: AccountTag?

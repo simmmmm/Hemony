@@ -36,7 +36,7 @@ public struct SavedAccounts: Hashable, Sendable {
     /// `on`: the tags kept of the accounts on, nil before there were any
     /// (every install from before several could be on): then only the
     /// active one is on, and the listener turns the rest on
-    /// (docs/MULTI-SERVER.md section 10, answer 3).
+    /// (docs/MULTI-SERVER.md).
     public init(active: ServerCredentials?, saved: [ServerCredentials]?, on: [String]? = nil) {
         var all = saved ?? []
         if let active {

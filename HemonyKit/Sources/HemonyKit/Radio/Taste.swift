@@ -58,7 +58,7 @@ final class TasteData: Sendable {
     static let thumbsDownDays = 183.0
     /// A song this familiar (and not by its skips) that is skipped is "not
     /// now", not "less": the skip counts in its own hours only. Measured
-    /// and argued in docs/RADIO.md ("Not now").
+    /// and argued in docs/RADIO.md ("Taste").
     static let knownSkip = 0.6
     /// The clock's prior: sessions near now before λ is a half.
     static let sessionPrior = 12.0

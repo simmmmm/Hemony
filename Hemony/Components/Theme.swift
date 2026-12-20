@@ -247,7 +247,7 @@ struct ListHeading: View {
 /// What a page says when it has nothing to show: one plain line of what to
 /// do, in the facts' grey, on the margin where its content would start, 24
 /// under what is above it. Linux's `emptyLine`, 1:1 (docs/design/SYSTEM.md,
-/// Notices and empty states), so an empty page is never vague. A whole
+/// Empty states), so an empty page is never vague. A whole
 /// window's state (loading, could
 /// not load) stays the system's ContentUnavailableView.
 struct EmptyLine: View {

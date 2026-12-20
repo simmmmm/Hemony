@@ -813,8 +813,8 @@ struct AddToPlaylistSheet: View {
             }
             .libraryErrorAlert("Could Not Add to the Playlist", message: $errorMessage)
             // A playlist lives on one server; a song from another goes in
-            // by its copy there, else not (docs/MULTI-SERVER.md, section 10,
-            // answer 2). Said, so a shorter playlist is no surprise.
+            // by its copy there, else not (docs/MULTI-SERVER.md, section 5).
+            // Said, so a shorter playlist is no surprise.
             .alert(leftOutCount == 1 ? LocalizedStringKey("Song Left Out") : "Songs Left Out",
                    isPresented: Binding(get: { leftOut != nil }, set: { if !$0 { leftOut = nil; dismiss() } })) {
                 Button("OK", role: .cancel) {}

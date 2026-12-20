@@ -274,7 +274,7 @@ public struct PlexServer: MusicServer {
     // MARK: Playing
 
     /// The file as it is; converted only when capped or not playable here
-    /// (docs/SERVERS.md, "Plex", its Streaming paragraph).
+    /// (docs/SERVERS.md, "Plex").
     public func streamURL(for track: Track, quality: StreamQuality, playSessionID: String) -> URL {
         if let kbps = quality.maxBitrate.map({ $0 / 1000 }) {
             return transcoded(track, kbps: kbps, session: playSessionID)

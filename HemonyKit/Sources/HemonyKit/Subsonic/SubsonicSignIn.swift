@@ -1,5 +1,4 @@
-// Signing in to a Subsonic server (docs/SERVERS.md, "Signing in, and what
-// the keychain keeps"):
+// Signing in to a Subsonic server (docs/SERVERS.md, "Signing in"):
 //
 // 1. A salt of 16 random hex digits, t = md5(password + salt), and a ping
 //    with u, t and s. The pair is the session from then on, for every call

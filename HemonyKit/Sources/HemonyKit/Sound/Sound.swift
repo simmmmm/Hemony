@@ -1,5 +1,5 @@
-// How a song sounds, from AcousticBrainz: recommendation 1 of
-// docs/radio-alternatives.md: not running its models, only using its data
+// How a song sounds, from AcousticBrainz (docs/RADIO.md, "How it sounds"):
+// not running its models, only using its data
 // to build better stations. Last.fm says who is
 // near; this says what a song sounds like, so a piano station can tell
 // Gorillaz apart where the tags call both "electronic".

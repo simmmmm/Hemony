@@ -857,8 +857,8 @@ private extension OfflineStore {
 
     /// Songs a removed download left with no reason. The keep may want some
     /// of them: while it can run they go to it, and its plan, a moment
-    /// later, lets go of those it does not want — rather than delete them
-    /// and fetch them again (the kit's OFFLINE.md, "For the app"). Else they go.
+    /// later, lets go of those it does not want, rather than delete them
+    /// and fetch them again (docs/OFFLINE.md, "In the app"). Else they go.
     func release(_ files: [OfflineFile]) {
         guard !files.isEmpty else { return }
         guard keepCanRun else {

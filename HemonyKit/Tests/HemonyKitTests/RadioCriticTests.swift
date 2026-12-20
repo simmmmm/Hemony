@@ -1,5 +1,5 @@
 // The radio, tried the way a demanding listener would try to break it
-// (docs/RADIO.md, "What it does when …"). Each test builds the awkward case,
+// (docs/RADIO.md, "Measured"). Each test builds the awkward case,
 // measures, prints a line starting RADIO-CRITIC, and holds the number the
 // fix reached. `dev/kit-test.sh --filter RadioCritic` shows them.
 

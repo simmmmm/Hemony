@@ -460,7 +460,7 @@ public actor SimilarityService {
     /// Last.fm keeps a page per spelling, and autocorrect leaves a name that
     /// has one as it is: a library's "Angele", without the accent, is a page of
     /// 2 345 listeners tagged "Slayer" and "Megadeth", hers is "Angèle", of
-    /// 508 456 (20 November 2026, `radio-alternatives.md`). So a search, and
+    /// 508 456 (20 November 2026). So a search, and
     /// of the pages with the same name but for accents, case and spacing
     /// (NameKey), the one whose tags agree best with what the library says
     /// of the artist: its files' genres, its neighbours' tags. Where the

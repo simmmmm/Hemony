@@ -3,7 +3,7 @@
 // 23 album artists, 54 albums, 358 tracks in MP3, FLAC and M4A; Last.fm,
 // Spotify, Deezer and ListenBrainz off). Skipped when NAVIDROME_URL is not
 // set; dev/kit-test.sh sets it when the container runs. Lines starting
-// "NAVIDROME-MEASURE" are the measurements in docs/SERVERS.md.
+// "NAVIDROME-MEASURE" are measurements to read in the log.
 //
 // What both servers must do alike is ServerContractTests'; this is what is
 // Navidrome's own: the token, its numbers, the files it sends, long

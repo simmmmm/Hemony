@@ -1,4 +1,4 @@
-// DataCost: what a network that costs data changes (docs/DATA.md).
+// DataCost: what a network that costs data changes (docs/OFFLINE.md, "Mobile data").
 
 import Foundation
 import Testing

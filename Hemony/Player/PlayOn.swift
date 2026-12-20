@@ -365,7 +365,7 @@ extension PlayQueue {
     /// Hand the queue to `remote`, from where it is now. The play goes on as
     /// the same play here: no skip, no second count. A Jellyfin client counts
     /// the song again at its own start when it was counted here already
-    /// (docs/ARCHITECTURE.md, "Playing on other devices"), and Hemony as that client hears it
+    /// (docs/ARCHITECTURE.md, "Play On"), and Hemony as that client hears it
     /// from where it was handed over, so a song handed over near its end
     /// is a skip in that one's history.
     func play(on remote: any RemotePlayer) {

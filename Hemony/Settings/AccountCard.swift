@@ -2,11 +2,11 @@
 // its name, the kind and the user, the address, on every client. The cards
 // first worked as radio buttons, with always one server active. Several on
 // at once now (docs/MULTI-SERVER.md,
-// step 4, "Ja"): the card is a switch's label (SettingsAccountSection),
+// step 4): the card is a switch's label (SettingsAccountSection),
 // the switch at its end as on every settings row, the last one on unable
 // to go off. Linux's twin is Preferences.swift's accountRow, an
-// AdwSwitchRow, in the same order and words (docs/design/settings.md,
-// SYSTEM.md's "Account cards").
+// AdwSwitchRow, in the same order and words (docs/design/SYSTEM.md,
+// Settings).
 
 import HemonyKit
 import SwiftUI

@@ -1172,7 +1172,7 @@ struct RadioEngine: Sendable {
 
     /// The profiles by track number, flat; a track without one takes the
     /// mean of its artist's that have one ("a song without data takes its
-    /// artist's mean, the first piece of the map", radio-alternatives.md).
+    /// artist's mean", docs/RADIO.md, "How it sounds").
     /// Empty when nothing is known, so a station without them is as it was.
     static func sound(_ profiles: [ItemID: SoundProfile], snapshot: LibrarySnapshot) -> [Double] {
         guard !profiles.isEmpty else { return [] }

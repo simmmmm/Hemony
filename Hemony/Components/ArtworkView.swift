@@ -303,7 +303,7 @@ struct ArtworkView: View {
 
     private var url: URL? {
         // Without a size, asked once drawn: a 75-point collage cell is a
-        // 240-pixel cover, not 900 (DATA.md: "at the size shown"). Rounded
+        // 240-pixel cover, not 900 (OFFLINE.md, "Mobile data"). Rounded
         // up to a bucket, so a window drawn a little wider asks nothing new.
         guard let artwork, let server = app.server, let points = size ?? drawnWidth, points > 0 else { return nil }
         return server.artworkURL(artwork, maxPixelSize: ImagePipeline.bucket(Int(points * displayScale)))

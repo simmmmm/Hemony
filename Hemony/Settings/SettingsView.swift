@@ -20,7 +20,7 @@
 // stand together at its end, trailing, in the system's own push buttons
 // (SettingsActions); each footer sits under the rows it speaks of. Every
 // row, its words, its order and its footer, on every client:
-// docs/design/settings.md.
+// docs/design/SYSTEM.md, Settings.
 
 import HemonyKit
 import SwiftUI

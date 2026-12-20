@@ -202,7 +202,7 @@ final class HandoffStore {
         // has it waiting in the player: then only a newer save is news.
         // One state a user: two devices playing at once take turns in it,
         // and each one's offer of the other comes and goes with the saves
-        // (docs/ARCHITECTURE.md, "Two devices, one saved place").
+        // (docs/ARCHITECTURE.md, "Handoff").
         if player.hasTrack, !hasYielded, let lastSavedAt, lastSavedAt >= state.updatedAt { return nil }
         if let ready, ready.state.deviceID == state.deviceID, state.updatedAt <= ready.state.updatedAt { return nil }
         return Offer(state: state, track: track, isOwn: false)

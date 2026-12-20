@@ -356,7 +356,7 @@ func showMenu(at widget: Widget, x: Double, y: Double, _ items: [(String, () -> 
     gtk_widget_set_parent(popover, widget)
     // Rightward from the click where the window has room for it, leftward
     // where it has not: a song's menu in Up Next ran past the window's
-    // right edge, cut off (SYSTEM.md's audit). Not left
+    // right edge, cut off. Not left
     // to the compositor, which may not slide it back in.
     var width: Int32 = 0
     // Its content: a popover not yet shown measures nothing.

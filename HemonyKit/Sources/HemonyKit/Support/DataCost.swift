@@ -1,7 +1,7 @@
 // What a network that costs data changes, on every client: the mobile
 // network, a phone's hotspot or Low Data Mode on Apple's systems, a metered
-// connection on Linux. It keeps the cost of streaming low. docs/DATA.md has
-// the numbers.
+// connection on Linux. It keeps the cost of streaming low.
+// docs/OFFLINE.md, "Mobile data", has the rules.
 
 import Foundation
 
