@@ -80,6 +80,9 @@ final class OfflineStore {
     private(set) var failed: Set<ItemID> = []
     /// The songs downloading, 0…1, a couple of times a second.
     private(set) var progress: [ItemID: Double] = [:]
+    /// Which songs those are: for a list of them, which would otherwise be
+    /// made again at every step of their progress.
+    private(set) var fetching: Set<ItemID> = []
     /// Moves whenever the songs on the phone change: the radio's songs on the
     /// phone are made again from it.
     private(set) var revision = 0
@@ -328,6 +331,7 @@ final class OfflineStore {
         wanted = []
         failed = []
         progress = [:]
+        fetching = []
         latestProgress = [:]
         inFlight = []
         failures = [:]
@@ -525,6 +529,7 @@ final class OfflineStore {
         failed = []
         inFlight = []
         progress = [:]
+        fetching = []
         latestProgress = [:]
         failures = [:]
         retryAt = [:]
@@ -1126,12 +1131,15 @@ private extension OfflineStore {
             guard let self, !Task.isCancelled else { return }
             self.progressTask = nil
             self.progress = self.latestProgress
+            let now = Set(self.progress.keys)
+            if self.fetching != now { self.fetching = now }
         }
     }
 
     func clearProgress(_ id: ItemID) {
         latestProgress[id] = nil
         if progress[id] != nil { progress[id] = nil }
+        if fetching.contains(id) { fetching.remove(id) }
     }
 
     // MARK: The keep

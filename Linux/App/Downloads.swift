@@ -241,7 +241,7 @@ enum DownloadedPage {
     /// Those the library no longer has are left out.
     private static func keptTracks() -> [Track] {
         let offline = app.offline
-        let coming = offline.wanted.filter { $0.reasons.contains(.kept) && offline.fetchProgress(of: $0.trackID) != nil }
+        let coming = offline.wanted.filter { $0.reasons.contains(.kept) && offline.fetching.contains($0.trackID) }
             .map(\.trackID)
         return (coming + offline.keptTrackIDs.filter { !coming.contains($0) })
             .compactMap { app.library.track(id: $0) }
