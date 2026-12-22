@@ -123,6 +123,14 @@ struct WideShell: View {
             .onChange(of: folds) { _, _ in
                 showsPlaces = false
             }
+            .onChange(of: player.errorMessage) { _, message in
+                // Shown in the bar silently, and not at all with no song;
+                // VoiceOver is told, as on the iPhone (MiniPlayer). Not
+                // while Now Playing is open: it tells VoiceOver itself.
+                if let message, !navigator.isNowPlayingPresented {
+                    AccessibilityNotification.Announcement(message).post()
+                }
+            }
         }
         .background(Theme.ground.ignoresSafeArea())
         .environment(lit)
