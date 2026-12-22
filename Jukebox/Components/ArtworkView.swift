@@ -96,7 +96,7 @@ final class ImagePipeline {
             if let kept, let image = PlatformImage(data: kept) { return await image.preparedForDisplay() }
             // A cover's address may carry the account's token: not over
             // plain http to a home address while away from that network.
-            guard await Task.detached(operation: { PlainHTTPGuard.mayFetch(url) }).value,
+            guard await PlainHTTPGuard.mayFetchWaiting(url),
                   let (data, response) = try? await session.data(from: url) else { return nil }
             let status = (response as? HTTPURLResponse)?.statusCode
             guard status == 200, let image = PlatformImage(data: data) else {

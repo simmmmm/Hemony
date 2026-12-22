@@ -267,6 +267,12 @@ public enum PlainHTTPGuard {
         refusal(for: url) == nil
     }
 
+    /// mayFetch for an async caller: whatever has to be asked is asked off
+    /// the cooperative pool (`refusal(asking:)`).
+    public static func mayFetchWaiting(_ url: URL) async -> Bool {
+        await refusal(asking: URLRequest(url: url)) == nil
+    }
+
     /// mayFetch without waiting, for the main thread: false also where a
     /// name would have to be looked up (none asked within 30 s), or the
     /// server asked its id on this network (`expect`). Then ask
@@ -283,11 +289,40 @@ public enum PlainHTTPGuard {
         refusal(URLRequest(url: url))
     }
 
+    /// `refusal` for an async caller. A home server that is down keeps its
+    /// question waiting up to 6 s, and a library call with a grid of covers
+    /// asks it many times at once: blocked on the cooperative pool, they
+    /// held every thread of it, and nothing else async ran. Asked here one
+    /// at a time on the origin's own queue, where those behind the first
+    /// find its answer kept.
+    static func refusal(asking request: URLRequest) async -> String? {
+        guard refusal(request, lookup: false) != nil else { return nil }
+        let queue = queue(for: request.url.map(asHTTP).flatMap(origin(of:)) ?? "")
+        // A task's own value does not cross to a queue: handed over.
+        let standIn = LocalNetwork.standIn
+        return await withCheckedContinuation { continuation in
+            queue.async {
+                continuation.resume(returning: LocalNetwork.$standIn.withValue(standIn) { refusal(request) })
+            }
+        }
+    }
+
+    private static func queue(for origin: String) -> DispatchQueue {
+        lock.withLock {
+            if let one = queues[origin] { return one }
+            let one = DispatchQueue(label: "PlainHTTPGuard \(origin)")
+            queues[origin] = one
+            return one
+        }
+    }
+
     private static let lock = NSLock()
     nonisolated(unsafe) private static var known: [String: (home: Bool, at: Date)] = [:]
     /// Each host's lookup, and each origin's question of its id, held while
     /// it runs (`oneAtATime`).
     nonisolated(unsafe) private static var lookups: [String: NSLock] = [:]
+    /// Each origin's queue for its async askers (`refusal(asking:)`).
+    nonisolated(unsafe) private static var queues: [String: DispatchQueue] = [:]
 
     /// The server each origin must say it is: where its id is asked, and
     /// the id. ponytail: one an origin, the account opened last; two
@@ -399,9 +434,8 @@ public enum PlainHTTPGuard {
     /// as the answer turned 30 s old, waits for the first one's answer
     /// rather than each asking DNS or mDNS itself.
     /// ponytail: a cache by host, no network-change signal; one if 30 s is
-    /// ever too slow. And the askers wait blocked, on whatever thread asked
-    /// (the transport's, a detached task's); an async lookup off the
-    /// cooperative pool if that ever starves it.
+    /// ever too slow. The asker waits blocked on its own thread; the
+    /// transport and the covers wait without one (`refusal(asking:)`).
     private static func reaches(_ host: String, lookup: Bool) -> Bool? {
         let cached = LocalNetwork.standIn == nil
         func fresh() -> Bool? {

@@ -100,6 +100,56 @@ struct PlainHTTPAddressesTests {
         }
     }
 
+    @Test("Asked async, the answers are the same")
+    func asyncAnswers() async throws {
+        let account = ServerCredentials(kind: .jellyfin, serverURL: try #require(URL(string: "http://192.168.1.76:8096")),
+                                        serverID: "ab12cd", serverName: "Home", userID: "u", userName: "u",
+                                        secret: .jellyfinToken("tok"))
+        _ = MusicServers.open(account, identity: Self.identity)
+        let known = try #require(URL(string: "http://192.168.1.76:8096/Audio/s1/universal?ApiKey=tok"))
+        let named = try #require(URL(string: "http://nas.local:4533/rest/stream?u=a&t=b&s=c&id=s1"))
+        func home(_ id: String?) -> LocalNetwork {
+            var network = SignInFailureTests.home
+            network.identify = { _ in id }
+            return network
+        }
+        for network in [SignInFailureTests.cafe, home("AB12CD"), home("someone-else"), home(nil)] {
+            await LocalNetwork.$standIn.withValue(network) {
+                for url in [known, named] {
+                    let answer = await PlainHTTPGuard.refusal(asking: URLRequest(url: url))
+                    #expect(answer == PlainHTTPGuard.refusal(for: url), "\(url)")
+                    let may = await PlainHTTPGuard.mayFetchWaiting(url)
+                    #expect(may == (answer == nil), "\(url)")
+                }
+            }
+        }
+    }
+
+    @Test("Calls waiting on a server that does not answer leave other async work running")
+    func waitingHoldsNoThread() async throws {
+        let account = ServerCredentials(kind: .jellyfin, serverURL: try #require(URL(string: "http://192.168.1.75:8096")),
+                                        serverID: "ab12cd", serverName: "Home", userID: "u", userName: "u",
+                                        secret: .jellyfinToken("tok"))
+        _ = MusicServers.open(account, identity: Self.identity)
+        let request = URLRequest(url: try #require(URL(string: "http://192.168.1.75:8096/Items?ApiKey=tok")))
+        let asks = 50
+        // The server "answers" once another task has run: with every thread
+        // of the pool held by the asks, that task never does.
+        let other = DispatchSemaphore(value: 0)
+        var network = SignInFailureTests.home
+        network.identify = { _ in other.wait(timeout: .now() + 10) == .success ? "ab12cd" : nil }
+        await LocalNetwork.$standIn.withValue(network) {
+            await withTaskGroup(of: String?.self) { group in
+                for _ in 0..<asks { group.addTask { await PlainHTTPGuard.refusal(asking: request) } }
+                group.addTask {
+                    for _ in 0..<asks { other.signal() }
+                    return nil
+                }
+                for await refusal in group { #expect(refusal == nil) }
+            }
+        }
+    }
+
     @Test("A websocket is plain http as ws://, and secure as wss://")
     func websocket() throws {
         let plain = try #require(URL(string: "ws://192.168.1.10:8096/socket?ApiKey=tok&deviceId=d"))

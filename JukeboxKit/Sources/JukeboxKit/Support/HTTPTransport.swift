@@ -126,7 +126,7 @@ public struct URLSessionTransport: HTTPTransport {
     }
 
     public func send(_ request: URLRequest) async throws -> HTTPResponse {
-        if let refusal = PlainHTTPGuard.refusal(request) { throw JellyfinError.transport(refusal) }
+        if let refusal = await PlainHTTPGuard.refusal(asking: request) { throw JellyfinError.transport(refusal) }
         #if canImport(FoundationNetworking)
         let (data, response) = try await Self.followingRedirects(
             request, next: staysOnHost ? RedirectPolicy.nextOnSameHost : RedirectPolicy.next

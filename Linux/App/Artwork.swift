@@ -94,7 +94,7 @@ final class ArtworkLoader {
             // URLSession following them itself crashed with two at once
             // (HTTPTransport's followingRedirects), and covers come by the
             // dozen.
-            guard PlainHTTPGuard.mayFetch(url), let response = try? await URLSessionTransport().send(URLRequest(url: url)),
+            guard await PlainHTTPGuard.mayFetchWaiting(url), let response = try? await URLSessionTransport().send(URLRequest(url: url)),
                   response.status == 200 else { return false }
             // Words are no cover: a Subsonic server's errors come as 200
             // with XML or JSON (OfflineDownloader's same check). Kept, the
@@ -136,7 +136,7 @@ final class ArtworkLoader {
                 // A cover's address may carry the account's token: not over
                 // plain http to a home address while away from that network.
                 // By `send`, a redirect at a time, as `fetchFile`.
-                guard PlainHTTPGuard.mayFetch(url),
+                guard await PlainHTTPGuard.mayFetchWaiting(url),
                       let response = try? await URLSessionTransport().send(URLRequest(url: url)) else { return (nil, false) }
                 guard response.status == 200 else { return (nil, true) }
                 try? response.body.write(to: file, options: .atomic)
