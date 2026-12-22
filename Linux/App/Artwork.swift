@@ -29,13 +29,18 @@ nonisolated final class Texture: @unchecked Sendable {
 final class ArtworkLoader {
     static let shared = ArtworkLoader()
 
-    private var memory: [URL: Texture] = [:]
-    private var recent: [URL] = []
+    /// The covers in memory, up to 128 MB counted at 4 bytes a pixel (some
+    /// 170 tiles' covers), the one shown longest ago out first.
+    private var memory: [URL: (texture: Texture, bytes: Int, used: Int)] = [:]
+    private var bytes = 0
+    /// Counts up at each cover shown: `used` is its number then.
+    private var uses = 0
     private var loading: [URL: Load] = [:]
     /// Covers the server said it has not (an answer other than 200, or
-    /// bytes that are no picture), this session: their album gets its title
-    /// sleeve at once, not after asking again. A network that failed is not
-    /// in it: that cover is asked again next time.
+    /// bytes that are no picture, or far too many), this session: their
+    /// album gets its title sleeve at once, not after asking again. A
+    /// network that failed is not in it: that cover is asked again next
+    /// time.
     private var missing: Set<URL> = []
     private let folder: URL
     /// Raised by removeAll: a cover asked for before it is still shown, but
@@ -76,7 +81,24 @@ final class ArtworkLoader {
         }
     }
 
-    func known(_ url: URL) -> Texture? { memory[url] }
+    func known(_ url: URL) -> Texture? {
+        guard let found = memory[url] else { return nil }
+        uses += 1
+        memory[url]?.used = uses
+        return found.texture
+    }
+
+    private func keep(_ texture: Texture, for url: URL) {
+        let size = Int(gdk_texture_get_width(texture.pointer)) * Int(gdk_texture_get_height(texture.pointer)) * 4
+        uses += 1
+        bytes += size - (memory.updateValue((texture, size, uses), forKey: url)?.bytes ?? 0)
+        // The newest stays, whatever its size. A drawing still waiting on
+        // one let go keeps it (Texture).
+        while bytes > 128 << 20, memory.count > 1, let oldest = memory.min(by: { $0.value.used < $1.value.used }) {
+            memory[oldest.key] = nil
+            bytes -= oldest.value.bytes
+        }
+    }
 
     func isMissing(_ url: URL) -> Bool { missing.contains(url) }
 
@@ -130,7 +152,7 @@ final class ArtworkLoader {
     /// ImagePipeline.removeAll).
     func removeAll() {
         memory = [:]
-        recent = []
+        bytes = 0
         missing = []
         loading = [:]
         generation += 1
@@ -141,7 +163,7 @@ final class ArtworkLoader {
     }
 
     func texture(for url: URL) async -> Texture? {
-        if let found = memory[url] { return found }
+        if let found = known(url) { return found }
         let load: Load
         if let under = loading[url] {
             load = under
@@ -174,7 +196,9 @@ final class ArtworkLoader {
                 // By `send`, a redirect at a time, as `fetchFile`.
                 guard await PlainHTTPGuard.mayFetchWaiting(url),
                       let response = try? await URLSessionTransport().send(URLRequest(url: url)) else { return (nil, false) }
-                guard response.status == 200 else { return (nil, true) }
+                // Past 20 MB it is no cover at the size asked: not kept,
+                // decoded or asked again.
+                guard response.status == 200, response.body.count <= 20 << 20 else { return (nil, true) }
                 try? response.body.write(to: file, options: .atomic)
                 return Self.decoded(response.body, from: file)
             }.value
@@ -186,17 +210,7 @@ final class ArtworkLoader {
             return texture
         }
         if missing { self.missing.insert(url) }
-        if let texture {
-            memory[url] = texture
-            recent.append(url)
-            // ponytail: 400 covers in memory, oldest out; by bytes if a
-            // library of large covers proves that too many.
-            if recent.count > 400, let oldest = recent.first {
-                recent.removeFirst()
-                // A drawing still waiting on it keeps it (Texture).
-                memory.removeValue(forKey: oldest)
-            }
-        }
+        if let texture { keep(texture, for: url) }
         return texture
     }
 
