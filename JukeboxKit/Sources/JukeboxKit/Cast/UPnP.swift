@@ -257,17 +257,21 @@ enum UPnPXML {
         return result
     }
 
+    /// Without the control characters XML has no way to say: one in a tag's
+    /// title makes the whole call unreadable.
     static func escape(_ text: String) -> String {
         var out = ""
-        out.reserveCapacity(text.count)
-        for character in text {
-            switch character {
+        out.reserveCapacity(text.utf8.count)
+        for scalar in text.unicodeScalars {
+            switch scalar {
             case "&": out += "&amp;"
             case "<": out += "&lt;"
             case ">": out += "&gt;"
             case "\"": out += "&quot;"
             case "'": out += "&apos;"
-            default: out.append(character)
+            case "\t", "\n", "\r": out.unicodeScalars.append(scalar)
+            case "\0"..<" ", "\u{FFFE}", "\u{FFFF}": break
+            default: out.unicodeScalars.append(scalar)
             }
         }
         return out

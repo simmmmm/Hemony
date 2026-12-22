@@ -422,7 +422,10 @@ Plex's own players. It looks only while it is open: no local network prompt at l
   goes), the `castURL`s with DIDL-Lite for title and cover added
   (AddURIToQueue), played from there
   (x-rincon-queue, Seek TRACK_NR, play mode NORMAL), the first song before
-  the rest so it starts at once. Up Next's changes are made in it
+  the rest so it starts at once. The rest go in beside the other calls,
+  one a call, so Pause and Next do not wait for them; a Stop or a newer
+  load ends that, and a song that fails to go in ends it too: at the last
+  song it holds, the queue loads the next. Up Next's changes are made in it
   (RemoveTrackRangeFromQueue from the first difference, the new songs added
   at the end); where it is, GetPositionInfo's Track; the end, STOPPED after
   PLAYING; at Stop the queue is cleared, so no address with its token stays
@@ -499,7 +502,8 @@ Plex's own players. It looks only while it is open: no local network prompt at l
   Playstate and SetVolume), `CastProtocolTests`, `UPnPTests`; Linux's `JUKEBOX_CHECK=cast`
   against a fake TLS receiver, `JUKEBOX_CHECK=upnp` against a fake Sonos
   (`dev/fake-upnp-renderer.py`, which plays the next by itself: the check
-  stops asking for 12 s and must find it went on and ended there); Linux under Xvfb (`docs/LINUX.md`). No real
+  stops asking for 12 s and must find it went on and ended there; a long
+  queue is paused, skipped, stopped and broken off while it goes in); Linux under Xvfb (`docs/LINUX.md`). No real
   Chromecast yet; the real Sonos found (its room, "Living Room"), never played on.
 
 ## Scrobbling

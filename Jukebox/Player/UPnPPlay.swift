@@ -150,6 +150,8 @@ final class UPnPPlayer: RemotePlayer {
     /// row's (UPnPRooms). Nil for another renderer, or a Sonos whose queue
     /// faulted at a load: it plays on with the next ahead.
     private var sonos: String?
+    /// A Sonos's row, its queue faulted or not: a stop clears it.
+    private let isSonos: Bool
     private var wantsToPlay = false
     /// Told to stop: a load still under way sends no Play after it. The
     /// stop is not in line behind the load (`PlayQueue.play(on:)`), so a
@@ -171,12 +173,28 @@ final class UPnPPlayer: RemotePlayer {
     /// It faulted on SetNextAVTransportURI: not asked again until the next
     /// load, and the queue gives it each song at the end.
     private var takesNoNext = false
+    /// The songs after the first on their way into a Sonos's queue, a call
+    /// each: up to 99, so beside the queue's own calls (`remoteDo`), which
+    /// Pause and Next would wait behind. A newer `fill` ends an older one
+    /// between two songs. It is not cancelled: a cancelled call still
+    /// reaches the speaker (HTTPTransport.swift), its song perhaps after
+    /// the queue was cleared.
+    private var filling: Task<Void, Never>?
+    private var fill = 0
+    /// A song did not get into the queue: nothing goes in after it, so
+    /// `held` stays the start of what the app's queue believes is there,
+    /// place for place. At its end the queue loads the next song itself.
+    private var short = false
+    /// Each speaker's last stop, by its id: played on again at once, the
+    /// new player waits for what the old one still clears.
+    private static var stops: [String: Task<Void, Never>] = [:]
 
     init?(device: PlayOnDevice) {
         guard let renderer = UPnPRooms.renderer(for: device) else { return nil }
         self.device = device
         self.renderer = renderer
-        if device.id.hasPrefix("sonos-") { sonos = String(device.id.dropFirst("sonos-".count)) }
+        isSonos = device.id.hasPrefix("sonos-")
+        if isSonos { sonos = String(device.id.dropFirst("sonos-".count)) }
     }
 
     private static func metadata(_ entry: RemoteEntry) -> String {
@@ -191,19 +209,24 @@ final class UPnPPlayer: RemotePlayer {
     }
 
     func load(_ entries: [RemoteEntry], at position: TimeInterval, play: Bool) async throws {
-        guard let entry = entries.first else { return }
+        guard !stopped, let entry = entries.first else { return }
         wantsToPlay = play
         sawPlaying = false
         loadFailed = false
         takesNoNext = false
-        held = [entry.stream.url]
-        index = 0
         loads += 1
         loading = position
         defer {
             loading = nil
             loadedAt = Date()
         }
+        await Self.stops[device.id]?.value
+        fill += 1
+        await filling?.value
+        guard !stopped else { return }
+        held = [entry.stream.url]
+        index = 0
+        short = false
         if let sonos {
             do {
                 // The first song alone, so it starts at once; the rest after.
@@ -216,44 +239,90 @@ final class UPnPPlayer: RemotePlayer {
                 // on with the next ahead, as before.
                 self.sonos = nil
             }
+            if await leftStopped() { return }
         }
         do {
             if sonos == nil { try await renderer.load(entry.stream.url, metadata: Self.metadata(entry)) }
-            guard !stopped else { return }
+            if await leftStopped() { return }
             if play { try await renderer.play() }
         } catch {
+            if await leftStopped() { return }
             loadFailed = true
             throw error
         }
         // Not every renderer seeks before it plays; where it will not, the
         // song starts from its start.
         if position > 1 { try? await renderer.seek(to: position) }
+        if await leftStopped() { return }
         let rest = Array(entries.dropFirst().prefix(capacity - 1))
-        guard !rest.isEmpty, !stopped else { return }
-        // Held once the speaker has them: its queue and `held` stay one to
-        // one, so a song it never got is never skipped to.
-        if sonos != nil { try await renderer.enqueue(Self.songs(rest)) }
-        held += rest.map(\.stream.url)
-        if sonos == nil { await giveNext(rest[0]) }
+        guard !rest.isEmpty else { return }
+        if sonos != nil {
+            fillUp(rest)
+        } else {
+            held += rest.map(\.stream.url)
+            await giveNext(rest[0])
+        }
+    }
+
+    /// `entries` at the end of its queue, after the ones on their way.
+    private func fillUp(_ entries: [RemoteEntry]) {
+        let before = filling, mine = fill
+        filling = Task {
+            await before?.value
+            for entry in entries {
+                guard mine == fill, !stopped, !short else { return }
+                do {
+                    try await renderer.enqueue(Self.songs([entry]))
+                    // Held once the speaker has it: its queue and `held`
+                    // stay one to one, so a song it never got is never
+                    // skipped to.
+                    held.append(entry.stream.url)
+                } catch {
+                    // Its answer may be all that was lost: out again.
+                    try? await renderer.dequeue(from: held.count + 1, count: 1)
+                    short = true
+                }
+                if await leftStopped() { return }
+            }
+        }
+    }
+
+    /// Told to stop while a call was under way: what that call did after
+    /// the stop is undone, a song in the queue or a Play.
+    private func leftStopped() async -> Bool {
+        guard stopped else { return false }
+        await silence()
+        return true
+    }
+
+    private func silence() async {
+        try? await renderer.stop()
+        // The songs' addresses, the account's token in each, do not stay
+        // on the speaker.
+        if isSonos { try? await renderer.clearQueue() }
     }
 
     func append(_ entries: [RemoteEntry]) async throws {
+        guard !stopped else { return }
         guard sonos != nil else {
             guard let next = entries.first else { return }
             held.append(next.stream.url)
             await giveNext(next)
             return
         }
-        try await renderer.enqueue(Self.songs(entries))
-        held += entries.map(\.stream.url)
+        fillUp(entries)
     }
 
     func replaceNext(_ entries: [RemoteEntry]) async throws {
+        guard !stopped else { return }
         guard sonos != nil else {
             held = Array(held.prefix(index + 1)) + entries.prefix(1).map(\.stream.url)
             await giveNext(entries.first)
             return
         }
+        fill += 1
+        await filling?.value
+        guard !stopped else { return }
         // What already follows in the same order stays; from the first
         // difference on, out, and the new songs in at the end.
         let after = Array(held.dropFirst(index + 1))
@@ -261,8 +330,8 @@ final class UPnPPlayer: RemotePlayer {
         let keep = index + 1 + same
         try await renderer.dequeue(from: keep + 1, count: held.count - keep)
         held = Array(held.prefix(keep))
-        try await renderer.enqueue(Self.songs(entries.dropFirst(same)))
-        held += entries.dropFirst(same).map(\.stream.url)
+        short = false
+        fillUp(Array(entries.dropFirst(same)))
     }
 
     /// Never a throw: a renderer without SetNext is no lost speaker.
@@ -291,10 +360,13 @@ final class UPnPPlayer: RemotePlayer {
     func stop() async {
         stopped = true
         wantsToPlay = false
-        try? await renderer.stop()
-        // The songs' addresses, the account's token in each, do not stay
-        // on the speaker.
-        if sonos != nil { try? await renderer.clearQueue() }
+        let filling = filling
+        let stop = Task {
+            await silence()
+            await filling?.value
+        }
+        Self.stops[device.id] = stop
+        await stop.value
     }
 
     func status() async throws -> RemoteStatus {

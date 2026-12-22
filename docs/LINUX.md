@@ -338,7 +338,8 @@ the fake one, unless it says otherwise.
 - **A Sonos**: `JUKEBOX_CHECK=upnp` with a fake Sonos ("Fake Room + Fake
   Kitchen", its surround no row) given its queue, paused, played, sought,
   set the level, Up Next changed in it, and followed through four songs to
-  the end alone; the fake's plain renderer (`/xml/renderer.xml`) the same
+  the end alone, and a long queue stopped midway, of which nothing stayed;
+  the fake's plain renderer (`/xml/renderer.xml`) the same
   with the next ahead. On a real network Avahi found a Sonos
   One SL; a ufw firewall dropped SSDP's answers.
 

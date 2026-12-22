@@ -185,6 +185,13 @@ import Testing
         #expect(UPnPXML.text("title", in: didl) == "Rock & Roll <live>")
     }
 
+    @Test func escapesOnlyWhatXMLCanSay() {
+        #expect(UPnPXML.escape("a\u{1}b\u{B}c\0\u{FFFF}") == "abc")
+        #expect(UPnPXML.escape("\ta\r\nb \u{1F468}\u{200D}\u{1F3A4} \u{E9}e\u{301}") == "\ta\r\nb \u{1F468}\u{200D}\u{1F3A4} \u{E9}e\u{301}")
+        // An accent after an ampersand hides it from nothing.
+        #expect(UPnPXML.escape("&\u{301}") == "&amp;\u{301}")
+    }
+
     @Test(.timeLimit(.minutes(1))) func readsEntitiesNoFurtherThanTheyAreLong() {
         #expect(UPnPXML.unescape("&amp;&#x1F600;&#39;&lt;") == "&\u{1F600}'<")
         #expect(UPnPXML.unescape("a & b, one&two or three &amp;") == "a & b, one&two or three &")

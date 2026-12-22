@@ -6,14 +6,17 @@
 //   find it went on to the next by itself and ended there. A Sonos (the
 //   fake's device_description.xml) is given its queue instead: three songs,
 //   Up Next changed (one kept, one out, one in) and one added, then asleep
-//   through all four, and it must be found at the fourth, ended. Exit 0
-//   when all of that came.
+//   through all four, and it must be found at the fourth, ended. Then a
+//   long queue (`longQueue`): played and paused while its songs still go
+//   in, skipped through, stopped midway, and one song that does not get in.
+//   Exit 0 when all of that came.
 // - without: only looks, 10 s, and prints what Avahi and SSDP found on the
 //   network. Nothing is played on a real speaker, ever. Exit 2: nothing
 //   was checked, so a script never takes the look for a pass.
 
 import CAdw
 import Foundation
+import FoundationNetworking
 import JukeboxKit
 
 enum UPnPCheck {
@@ -57,7 +60,7 @@ enum UPnPCheck {
                 print("upnp check: found \(device.name) (\(device.detail ?? "")), \(device.address)")
                 Task { await play(on: device) }
             }
-            g_timeout_add_seconds(90, { _ in
+            g_timeout_add_seconds(150, { _ in
                 MainActor.assumeIsolated { UPnPCheck.finish("timed out", 1) }
                 return 0
             }, nil)
@@ -112,11 +115,95 @@ enum UPnPCheck {
             }
             print("upnp check: went on by itself to song \(last + 1), and ended there")
             await player.stop()
-            finish(sonos ? "its own queue, paused, played, sought, volume 0.3, Up Next changed, played on alone, ended"
+            if sonos, let what = try await longQueue(on: device) { return finish(what, 1) }
+            finish(sonos ? "its own queue, paused, played, sought, volume 0.3, Up Next changed, played on alone, ended, a long queue"
                          : "loaded with the next, paused, played, sought, volume 0.3, played on alone, ended", 0)
         } catch {
             finish("\(error)", 1)
         }
+    }
+
+    /// A Sonos given many songs, a call each: what went wrong, nil when
+    /// nothing did.
+    private static func longQueue(on device: PlayOnDevice) async throws -> String? {
+        func songs(_ names: [String], _ seconds: Double = 6) -> [RemoteEntry] {
+            names.map { name in
+                RemoteEntry(track: Track(id: name, name: name, duration: seconds),
+                            stream: CastStream(url: URL(string: "http://192.0.2.1:8096/Audio/\(name)?api_key=t")!,
+                                               contentType: "audio/mpeg"), artworkURL: nil)
+            }
+        }
+        func numbered(_ range: ClosedRange<Int>) -> [String] { range.map { "n\($0)" } }
+        func queue() async throws -> [String] {
+            guard let transport = UPnPFinder.renderer(for: device)?.avTransport,
+                  let url = URL(string: "/queue", relativeTo: transport)?.absoluteURL else { return ["?"] }
+            let body = try await URLSessionTransport().send(URLRequest(url: url, timeoutInterval: 5)).body
+            return String(decoding: body, as: UTF8.self).split(separator: " ").map(String.init)
+        }
+        func wait(_ milliseconds: Int) async { try? await Task.sleep(for: .milliseconds(milliseconds)) }
+
+        // Playing, then paused, before the songs after the first are in.
+        guard let first = UPnPPlayer(device: device) else { return "no control address" }
+        try await first.load(songs(numbered(1...40)), at: 0, play: true)
+        await wait(1200)
+        let playing = try await first.status()
+        try await first.pause()
+        let paused = try await first.status()
+        let soFar = try await queue().count
+        guard playing.isPlaying, playing.position >= 1, !paused.isPlaying, !paused.isBuffering, soFar < 40 else {
+            return "a long queue held up the first song: playing \(playing.isPlaying) at \(playing.position) s, \(soFar) songs in"
+        }
+        // Next, three times over: only the last one's songs are there.
+        for start in 2...4 { try await first.load(songs(numbered(start...(start + 9))), at: 0, play: true) }
+        await wait(2000)
+        guard try await queue() == numbered(4...13) else { return "after three skips the queue is \(try await queue())" }
+        print("upnp check: played, paused and skipped while the songs went in")
+
+        // Stopped midway, and while a load is under way: no address stays.
+        try await first.load(songs(numbered(1...40)), at: 0, play: true)
+        await wait(250)
+        await first.stop()
+        await wait(500)
+        guard try await queue().isEmpty else { return "stopped midway the queue keeps \(try await queue())" }
+        guard let second = UPnPPlayer(device: device) else { return "no control address" }
+        let loading = Task { try await second.load(songs(numbered(1...9)), at: 0, play: true) }
+        await wait(50)
+        await second.stop()
+        _ = try? await loading.value
+        await wait(500)
+        let stopped = try await second.status()
+        guard try await queue().isEmpty, !stopped.isPlaying else { return "stopped while loading it plays on" }
+        // Stopped and played on again at once: the new songs stay.
+        guard let third = UPnPPlayer(device: device), let fourth = UPnPPlayer(device: device) else { return "no control address" }
+        try await third.load(songs(numbered(1...20)), at: 0, play: true)
+        Task { await third.stop() }
+        await wait(0)
+        try await fourth.load(songs(numbered(21...25)), at: 0, play: true)
+        await wait(1000)
+        guard try await queue() == numbered(21...25), try await fourth.status().isPlaying else {
+            return "played on again at once the queue is \(try await queue())"
+        }
+        print("upnp check: stopped midway, nothing stays")
+
+        // A song that does not get in, its answer lost or itself: it and the
+        // ones after wait, the songs in the queue are followed to its end.
+        for bad in ["lost", "refused"] {
+            try await fourth.load(songs(["a", "b", bad, "d"], 2), at: 0, play: true)
+            await wait(700)
+            try await fourth.append(songs(["e"], 2))
+            await wait(300)
+            guard try await queue() == ["a", "b"] else { return "after a song \(bad) the queue is \(try await queue())" }
+            guard try await waitFor(fourth, "on to b", { $0.index == 1 && $0.isPlaying }),
+                  try await waitFor(fourth, "the end of b", { $0.index == 1 && $0.hasEnded }) else { return "lost its place" }
+        }
+        // Up Next told again mends it.
+        try await fourth.load(songs(["a", "refused", "d"]), at: 0, play: true)
+        await wait(500)
+        try await fourth.replaceNext(songs(["b", "d"]))
+        await wait(500)
+        guard try await queue() == ["a", "b", "d"] else { return "told again the queue is \(try await queue())" }
+        await fourth.stop()
+        return nil
     }
 
     private static func waitFor(_ player: UPnPPlayer, _ what: String, _ test: (RemoteStatus) -> Bool,
