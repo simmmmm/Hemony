@@ -500,4 +500,56 @@ struct MoodEdgesTests {
         #expect(graph.similarTracks(to: "plain").isEmpty)
         #expect(MoodEdges.graph(for: [Track(id: "x", name: "x"), Track(id: "y", name: "y")]).similarTracks(to: "x").isEmpty)
     }
+
+    static let moods = ["Happy", "Sad", "Calm", "Energetic", "Dark", "Warm", "Dreamy", "Angry", "Tender", "Party",
+                        "Melancholic", "Relaxed", "not Relaxed", "Epic"]
+
+    static func library(_ count: Int, seed: UInt64, tempos: [Int?]) -> [Track] {
+        var random = SplitMix64(seed: seed)
+        return (0..<count).map { i in
+            var own: [String] = []
+            for _ in 0..<Int(random.next() % 5) { own.append(moods[Int(random.next() % UInt64(moods.count))]) }
+            return Track(id: "t\(i)", name: "x", moods: own.isEmpty ? nil : own, bpm: tempos[Int(random.next() % UInt64(tempos.count))])
+        }
+    }
+
+    /// Every pair weighed, as the rule is written.
+    static func pairwise(_ tracks: [Track]) -> [ItemID: [ItemID: Double]] {
+        let moods = tracks.map { Set(($0.moods ?? []).map(NameKey.genre)) }
+        var edges: [ItemID: [ItemID: Double]] = [:]
+        for i in tracks.indices {
+            let near = tracks.indices.compactMap { j -> (song: Int, weight: Double)? in
+                let shared = moods[i].intersection(moods[j]).count
+                guard i != j, shared > 0 else { return nil }
+                let weight = MoodEdges.strongest * (Double(shared) / Double(moods[i].union(moods[j]).count))
+                    * MoodEdges.tempo(tracks[i].bpm, tracks[j].bpm)
+                return weight > 0.02 ? (j, weight) : nil
+            }.sorted { $0.weight != $1.weight ? $0.weight > $1.weight : $0.song < $1.song }
+            for one in near.prefix(MoodEdges.perTrack) { edges[tracks[i].id, default: [:]][tracks[one.song].id] = one.weight }
+        }
+        return edges
+    }
+
+    @Test("The same edges as weighing every pair: ties, songs without a tempo, half and double time", arguments: [
+        [nil, 60, 70, 72, 90, 120, 140, 144], [nil], [100], Array(50...200),
+    ] as [[Int?]])
+    func asEveryPair(tempos: [Int?]) {
+        for seed in 1...3 as ClosedRange<UInt64> {
+            for count in [25, 400] {
+                let tracks = Self.library(count, seed: seed, tempos: tempos)
+                #expect(MoodEdges.graph(for: tracks).trackEdges == Self.pairwise(tracks))
+            }
+        }
+    }
+
+    @Test("50 000 songs in 14 moods: groups are weighed, not pairs")
+    func manySongs() {
+        let tracks = Self.library(50_000, seed: 7, tempos: [nil] + Array(60...180))
+        let clock = ContinuousClock()
+        var graph = SimilarityGraph()
+        let took = clock.measure { graph = MoodEdges.graph(for: tracks) }
+        print("MoodEdges: 50 000 songs in \(took)")
+        #expect(graph.trackEdges.count > 35_000)
+        #expect(took < .seconds(60))
+    }
 }
