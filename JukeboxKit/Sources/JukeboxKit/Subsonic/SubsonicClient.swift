@@ -796,7 +796,7 @@ public struct SubsonicClient: MusicServer {
         [URLQueryItem(name: "mediaId", value: report.trackID),
          URLQueryItem(name: "mediaType", value: "song"),
          URLQueryItem(name: "state", value: state),
-         URLQueryItem(name: "positionMs", value: String(Int64((max(0, report.position) * 1000).rounded()))),
+         URLQueryItem(name: "positionMs", value: String(Int64((report.position.bounded * 1000).rounded()))),
          URLQueryItem(name: "ignoreScrobble", value: "true")]
     }
 

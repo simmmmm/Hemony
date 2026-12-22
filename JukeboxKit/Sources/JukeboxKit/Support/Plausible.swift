@@ -32,4 +32,8 @@ extension TimeInterval {
     /// number or below 0. For what is written on a screen or in a request,
     /// as a track may come from a file kept before its length was checked.
     public var bounded: TimeInterval { isFinite ? min(max(0, self), Self.longest) : 0 }
+
+    /// Itself when it can be a place in a song or a length as another device
+    /// says it, else nil: up to eleven days, longer than any file.
+    public var plausibleSeconds: TimeInterval? { (0...1_000_000).contains(self) ? self : nil }
 }

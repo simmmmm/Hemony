@@ -492,9 +492,9 @@ public struct CastSession: Sendable {
         if let itemID, let content { itemContent[itemID] = content }
         let sameItem = itemID == media?.itemID
         media = CastMediaStatus(state: state, idleReason: status["idleReason"] as? String,
-                                currentTime: status["currentTime"] as? Double ?? (sameItem ? media?.currentTime : nil) ?? 0,
+                                currentTime: (status["currentTime"] as? Double)?.plausibleSeconds ?? (sameItem ? media?.currentTime : nil) ?? 0,
                                 mediaSessionID: status["mediaSessionId"] as? Int ?? media?.mediaSessionID,
-                                duration: info?["duration"] as? Double ?? (sameItem ? media?.duration : nil),
+                                duration: (info?["duration"] as? Double)?.plausibleSeconds ?? (sameItem ? media?.duration : nil),
                                 contentID: content, itemID: itemID,
                                 loadingItemID: status["loadingItemId"] as? Int)
         guard wasLoading else { return [] }

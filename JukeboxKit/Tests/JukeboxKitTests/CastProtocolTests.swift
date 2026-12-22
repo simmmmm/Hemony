@@ -215,6 +215,12 @@ import Testing
         #expect(session.media?.idleReason == "FINISHED")
         // The place is kept where a status leaves it out.
         #expect(session.media?.currentTime == 13.5)
+        // And where it says one no song has.
+        let absurd = #"{"type":"MEDIA_STATUS","status":[{"mediaSessionId":5,"playerState":"PLAYING","#
+            + #""currentTime":1e300,"media":{"duration":1e300}}]}"#
+        _ = session.receive(incoming("web-7", CastSession.mediaNamespace, absurd))
+        #expect(session.media?.currentTime == 13.5)
+        #expect(session.media?.duration == 180)
         #expect(!session.isClosed)
     }
 

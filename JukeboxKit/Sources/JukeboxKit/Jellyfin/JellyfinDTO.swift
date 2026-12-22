@@ -360,8 +360,7 @@ enum JellyfinTicks {
     }
 
     static func ticks(seconds: TimeInterval) -> Int64 {
-        guard seconds.isFinite, seconds > 0 else { return 0 }
-        return Int64((seconds * perSecond).rounded())
+        Int64((seconds.bounded * perSecond).rounded())
     }
 }
 

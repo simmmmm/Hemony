@@ -460,12 +460,12 @@ public enum UPnPTime {
         return String(format: "%d:%02d:%02d", whole / 3600, whole / 60 % 60, whole % 60)
     }
 
-    /// Nil for "NOT_IMPLEMENTED" and the like.
+    /// Nil for "NOT_IMPLEMENTED" and the like, and for what no song lasts.
     public static func seconds(_ text: String) -> TimeInterval? {
         let parts = text.trimmingCharacters(in: .whitespaces).split(separator: ":")
         guard parts.count == 3, let hours = Double(parts[0]), let minutes = Double(parts[1]),
               let seconds = Double(parts[2]) else { return nil }
-        return hours * 3600 + minutes * 60 + seconds
+        return (hours * 3600 + minutes * 60 + seconds).plausibleSeconds
     }
 }
 
@@ -534,7 +534,7 @@ public struct UPnPRenderer: Sendable {
         return Position(elapsed: values["RelTime"].flatMap(UPnPTime.seconds) ?? 0,
                         duration: values["TrackDuration"].flatMap(UPnPTime.seconds),
                         trackURI: values["TrackURI"].flatMap { $0.isEmpty ? nil : $0 },
-                        track: values["Track"].flatMap { Int($0) })
+                        track: values["Track"].flatMap { Int($0) }.flatMap { (1...100_000).contains($0) ? $0 : nil })
     }
 
     // MARK: A Sonos's own queue

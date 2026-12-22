@@ -243,7 +243,7 @@ public extension SubsonicClient {
         var query = state.trackIDs.map { URLQueryItem(name: "id", value: $0) }
         if let current = state.currentTrackID {
             query.append(URLQueryItem(name: "current", value: current))
-            query.append(URLQueryItem(name: "position", value: String(Int(state.position * 1000))))
+            query.append(URLQueryItem(name: "position", value: String(Int(state.position.bounded * 1000))))
         }
         _ = try await connection.with(clientName: Self.savedBy(state.deviceName)).call("savePlayQueue", query)
     }

@@ -638,9 +638,9 @@ extension PlayQueue {
         // Before showPlaying, so what it tells the lock screen has the new
         // place. Holding nothing yet (a Chromecast between a LOAD and its
         // answer): its 0 is no place, and a save then would keep it.
-        if status.index != nil, abs(status.position - elapsed) > 0.5 {
-            let jumped = abs(status.position - elapsed) > 2
-            elapsed = status.position
+        if status.index != nil, let position = status.position.plausibleSeconds, abs(position - elapsed) > 0.5 {
+            let jumped = abs(position - elapsed) > 2
+            elapsed = position
             // Sought on the TV or the speaker itself: the lock screen's
             // time follows (AudioPlayer; Linux's MPRIS follows by itself).
             if jumped { publishNowPlaying() }

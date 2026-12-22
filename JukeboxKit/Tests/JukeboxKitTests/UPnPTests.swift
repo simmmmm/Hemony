@@ -279,6 +279,23 @@ import Testing
         #expect(UPnPTime.string(3725) == "1:02:05")
         #expect(UPnPTime.seconds("0:03:21.500") == 201.5)
         #expect(UPnPTime.seconds("NOT_IMPLEMENTED") == nil)
+        #expect(UPnPTime.seconds("0:03:07.5") == 187.5)
+        for text in ["1e300:0:0", "inf:0:0", "nan:0:0", "-1:00:00"] { #expect(UPnPTime.seconds(text) == nil, "\(text)") }
+        #expect(UPnPTime.string(.infinity) == "0:00:00")
+        #expect(!UPnPTime.string(1e300).isEmpty)
+    }
+
+    @Test func aPlaceNoQueueHasIsNone() async throws {
+        let control = try #require(URL(string: "http://10.0.0.5:1400/MediaRenderer/AVTransport/Control"))
+        for (track, expected) in [("3", 3), ("0", nil), ("-9223372036854775808", nil), ("9223372036854775807", nil)] as [(String, Int?)] {
+            let answer = "<Envelope><Body><GetPositionInfoResponse><Track>\(track)</Track>"
+                + "<RelTime>1e300:0:0</RelTime></GetPositionInfoResponse></Body></Envelope>"
+            var renderer = UPnPRenderer(avTransport: control, renderingControl: nil)
+            renderer.http = SpeakerFake(HTTPResponse(status: 200, body: Data(answer.utf8), url: control))
+            let position = try await renderer.position()
+            #expect(position.track == expected)
+            #expect(position.elapsed == 0)
+        }
     }
 
     @Test func takesOnlyAnswersToItsOwnQuestion() {

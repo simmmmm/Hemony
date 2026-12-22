@@ -78,6 +78,8 @@ struct JellyfinDateTests {
         #expect(JellyfinTicks.ticks(seconds: 0.000_000_15) == 2)
         #expect(JellyfinTicks.ticks(seconds: 187.25) == 1_872_500_000)
         #expect(JellyfinTicks.ticks(seconds: -3) == 0)
+        #expect(JellyfinTicks.ticks(seconds: 1e300) > 0)
+        #expect(JellyfinTicks.ticks(seconds: .nan) == 0)
         #expect(JellyfinTicks.ticks(seconds: .nan) == 0)
         #expect(JellyfinTicks.ticks(seconds: .infinity) == 0)
     }
