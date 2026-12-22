@@ -248,6 +248,27 @@ final class RadioSoundTests: XCTestCase {
         XCTAssertEqual(mock.asked.dropFirst(before).filter { $0.contains("acrr-lookup") }.count, 1, "only the ten not asked")
     }
 
+    /// The songs are listed once per library: with other play counts the
+    /// same, under a new title anew.
+    func testSoundServiceFollowsTheLibrary() async throws {
+        let her = ArtistRef(id: "h", name: "Hania Rani")
+        var tracks = [Track(id: "1", name: "Eden", albumID: "a", albumName: "Esja", artists: [her], albumArtist: her)]
+        let snapshot = LibrarySnapshot(tracks: tracks)
+        let mock = Mock(recordings: ["Hania Rani|Eden": "r-eden", "Hania Rani|Glass": "r-glass"],
+                        sound: ["r-eden": (0.95, 1, 0), "r-glass": (0.5, 1, 0)])
+        let directory = LastFMFixtures.directory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let service = SoundService(directory: directory, transport: mock)
+        await service.setPacing(.milliseconds(1))
+        let first = await service.enrich(snapshot: snapshot)
+        tracks[0].playCount = 9
+        let counted = await service.enrich(snapshot: snapshot.withTracks(tracks))
+        XCTAssertEqual(counted.profiles, first.profiles)
+        tracks[0].name = "Glass"
+        let renamed = await service.enrich(snapshot: snapshot.withTracks(tracks))
+        XCTAssertEqual(renamed.profiles["1"]?.acoustic, 0.5)
+    }
+
     func testSoundServiceStopsQuietlyAndKeepsNothingUnasked() async throws {
         let her = ArtistRef(id: "h", name: "Hania Rani")
         let tracks = [Track(id: "1", name: "Eden", albumID: "a", albumName: "Esja", artists: [her], albumArtist: her)]

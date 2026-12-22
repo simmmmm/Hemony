@@ -79,6 +79,9 @@ public actor SoundService {
     private var songs: [String: Entry] = [:]
     private var loaded = false
     private var version = 0
+    /// `songs(in:)` of the last library: it folds every title, and a first
+    /// pass over a large library asked for it twice in each of its rounds.
+    private var listed: (index: LibrarySnapshot.Index, songs: [Song])?
     private var made: (index: LibrarySnapshot.Index, version: Int, profiles: [ItemID: SoundProfile])?
 
     public init(directory: URL, appVersion: String = "1", transport: any HTTPTransport = URLSessionTransport()) {
@@ -93,7 +96,7 @@ public actor SoundService {
         load()
         if let made, made.index === snapshot.index, made.version == version { return made.profiles }
         var profiles: [ItemID: SoundProfile] = [:]
-        for song in Self.songs(in: snapshot) {
+        for song in listedSongs(snapshot) {
             guard let profile = songs[song.key]?.profile else { continue }
             for i in song.members { profiles[snapshot.tracks[i].id] = profile }
         }
@@ -111,7 +114,7 @@ public actor SoundService {
         load()
         var due: [(key: String, artist: String, title: String, album: String)] = []
         var seen = Set<String>()
-        let all = Self.songs(in: snapshot)
+        let all = listedSongs(snapshot)
         let first = Set(priority.compactMap { snapshot.index.trackByID[$0].map { snapshot.index.trackSong[$0] } })
         let ordered = all.filter { first.contains($0.song) } + all.filter { !first.contains($0.song) }
         for (key, _, track, _) in ordered where due.count < maxSongs {
@@ -191,12 +194,23 @@ public actor SoundService {
         return profiles(for: snapshot)
     }
 
+    typealias Song = (key: String, song: Int, track: Track, members: [Int])
+
+    /// Snapshots that share an index have the same names, artists and
+    /// albums, which is all that is read of a track here.
+    private func listedSongs(_ snapshot: LibrarySnapshot) -> [Song] {
+        if let listed, listed.index === snapshot.index { return listed.songs }
+        let songs = Self.songs(in: snapshot)
+        listed = (snapshot.index, songs)
+        return songs
+    }
+
     /// The library's songs (LibrarySnapshot's: "Eden", "Eden (Live)" and
     /// the best-of's copy are one), each asked once by its shortest title,
     /// and kept by the artist it is filed under and that title.
-    static func songs(in snapshot: LibrarySnapshot) -> [(key: String, song: Int, track: Track, members: [Int])] {
+    static func songs(in snapshot: LibrarySnapshot) -> [Song] {
         let index = snapshot.index
-        var made: [(key: String, song: Int, track: Track, members: [Int])] = []
+        var made: [Song] = []
         for (song, members) in index.songTracks.enumerated() {
             guard let shortest = members.min(by: { snapshot.tracks[$0].name.count < snapshot.tracks[$1].name.count }) else { continue }
             let track = snapshot.tracks[shortest]
