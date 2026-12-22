@@ -13,26 +13,38 @@ struct SongsView: View {
     @Environment(AudioPlayer.self) private var player
     @Environment(\.isWide) private var isWide
     @State private var query = ""
+    /// What the filter found (findsSongs): nil until the first letter's
+    /// matches are in, and the whole list shows till then.
+    @State private var found: SongsFound?
 
     var body: some View {
-        if isWide {
-            wide
-        } else {
-            compact
+        Group {
+            if isWide {
+                wide
+            } else {
+                compact
+            }
         }
+        .findsSongs(query, found: $found)
+    }
+
+    /// The matches to show; nil with nothing typed, at once.
+    private var filtered: SongsFound? {
+        query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : found
     }
 
     private var wide: some View {
-        let searching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let filtered = self.filtered
+        let searching = filtered != nil
         // Every match, not search's first 500: the rows are lazy, and
         // Shuffle These plays all that the filter found.
-        let shown = searching ? library.matchingTracks(query, limit: .max) : library.songsByTitle
+        let shown = filtered?.tracks ?? library.songsByTitle
         return WidePage(title: "Songs") { page, _ in
             Group {
                 PageTitle("Songs", fact: shown.isEmpty ? nil : LibraryText.songs(shown.count))
                 if shown.isEmpty {
-                    if searching {
-                        PagePlainLine("Nothing in Songs matches “\(query)”.")
+                    if let filtered {
+                        PagePlainLine("Nothing in Songs matches “\(filtered.term)”.")
                     } else {
                         PageEmptyLine("Songs on your \(library.serverKind) server appear here.")
                     }
@@ -58,14 +70,15 @@ struct SongsView: View {
     }
 
     private var compact: some View {
-        let searching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let filtered = self.filtered
+        let searching = filtered != nil
         // By letter, as Artists, with the index at the side to scrub; a
         // search's matches flat, best first. A tap plays them in this
         // order. The letters are made once a load (LibraryIndex): a long
         // library has tens of thousands of titles.
         let sections: [LibraryLetterSection<Track>] = searching ? []
             : library.songSections.map { LibraryLetterSection(letter: $0.letter, items: $0.tracks) }
-        let shown = searching ? library.matchingTracks(query, limit: .max) : []
+        let shown = filtered?.tracks ?? []
         let isEmpty = shown.isEmpty && sections.isEmpty
         // The list as it is shown, "#" last, joined only when it is played.
         let queue = { searching ? shown : sections.flatMap(\.items) }
@@ -107,7 +120,7 @@ struct SongsView: View {
         .searchable(text: $query, prompt: "Find in Songs")
         .overlay {
             if isEmpty && (searching || !settled) {
-                LibraryEmptyState(query: query)
+                LibraryEmptyState(query: filtered?.term ?? "")
             }
         }
         .refreshable { await library.refresh() }
@@ -136,6 +149,6 @@ struct SongsView: View {
     }
 
     private func context(searching: Bool) -> QueueContext {
-        searching ? QueueContext(.search, title: query) : QueueContext(.songs, title: "Songs")
+        searching ? QueueContext(.search, title: filtered?.term ?? "") : QueueContext(.songs, title: "Songs")
     }
 }

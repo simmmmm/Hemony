@@ -852,6 +852,19 @@ extension LibraryStore {
               in: tracks)
     }
 
+    /// Every match, for a filter as it is typed: found off the main actor,
+    /// as a long library's names take a while to read. Nil when the library
+    /// changed meanwhile: the places found were in the old one.
+    func tracksMatching(_ term: String) async -> [Track]? {
+        let names = index.trackNames, artists = index.trackArtistNames
+        let generation = self.generation, loaded = lastLoaded
+        let found = await Task.detached(priority: .userInitiated) {
+            LibraryIndex.matches(names, secondary: artists, term: term, limit: .max)
+        }.value
+        guard generation == self.generation, loaded == lastLoaded else { return nil }
+        return items(found, in: tracks)
+    }
+
     func matchingAlbums(_ term: String, limit: Int = 500) -> [Album] {
         items(LibraryIndex.matches(index.albumNames, secondary: index.albumArtistNames, term: term, limit: limit),
               in: albums)

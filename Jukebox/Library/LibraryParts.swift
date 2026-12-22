@@ -162,6 +162,55 @@ struct LibraryEmptyState: View {
     }
 }
 
+/// What a list of songs' filter found, and for which words.
+struct SongsFound {
+    let term: String
+    let tracks: [Track]
+}
+
+extension View {
+    /// Fills `found` with the songs matching `query`, nil without one:
+    /// worked out in a task once the typing rests, as Search's results
+    /// (SearchView), not in the body at every letter.
+    func findsSongs(_ query: String, found: Binding<SongsFound?>) -> some View {
+        modifier(SongsFinder(term: query.trimmingCharacters(in: .whitespacesAndNewlines), found: found))
+    }
+}
+
+private struct SongsFinder: ViewModifier {
+    let term: String
+    @Binding var found: SongsFound?
+    @Environment(LibraryStore.self) private var library
+
+    /// What the matches are made from: the words, and the library as last
+    /// loaded.
+    private struct Asked: Equatable {
+        var term: String
+        var loaded: Date?
+    }
+
+    init(term: String, found: Binding<SongsFound?>) {
+        self.term = term
+        _found = found
+    }
+
+    func body(content: Content) -> some View {
+        content.task(id: Asked(term: term, loaded: library.lastLoaded)) {
+            guard !term.isEmpty else {
+                found = nil
+                return
+            }
+            // The first letter at once; after it, once the typing rests.
+            if found != nil {
+                try? await Task.sleep(for: .milliseconds(150))
+                guard !Task.isCancelled else { return }
+            }
+            guard let tracks = await library.tracksMatching(term), !Task.isCancelled else { return }
+            found = SongsFound(term: term, tracks: tracks)
+        }
+    }
+}
+
 /// Albums as Music's grid: as many columns of at least 150 points as fit.
 /// On a wide page (`page`), the page's tiles (TileGrid).
 struct LibraryAlbumGrid: View {

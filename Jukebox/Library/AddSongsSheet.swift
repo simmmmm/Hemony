@@ -24,6 +24,8 @@ struct LibraryAddSongsSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isWide) private var isWide
     @State private var query = ""
+    /// What the search found (findsSongs); the whole list till then.
+    @State private var found: SongsFound?
     /// Added while the sheet is open.
     @State private var added: Set<ItemID> = []
     /// On their way to the server.
@@ -31,9 +33,9 @@ struct LibraryAddSongsSheet: View {
     @State private var errorMessage: String?
 
     var body: some View {
-        let searching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         // Every match, as Songs' filter (SongsView).
-        let shown = searching ? library.matchingTracks(query, limit: .max) : library.songsByTitle
+        let filtered = query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : found
+        let shown = filtered?.tracks ?? library.songsByTitle
         NavigationStack {
             List {
                 ForEach(shown) { track in
@@ -55,13 +57,14 @@ struct LibraryAddSongsSheet: View {
             }
             .overlay {
                 if shown.isEmpty {
-                    LibraryEmptyState(query: query, emptyTitle: "No Songs", emptySymbol: "music.note",
+                    LibraryEmptyState(query: filtered?.term ?? "", emptyTitle: "No Songs", emptySymbol: "music.note",
                                       emptyMessage: "Songs on your \(library.serverKind) server appear here.")
                 }
             }
             .sensoryFeedback(.success, trigger: added)
             .libraryErrorAlert("Could Not Add to the Playlist", message: $errorMessage)
         }
+        .findsSongs(query, found: $found)
         // A Mac's sheet is only as big as its list asks: room for the list.
         .frame(minWidth: isWide ? 480 : nil, minHeight: isWide ? 560 : nil)
     }
