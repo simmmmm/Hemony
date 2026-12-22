@@ -555,18 +555,22 @@ collect() {
 # <label>-crash-<n>.ips, and the simulator's own log of the app's last
 # five minutes as <label>-device.log. Why: a walk that ends "Lost connection
 # to the application" or "stopped running" says nothing of where (589adbe
-# crashed right after sign-in, and nobody here has a Mac to look).
+# crashed right after sign-in, and nobody here has a Mac to look). The app's
+# reports are named Hemony-*, the test runner's Jukebox*. On a simulator only
+# those that name it: a Hemony installed on the runner itself writes to the
+# same folder, and these logs are public.
 crashes() {
   local kind=$1 udid=$2 label=$3 report n=0
   while IFS= read -r report; do
+    [[ $kind == mac ]] || grep -qE 'CoreSimulator|launchd_sim' "$report" || continue
     n=$(( n + 1 ))
     cp "$report" "$out/$label-crash-$n.ips"
     echo "$label: the app crashed: ${report##*/} (logs/$label-crash-$n.ips)"
     # The decisive lines in the run's log too: the exception and the
     # crashed thread's first frames of the report's readable half.
     grep -E '"(type|signal|subtype|codes|indicator|message)"|"symbol"' "$report" | head -40
-  done < <(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 -name 'Jukebox*.ips' \
-    -newer "$work/started-$label" 2> /dev/null)
+  done < <(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 \
+    \( -name 'Hemony*.ips' -o -name 'Jukebox*.ips' \) -newer "$work/started-$label" 2> /dev/null)
   if [[ $kind != mac ]]; then
     bounded 120 xcrun simctl spawn "$udid" log show --predicate 'process == "Hemony"' \
       --last 5m --style compact 2> /dev/null | tail -600 > "$out/$label-device.log"
