@@ -125,6 +125,22 @@ func pageColumn(_ content: Widget) -> Widget {
     return scrolled(content).expand(vertical: true)
 }
 
+/// The same page for songs that can run to hundreds: `head` is what is
+/// over them, a column as pageColumn's, and the list is the scroller's own,
+/// so it makes only the rows on screen.
+func pageList<Item, Row>(_ head: Widget, _ list: ItemList<Item, Row>) -> Widget {
+    // The list is as wide as the page and its rows keep the margin, for the
+    // shelves in the head to run on past it (Style's `headed`).
+    list.widget.css("headed")
+    list.setHead(head)
+    observe(head) {
+        measure(head)
+        if PageMeasure.shared.margin == 24 { gtk_widget_add_css_class(list.widget, "narrow") }
+        else { gtk_widget_remove_css_class(list.widget, "narrow") }
+    }
+    return scrolled(list.widget).expand(vertical: true)
+}
+
 /// The margin on a page's column: at its start, and at the end of all but
 /// its shelves. A "group" is a box of the column's parts, measured inside.
 /// Called again by a page that fills its column anew.
@@ -941,6 +957,9 @@ func trackList(_ tracks: [Track], numbers: ((Track) -> Int?)? = nil, queue: (() 
             remove(picks.rows.count > 1 && picks.contains(row.position) ? picks.rows.sorted() : [row.position])
         }
     }
+    // GTK's own goes to the list's first row, a page's head (pageList), which
+    // takes no focus.
+    onFocusedRow(of: list.widget, "Home|KP_Home") { _ in made?.focus(0) }
     onFocusedRow(of: list.widget, "Escape") { _ in picked.picks.clear() }
     list.set(tracks)
     return list

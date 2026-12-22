@@ -293,6 +293,8 @@ final class ItemList<Item, Row: AnyObject> {
     let widget: Widget
     private(set) var items: [Item] = []
     private let strings: OpaquePointer
+    /// The list items that show one of `items` now.
+    private var shown: Set<OpaquePointer> = []
     private let fill: (Row, Item, Int) -> Void
     /// Whether an item's row can be played (a heading in the list cannot).
     var activatable: ((Item) -> Bool)?
@@ -314,29 +316,40 @@ final class ItemList<Item, Row: AnyObject> {
         } else {
             gtk_list_view_set_single_click_activate(ptr(widget), singleClick ? 1 : 0)
         }
-        on(raw(factory), "setup", argument: { item in
-            guard let item else { return }
-            let (child, row) = make()
-            keep(row, on: raw(child))
-            gtk_list_item_set_child(OpaquePointer(item), child)
-        })
+        // A row is made with the first item it shows, not in "setup": the
+        // head's place needs none.
         on(raw(factory), "bind", argument: { [unowned self] item in
-            guard let item, let child = gtk_list_item_get_child(OpaquePointer(item)),
-                  let row: Row = kept(on: raw(child)) else { return }
-            let position = Int(gtk_list_item_get_position(OpaquePointer(item)))
+            guard let item else { return }
+            let position = Int(gtk_list_item_get_position(OpaquePointer(item))) - self.lead
+            guard position >= 0 else { return self.showHead(in: OpaquePointer(item)) }
             guard self.items.indices.contains(position) else { return }
-            if let activatable = self.activatable {
-                gtk_list_item_set_activatable(OpaquePointer(item), activatable(self.items[position]) ? 1 : 0)
+            if gtk_list_item_get_child(OpaquePointer(item)) == nil {
+                let (child, row) = make()
+                keep(row, on: raw(child))
+                gtk_list_item_set_child(OpaquePointer(item), child)
             }
-            self.fill(row, self.items[position], position)
+            self.shown.insert(OpaquePointer(item))
+            self.fillRow(of: OpaquePointer(item), position)
+        })
+        on(raw(factory), "unbind", argument: { [weak self] item in
+            guard let self, let item else { return }
+            self.shown.remove(OpaquePointer(item))
+            if OpaquePointer(item) == self.headItem { self.hideHead() }
         })
         on(raw(widget), "activate", argument: { [unowned self] position in
-            let position = number(position)
+            let position = number(position) - self.lead
             guard self.items.indices.contains(position) else { return }
             activate(self.items[position], position, self.items)
         })
         // The list lives as long as its widget.
         keep(self, on: raw(widget), as: "jukebox-list")
+    }
+
+    private func fillRow(of item: OpaquePointer, _ position: Int) {
+        guard items.indices.contains(position), let child = gtk_list_item_get_child(item),
+              let row: Row = kept(on: raw(child)) else { return }
+        if let activatable { gtk_list_item_set_activatable(item, activatable(items[position]) ? 1 : 0) }
+        fill(row, items[position], position)
     }
 
     /// Told when the items change, before the rows show them (a list's
@@ -347,9 +360,106 @@ final class ItemList<Item, Row: AnyObject> {
         willSet?()
         let old = self.items.count
         self.items = items
-        var names: [UnsafePointer<CChar>?] = items.indices.map { UnsafePointer(strdup(String($0))) }
+        // Under a head the rows there are stay and are filled again, and only
+        // the end grows or shrinks: every row made anew, GTK scrolled
+        // elsewhere when a song was removed from a long playlist.
+        let staying = head == nil ? 0 : min(old, items.count)
+        let rows = staying > 0 ? shown : []
+        var names: [UnsafePointer<CChar>?] = items.indices.dropFirst(staying).map { UnsafePointer(strdup(String($0))) }
         names.append(nil)
-        gtk_string_list_splice(strings, 0, guint(old), names)
+        gtk_string_list_splice(strings, guint(lead + staying), guint(old - staying), names)
         for name in names { free(UnsafeMutablePointer(mutating: name)) }
+        for item in rows where shown.contains(item) { fillRow(of: item, Int(gtk_list_item_get_position(item)) - lead) }
+    }
+
+    /// Scrolled to an item's row, with the focus on it.
+    func focus(_ index: Int) {
+        gtk_list_view_scroll_to(ptr(widget), guint(index + lead), GTK_LIST_SCROLL_FOCUS, nil)
+    }
+
+    // MARK: The head
+    // A page's cover, title and shelves scroll with its songs. In a box with
+    // the list under them the list is not the scroller's own: GTK then makes
+    // 200 rows at once and leaves the rest blank. So they are the list's
+    // first row (a list view's, not a grid's); `items` and every place given
+    // out stay the songs'.
+
+    private var head: Widget?
+    /// The list item the head is in, while it is on screen.
+    private var headItem: OpaquePointer?
+    private var lead: Int { head == nil ? 0 : 1 }
+
+    /// `head` above the rows, scrolling away with them. Once, for good.
+    func setHead(_ head: Widget) {
+        // Its own reference: scrolled out of sight, GTK takes it out.
+        g_object_ref_sink(raw(head))
+        self.head = head
+        // Let go of with the list, not after it: what is in the head (Play)
+        // may hold the list.
+        let window: Widget = MainWindow.window
+        let following = on(window, "notify::focus-widget") { [weak self] in self?.showFocus() }
+        on(widget, "destroy") { [weak self] in
+            g_signal_handler_disconnect(window, gulong(following))
+            guard let self, let head = self.head else { return }
+            self.head = nil
+            g_object_unref(raw(head))
+        }
+        // The rows there are made again after it: put before them alone, GTK
+        // stays at the first song, and the page opened under its head.
+        var names: [UnsafePointer<CChar>?] = (-1..<items.count).map { UnsafePointer(strdup(String($0))) }
+        names.append(nil)
+        gtk_string_list_splice(strings, 0, guint(items.count), names)
+        for name in names { free(UnsafeMutablePointer(mutating: name)) }
+    }
+
+    private func showHead(in item: OpaquePointer) {
+        guard let head else { return }
+        if headItem != nil { hideHead() }
+        headItem = item
+        // Not a row to click or to stop at: its buttons are.
+        gtk_list_item_set_activatable(item, 0)
+        gtk_list_item_set_selectable(item, 0)
+        gtk_list_item_set_focusable(item, 0)
+        gtk_list_item_set_child(item, head)
+        guard let row = gtk_widget_get_parent(head) else { return }
+        gtk_widget_add_css_class(row, "head")
+        // GTK scrolls a row whole into view when something in it takes the
+        // focus: a head taller than the window jumped away under the click.
+        // This row's own action, in the list's place, does nothing;
+        // `showFocus` moves only as far as the button needs.
+        let actions = g_simple_action_group_new()!
+        let position = g_variant_type_new("u")!
+        let scroll = g_simple_action_new("scroll-to-item", position)!
+        g_variant_type_free(position)
+        g_action_map_add_action(ptr(actions), ptr(scroll))
+        g_object_unref(raw(scroll))
+        gtk_widget_insert_action_group(row, "list", ptr(actions))
+        g_object_unref(raw(actions))
+    }
+
+    private func hideHead() {
+        guard let item = headItem, let head else { return }
+        headItem = nil
+        if let row = gtk_widget_get_parent(head) {
+            gtk_widget_remove_css_class(row, "head")
+            gtk_widget_insert_action_group(row, "list", nil)
+        }
+        gtk_list_item_set_child(item, nil)
+        gtk_list_item_set_activatable(item, 1)
+        gtk_list_item_set_selectable(item, 1)
+        gtk_list_item_set_focusable(item, 1)
+    }
+
+    /// The widget with the focus in the head, brought whole into view, as
+    /// GTK's viewport does on every other page.
+    private func showFocus() {
+        var bounds = graphene_rect_t()
+        guard let head, let root = gtk_widget_get_root(head), let focus = gtk_root_get_focus(root),
+              gtk_widget_is_ancestor(focus, head) != 0, gtk_widget_compute_bounds(focus, widget, &bounds) != 0,
+              let adjustment = gtk_scrollable_get_vadjustment(ptr(widget)) else { return }
+        let top = Double(bounds.origin.y), bottom = top + Double(bounds.size.height)
+        let past = bottom - Double(gtk_widget_get_height(widget))
+        let move = top < 0 ? top : max(0, min(past, top))
+        if move != 0 { gtk_adjustment_set_value(adjustment, gtk_adjustment_get_value(adjustment) + move) }
     }
 }

@@ -1431,7 +1431,7 @@ enum Pages {
         // Empty, what to do about it, as the Mac's page says it.
         let empty = vbox()
         empty.isVisible = false
-        let column = vbox([top, rule(), list.widget, empty])
+        let column = vbox([top, rule(), empty])
         // Add Songs waits for the songs it has, to tick them: a song added
         // twice stays twice on Jellyfin.
         var isLoaded = false
@@ -1484,7 +1484,7 @@ enum Pages {
         // pressed again acts on the next song, or moves it on.
         func refocus(_ list: ItemList<Track, TrackRow>, at: Int) {
             guard !list.items.isEmpty else { return }
-            gtk_list_view_scroll_to(ptr(list.widget), guint(min(at, list.items.count - 1)), GTK_LIST_SCROLL_FOCUS, nil)
+            list.focus(min(at, list.items.count - 1))
         }
         // Several in one go: one answer from the server, one list shown.
         removeSongs = { [weak list] ats in
@@ -1560,9 +1560,9 @@ enum Pages {
         var end: [Widget] = []
         if own { end.append(iconButton("list-add-symbolic", "Add Songs", "flat") { addSongs() }.align(vertical: GTK_ALIGN_CENTER)) }
         if let start {
-            Nav.show(Nav.page(playlist.name, pageColumn(column), start: start, end: end, shows: .playlist(playlist.id)))
+            Nav.show(Nav.page(playlist.name, pageList(column, list), start: start, end: end, shows: .playlist(playlist.id)))
         } else {
-            Nav.push(playlist.name, pageColumn(column), end: end, shows: .playlist(playlist.id))
+            Nav.push(playlist.name, pageList(column, list), end: end, shows: .playlist(playlist.id))
         }
     }
 
@@ -1657,9 +1657,8 @@ enum Pages {
         ])
         keep(art, on: raw(top), as: "art")
         let list = trackList(mix.tracks, context: { context })
-        let column = vbox([top, rule(), list.widget])
         Stats.track(.mixOpened)
-        Nav.push(mix.title, pageColumn(column), shows: .mix(mix.id))
+        Nav.push(mix.title, pageList(vbox([top, rule()]), list), shows: .mix(mix.id))
     }
 
     /// A station's page: what it would play, before it plays. Play plays

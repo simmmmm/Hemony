@@ -121,7 +121,10 @@ without sound.
   through a file descriptor when it has work, and GLib's loop watches it.
   Every `await` comes back between two GTK events.
 - **Lists that make only what shows** (`ItemList`): GtkListView and
-  GtkGridView, so Songs is as quick with 20 000 songs as with 20.
+  GtkGridView, so Songs is as quick with 20 000 songs as with 20. Such a
+  list must be its scroller's own child: in a box with a page's head over it
+  GTK makes 200 rows and leaves the rest blank. A playlist's, Favorites' and
+  Downloaded's head is therefore the list's first row (`setHead`, `pageList`).
 - **Gapless** (`AudioPlayer`). GStreamer asks for the next address a moment
   before a song ends; the queue follows when the new stream starts, as it
   follows AVQueuePlayer on the iPhone. A short song over a quick network

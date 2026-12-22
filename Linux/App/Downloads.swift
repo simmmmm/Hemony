@@ -145,12 +145,11 @@ enum DownloadedPage {
         // while the keep fetches, and the page above stays as it is.
         let songsTitle = sectionTitle("Songs you play", below: 8)
         let songs = trackList([], context: { QueueContext(.other, title: "Downloaded") }, fetching: true)
-        let column = vbox([pageTitle("Downloaded"), content, songsTitle, songs.widget])
+        let column = vbox([pageTitle("Downloaded"), content, songsTitle])
         observe(songs.widget) {
             let kept = keptTracks()
             if kept.map(\.id) != songs.items.map(\.id) { songs.set(kept) }
             songsTitle.isVisible = !kept.isEmpty
-            songs.widget.isVisible = !kept.isEmpty
         }
         var shown: Shown?
         observe(content) {
@@ -179,7 +178,7 @@ enum DownloadedPage {
                 append(LibraryPages.flow(group.map(tile)), to: content)
             }
         }
-        return pageColumn(column)
+        return pageList(column, songs)
     }
 
     /// The Mac's line, its arrow in it, wrapping as one line of words does:
