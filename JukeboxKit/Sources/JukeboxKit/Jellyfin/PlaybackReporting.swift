@@ -87,7 +87,7 @@ extension JellyfinClient {
         return (answer.results ?? []).compactMap { row in
             guard row.count >= 3, let text = row[0], let id = row[1], !id.isEmpty,
                   let date = Self.reportingDate(text, offset: offset) else { return nil }
-            return ServerPlay(date: date, itemID: id, seconds: TimeInterval(row[2] ?? "") ?? 0)
+            return ServerPlay(date: date, itemID: id, seconds: Plausible.songSeconds(TimeInterval(row[2] ?? "")) ?? 0)
         }
     }
 

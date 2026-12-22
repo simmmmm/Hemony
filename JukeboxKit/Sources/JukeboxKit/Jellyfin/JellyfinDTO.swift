@@ -359,7 +359,7 @@ extension JellyfinItem {
     /// ProductionYear, else the year of the PremiereDate (some taggers only
     /// give a full date).
     var year: Int? {
-        if let productionYear, productionYear > 0 { return productionYear }
+        if let productionYear = Plausible.count(productionYear), productionYear > 0 { return productionYear }
         // "2016-01-01T00:00:00.0000000Z": the year is the first four digits.
         guard let premiereDate, JellyfinDate.parse(premiereDate) != nil,
               let year = Int(premiereDate.prefix(4)), year > 1 else { return nil }
@@ -418,11 +418,11 @@ extension JellyfinItem {
             year: year,
             trackNumber: indexNumber,
             discNumber: parentIndexNumber,
-            duration: JellyfinTicks.seconds(runTimeTicks) ?? 0,
+            duration: Plausible.songSeconds(JellyfinTicks.seconds(runTimeTicks)) ?? 0,
             imageTag: imageTags?["Primary"],
             albumImageTag: albumPrimaryImageTag,
             isFavorite: userData?.isFavorite ?? false,
-            playCount: userData?.playCount ?? 0,
+            playCount: Plausible.count(userData?.playCount) ?? 0,
             lastPlayed: userData?.lastPlayedDate.flatMap(JellyfinDate.parse),
             dateAdded: dateCreated.flatMap(JellyfinDate.parse),
             normalizationGain: normalizationGain,
@@ -442,11 +442,11 @@ extension JellyfinItem {
             year: year,
             genres: cleanGenres,
             imageTag: primaryImageTagOrNil,
-            trackCount: childCount ?? songCount,
-            duration: JellyfinTicks.seconds(cumulativeRunTimeTicks ?? runTimeTicks),
+            trackCount: Plausible.count(childCount ?? songCount),
+            duration: Plausible.listSeconds(JellyfinTicks.seconds(cumulativeRunTimeTicks ?? runTimeTicks)),
             isFavorite: userData?.isFavorite ?? false,
             dateAdded: dateCreated.flatMap(JellyfinDate.parse),
-            playCount: userData?.playCount ?? 0,
+            playCount: Plausible.count(userData?.playCount) ?? 0,
             lastPlayed: userData?.lastPlayedDate.flatMap(JellyfinDate.parse),
             normalizationGain: normalizationGain
         )
@@ -461,8 +461,8 @@ extension JellyfinItem {
             imageTag: primaryImageTagOrNil,
             genres: cleanGenres,
             isFavorite: userData?.isFavorite ?? false,
-            albumCount: albumCount,
-            songCount: songCount,
+            albumCount: Plausible.count(albumCount),
+            songCount: Plausible.count(songCount),
             overview: overview
         )
     }
@@ -473,8 +473,8 @@ extension JellyfinItem {
             id: id,
             name: name ?? "",
             imageTag: primaryImageTagOrNil,
-            trackCount: childCount,
-            duration: JellyfinTicks.seconds(cumulativeRunTimeTicks ?? runTimeTicks),
+            trackCount: Plausible.count(childCount),
+            duration: Plausible.listSeconds(JellyfinTicks.seconds(cumulativeRunTimeTicks ?? runTimeTicks)),
             dateAdded: dateCreated.flatMap(JellyfinDate.parse)
         )
     }
@@ -485,8 +485,8 @@ extension JellyfinItem {
             id: id,
             name: name ?? "",
             imageTag: primaryImageTagOrNil,
-            songCount: songCount,
-            albumCount: albumCount
+            songCount: Plausible.count(songCount),
+            albumCount: Plausible.count(albumCount)
         )
     }
 }

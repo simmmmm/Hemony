@@ -454,7 +454,7 @@ public enum DIDLLite {
 /// UPnP's "H:MM:SS" (with a fraction at times), both ways.
 public enum UPnPTime {
     public static func string(_ seconds: TimeInterval) -> String {
-        let whole = max(0, Int(seconds.rounded(.down)))
+        let whole = Int(seconds.bounded.rounded(.down))
         return String(format: "%d:%02d:%02d", whole / 3600, whole / 60 % 60, whole % 60)
     }
 

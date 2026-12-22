@@ -884,29 +884,32 @@ extension JellyfinClient {
         // A page of 2000 is about 2.5 MB: more time than a list call.
         let first = try await items("/Items", query + Self.paging(start: 0, limit: size), timeout: 120)
         let firstTracks = (first.items ?? []).compactMap { $0.asTrack() }
-        let total = max(first.totalRecordCount ?? firstTracks.count, firstTracks.count)
+        let total = max(min(first.totalRecordCount ?? 0, Plausible.mostItems), firstTracks.count)
         var done = firstTracks.count
         progress?(done, total)
 
         var pages: [Int: [Track]] = [0: firstTracks]
-        let starts = Array(stride(from: size, to: total, by: size))
-        if !starts.isEmpty {
-            let page = { @Sendable (start: Int) async throws -> (Int, [Track]) in
+        if size < total {
+            let page = { @Sendable (start: Int) async throws -> (start: Int, tracks: [Track], isPastTheEnd: Bool) in
                 let result = try await self.items("/Items", query + Self.paging(start: start, limit: size),
                                                   timeout: 120)
-                return (start, (result.items ?? []).compactMap { $0.asTrack() })
+                let items = result.items ?? []
+                return (start, items.compactMap { $0.asTrack() }, items.isEmpty)
             }
-            try await withThrowingTaskGroup(of: (Int, [Track]).self) { group in
-                var next = starts.makeIterator()
+            try await withThrowingTaskGroup(of: (start: Int, tracks: [Track], isPastTheEnd: Bool).self) { group in
+                var next = stride(from: size, to: total, by: size).makeIterator()
+                var ended = false
                 for _ in 0..<max(1, concurrentPages) {
                     guard let start = next.next() else { break }
                     group.addTask { try await page(start) }
                 }
                 while let result = try await group.next() {
-                    pages[result.0] = result.1
-                    done += result.1.count
+                    pages[result.start] = result.tracks
+                    done += result.tracks.count
                     progress?(min(done, total), total)
-                    if let start = next.next() { group.addTask { try await page(start) } }
+                    // A count larger than the library: nothing further on.
+                    ended = ended || result.isPastTheEnd
+                    if !ended, let start = next.next() { group.addTask { try await page(start) } }
                 }
             }
         }
@@ -915,7 +918,7 @@ extension JellyfinClient {
         // read (a scan) can shift a track from one page into the next.
         var seen = Set<ItemID>()
         var tracks: [Track] = []
-        tracks.reserveCapacity(total)
+        tracks.reserveCapacity(done)
         for start in pages.keys.sorted() {
             for track in pages[start] ?? [] where seen.insert(track.id).inserted {
                 tracks.append(track)

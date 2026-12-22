@@ -106,7 +106,7 @@ enum UpNextList {
             items.append(.song(entry, number: nil, style: .covered, playing: false, words: entry.track.artistLine))
         }
         if autoplays { items.append(.note("Autoplay plays on with music like the last song")) }
-        let minutes = Int((upNext.reduce(0) { $0 + $1.track.duration } / 60).rounded())
+        let minutes = Int((upNext.reduce(0) { $0 + $1.track.duration }.bounded / 60).rounded())
         let count = upNext.count == 1 ? "1 song" : "\(upNext.count) songs"
         items.append(.foot(upNext.isEmpty ? "Nothing after this song" : minutes > 0 ? "\(count) · \(minutes) min" : count))
         return items + history

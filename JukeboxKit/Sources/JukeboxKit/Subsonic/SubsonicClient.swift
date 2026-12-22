@@ -86,9 +86,10 @@ public struct SubsonicClient: MusicServer {
     func allTracks(pageSize: Int, progress: (@Sendable (Int, Int) -> Void)?) async throws -> [Track] {
         let size = max(1, pageSize)
         let albums = try await albumAnswers()
-        let expected = albums.reduce(0) { $0 + max(0, $1.songCount ?? 0) }
+        let expected = albums.reduce(0) { $0 + ($1.songCount ?? 0) }
         var tracks: [Track] = []
-        tracks.reserveCapacity(expected)
+        // The server's word, so not all of it before a song has come.
+        tracks.reserveCapacity(min(expected, 200_000))
         var seen = Set<ItemID>()
         var perAlbum: [ItemID: Int] = [:]
         func add(_ songs: [SubsonicChild]) -> Int {

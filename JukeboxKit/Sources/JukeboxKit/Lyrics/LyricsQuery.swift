@@ -22,7 +22,7 @@ public struct LyricsQuery: Sendable, Hashable {
         self.title = Self.titleWithoutGuests(title)
         let album = album?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         self.album = album.isEmpty ? nil : album
-        self.duration = duration.isFinite ? max(0, duration) : 0
+        self.duration = duration.bounded
     }
 
     /// The track's own first performer (on a compilation the album artist

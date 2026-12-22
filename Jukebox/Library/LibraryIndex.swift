@@ -390,7 +390,7 @@ enum LibraryText {
     /// "7 songs, 27 min", "12 songs, 1 hr 5 min": a wide page's head, the
     /// minutes rounded.
     static func length(count: Int, duration: TimeInterval) -> String {
-        let minutes = Int((duration / 60).rounded())
+        let minutes = Int((duration.bounded / 60).rounded())
         guard minutes > 0 else { return songs(count) }
         if minutes < 60 { return String(localized: "\(songs(count)), \(minutes) min") }
         return String(localized: "\(songs(count)), \(minutes / 60) hr \(minutes % 60) min")
@@ -401,7 +401,7 @@ extension TimeInterval {
     /// "3:07", "1:02:15".
     var clock: String {
         guard isFinite, self >= 0 else { return "0:00" }
-        let total = Int(rounded())
+        let total = Int(bounded.rounded())
         let h = total / 3600, m = (total % 3600) / 60, s = total % 60
         return h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%d:%02d", m, s)
     }

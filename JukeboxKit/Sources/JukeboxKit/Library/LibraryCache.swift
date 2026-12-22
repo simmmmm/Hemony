@@ -35,10 +35,26 @@ public enum LibraryCache {
         return directory.appendingPathComponent("library-\(safe(serverID))-\(safe(userID)).json")
     }
 
+    /// A cache written before lengths and counts were checked is checked
+    /// here, else one song's impossible length would end the app at every
+    /// launch.
     public static func load(from url: URL) -> CachedLibrary? {
         guard let data = try? Data(contentsOf: url),
-              let library = try? JSONDecoder().decode(CachedLibrary.self, from: data),
+              var library = try? JSONDecoder().decode(CachedLibrary.self, from: data),
               library.version == CachedLibrary.version else { return nil }
+        for i in library.tracks.indices {
+            library.tracks[i].duration = Plausible.songSeconds(library.tracks[i].duration) ?? 0
+            library.tracks[i].playCount = Plausible.count(library.tracks[i].playCount) ?? 0
+        }
+        for i in library.albums.indices {
+            library.albums[i].duration = Plausible.listSeconds(library.albums[i].duration)
+            library.albums[i].playCount = Plausible.count(library.albums[i].playCount) ?? 0
+            library.albums[i].trackCount = Plausible.count(library.albums[i].trackCount)
+        }
+        for i in library.playlists.indices {
+            library.playlists[i].duration = Plausible.listSeconds(library.playlists[i].duration)
+            library.playlists[i].trackCount = Plausible.count(library.playlists[i].trackCount)
+        }
         return library
     }
 

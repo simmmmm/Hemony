@@ -348,7 +348,7 @@ public enum KeepPolicy {
     /// it must let go of again. A song of no known length counts as four
     /// minutes, not as nothing.
     public static func estimatedBytes(of track: Track, quality: DownloadQuality) -> Int64 {
-        let seconds = track.duration.isFinite && track.duration > 0 ? track.duration : 240
+        let seconds = Plausible.songSeconds(track.duration).flatMap { $0 > 0 ? $0 : nil } ?? 240
         let bitsPerSecond: Double = switch quality {
         case .original: 900_000
         case .high, .normal: Double(quality.aacBitrate ?? 0) + 3_000
