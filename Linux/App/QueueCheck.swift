@@ -135,6 +135,16 @@ enum QueueCheck {
         q.removeUpcoming(atOffsets: [1])
         expect(ids(q.upNext) == ["t2", "x", "t4", "t5", "y"], "Remove")
 
+        // Several picked, found by id: taken out, or moved together.
+        let several = Bench(settings: AppSettings(defaults: suite), history: HistoryStore())
+        several.play(tracks, startingAt: 1, context: album)
+        let picked = Set([several.queue[2].id, several.queue[4].id])
+        expect(several.upNextOffsets(picked) == [0, 2], "picked entries: their places in Up Next")
+        several.moveUpcoming(fromOffsets: several.upNextOffsets(picked), toOffset: several.upNext.count)
+        expect(ids(several.upNext) == ["t4", "t3", "t5"], "moved to the bottom together")
+        several.removeUpcoming(atOffsets: several.upNextOffsets(picked))
+        expect(ids(several.queue) == ["t1", "t2", "t4"], "and taken out together")
+
         let order = ids(q.queue)
         q.toggleShuffle()
         expect(q.isShuffled && q.current?.track.id == "t1" && Set(ids(q.queue)) == Set(order),

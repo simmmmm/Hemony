@@ -337,6 +337,12 @@ class PlayQueue {
         guard let currentIndex else { return queue }
         return Array(queue[(currentIndex + 1)...])
     }
+    /// Where these entries are in `upNext`, for `removeUpcoming` and
+    /// `moveUpcoming`. `upNext` is read once: each read copies it, and a
+    /// shuffled library is 20 000 songs.
+    func upNextOffsets(_ ids: Set<UUID>) -> IndexSet {
+        IndexSet(upNext.enumerated().filter { ids.contains($0.element.id) }.map(\.offset))
+    }
     /// Before the current one, oldest first.
     var played: [QueueEntry] {
         guard let currentIndex else { return [] }

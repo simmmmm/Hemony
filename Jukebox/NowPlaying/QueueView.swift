@@ -396,11 +396,12 @@ struct QueueView: View {
             // Several: what the queue does with them all, as with one, then
             // what every song has (TrackMenu for several). On a station,
             // taking them out teaches it once a song (PlayQueue.removeUpcoming).
+            // Found by id when chosen: the list may have moved since.
             let ids = Set(picked.map(\.id))
             TrackMenu(track: entry.track, picked: picked.map(\.track), pickedPlace: PickedPlace(
-                moveToTop: { player.moveUpcoming(fromOffsets: upNextOffsets(ids), toOffset: 0) },
-                moveToBottom: { player.moveUpcoming(fromOffsets: upNextOffsets(ids), toOffset: player.upNext.count) },
-                remove: { player.removeUpcoming(atOffsets: upNextOffsets(ids)) },
+                moveToTop: { player.moveUpcoming(fromOffsets: player.upNextOffsets(ids), toOffset: 0) },
+                moveToBottom: { player.moveUpcoming(fromOffsets: player.upNextOffsets(ids), toOffset: player.upNext.count) },
+                remove: { player.removeUpcoming(atOffsets: player.upNextOffsets(ids)) },
                 removeWord: "Remove from Queue"))
         } else {
             singlePanelMenu(entry, playing: playing)
@@ -414,11 +415,6 @@ struct QueueView: View {
             guard item.isUpcoming, case let .song(entry, _, _, _, _) = item else { return nil }
             return entry
         }
-    }
-
-    /// Found by id when chosen: the list may have moved since.
-    private func upNextOffsets(_ ids: Set<UUID>) -> IndexSet {
-        IndexSet(player.upNext.indices.filter { ids.contains(player.upNext[$0].id) })
     }
 
     @ViewBuilder private func singlePanelMenu(_ entry: QueueEntry, playing: Bool) -> some View {
