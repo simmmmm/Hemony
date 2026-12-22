@@ -3,8 +3,9 @@
 // dev/linux-errors.sh runs it after every build (JUKEBOX_CHECK=queue). Next
 // and previous, repeat, Play Next and Add to Queue with Up Next's "Then",
 // move and remove, shuffle and back, a station chosen again and trimmed,
-// the sleep timer, album gain; Linux's volume, the stream's; and a few of
-// the words every client shares.
+// the sleep timer, album gain; Linux's volume, the stream's; a few of the
+// words every client shares; and the letters of Songs, the library's index
+// (LibraryIndex.swift).
 // Nothing is sent (Stats off, no server), and nothing is left written: no
 // song plays, so none is finished into the history, the settings are a
 // suite of the check's own, and what it changes of the machine's own
@@ -347,6 +348,18 @@ enum QueueCheck {
                "a library read a while ago is read again")
         expect(!LibraryStore.isStale(now.addingTimeInterval(-60), now: now), "nor one read a minute ago")
         expect(!LibraryStore.isStale(nil, now: now), "nor one not read yet")
+
+        // Songs' letters, made with the index: the letters each title has
+        // by itself, "The" skipped, accents folded, "#" last.
+        let titles = ["The Beatles", "Ångström", "1999", "Дорога", "apple", "Zoo", " Blue"]
+        let lettered = LibraryIndex(tracks: titles.map { Track(id: $0, name: $0, duration: 200) },
+                                    albums: [], artists: [], genres: [])
+        expect(lettered.titleSections.map(\.letter) == ["A", "B", "Z", "#"], "Songs: A to Z, then #")
+        expect(lettered.titleSections.allSatisfy { section in
+            section.positions.allSatisfy { LibraryIndex.sectionLetter(titles[$0]) == section.letter }
+                && section.positions == lettered.tracksByTitle.filter { section.positions.contains($0) }
+        }, "Songs: each under its own letter, in the titles' order")
+        expect(lettered.titleSections.flatMap(\.positions).sorted() == Array(titles.indices), "Songs: every song once")
 
         // Album gain while the album is heard as one, the song's own
         // otherwise, and the song's when the album has none.

@@ -61,36 +61,38 @@ struct SongsView: View {
         let searching = !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         // By letter, as Artists, with the index at the side to scrub; a
         // search's matches flat, best first. A tap plays them in this
-        // order. Only the first few characters folded for each song's
-        // letter (enough for "The " and the letter after it): a long
+        // order. The letters are made once a load (LibraryIndex): a long
         // library has tens of thousands of titles.
         let sections: [LibraryLetterSection<Track>] = searching ? []
-            : LibraryLetterSection.make(library.songsByTitle) { String($0.name.prefix(8)) }
-        let shown = searching ? library.matchingTracks(query, limit: .max) : sections.flatMap(\.items)
+            : library.songSections.map { LibraryLetterSection(letter: $0.letter, items: $0.tracks) }
+        let shown = searching ? library.matchingTracks(query, limit: .max) : []
+        let isEmpty = shown.isEmpty && sections.isEmpty
+        // The list as it is shown, "#" last, joined only when it is played.
+        let queue = { searching ? shown : sections.flatMap(\.items) }
         return List {
             Group {
                 // None: Linux's line where the rows would start, as the wide
                 // page's; the library loading, or not loaded, keeps its status.
-                if shown.isEmpty && !searching && settled {
+                if isEmpty && !searching && settled {
                     EmptyLine("Songs on your \(library.serverKind) server appear here.")
                         .listRowSeparator(.hidden)
                 }
-                if !shown.isEmpty {
+                if !isEmpty {
                     Button {
-                        player.play(shown, context: context(searching: searching), shuffled: true)
+                        player.play(queue(), context: context(searching: searching), shuffled: true)
                     } label: {
                         Label(searching ? "Shuffle These" : "Shuffle All", systemImage: "shuffle")
                             .font(.body.weight(.semibold))
                     }
                 }
                 if searching {
-                    rows(shown, queue: shown, searching: true)
+                    rows(shown, queue: queue, searching: true)
                 }
             }
             .groundRow()
             ForEach(sections) { section in
                 Section {
-                    rows(section.items, queue: shown, searching: false)
+                    rows(section.items, queue: queue, searching: false)
                 } header: {
                     ListHeading(section.letter)
                         .groundHeader()
@@ -104,7 +106,7 @@ struct SongsView: View {
         .navigationTitle("Songs")
         .searchable(text: $query, prompt: "Find in Songs")
         .overlay {
-            if shown.isEmpty && (searching || !settled) {
+            if isEmpty && (searching || !settled) {
                 LibraryEmptyState(query: query)
             }
         }
@@ -113,14 +115,15 @@ struct SongsView: View {
 
     /// Songs' rows; a tap plays `queue`, the list as it is shown, from
     /// that song on.
-    private func rows(_ tracks: [Track], queue: [Track], searching: Bool) -> some View {
+    private func rows(_ tracks: [Track], queue: @escaping () -> [Track], searching: Bool) -> some View {
         ForEach(tracks) { track in
             TrackRow.standard(track)
                 .songRowClicks {
                     // Offline, a song not on the phone says why rather than play.
                     guard !player.refusesOffline(track) else { return }
-                    let i = queue.firstIndex(where: { $0.id == track.id }) ?? 0
-                    player.play(queue, startingAt: i, context: context(searching: searching))
+                    let all = queue()
+                    let i = all.firstIndex(where: { $0.id == track.id }) ?? 0
+                    player.play(all, startingAt: i, context: context(searching: searching))
                 }
             .trackListRow()
         }

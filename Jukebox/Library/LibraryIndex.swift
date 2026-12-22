@@ -50,6 +50,8 @@ nonisolated struct LibraryIndex: Sendable {
     /// Album positions by genre key: the album's own genres and its tracks'.
     var genreAlbums: [String: [Int]] = [:]
     var tracksByTitle: [Int] = []
+    /// `tracksByTitle` by letter, A to Z, then "#" (sectionLetter).
+    var titleSections: [(letter: String, positions: [Int])] = []
     var albumOrders: [LibraryAlbumSort: [Int]] = [:]
     var artistsByName: [Int] = []
     /// By kind: a Subsonic song and album may share an id.
@@ -166,6 +168,12 @@ nonisolated struct LibraryIndex: Sendable {
         tracksByTitle = Array(tracks.indices).sorted { a, b in
             if trackTitleKeys[a] != trackTitleKeys[b] { return trackTitleKeys[a] < trackTitleKeys[b] }
             return trackArtistKeys[a] < trackArtistKeys[b]
+        }
+        // The letters here too: Songs worked them out for every title each
+        // time a song ended or a heart was given.
+        let byLetter = Dictionary(grouping: tracksByTitle) { Self.letter(ofKey: trackTitleKeys[$0]) }
+        titleSections = (byLetter.keys.filter { $0 != "#" }.sorted() + ["#"]).compactMap { letter in
+            byLetter[letter].map { (letter: letter, positions: $0) }
         }
 
         let albumIndices = Array(albums.indices)
@@ -343,7 +351,11 @@ nonisolated struct LibraryIndex: Sendable {
 
     /// The letter of a list's section: A to Z, else "#".
     static func sectionLetter(_ s: String) -> String {
-        guard let first = sortKey(s).first, first.isASCII, first.isLetter else { return "#" }
+        letter(ofKey: sortKey(s))
+    }
+
+    private static func letter(ofKey key: String) -> String {
+        guard let first = key.first, first.isASCII, first.isLetter else { return "#" }
         return String(first).uppercased()
     }
 

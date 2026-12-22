@@ -817,6 +817,11 @@ extension LibraryStore {
     /// Songs: every track by title.
     var songsByTitle: [Track] { items(index.tracksByTitle, in: tracks) }
 
+    /// The same by letter, "#" at the end (LibraryIndex.titleSections).
+    var songSections: [(letter: String, tracks: [Track])] {
+        index.titleSections.map { (letter: $0.letter, tracks: items($0.positions, in: tracks)) }
+    }
+
     /// Artists: alphabetical, a leading "The" ignored.
     var artistsByName: [Artist] { items(index.artistsByName, in: artists) }
 
