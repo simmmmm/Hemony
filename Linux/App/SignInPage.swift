@@ -602,7 +602,7 @@ enum SignInPage {
             let dialog = adw_alert_dialog_new("Which Plex Server?", nil)!
             adw_alert_dialog_add_response(ptr(dialog), "cancel", "Cancel")
             for (i, server) in servers.enumerated() {
-                adw_alert_dialog_add_response(ptr(dialog), "\(i)", server.name)
+                adw_alert_dialog_add_response(ptr(dialog), "\(i)", menuLabel(server.name))
             }
             adw_alert_dialog_set_response_appearance(ptr(dialog), "0", ADW_RESPONSE_SUGGESTED)
             adw_alert_dialog_set_close_response(ptr(dialog), "cancel")

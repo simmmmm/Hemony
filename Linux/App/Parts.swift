@@ -288,6 +288,10 @@ func menuSections(_ groups: [(String, () -> Void)]...) -> [(String, () -> Void)]
     groups.filter { !$0.isEmpty }.enumerated().flatMap { index, group in index == 0 ? group : [menuBreak] + group }
 }
 
+/// A name as a menu's or an alert's button shows it: GTK takes one
+/// underscore for the next letter's key and leaves it out.
+func menuLabel(_ text: String) -> String { text.replacingOccurrences(of: "_", with: "__") }
+
 /// A menu of `items` as a popover, a section between breaks
 /// (`menuBreak`; an empty one is left out).
 func popoverMenu(_ items: [(String, () -> Void)]) -> Widget {
@@ -319,7 +323,7 @@ func popoverMenu(_ items: [(String, () -> Void)]) -> Widget {
         g_action_map_add_action(ptr(actions), ptr(simple))
         g_object_unref(raw(simple))
         guard isUnder, !parts[0].isEmpty else {
-            g_menu_append(section, isUnder ? parts[1] : title, "menu.item\(index)")
+            g_menu_append(section, menuLabel(isUnder ? parts[1] : title), "menu.item\(index)")
             continue
         }
         let submenu = submenus[parts[0]] ?? {
@@ -328,7 +332,7 @@ func popoverMenu(_ items: [(String, () -> Void)]) -> Widget {
             submenus[parts[0]] = made
             return made
         }()
-        g_menu_append(submenu, parts[1], "menu.item\(index)")
+        g_menu_append(submenu, menuLabel(parts[1]), "menu.item\(index)")
     }
     close()
     let popover = gtk_popover_menu_new_from_model(ptr(menu))!
