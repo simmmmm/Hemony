@@ -31,7 +31,7 @@ final class ArtworkLoader {
 
     private var memory: [URL: Texture] = [:]
     private var recent: [URL] = []
-    private var loading: [URL: Task<Texture?, Never>] = [:]
+    private var loading: [URL: Load] = [:]
     /// Covers the server said it has not (an answer other than 200, or
     /// bytes that are no picture), this session: their album gets its title
     /// sleeve at once, not after asking again. A network that failed is not
@@ -142,12 +142,33 @@ final class ArtworkLoader {
 
     func texture(for url: URL) async -> Texture? {
         if let found = memory[url] { return found }
-        if let task = loading[url] { return await task.value }
-        let file = fileURL(for: url), generation = generation
-        // The texture, or none and whether the server has none.
-        let fetch = Task.detached(priority: .utility) { () -> (Texture?, missing: Bool) in
-            var data = try? Data(contentsOf: file)
-            if data == nil {
+        let load: Load
+        if let under = loading[url] {
+            load = under
+        } else {
+            load = Load(url, generation: generation)
+            loading[url] = load
+            load.task = Task { await self.run(load) }
+        }
+        load.waiters += 1
+        // A cancelled caller gives up its place; the load itself, and its
+        // request, are never cancelled (URLSessionTransport.uncancelledData).
+        return await withTaskCancellationHandler {
+            await load.task?.value
+        } onCancel: {
+            Task { @MainActor in self.leave(load) }
+        }
+    }
+
+    private func run(_ load: Load) async -> Texture? {
+        let url = load.url, file = fileURL(for: url)
+        defer { if loading[url] === load { loading[url] = nil } }
+        var found = await Task.detached(priority: .utility) {
+            (try? Data(contentsOf: file)).map { Self.decoded($0, from: file) }
+        }.value
+        if found == nil {
+            guard await place(for: load) else { return nil }
+            found = await Task.detached(priority: .utility) { () -> (texture: Texture?, missing: Bool) in
                 // A cover's address may carry the account's token: not over
                 // plain http to a home address while away from that network.
                 // By `send`, a redirect at a time, as `fetchFile`.
@@ -155,30 +176,16 @@ final class ArtworkLoader {
                       let response = try? await URLSessionTransport().send(URLRequest(url: url)) else { return (nil, false) }
                 guard response.status == 200 else { return (nil, true) }
                 try? response.body.write(to: file, options: .atomic)
-                data = response.body
-            }
-            guard let data else { return (nil, false) }
-            // Decoded here, off the main thread.
-            let bytes = data.withUnsafeBytes { g_bytes_new($0.baseAddress, gsize($0.count)) }
-            defer { g_bytes_unref(bytes) }
-            guard let texture = gdk_texture_new_from_bytes(bytes, nil) else {
-                try? FileManager.default.removeItem(at: file)
-                return (nil, true)
-            }
-            return (Texture(owning: texture), false)
+                return Self.decoded(response.body, from: file)
+            }.value
+            giveBackPlace()
         }
-        let task = Task { () -> Texture? in
-            let (texture, missing) = await fetch.value
-            if missing, generation == self.generation { self.missing.insert(url) }
-            return texture
-        }
-        loading[url] = task
-        let texture = await task.value
-        guard generation == self.generation else {
+        guard let (texture, missing) = found else { return nil }
+        guard load.generation == generation else {
             forget(file, of: url)
             return texture
         }
-        loading[url] = nil
+        if missing { self.missing.insert(url) }
         if let texture {
             memory[url] = texture
             recent.append(url)
@@ -191,6 +198,74 @@ final class ArtworkLoader {
             }
         }
         return texture
+    }
+
+    /// The texture, or none and that the server has none. Decoded off the
+    /// main thread.
+    private nonisolated static func decoded(_ data: Data, from file: URL) -> (texture: Texture?, missing: Bool) {
+        let bytes = data.withUnsafeBytes { g_bytes_new($0.baseAddress, gsize($0.count)) }
+        defer { g_bytes_unref(bytes) }
+        guard let texture = gdk_texture_new_from_bytes(bytes, nil) else {
+            try? FileManager.default.removeItem(at: file)
+            return (nil, true)
+        }
+        return (Texture(owning: texture), false)
+    }
+
+    // MARK: The covers waiting for the server
+
+    /// One cover on its way, for everyone who asked for it.
+    private final class Load {
+        let url: URL
+        let generation: Int
+        var task: Task<Texture?, Never>?
+        /// Who still wants it: with none, it is not asked of the server.
+        var waiters = 0
+
+        init(_ url: URL, generation: Int) {
+            self.url = url
+            self.generation = generation
+        }
+    }
+
+    /// Requests under way: four at a time, of the session's six a host, so
+    /// the library's own calls do not wait behind a page of covers.
+    private var asking = 0
+    private var queue: [(load: Load, burst: Int, go: CheckedContinuation<Bool, Never>)] = []
+    /// Covers asked for close together are one page or one scroll: the
+    /// newest such burst goes first, in its own order, top row first.
+    private var burst = (number: 0, at: Date.distantPast)
+
+    /// Waits for a place among the requests; false when nobody wants the
+    /// cover any more.
+    private func place(for load: Load) async -> Bool {
+        guard load.waiters > 0 else { return false }
+        if asking < 4 {
+            asking += 1
+            return true
+        }
+        let now = Date()
+        burst = (now.timeIntervalSince(burst.at) > 0.1 ? burst.number + 1 : burst.number, now)
+        return await withCheckedContinuation { queue.append((load, burst.number, $0)) }
+    }
+
+    /// A request ended, whatever came of it: its place goes to the next.
+    private func giveBackPlace() {
+        if let newest = queue.last?.burst, let next = queue.firstIndex(where: { $0.burst == newest }) {
+            queue.remove(at: next).go.resume(returning: true)
+        } else {
+            asking -= 1
+        }
+    }
+
+    /// Scrolled past, or its page closed: a cover nobody waits for leaves
+    /// the queue. One already asked for comes in and is kept.
+    private func leave(_ load: Load) {
+        load.waiters -= 1
+        guard load.waiters == 0, let index = queue.firstIndex(where: { $0.load === load }) else { return }
+        // Out at once, so whoever asks for it again starts a new load.
+        if loading[load.url] === load { loading[load.url] = nil }
+        queue.remove(at: index).go.resume(returning: false)
     }
 
     /// FNV-1a: the same number for the same address at every launch
@@ -215,7 +290,12 @@ final class Art {
     private let image: Widget
     /// The cover's address, or the collage's drawing. Not nil at first, so
     /// a first `show(nil)` puts up what stands in for none, not nothing.
-    private var wanted: String? = ""
+    private var wanted: String? = "" {
+        didSet { covers?.cancel() }
+    }
+    /// Waiting for the covers of what is `wanted`: cancelled when that
+    /// changes, so covers scrolled past do not go before those on screen.
+    private var covers: Task<Void, Never>?
     private var size: Int32
     /// The collage shown, drawn again at a new size.
     private var collage: [Artwork]?
@@ -246,7 +326,10 @@ final class Art {
         adw_bin_set_child(ptr(widget), image)
         gtk_widget_set_overflow(widget, GTK_OVERFLOW_HIDDEN)
         widget.css("artwork").size(width: size, height: size).align(horizontal: GTK_ALIGN_START, vertical: GTK_ALIGN_CENTER)
-        on(image, "destroy") { [weak self] in self?.isGone = true }
+        on(image, "destroy") { [weak self] in
+            self?.isGone = true
+            self?.covers?.cancel()
+        }
     }
 
     /// The page's tile size changed (PageMeasure): the cover at the new
@@ -287,7 +370,7 @@ final class Art {
             return
         }
         placeholder()
-        Task {
+        covers = Task {
             let texture = await ArtworkLoader.shared.texture(for: url)
             // The row may show another album by now.
             guard !self.isGone, self.wanted == url.absoluteString else { return }
@@ -337,9 +420,10 @@ final class Art {
         }
         placeholder()
         let side = Double(size)
-        Task {
+        covers = Task {
             var covers: [Texture] = []
             for url in urls {
+                guard !Task.isCancelled else { return }
                 if let texture = await ArtworkLoader.shared.texture(for: url) { covers.append(texture) }
             }
             guard covers.count == 4, !self.isGone, self.wanted == key,
