@@ -30,6 +30,15 @@ enum UPnPCheck {
             print("upnp check: a song's address misread")
             return 1
         }
+        // A kept Sonos room keeps its address while it answers there.
+        let kept = PlayOnDevice(id: "sonos-RINCON_1", name: "Room", kind: .upnp,
+                                address: "http://10.0.0.5:1400/MediaRenderer/AVTransport/Control")
+        guard UPnPRooms.sonosDescription(of: kept)?.absoluteString == "http://10.0.0.5:1400/xml/device_description.xml",
+              !UPnPRooms.hasMoved(kept.id, answeredBy: "RINCON_1"), UPnPRooms.hasMoved(kept.id, answeredBy: "RINCON_2"),
+              UPnPRooms.hasMoved(kept.id, answeredBy: nil) else {
+            print("upnp check: a kept room's address given up or held wrongly")
+            return 1
+        }
         loop = g_main_loop_new(nil, 0)
         if UPnPFinder.testLocation == nil {
             finder.start { devices in

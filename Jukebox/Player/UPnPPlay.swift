@@ -108,6 +108,17 @@ final class UPnPRooms {
         [transport.absoluteString, rendering?.absoluteString].compactMap { $0 }.joined(separator: " ")
     }
 
+    /// Where a Sonos room's coordinator describes itself, by its control
+    /// address; nil for any other device.
+    static func sonosDescription(of device: PlayOnDevice) -> URL? {
+        guard device.id.hasPrefix("sonos-"), let control = renderer(for: device)?.avTransport else { return nil }
+        return URL(string: "/xml/device_description.xml", relativeTo: control)?.absoluteURL
+    }
+
+    /// Whether the Sonos room `id` left its address: `udn` is who answers
+    /// there now, nil for no one.
+    static func hasMoved(_ id: String, answeredBy udn: String?) -> Bool { udn.map { "sonos-" + $0 } != id }
+
     static func renderer(for device: PlayOnDevice) -> UPnPRenderer? {
         let parts = device.address.split(separator: " ").map(String.init)
         guard let transport = parts.first.flatMap(URL.init(string:)) else { return nil }

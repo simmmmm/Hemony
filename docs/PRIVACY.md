@@ -38,8 +38,9 @@ in. On Jellyfin, Emby and the Subsonic servers that address carries your
 account's own access (its token or key), and a device may show what it
 plays to anyone on your network. Hemony does not ask first (an API key
 can be taken back on the server). Plex gets a token made for the cast,
-never your account's. A server that signs in with nothing but your
-password gets no Play On to a device: the password stays on yours. A Sonos is given your queue in its own queue, so it keeps those addresses until Hemony stops it, and that takes the place of the room's own Sonos queue.
+never your account's. Speakers and TVs do not prove who they are, so a
+device on your network can pose as one in the list. A server that signs in with nothing but
+your password gets no Play On to a device: the password stays on yours. A Sonos is given your queue in its own queue, so it keeps those addresses until Hemony stops it, and that takes the place of the room's own Sonos queue.
 
 ## Anonymous usage counts
 

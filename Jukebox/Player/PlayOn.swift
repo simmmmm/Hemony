@@ -162,6 +162,8 @@ final class PlayOn {
     @ObservationIgnored weak var player: PlayQueue?
     @ObservationIgnored private var finders: [any PlayOnFinder] = []
     @ObservationIgnored private var found: [ObjectIdentifier: [PlayOnDevice]] = [:]
+    /// The kept Sonos rooms asked this look whether they moved (`refreshKept`).
+    @ObservationIgnored private var askedKept: Set<String> = []
 
     /// The list opened: look, and only now, so no prompt for the local
     /// network comes at launch.
@@ -183,13 +185,14 @@ final class PlayOn {
             }
         }
         finders = all
+        askedKept = []
         for finder in all {
             let key = ObjectIdentifier(finder)
             finder.start { [weak self] devices in
                 guard let self else { return }
                 self.found[key] = devices
                 self.devices = self.finders.flatMap { self.found[ObjectIdentifier($0)] ?? [] }
-                Self.refreshKept(devices)
+                self.refreshKept(devices)
             }
         }
     }
@@ -266,11 +269,25 @@ final class PlayOn {
         kept = [device] + kept.filter { $0.id != device.id }
     }
 
-    /// A kept device found again, perhaps at another address or name.
-    private static func refreshKept(_ devices: [PlayOnDevice]) {
-        let old = kept
-        let new = old.map { kept in devices.first { $0.id == kept.id } ?? kept }
-        if new != old { kept = new }
+    /// A kept device found again, perhaps at another address or name. Siri
+    /// and Shortcuts play there without the list, and a speaker does not
+    /// prove who it is: a Sonos's kept address changes only once the room
+    /// no longer answers there.
+    private func refreshKept(_ devices: [PlayOnDevice]) {
+        let old = Self.kept
+        let new = old.map { kept in
+            guard let now = devices.first(where: { $0.id == kept.id }) else { return kept }
+            guard now.address != kept.address, let was = UPnPRooms.sonosDescription(of: kept) else { return now }
+            guard askedKept.insert(kept.id).inserted else { return kept }
+            Task {
+                let answer = try? await UPnPRenderer.description(at: was)
+                guard UPnPRooms.hasMoved(kept.id, answeredBy: answer?.udn) else { return }
+                // Read again: another choice may have been kept meanwhile.
+                Self.kept = Self.kept.map { $0.id == kept.id && $0.address == kept.address ? now : $0 }
+            }
+            return kept
+        }
+        if new != old { Self.kept = new }
     }
 
     /// Whether a speaker's song address is the song `id`'s: Jellyfin's
