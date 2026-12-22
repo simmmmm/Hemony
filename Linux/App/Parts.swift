@@ -317,6 +317,7 @@ func popoverMenu(_ items: [(String, () -> Void)]) -> Widget {
         if parts.count == 4, parts[3] == "off" { g_simple_action_set_enabled(simple, 0) }
         on(raw(simple), "activate") { action() }
         g_action_map_add_action(ptr(actions), ptr(simple))
+        g_object_unref(raw(simple))
         guard isUnder, !parts[0].isEmpty else {
             g_menu_append(section, isUnder ? parts[1] : title, "menu.item\(index)")
             continue
@@ -332,6 +333,11 @@ func popoverMenu(_ items: [(String, () -> Void)]) -> Widget {
     close()
     let popover = gtk_popover_menu_new_from_model(ptr(menu))!
     gtk_widget_insert_action_group(popover, "menu", ptr(actions))
+    // The popover has its own of each: the actions, and what their closures
+    // hold (a playlist's songs), go when it goes.
+    submenus.values.forEach { g_object_unref(raw($0)) }
+    g_object_unref(raw(menu))
+    g_object_unref(raw(actions))
     return popover
 }
 

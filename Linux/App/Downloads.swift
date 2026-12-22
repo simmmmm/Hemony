@@ -71,19 +71,11 @@ func downloadControl(_ reason: OfflineReason, name: String, square: Bool = false
 /// The ring and the tick's menu: what it waits for, when it waits, and
 /// Remove Download.
 private func removalMenu(waiting: String?, name: String, reason: OfflineReason) -> Widget {
-    let menu = g_menu_new()!
-    let actions = g_simple_action_group_new()!
-    // An item without an action is shown as words, not as something to click.
-    if let waiting { g_menu_append(menu, waiting, "menu.none") }
-    let remove = g_simple_action_new("remove", nil)!
-    on(raw(remove), "activate") {
+    // Greyed: words, not something to click.
+    let waits: [(String, () -> Void)] = waiting.map { [(submenuItem("", $0, enabled: false), {})] } ?? []
+    return popoverMenu(waits + [("Remove Download", {
         confirmRemoval("Remove “\(name)” from this \(Device.model)?", "Remove Download") { app.offline.remove(reason) }
-    }
-    g_action_map_add_action(ptr(actions), ptr(remove))
-    g_menu_append(menu, "Remove Download", "menu.remove")
-    let popover = gtk_popover_menu_new_from_model(ptr(menu))!
-    gtk_widget_insert_action_group(popover, "menu", ptr(actions))
-    return popover
+    })])
 }
 
 /// How much is here, as the Mac's OfflineProgressRing: a thin ring in the
