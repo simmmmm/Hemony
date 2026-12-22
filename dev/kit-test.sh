@@ -9,6 +9,9 @@
 #   dev/kit-test.sh build           build only
 #   dev/kit-test.sh --filter Radio  the tests whose name has "Radio"
 #
+# REQUIRE_SERVERS="jellyfin navidrome plex" dev/kit-test.sh  fails when one of
+# them is not there, rather than skipping its tests: CI's (ci/kit.sh).
+#
 # KIT_DIR=/some/copy/JukeboxKit dev/kit-test.sh  tests a copy of the package
 # (each agent of a parallel round has its own), with a .build of its own: a
 # Docker volume named by the copy's path, a gigabyte or two, kept for its
@@ -18,6 +21,10 @@
 set -euo pipefail
 cd "${KIT_DIR:-$(dirname "$0")/../JukeboxKit}"
 volume=jukebox-kit-build-$(printf '%s' "$PWD" | cksum | cut -d' ' -f1)
+
+# Whether a container runs. The list read whole first: grep -q in a pipe
+# under pipefail can fail a good one.
+running() { [[ $'\n'$(docker ps --format '{{.Names}}' 2>/dev/null)$'\n' == *$'\n'"$1"$'\n'* ]]; }
 
 IMAGE=swift:6.2-noble
 net=()
@@ -33,7 +40,7 @@ if [[ -n ${JELLYFIN_URL:-} ]]; then
   net=(--network jukebox)
   env=(-e JELLYFIN_URL="$JELLYFIN_URL" -e JELLYFIN_USER="${JELLYFIN_USER:-test}"
        -e JELLYFIN_PASSWORD="${JELLYFIN_PASSWORD:-test}")
-elif docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$server"; then
+elif running "$server"; then
   net=(--network jukebox)
   env=(-e "JELLYFIN_URL=http://$host:8096" -e JELLYFIN_USER=test -e JELLYFIN_PASSWORD=test)
 fi
@@ -46,7 +53,7 @@ if [[ -n ${NAVIDROME_URL:-} ]]; then
   net=(--network jukebox)
   env+=(-e NAVIDROME_URL="$NAVIDROME_URL" -e NAVIDROME_USER="${NAVIDROME_USER:-test}"
         -e NAVIDROME_PASSWORD="${NAVIDROME_PASSWORD:-test}")
-elif docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$navidrome"; then
+elif running "$navidrome"; then
   net=(--network jukebox)
   env+=(-e "NAVIDROME_URL=http://$navidrome_host:4533" -e NAVIDROME_USER=test -e NAVIDROME_PASSWORD=test)
 fi
@@ -57,7 +64,7 @@ emby_host=emby; [[ $emby == jukebox-emby ]] || emby_host=$emby
 if [[ -n ${EMBY_URL:-} ]]; then
   net=(--network jukebox)
   env+=(-e EMBY_URL="$EMBY_URL" -e EMBY_USER="${EMBY_USER:-test}" -e EMBY_PASSWORD="${EMBY_PASSWORD:-test}")
-elif docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$emby"; then
+elif running "$emby"; then
   net=(--network jukebox)
   env+=(-e "EMBY_URL=http://$emby_host:8096" -e EMBY_USER=test -e EMBY_PASSWORD=test)
 fi
@@ -67,6 +74,14 @@ fi
 #   PLAYBACK_REPORTING_URL=http://other-jellyfin:8096 NAVIDROME_NOSHARE_URL=http://other-navidrome:4533
 for name in PLAYBACK_REPORTING_URL NAVIDROME_NOSHARE_URL; do
   if [[ -n ${!name:-} ]]; then net=(--network jukebox); env+=(-e "$name=${!name}"); fi
+done
+
+plex=${JUKEBOX_PLEX_CONTAINER:-jukebox-plex}
+for name in ${REQUIRE_SERVERS:-}; do
+  case $name in
+    plex) running "$plex" ;;
+    *) [[ " ${env[*]} " == *" ${name^^}_URL="* ]] ;;
+  esac || { echo "$name is required (REQUIRE_SERVERS) but not running" >&2; exit 1; }
 done
 
 if [[ ${1:-} == build ]]; then
@@ -88,9 +103,12 @@ docker run --rm "${net[@]}" "${env[@]}" -v "$PWD:/kit" -v "$volume:/kit/.build" 
 # itself and from its network's gateway only, and refused another container
 # on that network with 401 whatever ALLOWED_NETWORKS said (measured, 17
 # November 2026). Only when every test ran, or the filter names Plex.
-plex=${JUKEBOX_PLEX_CONTAINER:-jukebox-plex}
-if [[ ${1:-} != build ]] && docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$plex" \
-  && { [[ " $* " != *" --filter "* ]] || [[ "$*" == *Plex* ]]; }; then
-  docker run --rm --network "container:$plex" -e PLEX_URL=http://127.0.0.1:32400 \
-    -v "$PWD:/kit" -v "$volume:/kit/.build" -w /kit "$IMAGE" stdbuf -oL swift test --filter PlexIntegration
+if [[ ${1:-} != build ]] && { [[ " $* " != *" --filter "* ]] || [[ "$*" == *Plex* ]]; }; then
+  if running "$plex"; then
+    docker run --rm --network "container:$plex" -e PLEX_URL=http://127.0.0.1:32400 \
+      -v "$PWD:/kit" -v "$volume:/kit/.build" -w /kit "$IMAGE" stdbuf -oL swift test --filter PlexIntegration
+  elif [[ " ${REQUIRE_SERVERS:-} " == *" plex "* ]]; then
+    echo "plex is required (REQUIRE_SERVERS) but stopped during the tests" >&2
+    exit 1
+  fi
 fi

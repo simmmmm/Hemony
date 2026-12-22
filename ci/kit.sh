@@ -27,7 +27,8 @@ dev/plex-test-server.sh
 # talks to a server has a minute (.timeLimit), and its name is in the log
 # then, but a thread that is stuck keeps the tests from ending on their own
 # (14 November 2026: Linux's URLSession deadlocked, HTTPTransport.swift).
-timeout 10m dev/kit-test.sh --no-parallel
+# A server that died since its script skips no tests here: it fails the job.
+REQUIRE_SERVERS="jellyfin navidrome plex" timeout 10m dev/kit-test.sh --no-parallel
 
 # The queue's rules every client shares (Linux/App/QueueCheck.swift) and
 # what keeps two accounts apart (AccountCheck.swift), as dev/linux-errors.sh

@@ -170,9 +170,10 @@ struct PlayStateServerTests {
         #expect(again.deviceName == "iPhone" && again.trackIDs == Array(queue.reversed()) && again.index == 0)
     }
 
-    @Test("A station that played comes back with its queue (Jellyfin keeps it)")
+    @Test("A station that played comes back with its queue (Jellyfin keeps it)",
+          .enabled(if: TestServers.available.contains { $0.name == "Jellyfin" }))
     func station() async throws {
-        guard let jellyfin = TestServers.available.first(where: { $0.name == "Jellyfin" }) else { return }
+        let jellyfin = try #require(TestServers.available.first { $0.name == "Jellyfin" })
         let server = try await jellyfin.open()
         let ids = try await server.allTracks(progress: nil).prefix(3).map(\.id)
         let station = Station(id: "personal", seed: .personal, title: "Your Station")
