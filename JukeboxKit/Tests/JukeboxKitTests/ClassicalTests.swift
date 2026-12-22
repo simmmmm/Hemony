@@ -204,6 +204,49 @@ struct ClassicalTrackTests {
         let without = try await Self.server(failing).allTracks(progress: nil)
         #expect(without.count == 47 && without.allSatisfy { $0.credits == nil })
     }
+
+    @Test("Jellyfin: one failed People request keeps the composers of the others, and those of an earlier read")
+    func jellyfinPeopleFailing() async throws {
+        let ids = (0..<250).map { "t\($0)" }
+        // The People requests that fail, by their first id, and the composer
+        // everyone has now.
+        final class Server: @unchecked Sendable {
+            let lock = NSLock()
+            var failing: String?
+            var composer: String? = "Bach"
+        }
+        let state = Server()
+        let transport = JellyfinMockTransport { request in
+            let asked = (request.jellyfinQuery["Ids"] ?? "").split(separator: ",").map(String.init)
+            return state.lock.withLock {
+                if asked.first == state.failing { return JellyfinMockTransport.respond(500) }
+                let people = state.composer.map { #","People":[{"Name":"\#($0)","Id":"c","Type":"Composer"}]"# } ?? ""
+                return JellyfinMockTransport.respond(200, JellyfinFixtures.page(asked.map { #"{"Id":"\#($0)"\#(people)}"# }))
+            }
+        }
+        let client = JellyfinFixtures.client(transport)
+        state.failing = "t100"
+        let partly = try await client.credits(of: ids)
+        #expect(partly.count == 150 && partly["t100"] == nil && partly["t0"]?.first?.artist.name == "Bach")
+
+        state.failing = nil
+        #expect(try await client.credits(of: ids).count == 250)
+        state.failing = "t100"
+        state.composer = "J. S. Bach"
+        let again = try await client.credits(of: ids)
+        #expect(again.count == 250)
+        #expect(again["t0"]?.first?.artist.name == "J. S. Bach" && again["t100"]?.first?.artist.name == "Bach")
+        // Taken away on the server: gone here too, where it answered.
+        state.composer = nil
+        #expect(try await client.credits(of: ids).count == 100)
+
+        // Nothing at all to give: the failure is told, and not asked on.
+        state.failing = "t0"
+        let fresh = JellyfinFixtures.client(transport)
+        await #expect(throws: JellyfinError.self) { _ = try await fresh.credits(of: Array(ids.prefix(100))) }
+        let cancelled = JellyfinFixtures.client(JellyfinMockTransport { _ in throw URLError(.cancelled) })
+        await #expect(throws: CancellationError.self) { _ = try await cancelled.credits(of: ids) }
+    }
 }
 
 @Suite("Classical: on the test servers", .serialized, .timeLimit(.minutes(1)), .enabled(if: !TestServers.available.isEmpty))

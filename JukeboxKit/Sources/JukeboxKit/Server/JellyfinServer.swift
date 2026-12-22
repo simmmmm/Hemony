@@ -112,7 +112,8 @@ public struct JellyfinServer: MusicServer {
     /// albums took 42 ms for 20 000 tracks (a debug build, ClassicalTests).
     /// An all-classical library pays about what People on the page would:
     /// 108 ms for all 358 by id, three requests at once. A failure costs
-    /// the composers, not the library.
+    /// the library nothing, and the composers only of tracks no earlier
+    /// read of this session had an answer for.
     public func allTracks(progress: (@Sendable (Int, Int) -> Void)?) async throws -> [Track] {
         var tracks = try await mapped { try await client.allTracks(progress: progress) }
         let classical = Classical.classicalAlbumIDs(in: tracks)

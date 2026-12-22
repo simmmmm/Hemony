@@ -239,6 +239,7 @@ public final class JellyfinClient: Sendable {
     /// Emby, Jellyfin's ancestor: the same API but for the few places where
     /// they parted, each marked where it is used (docs/SERVERS.md, "Emby").
     public let isEmby: Bool
+    let knownCredits = KnownCredits()
 
     public init(serverURL: URL, identity: ClientIdentity, accessToken: String? = nil,
                 userID: String? = nil, transport: any HTTPTransport = URLSessionTransport(), isEmby: Bool = false) {
@@ -494,28 +495,42 @@ public final class JellyfinClient: Sendable {
     /// these tracks, 100 ids a request, three at once as allTracks' pages:
     /// all 358 of the test server in 108 ms so, 152 ms one after another
     /// (medians of 7). Tracks without any are left out.
+    ///
+    /// A failure ends the asking, not the credits: for the tracks not
+    /// answered, what an earlier read found stands in, else every composer
+    /// would leave the library until the next read. It throws only when
+    /// there is nothing to give.
     func credits(of ids: [ItemID]) async throws -> [ItemID: [Credit]] {
         let user = try requireUser()
         let q = userQuery(user) + [URLQueryItem(name: "IncludeItemTypes", value: "Audio"),
                                    URLQueryItem(name: "Recursive", value: "true"),
                                    URLQueryItem(name: "Fields", value: "People")]
-        let ask = { @Sendable (chunk: [ItemID]) async throws -> [(ItemID, [Credit])] in
-            let result = try await self.items("/Items", q + [URLQueryItem(name: "Ids", value: chunk.joined(separator: ","))])
-            return (result.items ?? []).compactMap { item in item.itemID.flatMap { id in item.credits.map { (id, $0) } } }
+        let ask = { @Sendable (chunk: [ItemID]) async throws -> (any Error)? in
+            do {
+                let result = try await self.items("/Items", q + [URLQueryItem(name: "Ids", value: chunk.joined(separator: ","))])
+                self.knownCredits.answered(chunk, by: result.items ?? [])
+                return nil
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                return error
+            }
         }
-        return try await withThrowingTaskGroup(of: [(ItemID, [Credit])].self) { group in
+        var failure: (any Error)?
+        try await withThrowingTaskGroup(of: (any Error)?.self) { group in
             var next = Self.chunks(ids, of: Self.idsPerRequest).makeIterator()
             for _ in 0..<3 {
                 guard let chunk = next.next() else { break }
                 group.addTask { try await ask(chunk) }
             }
-            var found: [ItemID: [Credit]] = [:]
-            while let pairs = try await group.next() {
-                for (id, credits) in pairs { found[id] = credits }
-                if let chunk = next.next() { group.addTask { try await ask(chunk) } }
+            while let answer = try await group.next() {
+                failure = failure ?? answer
+                if failure == nil, let chunk = next.next() { group.addTask { try await ask(chunk) } }
             }
-            return found
         }
+        let found = knownCredits.of(ids)
+        if let failure, found.isEmpty { throw failure }
+        return found
     }
 
     /// A track as it is now: its play count and favourite after a change.
@@ -939,5 +954,25 @@ extension JellyfinClient {
         let items = (result.items ?? []).compactMap(map)
         return Page(items: items, totalCount: result.totalRecordCount ?? items.count,
                     startIndex: result.startIndex ?? start)
+    }
+}
+
+/// The credits the server last gave each track, for `credits(of:)`.
+final class KnownCredits: @unchecked Sendable {
+    private let lock = NSLock()
+    private var credits: [ItemID: [Credit]] = [:]
+
+    /// The server answered for `ids`: one it gives no credits now has none.
+    func answered(_ ids: [ItemID], by items: [JellyfinItem]) {
+        lock.withLock {
+            for id in ids { credits[id] = nil }
+            for item in items { if let id = item.itemID { credits[id] = item.credits } }
+        }
+    }
+
+    func of(_ ids: [ItemID]) -> [ItemID: [Credit]] {
+        lock.withLock {
+            Dictionary(ids.compactMap { id in credits[id].map { (id, $0) } }, uniquingKeysWith: { first, _ in first })
+        }
     }
 }
