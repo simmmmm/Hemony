@@ -400,6 +400,19 @@ enum AccountCheck {
         until { player.upNext.map(\.id) != before }
         expect(ahead().count == RadioController.ahead && !ahead().contains("s0"),
                "back online, a song's station does not play the song again")
+
+        // The dial let go while the first songs are chosen, or chosen again.
+        radio.start(radio.station(for: .personal))
+        settings.adventurousness = 0.9
+        radio.adventurousnessChanged()
+        until { player.context?.station?.seed == .personal }
+        expect(radio.session?.settings.adventurousness == 0.9, "the dial moved as a station starts is its dial")
+        let started = player.upNext.map(\.id)
+        radio.connectivityChanged()
+        settings.adventurousness = 0.1
+        radio.adventurousnessChanged()
+        until { player.upNext.map(\.id) != started }
+        expect(radio.session?.settings.adventurousness == 0.1, "and as one goes on after the network came back")
     }
 
     /// Two accounts on at once, one library (docs/MULTI-SERVER.md step 4),

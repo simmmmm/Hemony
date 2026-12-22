@@ -341,6 +341,7 @@ final class RadioController {
                 // played goes on as it was.
                 self.station = previous.station
                 self.session = previous.session
+                self.session?.settings.adventurousness = self.settings.adventurousness
                 if self.offline?.isOffline == true {
                     self.player.showError(OfflineText.nothingForStation(station.title))
                 } else if self.library.tracks.isEmpty {
@@ -355,6 +356,9 @@ final class RadioController {
                 return
             }
             self.session = session
+            // The dial moved while these were chosen, when there was no
+            // session to tell.
+            let dialMoved = session.settings.adventurousness != self.settings.adventurousness
             self.remember(station)
             self.isHandlingFeedback = true
             if continuing, self.player.currentTrack?.id == excluded {
@@ -368,6 +372,7 @@ final class RadioController {
                 self.player.playRadio(shown + picks, station: station)
             }
             self.isHandlingFeedback = false
+            if dialMoved { self.adventurousnessChanged() }
             self.gatherSources(for: station, in: index, generation: generation)
             // Last.fm's tags and similar artists for the station's own
             // artists before anyone else's, and the station takes them up
@@ -1115,6 +1120,8 @@ final class RadioController {
             }.value
             guard let self, self.generation == generation, self.station?.id == station.id else { return }
             var session = made
+            // The dial may have moved while it was made.
+            session.settings.adventurousness = self.settings.adventurousness
             let removed = self.player.removeUpcomingRadioPicks()
             let picks = session.next(max(removed.count, Self.ahead - self.player.upNext.count))
             self.session = session
