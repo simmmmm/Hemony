@@ -4,8 +4,9 @@
 // and previous, repeat, Play Next and Add to Queue with Up Next's "Then",
 // move and remove, shuffle and back, a station chosen again and trimmed,
 // the sleep timer, album gain; Linux's volume, the stream's; a few of the
-// words every client shares; and the letters of Songs, the library's index
-// (LibraryIndex.swift).
+// words every client shares; the letters of Songs, the library's index
+// (LibraryIndex.swift); and the names of On Your Hemony's bars
+// (YourYearLoader.swift).
 // Nothing is sent (Stats off, no server), and nothing is left written: no
 // song plays, so none is finished into the history, the settings are a
 // suite of the check's own, and what it changes of the machine's own
@@ -360,6 +361,24 @@ enum QueueCheck {
                 && section.positions == lettered.tracksByTitle.filter { section.positions.contains($0) }
         }, "Songs: each under its own letter, in the titles' order")
         expect(lettered.titleSections.flatMap(\.positions).sorted() == Array(titles.indices), "Songs: every song once")
+
+        // On Your Hemony's bars, read out: one full name a bar, a week from
+        // the calendar's first day, across a clock change too.
+        var dutch = Calendar(identifier: .gregorian)
+        dutch.locale = Locale(identifier: "en_NL")
+        dutch.timeZone = TimeZone(identifier: "Europe/Amsterdam") ?? .current
+        dutch.firstWeekday = 2
+        let october = dutch.date(from: DateComponents(year: 2026, month: 10, day: 31, hour: 12)) ?? Date()
+        func bars(_ period: YourYear.Period) -> (names: [String], count: Int) {
+            let made = YourYear.make(period: period, now: october, source: .thisDevice, plays: [], track: { _ in nil }, calendar: dutch)
+            return (YourYearLoader.spreadNames(made, calendar: dutch), made.spread.count)
+        }
+        let week = bars(.week), month = bars(.month), year = bars(.year)
+        expect(week.count == 7 && week.names == ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+               "a week's bars by their days")
+        expect(month.count == 31 && month.names.count == 31 && Set(month.names).count == 31
+               && month.names[0].contains("1") && month.names[30].contains("31"), "a month's by their dates")
+        expect(year.count == 12 && year.names.count == 12 && year.names.last == "December", "a year's by their months")
 
         // Album gain while the album is heard as one, the song's own
         // otherwise, and the song's when the album has none.

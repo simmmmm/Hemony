@@ -131,6 +131,34 @@ enum YourYearLoader {
         }
     }
 
+    /// Each bar's day or month in full, for VoiceOver and Orca: "Monday",
+    /// "8 November", "March".
+    static func spreadNames(_ made: YourYear, calendar: Calendar = .current) -> [String] {
+        let bars = 0..<made.spread.count
+        switch made.period {
+        case .week:
+            let days = calendar.standaloneWeekdaySymbols
+            guard days.count == 7 else { return bars.map { String($0 + 1) } }
+            return bars.map { days[(calendar.firstWeekday - 1 + $0) % 7] }
+        case .month:
+            let formatter = DateFormatter()
+            formatter.calendar = calendar
+            formatter.timeZone = calendar.timeZone
+            formatter.setLocalizedDateFormatFromTemplate("dMMMM")
+            return bars.map { day in
+                calendar.date(byAdding: .day, value: day, to: made.interval.start).map { formatter.string(from: $0) } ?? String(day + 1)
+            }
+        case .year:
+            let months = calendar.standaloneMonthSymbols
+            return bars.map { months.indices.contains($0) ? months[$0] : String($0 + 1) }
+        }
+    }
+
+    /// A bar's length in words: "1 minute", "12 minutes".
+    static func minutes(_ count: Int) -> String {
+        count == 1 ? String(localized: "1 minute") : String(localized: "\(count.formatted()) minutes")
+    }
+
     /// The bars' name for VoiceOver and Orca.
     static func spreadName(_ made: YourYear) -> String {
         made.period == .year ? String(localized: "Minutes by month") : String(localized: "Minutes by day")
