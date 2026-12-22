@@ -366,7 +366,7 @@ final class AudioPlayer: PlayQueue {
         guard let item = playingItem, ObjectIdentifier(item) == id else { return }
         // Preloaded: the engine moves on by itself, and
         // engineCurrentItemChanged follows it. (Repeat One preloads nothing.)
-        if repeatMode != .one, let preloaded, engine.items().contains(where: { $0 === preloaded.item }) { return }
+        if !repeatsOne, let preloaded, engine.items().contains(where: { $0 === preloaded.item }) { return }
         entryEnded()
     }
 

@@ -920,13 +920,15 @@ class PlayQueue {
     private var entryToPreload: QueueEntry? {
         // End of Song: nothing held, so the song ends by itself and
         // `entryEnded` stops there.
-        guard repeatMode != .one, sleepChoice != .endOfSong, let currentIndex, playing != nil,
+        guard !repeatsOne, sleepChoice != .endOfSong, let currentIndex, playing != nil,
               let next = indexAfter(currentIndex, wrapping: wraps) else { return nil }
         return queue[next]
     }
 
     /// Repeat All goes round, unless the sleep timer waits for the end.
     private var wraps: Bool { repeatMode == .all && sleepChoice != .endOfQueue }
+    /// And Repeat One goes on to the next: the song would never reach it.
+    var repeatsOne: Bool { repeatMode == .one && sleepChoice != .endOfQueue }
 
     /// The engine is told the next entry whenever it may have changed (an
     /// edit, shuffle, repeat, the radio choosing again).
@@ -1453,7 +1455,7 @@ class PlayQueue {
             // at its start, for the morning.
             endSleep()
             load(indexAfter(currentIndex, wrapping: wraps) ?? currentIndex, play: false)
-        } else if repeatMode == .one {
+        } else if repeatsOne {
             load(currentIndex, play: true)
         } else if let next = indexAfter(currentIndex, wrapping: wraps) {
             load(next, play: true, fadesIn: true)

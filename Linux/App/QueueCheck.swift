@@ -218,6 +218,17 @@ enum QueueCheck {
         expect(q.sleepTitle(.endOfQueue) == "End of Album" && q.held == nil, "End of Album: Repeat All does not go round")
         q.entryEnded()
         expect(q.currentIndex == 4 && !q.wantsToPlay && q.sleepChoice == nil, "and at its end it stops there")
+        q.play(tracks, startingAt: 3, context: album)
+        q.repeatMode = .one
+        expect(q.held == nil, "Repeat One holds nothing after the song")
+        q.setSleepTimer(.endOfQueue)
+        expect(q.held == q.queue[4].id, "End of Album: Repeat One does not stay on the song")
+        q.entryEnded()
+        expect(q.currentIndex == 4 && q.wantsToPlay, "the next plays")
+        q.entryEnded()
+        expect(q.currentIndex == 4 && !q.wantsToPlay && q.sleepChoice == nil, "and at the album's end it stops")
+        q.entryEnded()
+        expect(q.currentIndex == 4 && q.wantsToPlay, "the timer over, Repeat One repeats again")
         q.repeatMode = .off
 
         q.play(tracks, context: album)

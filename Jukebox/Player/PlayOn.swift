@@ -461,7 +461,7 @@ extension PlayQueue {
     /// Song), else as many as it takes.
     private func remoteWindow(from index: Int, capacity: Int) -> [QueueEntry] {
         guard queue.indices.contains(index) else { return [] }
-        let count = repeatMode == .one || sleepChoice == .endOfSong ? 1 : max(1, capacity)
+        let count = repeatsOne || sleepChoice == .endOfSong ? 1 : max(1, capacity)
         var window = Array(queue[index..<min(queue.count, index + count)])
         // A server's own player holds its server's songs up to the first it
         // lacks, which the queue passes over when it gets there.
