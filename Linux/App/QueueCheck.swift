@@ -3,7 +3,8 @@
 // dev/linux-errors.sh runs it after every build (JUKEBOX_CHECK=queue). Next
 // and previous, repeat, Play Next and Add to Queue with Up Next's "Then",
 // move and remove, shuffle and back, a station chosen again and trimmed,
-// the sleep timer, album gain; and Linux's volume, the stream's.
+// the sleep timer, album gain; Linux's volume, the stream's; and a few of
+// the words every client shares.
 // Nothing is sent (Stats off, no server), and nothing is left written: no
 // song plays, so none is finished into the history, the settings are a
 // suite of the check's own, and what it changes of the machine's own
@@ -81,6 +82,14 @@ enum QueueCheck {
         let tracks = (1...5).map { Track(id: "t\($0)", name: "Song \($0)", duration: 200) }
         let album = QueueContext(.album("a"), title: "Album")
         let q = Bench(settings: AppSettings(defaults: suite), history: HistoryStore())
+
+        // The words every client shares.
+        expect([0, 1, 2].map(YourYearLoader.plays) == ["0 plays", "1 play", "2 plays"], "On Your Hemony: 1 play, 2 plays")
+        let year = YourYear.make(period: .year, source: .thisDevice,
+                                 plays: [YearPlay(trackID: "t1", date: Date(), seconds: 60)], track: { _ in nil })
+        expect(YourYearLoader.facts(year) == "1 minute · 1 play", "and 1 minute")
+        expect(TimeInterval(187).clock == "3:07" && TimeInterval(1e300).clock == "100000:00:00"
+               && LibraryText.length(count: 1, duration: 1e300) == "1 song, 100000 hr 0 min", "a length no song has is still written")
 
         q.play(tracks, context: album)
         expect(q.currentIndex == 0 && q.upNext.count == 4, "an album starts at its first")

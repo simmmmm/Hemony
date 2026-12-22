@@ -95,9 +95,8 @@ enum YourYearLoader {
 
     /// Under the head: the minutes and the plays.
     static func facts(_ made: YourYear) -> String {
-        let minutes = made.minutes.formatted()
-        let plays = made.plays.formatted()
-        return String(localized: "\(minutes) minutes · \(plays) plays")
+        let minutes = made.minutes == 1 ? String(localized: "1 minute") : String(localized: "\(made.minutes.formatted()) minutes")
+        return "\(minutes) · \(plays(made.plays))"
     }
 
     static func source(_ made: YourYear) -> String {
@@ -137,8 +136,10 @@ enum YourYearLoader {
         made.period == .year ? String(localized: "Minutes by month") : String(localized: "Minutes by day")
     }
 
-    /// "12 plays".
-    static func plays(_ entry: YourYear.Entry) -> String {
-        String(localized: "\(entry.plays) plays")
+    static func plays(_ entry: YourYear.Entry) -> String { plays(entry.plays) }
+
+    /// "1 play", "12 plays".
+    static func plays(_ count: Int) -> String {
+        count == 1 ? String(localized: "1 play") : String(localized: "\(count.formatted()) plays")
     }
 }
