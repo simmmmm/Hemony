@@ -447,9 +447,18 @@ struct YourYearTests {
         #expect(YourYear.plays(from: history).map(\.trackID) == ["a", "c"])
     }
 
-    @Test("Playback Reporting's dates", arguments: [("2026-11-18 19:12:12.4449127", true), ("nonsense", false)])
+    @Test("Playback Reporting's dates", arguments: [
+        ("2026-11-18 19:12:12.4449127", true), ("nonsense", false), ("2026-11-18", false), ("2026-11-18 19:12", false),
+        ("2026-02-30 19:12:12", false),
+    ])
     func reportingDate(text: String, valid: Bool) {
         #expect((JellyfinClient.reportingDate(text) != nil) == valid)
+    }
+
+    @Test("Playback Reporting's dates: a leap day, a summer's hour and the year's last second read back as written",
+          arguments: ["2028-02-29 12:00:00", "2026-03-29 02:30:00", "2026-12-31 23:59:59"])
+    func reportingDateReadsBack(text: String) throws {
+        #expect(JellyfinClient.reportingText(try #require(JellyfinClient.reportingDate(text))) == text)
     }
 
     @Test("Playback Reporting: a user id that is not hex never reaches the SQL; a row without a date is left out")
