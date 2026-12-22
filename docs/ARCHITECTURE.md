@@ -40,8 +40,8 @@ Mac's, is Linux's window, 1:1 (below).
   so the station learns from it. Each `AudioPlayer` is that class with its
   engine: AVQueuePlayer, or GStreamer in `Linux/App/AudioPlayer.swift`.
   `Linux/App/QueueCheck.swift` checks the rules, run by
-  `dev/linux-errors.sh` and by CI's kit job where libadwaita is
-  (`ci/kit.sh`).
+  `dev/linux-errors.sh` and by CI's kit job, which builds the Linux client
+  too (`ci/kit.sh`).
 - **Native first.** NavigationStack, List, ScrollView with
   LazyVGrid/LazyHStack, `.searchable`, `ContentUnavailableView`, `Menu`,
   `.contextMenu`, `.swipeActions`, `.refreshable`, `.toolbar`, sheets, SF

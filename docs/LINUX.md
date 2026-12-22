@@ -308,9 +308,6 @@ Ready, and waiting on a step outside this repository:
 
 - Flathub: the manifest is ready (below, "Flathub"); sending it is the
   maintainer's step.
-- Linux on GitHub's runners. CI's kit job builds it and runs its checks
-  only where libadwaita is, the self-hosted runner (`ci/kit.sh`); GitHub's
-  Ubuntu has none.
 
 ## Tried so far
 
