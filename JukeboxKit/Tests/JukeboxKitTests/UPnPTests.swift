@@ -185,6 +185,16 @@ import Testing
         #expect(UPnPXML.text("title", in: didl) == "Rock & Roll <live>")
     }
 
+    @Test(.timeLimit(.minutes(1))) func readsEntitiesNoFurtherThanTheyAreLong() {
+        #expect(UPnPXML.unescape("&amp;&#x1F600;&#39;&lt;") == "&\u{1F600}'<")
+        #expect(UPnPXML.unescape("a & b, one&two or three &amp;") == "a & b, one&two or three &")
+        // The semicolon ten characters on is the last one taken.
+        #expect(UPnPXML.unescape("&#00000065;") == "A")
+        #expect(UPnPXML.unescape("&#000000065;") == "&#000000065;")
+        let ampersands = String(repeating: "&", count: 200_000)
+        #expect(UPnPXML.unescape(ampersands) == ampersands)
+    }
+
     @Test func theHeaderNamesServiceAndAction() {
         #expect(UPnPSOAP.header("Play", service: UPnPSOAP.avTransport)
             == "\"urn:schemas-upnp-org:service:AVTransport:1#Play\"")

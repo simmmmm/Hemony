@@ -273,7 +273,9 @@ enum UPnPXML {
         var rest = Substring(text)
         while let amp = rest.firstIndex(of: "&") {
             out += rest[..<amp]
-            guard let semi = rest[amp...].firstIndex(of: ";"), rest.distance(from: amp, to: semi) <= 10 else {
+            // No further than an entity is long: looked for to the text's end,
+            // an answer of ampersands alone kept a core busy for minutes.
+            guard let semi = rest[amp...].prefix(11).firstIndex(of: ";") else {
                 out += "&"
                 rest = rest[rest.index(after: amp)...]
                 continue
