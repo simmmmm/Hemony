@@ -100,6 +100,24 @@ final class LibraryStore {
     @ObservationIgnored private var changedDuringLoad: [() -> Void] = []
     /// Each playlist's edit under way, the next one waiting for it (`editing`).
     @ObservationIgnored private var playlistEdits: [ItemID: Task<Void, Error>] = [:]
+    /// Each heart's and each rating's last choice under way (`choose`).
+    @ObservationIgnored private var choices: [ChoiceKey: Choice] = [:]
+
+    private struct ChoiceKey: Hashable {
+        var isRating: Bool
+        var item: ItemRef
+    }
+
+    /// One tap on a heart or a star, from the tap to the server's answer.
+    private final class Choice {
+        /// Shows what the server has: for when it says no.
+        var undo: () -> Void
+        /// A later tap on the same item came.
+        var isReplaced = false
+        var task: Task<Bool, Never>?
+
+        init(undo: @escaping () -> Void) { self.undo = undo }
+    }
 
     init() {}
 
@@ -119,6 +137,7 @@ final class LibraryStore {
         loadTask = nil
         // The last account's changes are not made again on this one's.
         changedDuringLoad = []
+        choices = [:]
         self.server = server
         self.credentials = credentials
         self.members = members
@@ -258,6 +277,7 @@ final class LibraryStore {
         server = nil
         members = []
         changedDuringLoad = []
+        choices = [:]
         playlistEdits = [:]
         clearLibrary()
     }
@@ -397,29 +417,19 @@ final class LibraryStore {
         let item = shown(item)
         let was = favorites.contains(item)
         guard was != isFavorite else { return true }
-        // At once, before the server answers: a heart that waits for the
-        // network feels broken. Put back if the server says no.
-        mirrorFavorite(isFavorite, item: item)
-        guard let server else {
-            mirrorFavorite(was, item: item)
-            return false
-        }
-        // An answer after another account was signed in to is not this
-        // library's: nothing of it is mirrored here.
+        guard let server else { return false }
+        let copies = copies(of: item)
         let generation = self.generation
-        do {
-            try await sendToEach(copies(of: item)) { try await server.setFavorite(isFavorite, item: $0) }
+        let done = await choose(ChoiceKey(isRating: false, item: item),
+                                show: { self.mirrorFavorite(isFavorite, item: item) },
+                                undo: { self.mirrorFavorite(was, item: item) }) {
+            try await self.sendToEach(copies) { try await server.setFavorite(isFavorite, item: $0) }
             // What kind of thing, never which (Stats).
             Stats.track(.favoriteSet, ["item": Self.favoriteKind(of: item), "on": isFavorite])
-            guard generation == self.generation else { return true }
-            keep { self.mirrorFavorite(isFavorite, item: item) }
-            // The radio's taste reads favourites from the snapshot.
-            scheduleSnapshotRebuild(after: 2)
-            return true
-        } catch {
-            if generation == self.generation { mirrorFavorite(was, item: item) }
-            return false
         }
+        // The radio's taste reads favourites from the snapshot.
+        if done, generation == self.generation { scheduleSnapshotRebuild(after: 2) }
+        return done
     }
 
     @discardableResult
@@ -450,19 +460,53 @@ final class LibraryStore {
         // Every copy whose account keeps ratings (section 5).
         let rated = copies(of: item).filter { hasRatings($0.id) }
         guard !rated.isEmpty else { return false }
-        mirrorRating(new, item: item)
-        let generation = self.generation
-        do {
-            try await sendToEach(rated) { try await server.setRating(stars, item: $0) }
+        return await choose(ChoiceKey(isRating: true, item: item),
+                            show: { self.mirrorRating(new, item: item) },
+                            undo: { self.mirrorRating(was, item: item) }) {
+            try await self.sendToEach(rated) { try await server.setRating(stars, item: $0) }
             // What kind of thing and how many stars, never which (Stats).
             Stats.track(.ratingSet, ["item": Self.favoriteKind(of: item), "stars": String(stars)])
-            guard generation == self.generation else { return true }
-            keep { self.mirrorRating(new, item: item) }
-            return true
-        } catch {
-            if generation == self.generation { mirrorRating(was, item: item) }
-            return false
         }
+    }
+
+    /// A heart or a star tapped: shown at once, before the server answers,
+    /// as one that waits for the network feels broken, and sent once the
+    /// item's choice before it was answered. Two on their way together had
+    /// no order, at the server or back, and a heart tapped on and off
+    /// could stay on. Only the last choice's answer changes what shows: a
+    /// no puts back what the server has. One replaced before its turn is
+    /// not sent, and counts as done.
+    private func choose(_ key: ChoiceKey, show: @escaping () -> Void, undo: @escaping () -> Void,
+                        send: @escaping @MainActor () async throws -> Void) async -> Bool {
+        let before = choices[key]
+        before?.isReplaced = true
+        // What shows now may be a choice the server never took: the one
+        // before knows what it has.
+        let choice = Choice(undo: before?.undo ?? undo)
+        choices[key] = choice
+        show()
+        // An answer after another account was signed in to is not this
+        // library's: nothing of it is mirrored here.
+        let generation = self.generation
+        let task = Task { () -> Bool in
+            _ = await before?.task?.value
+            guard !choice.isReplaced else { return true }
+            var isTaken = true
+            do { try await send() } catch { isTaken = false }
+            guard generation == self.generation else { return isTaken }
+            if choice.isReplaced {
+                if isTaken {
+                    self.choices[key]?.undo = show
+                    if self.loadTask != nil { self.changedDuringLoad.append(show) }
+                }
+            } else {
+                self.choices[key] = nil
+                if isTaken { self.keep(show) } else { choice.undo() }
+            }
+            return isTaken
+        }
+        choice.task = task
+        return await task.value
     }
 
     /// A change to every copy (docs/MULTI-SERVER.md, section 5): done when

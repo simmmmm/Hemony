@@ -15,6 +15,9 @@
 import CAdw
 import CGlue
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import JukeboxKit
 
 enum AccountCheck {
@@ -224,11 +227,78 @@ enum AccountCheck {
         expect(unasked.radioChoiceMade && unasked.enhancesRadio,
                "and once answered, it is on")
 
+        hearts(expect)
         twoAccounts(root: root, expect)
 
         print("account check: \(checks - failed.count) of \(checks) passed")
         for what in failed { print("  failed: \(what)") }
         return failed.isEmpty ? 0 : 1
+    }
+
+    /// A heart and a star tapped again before the server answered, against
+    /// a server that answers when told to (LibraryStore.choose).
+    private static func hearts(_ expect: (Bool, String) -> Void) {
+        let slow = SlowServer()
+        let who = ServerCredentials(kind: .subsonic(flavour: .navidrome), serverURL: URL(string: "https://slow.local")!, serverID: "slow01",
+                                    serverName: "Slow", userID: "anna", userName: "anna",
+                                    secret: .subsonicToken(token: "t", salt: "s"))
+        let identity = ClientIdentity(clientName: "Jukebox", clientVersion: "check", deviceName: "Account check", deviceID: "check")
+        let server = MusicServers.open(who, identity: identity, transport: slow)
+        let song = ItemRef.track("song-1")
+        try? LibraryCache.save(CachedLibrary(savedAt: Date(), tracks: [Track(id: "song-1", name: "Song")], albums: [],
+                                             artists: [], playlists: [], genres: []), to: LibraryStore.cacheURL(for: who))
+        let library = LibraryStore()
+        func turn(until done: () -> Bool) {
+            let deadline = Date().addingTimeInterval(10)
+            while !done(), Date() < deadline {
+                if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+            }
+        }
+        var isOpen = false
+        Task { @MainActor in
+            await library.open(server: server)
+            isOpen = true
+        }
+        turn { isOpen && !library.tracks.isEmpty }
+
+        /// `taps` one after another, the first answered only after the last
+        /// came; `answers` in the order the server is asked.
+        func tap<Choice: Sendable>(_ taps: [Choice], answers: [Bool],
+                                   _ choose: @escaping @MainActor (Choice) async -> Bool) -> [String] {
+            slow.reset(answers)
+            var left = taps.count
+            for tap in taps {
+                Task { @MainActor in
+                    _ = await choose(tap)
+                    left -= 1
+                }
+                // Each is on its way before the next, as two taps are.
+                let soon = Date().addingTimeInterval(0.05)
+                turn { Date() > soon }
+            }
+            slow.go()
+            turn { left == 0 }
+            return slow.asked
+        }
+        func heart(_ taps: [Bool], answers: [Bool]) -> [String] {
+            tap(taps, answers: answers) { await library.setFavorite($0, item: song) }
+        }
+        expect(heart([true, false], answers: [true, true]) == ["star", "unstar"] && !library.isFavorite(song),
+               "a heart on and off again: asked in order, and off")
+        expect(heart([true, false], answers: [true, false]) == ["star", "unstar"] && library.isFavorite(song),
+               "and off refused: on, as the server has it")
+        expect(heart([false, true], answers: [false, false]) == ["unstar", "star"] && library.isFavorite(song),
+               "both refused: as it was")
+        expect(heart([false, true, false], answers: [true, true]) == ["unstar", "unstar"] && !library.isFavorite(song),
+               "three taps: the one in the middle is not sent")
+        func rate(_ taps: [Int], answers: [Bool]) -> [String] {
+            tap(taps, answers: answers) { await library.setRating($0, item: song) }
+        }
+        expect(rate([2, 4, 5], answers: [true, true]) == ["setRating 2", "setRating 5"] && library.rating(song) == 5,
+               "stars the same: the last one stays")
+        expect(rate([2, 4], answers: [true, false]).count == 2 && library.rating(song) == 2,
+               "and the last refused: the stars the server took")
+        library.reset()
     }
 
     /// Two accounts on at once, one library (docs/MULTI-SERVER.md step 4),
@@ -524,4 +594,43 @@ private final class CaptureRemote: RemotePlayer {
     func setVolume(_ level: Double) async throws {}
     func stop() async {}
     func status() async throws -> RemoteStatus { RemoteStatus() }
+}
+
+/// A Subsonic server that holds each heart and star until told to answer,
+/// and knows no other call.
+private final class SlowServer: HTTPTransport, @unchecked Sendable {
+    private let lock = NSLock()
+    private var answers: [Bool] = []
+    private var calls: [String] = []
+    private var isHeld = true
+
+    /// What was asked, in order: "star", "setRating 4".
+    var asked: [String] { lock.withLock { calls } }
+
+    func reset(_ answers: [Bool]) {
+        lock.withLock {
+            self.answers = answers
+            calls = []
+            isHeld = true
+        }
+    }
+
+    func go() { lock.withLock { isHeld = false } }
+
+    func send(_ request: URLRequest) async throws -> HTTPResponse {
+        guard let url = request.url else { throw URLError(.badURL) }
+        let name = url.deletingPathExtension().lastPathComponent
+        var isTaken = false
+        if ["star", "unstar", "setRating"].contains(name) {
+            let stars = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "rating" }?.value
+            isTaken = lock.withLock {
+                calls.append(name + (stars.map { " " + $0 } ?? ""))
+                return answers.isEmpty ? false : answers.removeFirst()
+            }
+            while lock.withLock({ isHeld }) { try await Task.sleep(for: .milliseconds(5)) }
+        }
+        let body = isTaken ? #"{"subsonic-response":{"status":"ok","version":"1.16.1"}}"#
+            : #"{"subsonic-response":{"status":"failed","version":"1.16.1","error":{"code":0,"message":"no"}}}"#
+        return HTTPResponse(status: 200, body: Data(body.utf8), url: url)
+    }
 }
