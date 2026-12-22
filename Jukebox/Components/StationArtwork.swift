@@ -29,14 +29,7 @@ struct StationArtwork: View {
     var size: CGFloat?
     var cornerRadius: CGFloat
 
-    @Environment(AppModel.self) private var app
     @Environment(LibraryStore.self) private var library
-    @Environment(RadioController.self) private var radio
-    @Environment(AudioPlayer.self) private var player
-    /// The first cover's colour, once worked out (ImagePipeline keeps it),
-    /// and which cover it is of: a reused view must not show the room of
-    /// the station it showed before.
-    @State private var average: (url: URL, color: AverageColor)?
 
     init(station: Station, size: CGFloat? = nil, cornerRadius: CGFloat = Theme.Radius.artwork) {
         self.station = station
@@ -45,13 +38,64 @@ struct StationArtwork: View {
     }
 
     var body: some View {
-        // Worked out once a body: Your Station's is a pass over every song
-        // (HomeShelves.mostPlayed), and the covers, the core and the tone
-        // are all of it.
+        // Your Station's covers are a pass over every song
+        // (HomeShelves.mostPlayed), so this body reads only the library:
+        // the station on the air and the cover's colour are the room's
+        // below, and a change of theirs does not count the songs again.
         let own = ownCovers
-        let covers = own.isEmpty ? station.artwork : own
-        // The core, for a taste station with no music to show yet.
-        let core = own.isEmpty ? StationArtworkFace.core(for: station) : nil
+        StationArtworkRoom(station: station, covers: own.isEmpty ? station.artwork : own,
+                           // The core, for a taste station with no music to show yet.
+                           core: own.isEmpty ? StationArtworkFace.core(for: station) : nil,
+                           size: size, cornerRadius: cornerRadius)
+    }
+
+    /// The stations made from taste alone (Your Station, Discovery, Loved)
+    /// show the music they draw from, not the mark's core: the music comes
+    /// first. Your Station what is
+    /// played most, Loved the favourite albums, Discovery today's albums to
+    /// explore; the core stays only while the library has none to show.
+    private var ownCovers: [Artwork] {
+        let albums: [Album]
+        switch station.seed {
+        case .personal:
+            albums = HomeShelves.mostPlayed(tracks: library.tracks, album: library.album(id:), minimumPlays: 1, limit: 4)
+        case .favorites:
+            albums = Array(library.favoriteAlbums.prefix(4))
+        case .discovery:
+            albums = HomeShelves.explore(albums: library.albums, day: HomeShelves.dayNumber(of: Date()), limit: 4)
+        default:
+            return []
+        }
+        return albums.compactMap(\.artwork)
+    }
+}
+
+/// The art in its room: lit while its station is on the air, the ground in
+/// the first cover's colour.
+private struct StationArtworkRoom: View {
+    let station: Station
+    let covers: [Artwork]
+    let core: StationArtworkFace.Core?
+    let size: CGFloat?
+    let cornerRadius: CGFloat
+
+    @Environment(AppModel.self) private var app
+    @Environment(RadioController.self) private var radio
+    @Environment(AudioPlayer.self) private var player
+    /// The first cover's colour, once worked out (ImagePipeline keeps it),
+    /// and which cover it is of: a reused view must not show the room of
+    /// the station it showed before.
+    @State private var average: (url: URL, color: AverageColor)?
+
+    init(station: Station, covers: [Artwork], core: StationArtworkFace.Core?, size: CGFloat?, cornerRadius: CGFloat) {
+        self.station = station
+        self.covers = covers
+        self.core = core
+        self.size = size
+        self.cornerRadius = cornerRadius
+    }
+
+    var body: some View {
         let toneURL = tone(of: covers)
         // The kept colour first, as ArtworkView takes a kept cover: a tile
         // scrolled back into view has its room from the first frame.
@@ -84,26 +128,6 @@ struct StationArtwork: View {
                 average = (url: toneURL, color: found)
             }
         }
-    }
-
-    /// The stations made from taste alone (Your Station, Discovery, Loved)
-    /// show the music they draw from, not the mark's core: the music comes
-    /// first. Your Station what is
-    /// played most, Loved the favourite albums, Discovery today's albums to
-    /// explore; the core stays only while the library has none to show.
-    private var ownCovers: [Artwork] {
-        let albums: [Album]
-        switch station.seed {
-        case .personal:
-            albums = HomeShelves.mostPlayed(tracks: library.tracks, album: library.album(id:), minimumPlays: 1, limit: 4)
-        case .favorites:
-            albums = Array(library.favoriteAlbums.prefix(4))
-        case .discovery:
-            albums = HomeShelves.explore(albums: library.albums, day: HomeShelves.dayNumber(of: Date()), limit: 4)
-        default:
-            return []
-        }
-        return albums.compactMap(\.artwork)
     }
 
     /// The first cover, small: its colour is all that is wanted of it, and
