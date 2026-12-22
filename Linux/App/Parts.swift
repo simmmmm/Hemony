@@ -176,10 +176,14 @@ func pageTitle(_ title: String, fact: String? = nil) -> Widget {
 }
 
 /// A section's heading: sentence case, in the serif, a fact beside it; 40
-/// above it, `below` (16) to what it heads.
-func sectionTitle(_ title: String, fact: String? = nil, below: Int32 = 16) -> Widget {
+/// above it, `below` (16) to what it heads. `seeAll`: See All at its end.
+func sectionTitle(_ title: String, fact: String? = nil, below: Int32 = 16, seeAll: (() -> Void)? = nil) -> Widget {
     let row = hbox(spacing: 12, [label(title, "serif", "section-title").align(vertical: GTK_ALIGN_BASELINE_FILL)])
     if let fact { append(label(fact, "t13", "fact").align(vertical: GTK_ALIGN_BASELINE_FILL), to: row) }
+    if let seeAll {
+        let all = button("See All", "flat", "plain", "t15", "accent") { seeAll() }
+        append(all.expand(horizontal: true).align(horizontal: GTK_ALIGN_END, vertical: GTK_ALIGN_CENTER), to: row)
+    }
     gtk_widget_set_margin_top(row, 40)
     gtk_widget_set_margin_bottom(row, below)
     return row

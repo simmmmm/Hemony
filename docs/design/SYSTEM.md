@@ -432,6 +432,7 @@ own. Back still returns to where you came from.
 | More | "…" on Apple, "⋮" on GNOME | Each platform's glyph |
 | A row's actions | "…" on each row on the iPhone; secondary click and Shift+F10 wide | Touch has no secondary click |
 | Playing a song from a list | A double-click or Enter on the Mac and Linux, a click picks; a tap on the iPhone and the iPad | The desktop's own convention; a click never stops the song by mistake (24 November 2026) |
+| Long rows of tiles | Linux shows Favorites' first 20 artists and albums and a genre's first 60 albums, then See All to a page of them all; Apple's scroll through every one | Apple's lazy stacks make only what shows; a GTK row or flow of tiles makes them all at once |
 | Alignment | Left, on the margin; centred only where the platform centres (the transport, the iPhone's page head, a welcome) | Editorial (tells 8) |
 | Accent | Copper and Glow, or the playing cover's (the preview, above); never the system's blue or GNOME's | One app |
 | Grounds | Hemony's flat grounds, menus `lifted`; the system's where it draws a list (Settings, Preferences) | Flat grounds (tells 2) |
