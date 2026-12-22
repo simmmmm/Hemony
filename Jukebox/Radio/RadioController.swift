@@ -623,6 +623,8 @@ final class RadioController {
         }
         liked.insert(track.id)
         disliked.remove(track.id)
+        // Its thumbs down, whose skip still waits, is not written again.
+        if thumbedDown?.track == track.id { thumbedDown = nil }
         // Kept in the history too, so the taste remembers it tomorrow.
         history.record(PlayEvent(track: track, date: Date(), listened: 0, outcome: .liked, stationID: station?.id))
         player.refreshRemoteFeedback()
