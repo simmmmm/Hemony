@@ -118,8 +118,10 @@ says what went wrong for the listener.
   a fake plain renderer.
 - iPhone, iPad and Mac: CI compiled the app without an error or a new
   warning. Those screens were read, not looked at.
-- The changes together were reviewed again. That found six more faults, two
-  of them made by the fixes, and all six are fixed. A last review of those
+- CI's kit job had not run when this was written: its runner did not take
+  it. The same tests ran in a container instead, as above.
+- The changes together were reviewed again. That found five more faults, two
+  of them made by the fixes, and all five are fixed. A last review of those
   fixes found one more, fixed too.
 
 Still to try on a device:
