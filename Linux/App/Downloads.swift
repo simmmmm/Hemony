@@ -95,7 +95,11 @@ func showRing(_ percent: Int, in image: Widget, if wanted: @escaping () -> Bool)
     let accent = Style.tokens.accent.hex(dark: dark)
     let track: UInt32 = dark ? 0xFFFFFF : 0x000000
     let scale = Screen.shared.scale
+    // Held until it is drawn: its row or page may be gone by then, and the
+    // caller's `wanted` knows the percent only.
+    g_object_ref(raw(image))
     Task {
+        defer { g_object_unref(raw(image)) }
         guard let texture = await drawn("download ring \(percent) \(accent)", width: 16, height: 16, scale: scale, { cr, _ in
             cairo_set_line_width(cr, 1.4)
             Draw.color(cr, track, 0.2)
