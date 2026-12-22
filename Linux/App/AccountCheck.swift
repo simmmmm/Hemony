@@ -5,7 +5,10 @@
 // install from before the list (its history and recent stations become its
 // one account's, and a second run moves nothing), each account's history
 // and stations read back after a switch, every saved account's songs kept
-// when another opens, and a sign-out of one taking only its own files.
+// when another opens, and a sign-out of one taking only its own files. Also
+// what a station's session is told of thumbs and a network that comes back,
+// as that needs an account's library, here from its cache, and that the
+// mixes are made once from it.
 //
 // It runs in a folder of its own: XDG_DATA_HOME and XDG_CACHE_HOME are set
 // to a fresh one before anything asks where to write, and the check stops
@@ -335,14 +338,15 @@ enum AccountCheck {
             }
         }
 
-        // Ten artists of twelve songs, in three genres.
+        // Ten artists of twelve songs, in three genres, read while the clock
+        // ran an hour ahead.
         let genres = [["Rock"], ["Rock", "Indie"], ["Folk"]]
         let songs = (0..<120).map { k -> Track in
             let artist = ArtistRef(id: "a\(k / 12)", name: "Artist \(k / 12)")
             return Track(id: "s\(k)", name: "Song \(k)", albumID: "al\(k / 6)", albumName: "Album \(k / 6)", artists: [artist],
                          albumArtist: artist, genres: genres[(k / 12) % 3], year: 2000, trackNumber: k % 6 + 1, duration: 200)
         }
-        let part = CachedLibrary(savedAt: Date(), tracks: songs, albums: [], artists: [], playlists: [], genres: [])
+        let part = CachedLibrary(savedAt: Date().addingTimeInterval(3600), tracks: songs, albums: [], artists: [], playlists: [], genres: [])
         try? FileManager.default.createDirectory(at: LibraryStore.cacheURL(for: account).deletingLastPathComponent(),
                                                  withIntermediateDirectories: true)
         _ = try? LibraryCache.save(part, to: LibraryStore.cacheURL(for: account))
@@ -352,6 +356,23 @@ enum AccountCheck {
         until { !library.tracks.isEmpty }
         settings.adventurousness = 0.35
         let history = HistoryStore()
+        let mixes = MixStore()
+        var made = false
+        Task { @MainActor in
+            await mixes.rebuild(library: library, history: history, settings: settings)
+            made = true
+        }
+        until { made }
+        expect(made && !mixes.isBuilding, "the mixes are made once, though the library's date lies ahead")
+        let builtAt = mixes.builtAt
+        made = false
+        Task { @MainActor in
+            await mixes.rebuildIfStale(library: library, history: history, settings: settings)
+            made = true
+        }
+        until { made }
+        expect(mixes.builtAt == builtAt, "nor again while it is the same library")
+        mixes.reset() // ends a build still going round
         let player = AudioPlayer(settings: settings, history: history)
         let radio = RadioController(player: player, library: library, history: history, settings: settings)
         stationPlayer = player
