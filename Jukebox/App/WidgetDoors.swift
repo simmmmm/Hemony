@@ -25,8 +25,9 @@ enum WidgetDoors {
     /// Writes one after another: a cover still loading is not overtaken.
     private static var writing: Task<Void, Never>?
     /// What the widget was last reloaded with: asking again for a cover
-    /// that still does not come spends none of the budget.
-    private static var reloaded: WidgetSnapshot?
+    /// that still does not come spends none of the budget. At a launch, what
+    /// the last one left on disk: the widget shows that still.
+    private static var reloaded: WidgetSnapshot? = WidgetSnapshot.read()
 
     /// Follows the stores, as CarPlay's lists do: `withObservationTracking`
     /// reads what the widget shows and is armed again on every change.
@@ -61,12 +62,16 @@ enum WidgetDoors {
             if case .personal? = app.radio.stationOnAir(player: app.player)?.seed {
                 onAir = app.player.isPlaying
             }
-            let mixes = app.mixes.mixes.prefix(3).map { WidgetSnapshot.Mix(id: $0.id, title: $0.title) }
+            var mixes = app.mixes.mixes.prefix(3).map { WidgetSnapshot.Mix(id: $0.id, title: $0.title) }
             // The account too: a switch (AppModel.switchAccount) writes the
             // next account's mixes and covers even where their ids match.
             // Several on, the set's: its mixes are made of all of them.
             let set = (app.server as? MergedServer)?.members.map { $0.credentials.folder }.joined(separator: "+")
-            return WidgetSnapshot(signedIn: true, account: set ?? app.credentials?.folder ?? "", onAir: onAir, mixes: mixes)
+            let account = set ?? app.credentials?.folder ?? ""
+            // Not made yet: the widget keeps the ones it has. A launch in
+            // the background may end before they are.
+            if app.mixes.builtAt == nil, let reloaded, reloaded.account == account { mixes = reloaded.mixes }
+            return WidgetSnapshot(signedIn: true, account: account, onAir: onAir, mixes: mixes)
         }
     }
 
@@ -87,8 +92,10 @@ enum WidgetDoors {
         for mix in snapshot.mixes {
             let file = folder.appendingPathComponent(snapshot.cover(of: mix))
             // A mix's id is its day's: its cover does not change that day.
-            guard !files.fileExists(atPath: file.path),
-                  let artwork = app.mixes.mixes.first(where: { $0.id == mix.id })?.artwork.first,
+            guard !files.fileExists(atPath: file.path) else { continue }
+            // Kept from the last launch: its cover is known once the mixes are made.
+            if app.mixes.builtAt == nil { complete = false }
+            guard let artwork = app.mixes.mixes.first(where: { $0.id == mix.id })?.artwork.first,
                   // 120 pixels, the size a row's thumbnail fetches, so it is
                   // often in the cache; the widget draws it at 40 points.
                   let url = app.server?.artworkURL(artwork, maxPixelSize: 120) else { continue }
