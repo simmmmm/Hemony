@@ -378,6 +378,17 @@ final class MixesRuleTests: XCTestCase {
         XCTAssertEqual(model.covers([0, 1, 7, 2]).map(\.itemID), ["portishead-0", "portishead-1", "portishead-2"])
     }
 
+    /// An album the server names no image for would be an empty place in the
+    /// collage: passed over, unless no album has one.
+    func testAnAlbumWithoutACoverIsPassedOver() {
+        var tracks = (0..<6).map { T.track("\($0)", "Artist \($0)", album: "album-\($0)") }
+        for k in [0, 2] { tracks[k].albumImageTag = nil }
+        let model = T.generator(tracks).model
+        XCTAssertEqual(model.covers(Array(0..<6)).map(\.itemID), ["album-1", "album-3", "album-4", "album-5"])
+        XCTAssertEqual(model.covers([0, 1, 2, 3]).map(\.itemID), ["album-1", "album-3"])
+        XCTAssertEqual(model.covers([0, 2]).map(\.itemID), ["album-0", "album-2"])
+    }
+
     func testTheOrderKeepsArtistsApartWherePossible() {
         // Twelve songs: six by A, three by B, three by C. Two between two by
         // one artist cannot hold for A (six in twelve), one between can.

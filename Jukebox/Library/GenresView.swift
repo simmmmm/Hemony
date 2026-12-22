@@ -213,7 +213,7 @@ struct LibraryGenreArt: View {
     @Environment(LibraryStore.self) private var library
 
     var body: some View {
-        let covers = Array(library.albums(inGenre: genre).lazy.compactMap(\.artwork).prefix(4))
+        let covers = LibraryIndex.firstCovers(of: library.albums(inGenre: genre).lazy.compactMap(\.artwork))
         if covers.isEmpty {
             ArtworkView(nil, placeholder: "guitars")
         } else {
