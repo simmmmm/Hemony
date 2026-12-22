@@ -300,19 +300,19 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         if settings.shows(.playlists) {
             kinds.append(push(String(localized: "Playlists"), symbol: "music.note.list") { [weak self] in
                 guard let self else { return [] }
-                return self.app.library.playlists.map(self.playlistRow)
+                return self.app.library.playlists.prefix(self.mostRows).map(self.playlistRow)
             })
         }
         if settings.shows(.albums) {
             kinds.append(push(String(localized: "Albums"), symbol: "square.stack") { [weak self] in
                 guard let self else { return [] }
-                return self.app.library.albums(sortedBy: .title).map(self.albumRow)
+                return self.app.library.albums(sortedBy: .title).prefix(self.mostRows).map(self.albumRow)
             })
         }
         if settings.shows(.artists) {
             kinds.append(push(String(localized: "Artists"), symbol: "music.mic") { [weak self] in
                 guard let self else { return [] }
-                return self.app.library.artistsByName.map(self.artistRow)
+                return self.app.library.artistsByName.prefix(self.mostRows).map(self.artistRow)
             })
         }
         if settings.shows(.favorites) {
@@ -443,7 +443,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
                 self?.play(tracks, context: context, shuffled: true)
             },
         ]
-        let rows = tracks.enumerated().map { index, track in
+        let rows = tracks.prefix(mostRows).enumerated().map { index, track in
             row(track.name, detail: track.artistLine, artwork: track.artwork,
                 sleeve: TitleSleeve.Words(track: track)) { [weak self] in
                 self?.play(tracks, from: index, context: context)
@@ -523,7 +523,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     /// Up Next: what comes after the song that plays; a song tapped plays
     /// from there, as in the phone's queue.
     func nowPlayingTemplateUpNextButtonTapped(_ nowPlayingTemplate: CPNowPlayingTemplate) {
-        let rows = app.player.upNext.map { entry in
+        let rows = app.player.upNext.prefix(mostRows).map { entry in
             row(entry.track.name, detail: entry.track.artistLine) { [weak self] in
                 self?.app.player.skip(to: entry)
                 self?.showNowPlaying()
@@ -599,6 +599,10 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         renderer.scale = carScale
         return renderer.uiImage
     }
+
+    /// The rows a list can have in this car. Taken before the rows are made:
+    /// a shuffled library is 20 000 songs, and `fit` keeps a few hundred.
+    private var mostRows: Int { Int(CPListTemplate.maximumItemCount) }
 
     /// Within what the car allows: so many sections, so many rows in all.
     /// Rows past the limit are left off, the first ones kept. Empty
