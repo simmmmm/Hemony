@@ -172,7 +172,7 @@ final class RadioSoundTests: XCTestCase {
                         sound: ["r-eden": (0.95, 1, 0)])
         let directory = LastFMFixtures.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let service = SoundService(directory: directory, transport: mock)
+        let service = SoundService(directory: directory, transport: mock, labsPacer: RequestPacer())
         await service.setPacing(.milliseconds(1))
         let round = await service.enrich(snapshot: snapshot)
         // "Eden" and its live recording are one song, its sound on both;
@@ -187,7 +187,7 @@ final class RadioSoundTests: XCTestCase {
 
         // Another launch: from disk, nothing asked, misses too.
         let quiet = Mock(recordings: [:], sound: [:])
-        let again = SoundService(directory: directory, transport: quiet)
+        let again = SoundService(directory: directory, transport: quiet, labsPacer: RequestPacer())
         let kept = await again.enrich(snapshot: snapshot)
         XCTAssertEqual(kept.profiles, round.profiles)
         XCTAssertTrue(quiet.asked.isEmpty)
@@ -210,7 +210,7 @@ final class RadioSoundTests: XCTestCase {
         let mock = Mock(recordings: recordings, sound: sound)
         let directory = LastFMFixtures.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let service = SoundService(directory: directory, transport: mock)
+        let service = SoundService(directory: directory, transport: mock, labsPacer: RequestPacer())
         await service.setPacing(.milliseconds(1))
         let round = await service.enrich(snapshot: LibrarySnapshot(tracks: tracks))
         XCTAssertEqual(round.profiles.count, 120)
@@ -235,7 +235,7 @@ final class RadioSoundTests: XCTestCase {
         mock.lookups = 1
         let directory = LastFMFixtures.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let service = SoundService(directory: directory, transport: mock)
+        let service = SoundService(directory: directory, transport: mock, labsPacer: RequestPacer())
         await service.setPacing(.milliseconds(1))
         let snapshot = LibrarySnapshot(tracks: tracks)
         let first = await service.enrich(snapshot: snapshot)
@@ -258,7 +258,7 @@ final class RadioSoundTests: XCTestCase {
                         sound: ["r-eden": (0.95, 1, 0), "r-glass": (0.5, 1, 0)])
         let directory = LastFMFixtures.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let service = SoundService(directory: directory, transport: mock)
+        let service = SoundService(directory: directory, transport: mock, labsPacer: RequestPacer())
         await service.setPacing(.milliseconds(1))
         let first = await service.enrich(snapshot: snapshot)
         tracks[0].playCount = 9
@@ -277,7 +277,7 @@ final class RadioSoundTests: XCTestCase {
         mock.down = true
         let directory = LastFMFixtures.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let service = SoundService(directory: directory, transport: mock)
+        let service = SoundService(directory: directory, transport: mock, labsPacer: RequestPacer())
         await service.setPacing(.milliseconds(1))
         let first = await service.enrich(snapshot: snapshot)
         XCTAssertTrue(first.profiles.isEmpty)

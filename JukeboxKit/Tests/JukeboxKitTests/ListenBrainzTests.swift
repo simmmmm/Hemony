@@ -20,13 +20,45 @@ final class ListenBrainzTests: XCTestCase {
         super.tearDown()
     }
 
-    func client(_ mock: ListenBrainzMockTransport = ListenBrainzMockTransport()) async -> ListenBrainzClient {
-        let client = ListenBrainzClient(userAgent: "Jukebox/test", transport: mock)
+    func client(_ mock: ListenBrainzMockTransport = ListenBrainzMockTransport(), pacer: RequestPacer = RequestPacer()) async -> ListenBrainzClient {
+        let client = ListenBrainzClient(userAgent: "Jukebox/test", transport: mock, labsPacer: pacer)
         await client.setPacing(.zero)
         return client
     }
 
     // MARK: The client
+
+    /// The graph and the sounds are looked up side by side, from one host:
+    /// its requests are spaced over both.
+    func testTheLabsHostIsPacedAcrossItsTwoClients() async throws {
+        final class Times: HTTPTransport, @unchecked Sendable {
+            private let lock = NSLock()
+            private var asked: [ContinuousClock.Instant] = []
+            var labs: [ContinuousClock.Instant] { lock.withLock { asked.sorted() } }
+
+            func send(_ request: URLRequest) async throws -> HTTPResponse {
+                if request.url?.host == "labs.api.listenbrainz.org" { lock.withLock { asked.append(.now) } }
+                return HTTPResponse(status: 200, body: Data("[]".utf8))
+            }
+        }
+        let transport = Times(), pacer = RequestPacer()
+        let graph = ListenBrainzClient(userAgent: "Jukebox/test", transport: transport, labsPacer: pacer)
+        await graph.setPacing(.milliseconds(100))
+        let directory = LastFMFixtures.directory()
+        directories.append(directory)
+        let sounds = SoundService(directory: directory, transport: transport, labsPacer: pacer)
+        await sounds.setPacing(.milliseconds(100))
+        let her = ArtistRef(id: "h", name: "Hania Rani")
+        let library = LibrarySnapshot(tracks: [Track(id: "1", name: "Eden", artists: [her], albumArtist: her)])
+        async let round = sounds.enrich(snapshot: library)
+        for title in ["Says", "Ambre"] { _ = try await graph.lookup([("Nils Frahm", title)]) }
+        _ = await round
+        let times = transport.labs
+        XCTAssertEqual(times.count, 4)
+        // From the first to the last three turns. A single gap may be a
+        // little short when a send is late.
+        XCTAssertGreaterThanOrEqual(times[3] - times[0], .milliseconds(270))
+    }
 
     func testSimilarArtistsAreScaledToTheStrongest() async throws {
         let client = await client()

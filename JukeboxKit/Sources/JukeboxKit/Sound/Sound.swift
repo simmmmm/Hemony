@@ -54,6 +54,8 @@ public actor SoundService {
     /// Who asks, with the app's real version: MetaBrainz asks clients to
     /// say so. The app passes it (Linux has no Info.plist).
     let userAgent: String
+    let labsPacer: RequestPacer
+    private let acousticBrainzPacer = RequestPacer()
     /// Between two requests: MetaBrainz asks for one a second.
     var minimumInterval: Duration = .seconds(1)
     /// A song that matched nothing, or a recording AcousticBrainz has no
@@ -84,7 +86,9 @@ public actor SoundService {
     private var listed: (index: LibrarySnapshot.Index, songs: [Song])?
     private var made: (index: LibrarySnapshot.Index, version: Int, profiles: [ItemID: SoundProfile])?
 
-    public init(directory: URL, appVersion: String = "1", transport: any HTTPTransport = URLSessionTransport()) {
+    public init(directory: URL, appVersion: String = "1", transport: any HTTPTransport = URLSessionTransport(),
+                labsPacer: RequestPacer = .labs) {
+        self.labsPacer = labsPacer
         self.directory = directory
         self.transport = transport
         userAgent = "Hemony/\(appVersion) (music player; radio)"
@@ -230,18 +234,9 @@ public actor SoundService {
         stride(from: 0, to: items.count, by: size).map { Array(items[$0..<min($0 + size, items.count)]) }
     }
 
-    private var nextSlot: ContinuousClock.Instant?
-
-    private func waitForSlot() async -> Bool {
-        let clock = ContinuousClock()
-        let slot = max(clock.now, nextSlot ?? clock.now)
-        nextSlot = slot.advanced(by: minimumInterval)
-        if slot > clock.now { try? await clock.sleep(until: slot, tolerance: nil) }
-        return !Task.isCancelled
-    }
-
     private func send(_ request: URLRequest) async -> Data? {
-        guard await waitForSlot(), let response = try? await transport.send(request),
+        let pacer = request.url?.host == "labs.api.listenbrainz.org" ? labsPacer : acousticBrainzPacer
+        guard (try? await pacer.wait(minimumInterval)) != nil, let response = try? await transport.send(request),
               (200..<300).contains(response.status) else { return nil }
         return response.body
     }
