@@ -179,7 +179,10 @@ public struct ListeningHistory: Codable, Sendable {
     public static func read(from url: URL) -> ListeningHistory? {
         guard FileManager.default.fileExists(atPath: url.path) else { return ListeningHistory() }
         guard let data = try? Data(contentsOf: url) else { return nil }
-        if let history = try? JSONDecoder().decode(ListeningHistory.self, from: data) { return history }
+        if var history = try? JSONDecoder().decode(ListeningHistory.self, from: data) {
+            history.shareWords()
+            return history
+        }
         // An event at a time (SubsonicList, as the servers' answers are read).
         let readable = try? JSONDecoder().decode(Readable.self, from: data)
         let aside = url.appendingPathExtension("unreadable")
@@ -187,6 +190,18 @@ public struct ListeningHistory: Codable, Sendable {
         // Not put aside: kept from the saves too, as one not read.
         guard (try? FileManager.default.moveItem(at: url, to: aside)) != nil else { return nil }
         return ListeningHistory(events: readable?.events.items ?? [])
+    }
+
+    /// A song played often, its artists and its genres, held once.
+    private mutating func shareWords() {
+        var shared = SharedWords()
+        for i in events.indices {
+            events[i].trackID = shared.word(events[i].trackID)
+            events[i].stationID = events[i].stationID.map { shared.word($0) }
+            events[i].songKey = events[i].songKey.map { shared.word($0) }
+            events[i].artistKeys = shared.list(events[i].artistKeys)
+            events[i].genreKeys = shared.list(events[i].genreKeys)
+        }
     }
 
     /// The file's shape, its events read leniently.

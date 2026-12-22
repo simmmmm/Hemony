@@ -111,6 +111,8 @@ nonisolated struct LibraryIndex: Sendable {
 
         trackNames.reserveCapacity(tracks.count)
         trackArtistNames.reserveCapacity(tracks.count)
+        // An artist's songs share the one folded name.
+        var words = SharedWords()
         for (i, track) in tracks.enumerated() {
             trackPosition[track.id] = i
             if track.isFavorite { favorites.insert(.track(track.id)) }
@@ -127,7 +129,7 @@ nonisolated struct LibraryIndex: Sendable {
                 if let albumIndex { albumsOfGenre[key, default: []].insert(albumIndex) }
             }
             trackNames.append(Self.fold(track.name))
-            trackArtistNames.append(Self.fold(track.artistLine))
+            trackArtistNames.append(words.word(Self.fold(track.artistLine)))
         }
 
         // Sort keys once, so the sorts below compare plain strings.
