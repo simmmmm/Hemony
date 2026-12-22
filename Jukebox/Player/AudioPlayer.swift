@@ -14,8 +14,9 @@
 // its new current item is the preloaded one, and the queue follows
 // (`engineCurrentItemChanged`).
 //
-// Offline, a song that streamed is left once what it had loaded runs out
-// (`watchOfflineStall`); the rest of offline is the queue's.
+// Offline, or its server silent, a song that streamed is left once what it
+// had loaded runs out (`watchOfflineStall`); the rest of offline is the
+// queue's.
 
 import AVFoundation
 import Foundation
@@ -61,6 +62,8 @@ final class AudioPlayer: PlayQueue {
     private var timeObserver: Any?
     /// Offline, waiting on a song that streamed: left after a moment.
     private var stallTask: Task<Void, Never>?
+    /// Waiting on a stream while its server should answer: is it there?
+    private var waitCheck: Task<Void, Never>?
 
     override init(settings: AppSettings, history: HistoryStore) {
         network = NetworkCost()
@@ -313,6 +316,7 @@ final class AudioPlayer: PlayQueue {
         let buffering = status == .waitingToPlayAtSpecifiedRate
         if isBuffering != buffering { isBuffering = buffering }
         if buffering { watchOfflineStall() }
+        checkServerIfWaiting(buffering)
         // Playing while waiting for the network too: the button shows Pause.
         showPlaying(status != .paused, justStarted: justStarted)
         publishPlayback()
@@ -478,6 +482,7 @@ final class AudioPlayer: PlayQueue {
         timeObserver = nil
         observations = []
         stallTask?.cancel()
+        waitCheck?.cancel()
         isSeeking = false
         pendingSeek = nil
         playingLoaded = nil
@@ -583,21 +588,41 @@ final class AudioPlayer: PlayQueue {
         if isBuffering { watchOfflineStall() }
     }
 
-    /// Offline, a song that streams stops when what it had loaded runs out,
-    /// and AVPlayer would wait for the network for ever: after three seconds
-    /// of waiting it is left for its kept copy when it streamed past one
-    /// (`fallBackToKept`), else for the next song on the phone.
+    /// A song waits on its stream for ten seconds with the network up: its
+    /// server may have gone without a word, which AVPlayer takes long to
+    /// say. The servers are asked (`checkServer`); one that is silent comes
+    /// back through `connectivityChanged` to `watchOfflineStall`. One that
+    /// answers is only slow, and the song goes on waiting.
+    private func checkServerIfWaiting(_ waiting: Bool) {
+        waitCheck?.cancel()
+        waitCheck = nil
+        guard waiting else { return }
+        waitCheck = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(10))
+            guard !Task.isCancelled, let self, self.isBuffering, self.playingElsewhere == nil,
+                  let entry = self.current, let offline = self.offline,
+                  !offline.has(entry.track.id) || self.streamsPastKept(entry),
+                  offline.answers(self.playedAs(entry).track.id) else { return }
+            offline.checkServer()
+        }
+    }
+
+    /// Offline, or with its server silent while another answers, a song
+    /// that streams stops when what it had loaded runs out, and AVPlayer
+    /// would wait for the network for ever: after three seconds of waiting
+    /// it is left for its kept copy when it streamed past one
+    /// (`fallBackToKept`), else for the next song that can play.
     private func watchOfflineStall() {
-        guard let offline, offline.isOffline, let entry = current,
+        guard let offline, let entry = current, !offline.answers(playedAs(entry).track.id),
               !offline.has(entry.track.id) || streamsPastKept(entry) else { return }
         let entryID = entry.id
         stallTask?.cancel()
         stallTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(3))
-            guard !Task.isCancelled, let self, self.isBuffering, self.current?.id == entryID,
-                  self.offline?.isOffline == true else { return }
-            if let entry = self.current, let index = self.currentIndex,
-               self.fallBackToKept(entry, at: index, play: self.wantsToPlay) { return }
+            guard !Task.isCancelled, let self, self.isBuffering,
+                  let entry = self.current, entry.id == entryID,
+                  self.offline?.answers(self.playedAs(entry).track.id) == false else { return }
+            if let index = self.currentIndex, self.fallBackToKept(entry, at: index, play: self.wantsToPlay) { return }
             self.next()
         }
     }
