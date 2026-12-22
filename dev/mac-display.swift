@@ -10,7 +10,7 @@
 //
 //   xcrun swiftc -O dev/mac-display.swift -o mac-display && ./mac-display
 //
-// On the self-hosted Mac, a runner that is also used as a desktop, the
+// On the self-hosted Mac, which outlives the job, the
 // display mode is put back: `./mac-display <file>` writes the mode it had into the
 // file before it changes it, and `./mac-display --restore <file>` sets that
 // mode again after the walk. A mode that fits already is left as it is.

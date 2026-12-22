@@ -8,8 +8,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # The write token actions/checkout leaves in .git/config, gone before the
-# servers' images and the tests run beside the checkout (on the PC, a runner
-# of its own, the folder outlives the job), as ci/app.sh does: nothing here
+# servers' images and the tests run beside the checkout (on the
+# self-hosted Linux runner the folder outlives the job), as ci/app.sh does: nothing here
 # pushes.
 git config --local --unset-all http.https://github.com/.extraheader 2> /dev/null || true
 dev/jellyfin-test-server.sh
@@ -34,14 +34,14 @@ REQUIRE_SERVERS="jellyfin navidrome plex" timeout 10m dev/kit-test.sh --no-paral
 # what keeps two accounts apart (AccountCheck.swift), as dev/linux-errors.sh
 # runs them: no CI built Linux before, so a change to PlayQueue passed
 # green. No window, but the binary needs the desktop's GTK 4, libadwaita
-# and GStreamer's playbin3 (the queue's check opens the engine): the PC's
-# runner has them, GitHub's Ubuntu does not, and the build image has no
+# and GStreamer's playbin3 (the queue's check opens the engine): the
+# self-hosted Linux runner has them, GitHub's Ubuntu does not, and the build image has no
 # GStreamer plugins. So only where libadwaita is; the accounts' with no
 # session bus, so no keyring is asked. Read whole first: grep -q in a pipe
 # under pipefail can fail a good one.
 # The build is a cold one every run: checkout's clean takes .build-linux
 # away, and its scratch path is dev/linux-build.sh's, not this script's to
-# move (not yet timed on the PC's runner). Each check has five minutes: one
+# move (not yet timed on the self-hosted runner). Each check has five minutes: one
 # that hangs in GStreamer or the main loop says so here, not at the job's
 # thirty.
 if [[ $(ldconfig -p 2> /dev/null) == *libadwaita-1.so.0* ]]; then
