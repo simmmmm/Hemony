@@ -445,7 +445,12 @@ final class AudioPlayer: PlayQueue {
             wantsToPlay = false
         case .ended:
             let options = AVAudioSession.InterruptionOptions(rawValue: rawOptions ?? 0)
-            if resumeAfterInterruption, options.contains(.shouldResume) { resume() }
+            // The sleep timer ran out meanwhile, unseen as the ticks rest:
+            // it ends now and the music stays off. Only a Play by hand
+            // after the deadline goes on (`resume`).
+            let slept = sleepDeadline.map { $0 <= Date() } ?? false
+            checkSleep()
+            if !slept, resumeAfterInterruption, options.contains(.shouldResume) { resume() }
             resumeAfterInterruption = false
         @unknown default:
             break
