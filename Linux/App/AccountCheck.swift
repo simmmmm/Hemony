@@ -191,7 +191,13 @@ enum AccountCheck {
         // In Application Support's Libraries now (LibraryStore.cacheFolder), not Caches.
         try? files.createDirectory(at: LibraryStore.cacheURL(for: shared).deletingLastPathComponent(), withIntermediateDirectories: true)
         _ = files.createFile(atPath: LibraryStore.cacheURL(for: shared).path, contents: Data([1]))
+        // Last.fm's answers of the accounts on together: every set with it.
+        let third = account("third678", "anna")
+        let sets = [[home, shared], [shared, home], [home, third]].map { AccountFiles.similarity(set: $0) }
+        for set in sets { try? files.createDirectory(at: set, withIntermediateDirectories: true) }
         AccountFiles.forget(shared)
+        expect(sets.map { files.fileExists(atPath: $0.path) } == [false, false, true],
+               "a sign-out of an account takes the Last.fm answers of every set it was in, and no other")
         expect(!files.fileExists(atPath: LibraryStore.cacheURL(for: shared).path), "a sign-out of an account takes its library cache")
         expect(files.fileExists(atPath: AccountFiles.history(shared).path), "and leaves its history, for a sign-in again")
 
