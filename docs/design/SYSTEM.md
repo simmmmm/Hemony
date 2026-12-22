@@ -373,7 +373,9 @@ the same); nothing is asked of any of them before this is answered; Turn On, the
 and Not Now, which turns Enhance Radio off. Not dismissed without an answer;
 changed later in Settings › Radio.
 - Apple: `BetterRadioView` (`Settings/BetterRadioView.swift`), a sheet
-  (half height on the iPhone) with the arch and the serif title.
+  (half height on the iPhone, whole at the accessibility text sizes) with the
+  arch and the serif title; the words scroll when they do not fit, the
+  buttons stay in reach.
 - GNOME: `BetterRadio.swift`, an alert dialog, Turn On suggested.
 
 ## Where names lead
