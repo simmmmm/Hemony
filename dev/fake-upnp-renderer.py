@@ -233,7 +233,8 @@ class Handler(BaseHTTPRequestHandler):
 def answer_searches():
     """SSDP_ANSWER=1: answers every MediaRenderer M-SEARCH on this machine's
     own multicast loop with the plain renderer, so the app's SSDP is heard
-    (from the machine itself, which a host firewall lets through)."""
+    (from the machine itself, which a host firewall lets through). The print
+    is the proof: the app lists no speaker found on this computer."""
     import socket
     import struct
     listen = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)

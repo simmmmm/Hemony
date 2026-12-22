@@ -42,9 +42,11 @@ final class UPnPRooms {
         locations = [:]
     }
 
-    /// A description to read, once a look.
-    func consider(_ location: URL) {
-        guard found != nil, asked.insert(location).inserted else { return }
+    /// A description to read, once a look. One on this computer only for
+    /// Linux's check: from the network it would have the app ask what
+    /// listens here alone.
+    func consider(_ location: URL, allowingLoopback: Bool = false) {
+        guard found != nil, allowingLoopback || !UPnPRenderer.isLoopback(location), asked.insert(location).inserted else { return }
         let generation = generation
         Task {
             guard let description = try? await UPnPRenderer.description(at: location),
@@ -82,7 +84,9 @@ final class UPnPRooms {
             // topology's, and only when it is that speaker's.
             let known = descriptions.first { $0.value.udn == group.coordinator }
             var description = known?.value ?? descriptions[group.location]
-            if description == nil { description = try? await UPnPRenderer.description(at: group.location) }
+            if description == nil, !UPnPRenderer.isLoopback(group.location) || UPnPRenderer.isLoopback(location) {
+                description = try? await UPnPRenderer.description(at: group.location)
+            }
             guard generation == self.generation else { return }
             guard let description, description.udn == group.coordinator,
                   let control = description.avTransport else { continue }

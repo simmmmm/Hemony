@@ -325,6 +325,30 @@ import Testing
         for text in away { #expect(!UPnPAddress.isLocal(URL(string: text)!), "\(text)") }
     }
 
+    @Test func thisComputerIsNoSpeaker() {
+        for text in ["http://127.0.0.1:8080/", "http://127.9.9.9/", "http://LOCALHOST:9/", "http://[::1]/"] {
+            #expect(UPnPRenderer.isLoopback(URL(string: text)!), "\(text)")
+        }
+        for text in ["http://192.168.1.2:1400/", "http://[fe80::1]:1400/"] {
+            #expect(!UPnPRenderer.isLoopback(URL(string: text)!), "\(text)")
+        }
+    }
+
+    @Test func aRedirectStaysOnTheSpeaker() async throws {
+        let first = URLRequest(url: try #require(URL(string: "http://10.0.0.5:1400/d.xml")))
+        for (location, followed) in [("/e.xml", true), ("http://10.0.0.5:1401/e.xml", true),
+                                     ("http://10.0.0.6/e.xml", false), ("http://127.0.0.1:8080/", false)] {
+            var asked: [URL?] = []
+            let answer = try await URLSessionTransport.followingRedirects(first, next: RedirectPolicy.nextOnSameHost) { request in
+                asked.append(request.url)
+                return (Data(), HTTPURLResponse(url: request.url!, statusCode: asked.count == 1 ? 302 : 200, httpVersion: nil,
+                                                headerFields: asked.count == 1 ? ["Location": location] : nil))
+            }
+            #expect(asked.count == (followed ? 2 : 1), "\(location)")
+            #expect((answer.1 as? HTTPURLResponse)?.statusCode == (followed ? 200 : 302), "\(location)")
+        }
+    }
+
     @Test func controlsStayOnTheDescriptionsHost() throws {
         let xml = """
             <root><URLBase>http://10.0.0.99:80/</URLBase><device><UDN>uuid:1</UDN><serviceList>

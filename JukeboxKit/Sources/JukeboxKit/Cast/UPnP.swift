@@ -124,6 +124,12 @@ enum UPnPAddress {
         }
     }
 
+    /// This computer itself.
+    static func isLoopback(_ url: URL) -> Bool {
+        guard let host = url.host.map(bare) else { return false }
+        return host == "localhost" || host == "::1" || host.hasPrefix("127.")
+    }
+
     static func sameHost(_ one: URL, _ other: URL) -> Bool {
         guard let a = one.host, let b = other.host else { return false }
         return bare(a) == bare(b)
@@ -476,7 +482,15 @@ public struct UPnPRenderer: Sendable {
     public var avTransport: URL
     public var renderingControl: URL?
     /// A test's fake; the network otherwise.
-    var http: any HTTPTransport = URLSessionTransport()
+    var http: any HTTPTransport = UPnPRenderer.network
+
+    /// Every speaker's requests: its redirects stay on it, so none sends
+    /// this device to an address of the speaker's choosing.
+    public static let network: any HTTPTransport = {
+        var transport = URLSessionTransport()
+        transport.staysOnHost = true
+        return transport
+    }()
 
     public init(avTransport: URL, renderingControl: URL?) {
         self.avTransport = avTransport
@@ -595,7 +609,7 @@ public struct UPnPRenderer: Sendable {
 
     /// One action. A device on the same network answers at once: 5 s is gone.
     public static func call(_ url: URL, _ service: String, _ action: String, _ arguments: [(String, String)],
-                            transport: any HTTPTransport = URLSessionTransport()) async throws -> [String: String] {
+                            transport: any HTTPTransport = UPnPRenderer.network) async throws -> [String: String] {
         var request = URLRequest(url: url, timeoutInterval: 5)
         request.httpMethod = "POST"
         request.setValue("text/xml; charset=\"utf-8\"", forHTTPHeaderField: "Content-Type")
@@ -610,7 +624,7 @@ public struct UPnPRenderer: Sendable {
 
     /// The description at `location`.
     public static func description(at location: URL,
-                                   transport: any HTTPTransport = URLSessionTransport()) async throws -> UPnPDescription {
+                                   transport: any HTTPTransport = UPnPRenderer.network) async throws -> UPnPDescription {
         let response = try await send(URLRequest(url: location, timeoutInterval: 5), transport)
         guard response.status == 200 else { throw UPnPError.http(response.status) }
         guard let description = UPnPDescription(xml: String(decoding: response.body, as: UTF8.self), location: location)
@@ -618,13 +632,16 @@ public struct UPnPRenderer: Sendable {
         return description
     }
 
+    /// Whether `location` is on this computer: no speaker is, so what the
+    /// network names there is not asked.
+    public static func isLoopback(_ location: URL) -> Bool { UPnPAddress.isLoopback(location) }
+
     /// More than any description or answer a speaker gives (a Sonos's
     /// description is some 30 KB).
     static let maximumBytes = 256 * 1024
 
     /// Every request to a speaker: only to an address in the house, its
-    /// redirects as RedirectPolicy lets them go (URLSessionTransport) and
-    /// answered by the host asked, and no bigger than a speaker's answer
+    /// redirects on that host alone (`network`) and answered by it, and no bigger than a speaker's answer
     /// (checked once it is in: Linux's URLSession cannot safely be stopped
     /// mid-way, HTTPTransport.swift).
     static func send(_ request: URLRequest, _ transport: any HTTPTransport) async throws -> HTTPResponse {
