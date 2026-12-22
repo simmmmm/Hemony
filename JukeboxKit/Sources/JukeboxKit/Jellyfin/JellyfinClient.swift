@@ -239,6 +239,7 @@ public final class JellyfinClient: Sendable {
     /// Emby, Jellyfin's ancestor: the same API but for the few places where
     /// they parted, each marked where it is used (docs/SERVERS.md, "Emby").
     public let isEmby: Bool
+    let knownCredits = KnownCredits()
 
     public init(serverURL: URL, identity: ClientIdentity, accessToken: String? = nil,
                 userID: String? = nil, transport: any HTTPTransport = URLSessionTransport(), isEmby: Bool = false) {
@@ -494,28 +495,42 @@ public final class JellyfinClient: Sendable {
     /// these tracks, 100 ids a request, three at once as allTracks' pages:
     /// all 358 of the test server in 108 ms so, 152 ms one after another
     /// (medians of 7). Tracks without any are left out.
+    ///
+    /// A failure ends the asking, not the credits: for the tracks not
+    /// answered, what an earlier read found stands in, else every composer
+    /// would leave the library until the next read. It throws only when
+    /// there is nothing to give.
     func credits(of ids: [ItemID]) async throws -> [ItemID: [Credit]] {
         let user = try requireUser()
         let q = userQuery(user) + [URLQueryItem(name: "IncludeItemTypes", value: "Audio"),
                                    URLQueryItem(name: "Recursive", value: "true"),
                                    URLQueryItem(name: "Fields", value: "People")]
-        let ask = { @Sendable (chunk: [ItemID]) async throws -> [(ItemID, [Credit])] in
-            let result = try await self.items("/Items", q + [URLQueryItem(name: "Ids", value: chunk.joined(separator: ","))])
-            return (result.items ?? []).compactMap { item in item.itemID.flatMap { id in item.credits.map { (id, $0) } } }
+        let ask = { @Sendable (chunk: [ItemID]) async throws -> (any Error)? in
+            do {
+                let result = try await self.items("/Items", q + [URLQueryItem(name: "Ids", value: chunk.joined(separator: ","))])
+                self.knownCredits.answered(chunk, by: result.items ?? [])
+                return nil
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                return error
+            }
         }
-        return try await withThrowingTaskGroup(of: [(ItemID, [Credit])].self) { group in
+        var failure: (any Error)?
+        try await withThrowingTaskGroup(of: (any Error)?.self) { group in
             var next = Self.chunks(ids, of: Self.idsPerRequest).makeIterator()
             for _ in 0..<3 {
                 guard let chunk = next.next() else { break }
                 group.addTask { try await ask(chunk) }
             }
-            var found: [ItemID: [Credit]] = [:]
-            while let pairs = try await group.next() {
-                for (id, credits) in pairs { found[id] = credits }
-                if let chunk = next.next() { group.addTask { try await ask(chunk) } }
+            while let answer = try await group.next() {
+                failure = failure ?? answer
+                if failure == nil, let chunk = next.next() { group.addTask { try await ask(chunk) } }
             }
-            return found
         }
+        let found = knownCredits.of(ids)
+        if let failure, found.isEmpty { throw failure }
+        return found
     }
 
     /// A track as it is now: its play count and favourite after a change.
@@ -870,8 +885,8 @@ extension JellyfinClient {
     }
 
     /// allTracks, with how many pages may be asked at once (the tests
-    /// measure 1 against 3).
-    func allTracks(pageSize: Int, concurrentPages: Int,
+    /// measure 1 against 3). `retryWaits`: PageRetry's, for the tests.
+    func allTracks(pageSize: Int, concurrentPages: Int, retryWaits: [Duration] = PageRetry.waits,
                    progress: (@Sendable (Int, Int) -> Void)?) async throws -> [Track] {
         let user = try requireUser()
         let size = max(1, pageSize)
@@ -884,29 +899,33 @@ extension JellyfinClient {
         // A page of 2000 is about 2.5 MB: more time than a list call.
         let first = try await items("/Items", query + Self.paging(start: 0, limit: size), timeout: 120)
         let firstTracks = (first.items ?? []).compactMap { $0.asTrack() }
-        let total = max(first.totalRecordCount ?? firstTracks.count, firstTracks.count)
+        let total = max(min(first.totalRecordCount ?? 0, Plausible.mostItems), firstTracks.count)
         var done = firstTracks.count
         progress?(done, total)
 
         var pages: [Int: [Track]] = [0: firstTracks]
-        let starts = Array(stride(from: size, to: total, by: size))
-        if !starts.isEmpty {
-            let page = { @Sendable (start: Int) async throws -> (Int, [Track]) in
-                let result = try await self.items("/Items", query + Self.paging(start: start, limit: size),
-                                                  timeout: 120)
-                return (start, (result.items ?? []).compactMap { $0.asTrack() })
+        if size < total {
+            let page = { @Sendable (start: Int) async throws -> (start: Int, tracks: [Track], isPastTheEnd: Bool) in
+                let result = try await PageRetry.run(waits: retryWaits) {
+                    try await self.items("/Items", query + Self.paging(start: start, limit: size), timeout: 120)
+                }
+                let items = result.items ?? []
+                return (start, items.compactMap { $0.asTrack() }, items.isEmpty)
             }
-            try await withThrowingTaskGroup(of: (Int, [Track]).self) { group in
-                var next = starts.makeIterator()
+            try await withThrowingTaskGroup(of: (start: Int, tracks: [Track], isPastTheEnd: Bool).self) { group in
+                var next = stride(from: size, to: total, by: size).makeIterator()
+                var ended = false
                 for _ in 0..<max(1, concurrentPages) {
                     guard let start = next.next() else { break }
                     group.addTask { try await page(start) }
                 }
                 while let result = try await group.next() {
-                    pages[result.0] = result.1
-                    done += result.1.count
+                    pages[result.start] = result.tracks
+                    done += result.tracks.count
                     progress?(min(done, total), total)
-                    if let start = next.next() { group.addTask { try await page(start) } }
+                    // A count larger than the library: nothing further on.
+                    ended = ended || result.isPastTheEnd
+                    if !ended, let start = next.next() { group.addTask { try await page(start) } }
                 }
             }
         }
@@ -915,7 +934,7 @@ extension JellyfinClient {
         // read (a scan) can shift a track from one page into the next.
         var seen = Set<ItemID>()
         var tracks: [Track] = []
-        tracks.reserveCapacity(total)
+        tracks.reserveCapacity(done)
         for start in pages.keys.sorted() {
             for track in pages[start] ?? [] where seen.insert(track.id).inserted {
                 tracks.append(track)
@@ -935,5 +954,25 @@ extension JellyfinClient {
         let items = (result.items ?? []).compactMap(map)
         return Page(items: items, totalCount: result.totalRecordCount ?? items.count,
                     startIndex: result.startIndex ?? start)
+    }
+}
+
+/// The credits the server last gave each track, for `credits(of:)`.
+final class KnownCredits: @unchecked Sendable {
+    private let lock = NSLock()
+    private var credits: [ItemID: [Credit]] = [:]
+
+    /// The server answered for `ids`: one it gives no credits now has none.
+    func answered(_ ids: [ItemID], by items: [JellyfinItem]) {
+        lock.withLock {
+            for id in ids { credits[id] = nil }
+            for item in items { if let id = item.itemID { credits[id] = item.credits } }
+        }
+    }
+
+    func of(_ ids: [ItemID]) -> [ItemID: [Credit]] {
+        lock.withLock {
+            Dictionary(ids.compactMap { id in credits[id].map { (id, $0) } }, uniquingKeysWith: { first, _ in first })
+        }
     }
 }

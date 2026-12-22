@@ -83,12 +83,14 @@ public struct SubsonicClient: MusicServer {
         try await allTracks(pageSize: 1000, progress: progress)
     }
 
-    func allTracks(pageSize: Int, progress: (@Sendable (Int, Int) -> Void)?) async throws -> [Track] {
+    func allTracks(pageSize: Int, retryWaits: [Duration] = PageRetry.waits,
+                   progress: (@Sendable (Int, Int) -> Void)?) async throws -> [Track] {
         let size = max(1, pageSize)
         let albums = try await albumAnswers()
-        let expected = albums.reduce(0) { $0 + max(0, $1.songCount ?? 0) }
+        let expected = albums.reduce(0) { $0 + ($1.songCount ?? 0) }
         var tracks: [Track] = []
-        tracks.reserveCapacity(expected)
+        // The server's word, so not all of it before a song has come.
+        tracks.reserveCapacity(min(expected, 200_000))
         var seen = Set<ItemID>()
         var perAlbum: [ItemID: Int] = [:]
         func add(_ songs: [SubsonicChild]) -> Int {
@@ -107,13 +109,16 @@ public struct SubsonicClient: MusicServer {
         var offset = 0
         do {
             while true {
-                let body = try await call("search3", [
+                let query = [
                     URLQueryItem(name: "query", value: ""),
                     URLQueryItem(name: "artistCount", value: "0"),
                     URLQueryItem(name: "albumCount", value: "0"),
                     URLQueryItem(name: "songCount", value: String(size)),
                     URLQueryItem(name: "songOffset", value: String(offset)),
-                ], timeout: 120)
+                ]
+                let body = try await PageRetry.run(waits: offset > 0 ? retryWaits : []) {
+                    try await call("search3", query, timeout: 120)
+                }
                 let songs = body.searchResult3?.song ?? []
                 guard !songs.isEmpty else { break }
                 let added = add(songs)
@@ -791,7 +796,7 @@ public struct SubsonicClient: MusicServer {
         [URLQueryItem(name: "mediaId", value: report.trackID),
          URLQueryItem(name: "mediaType", value: "song"),
          URLQueryItem(name: "state", value: state),
-         URLQueryItem(name: "positionMs", value: String(Int64((max(0, report.position) * 1000).rounded()))),
+         URLQueryItem(name: "positionMs", value: String(Int64((report.position.bounded * 1000).rounded()))),
          URLQueryItem(name: "ignoreScrobble", value: "true")]
     }
 

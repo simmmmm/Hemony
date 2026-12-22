@@ -254,7 +254,7 @@ enum MainWindow {
     /// Songs to fetch and the network to fetch them on: the chosen ones'
     /// and the keep's.
     private static var downloading: Bool {
-        app.offline.waiting == nil && !app.offline.wanted.isEmpty
+        app.offline.waiting == nil && app.offline.queuedCount > 0
     }
 
     static func quit() {
@@ -570,7 +570,7 @@ enum MainWindow {
                     g_action_map_add_action(ptr(application), ptr(action))
                     g_object_unref(raw(action))
                     actions += 1
-                    g_menu_append(choices, "\(ServerWords.name(of: account)) · \(account.userName)", "app.account-\(index)")
+                    g_menu_append(choices, menuLabel("\(ServerWords.name(of: account)) · \(account.userName)"), "app.account-\(index)")
                 }
                 g_menu_append_submenu(accountItems, "Account", ptr(choices))
                 g_object_unref(raw(choices))

@@ -18,34 +18,120 @@ public enum MoodEdges {
     /// Edges kept per song.
     public static let perTrack = 20
 
-    /// One way from each tagged song to its nearest.
-    // ponytail: every pair within a mood is weighed, so a mood tagged on
-    // n songs costs n² here; sample each mood's songs if a library tags
-    // tens of thousands alike.
+    /// Songs with the same moods and the same tempo: every other song is as
+    /// near to one of them as to the next.
+    private struct Alike {
+        var set: Int
+        var bpm: Int?
+        /// Positions in the library, ascending.
+        var songs: [Int]
+    }
+
+    /// One way from each tagged song to its nearest; of equally near ones,
+    /// those first in the library.
+    ///
+    /// Weighed between groups of songs that are alike, not between songs:
+    /// a mood tagged on thousands of songs would make millions of pairs. A
+    /// group walks the sets of moods from the most shared on, and stops
+    /// once no set further on can hold a nearer song.
     public static func graph(for tracks: [Track]) -> SimilarityGraph {
         var graph = SimilarityGraph()
-        var byMood: [String: [Int]] = [:]
-        var moods: [Set<String>] = []
-        for (i, track) in tracks.enumerated() {
-            let set = Set((track.moods ?? []).map(NameKey.genre).filter { !$0.isEmpty })
-            moods.append(set)
-            for mood in set { byMood[mood, default: []].append(i) }
+        var numbers: [String: Int] = [:]
+        var numberOfTag: [String: Int?] = [:]
+        func number(_ tag: String) -> Int? {
+            if let known = numberOfTag[tag] { return known }
+            let key = NameKey.genre(tag)
+            let number: Int? = key.isEmpty ? nil : numbers[key, default: numbers.count]
+            if let number { numbers[key] = number }
+            numberOfTag[tag] = .some(number)
+            return number
         }
-        guard !byMood.isEmpty else { return graph }
-        for (i, own) in moods.enumerated() where !own.isEmpty {
-            var near: [Int: Double] = [:]
-            for mood in own {
-                for j in byMood[mood] ?? [] where j != i && near[j] == nil {
-                    let shared = Double(own.intersection(moods[j]).count)
-                    let jaccard = shared / Double(own.union(moods[j]).count)
-                    near[j] = strongest * jaccard * tempo(tracks[i].bpm, tracks[j].bpm)
+        var sets: [[Int]] = []
+        var setNumber: [[Int]: Int] = [:]
+        var groups: [Alike] = []
+        var groupsOfSet: [[Int]] = []
+        var groupNumber: [[Int]: Int] = [:]
+        for (i, track) in tracks.enumerated() {
+            guard let tags = track.moods else { continue }
+            let moods = Set(tags.compactMap(number)).sorted()
+            guard !moods.isEmpty else { continue }
+            let s = setNumber[moods, default: sets.count]
+            if s == sets.count {
+                setNumber[moods] = s
+                sets.append(moods)
+                groupsOfSet.append([])
+            }
+            let bpm = track.bpm.flatMap { $0 > 0 ? $0 : nil }
+            let g = groupNumber[[s, bpm ?? 0], default: groups.count]
+            if g == groups.count {
+                groupNumber[[s, bpm ?? 0]] = g
+                groups.append(Alike(set: s, bpm: bpm, songs: []))
+                groupsOfSet[s].append(g)
+            }
+            groups[g].songs.append(i)
+        }
+        var setsWithMood = [[Int]](repeating: [], count: numbers.count)
+        for (s, moods) in sets.enumerated() { for mood in moods { setsWithMood[mood].append(s) } }
+
+        // One more than is kept, as a song is in its own group's list.
+        let wanted = perTrack + 1
+        var shared = [Int](repeating: 0, count: sets.count)
+        for (s, moods) in sets.enumerated() {
+            // The sets that share a mood with this one (itself too), by how
+            // much, the most first.
+            var touched: [Int] = []
+            for mood in moods {
+                for other in setsWithMood[mood] {
+                    if shared[other] == 0 { touched.append(other) }
+                    shared[other] += 1
                 }
             }
-            let kept = near.filter { $0.value > 0.02 }
-                .sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }
-                .prefix(perTrack)
-            for (j, weight) in kept {
-                graph.addTrackEdge(from: tracks[i].id, to: tracks[j].id, weight: weight)
+            var bySizes: [Int: [Int]] = [:]
+            for other in touched {
+                bySizes[shared[other] * (numbers.count + 1) + sets[other].count, default: []].append(other)
+                shared[other] = 0
+            }
+            var levels: [Double: [Int]] = [:]
+            for (sizes, others) in bySizes {
+                let (inBoth, size) = sizes.quotientAndRemainder(dividingBy: numbers.count + 1)
+                levels[Double(inBoth) / Double(moods.count + size - inBoth), default: []] += others
+            }
+            let nearest = levels.sorted { $0.key > $1.key }
+
+            for g in groupsOfSet[s] {
+                let bpm = groups[g].bpm
+                let bestTempo = bpm == nil ? tempo(nil, nil) : 1
+                var near: [(weight: Double, group: Int)] = []
+                for (jaccard, others) in nearest {
+                    let most = strongest * jaccard * bestTempo
+                    if most <= 0.02 { break }
+                    var nearer = 0
+                    for one in near where one.weight > most { nearer += groups[one.group].songs.count }
+                    if nearer >= wanted { break }
+                    for other in others {
+                        for h in groupsOfSet[other] {
+                            let weight = strongest * jaccard * tempo(bpm, groups[h].bpm)
+                            if weight > 0.02 { near.append((weight, h)) }
+                        }
+                    }
+                }
+                near.sort { $0.weight > $1.weight }
+                var list: [(song: Int, weight: Double)] = []
+                var at = 0
+                while at < near.count, list.count < wanted {
+                    let weight = near[at].weight
+                    var songs: [Int] = []
+                    while at < near.count, near[at].weight == weight {
+                        songs += groups[near[at].group].songs.prefix(wanted)
+                        at += 1
+                    }
+                    list += songs.sorted().prefix(wanted - list.count).map { ($0, weight) }
+                }
+                for i in groups[g].songs {
+                    for one in list.lazy.filter({ $0.song != i }).prefix(perTrack) {
+                        graph.addTrackEdge(from: tracks[i].id, to: tracks[one.song].id, weight: one.weight)
+                    }
+                }
             }
         }
         return graph

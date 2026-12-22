@@ -10,7 +10,7 @@ sign-in page.
 - **The help page**, `docs/help.html`, on the site:
   <https://simmmmm.github.io/Hemony/help.html>. Signing in (the port, http
   or https, a reverse proxy's path, away from home, Tailscale, the local
-  network permission), Last.fm, downloads.
+  network permission), ListenBrainz, downloads.
 - **Trouble signing in?** under the sign-in form on every client. It opens
   the help page at Signing in.
 - **Help & Feedback**: Hemony Help, Report a Problem (GitHub's issues),

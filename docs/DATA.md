@@ -19,7 +19,7 @@ where it says so; audio is the bitrate times the hour.
 | Audio, Linux on a metered connection | Original: about 400 MB for FLAC, 144 MB for a 320 kbit/s MP3 | Normal: 115 MB | computed |
 | Skipped songs and the next song held for the gapless move | up to 34 MB: AVPlayer fetches the rest of the file | up to 10 MB: a minute ahead (`preferredForwardBufferDuration`) | estimated from the code |
 | Library read again on a return to the app (each after 5 min) | up to 40 MB: about 10 MB a read (0.45 KB a song as Jellyfin answers URLSession) | 0: only at a launch and a pull to refresh | measured per song |
-| Handoff (a read every 15 s, a save every 30 s) | 0.8 MB (1.9 KB a read, 2.6 KB a save) | same | measured |
+| Handoff (a read every 15 s, a save every 30 s) | 0.8 MB (1.9 KB a read, 2.6 KB a save); a station from a playlist of 2 000 songs: about 27 MB (74 KB each) | 0.8 MB; a playlist's station about 2 MB (100 of its songs, about 4 KB more each) | measured; the playlist's computed |
 | Playback reports (every 10 s) | 0.2 MB | same | measured |
 | Remote control's socket (a ping every 30 s) | under 0.1 MB | same | code |
 | Covers | asked at the size shown (120 to 1600 px, Linux 128, 440, 880), kept on disk with the server's tag | same | code |

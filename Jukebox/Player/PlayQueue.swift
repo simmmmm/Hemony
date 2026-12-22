@@ -192,6 +192,14 @@ class PlayQueue {
     @ObservationIgnored var remoteFailures = 0
     /// The entry whose stream waits on PlainHTTPGuard (`waitForHome`).
     @ObservationIgnored private var homeWait: UUID?
+    /// Whether it plays then: a Pause while it waits holds.
+    @ObservationIgnored private var homeWaitPlays = false
+    /// The entry whose preload waits on it (`askHomeForPreload`).
+    @ObservationIgnored private var preloadWait: UUID?
+    /// Where a new queue's first song is to start, while its address waits
+    /// (`showWaiting`): sought there before the engine has it. Kept when it
+    /// is refused, for the next Play; nil once a song has loaded.
+    @ObservationIgnored private var waitingPlace: TimeInterval?
     @ObservationIgnored var remotePoll: Task<Void, Never>?
     @ObservationIgnored var remoteCalls: Task<Void, Never>?
 
@@ -336,6 +344,12 @@ class PlayQueue {
     var upNext: [QueueEntry] {
         guard let currentIndex else { return queue }
         return Array(queue[(currentIndex + 1)...])
+    }
+    /// Where these entries are in `upNext`, for `removeUpcoming` and
+    /// `moveUpcoming`. `upNext` is read once: each read copies it, and a
+    /// shuffled library is 20 000 songs.
+    func upNextOffsets(_ ids: Set<UUID>) -> IndexSet {
+        IndexSet(upNext.enumerated().filter { ids.contains($0.element.id) }.map(\.offset))
     }
     /// Before the current one, oldest first.
     var played: [QueueEntry] {
@@ -546,11 +560,13 @@ class PlayQueue {
             return
         }
         wantsToPlay = true
+        homeWaitPlays = true
         if playingElsewhere != nil { remoteDo { try await $0.resume() } } else { engineResume() }
     }
 
     func pause() {
         wantsToPlay = false
+        homeWaitPlays = false
         if playingElsewhere != nil { remoteDo { try await $0.pause() } } else { enginePause() }
     }
 
@@ -568,7 +584,9 @@ class PlayQueue {
     func previous() {
         guard let currentIndex else { return }
         if elapsed > 3 || (currentIndex == 0 && repeatMode != .all) {
-            if playing == nil { load(currentIndex, play: true) } else { seek(to: 0) }
+            // Also the place kept for a song that waits (`waitingPlace`).
+            seek(to: 0)
+            if playing == nil { load(currentIndex, play: true) }
         } else if currentIndex > 0 {
             goBack(to: currentIndex - 1)
         } else {
@@ -577,10 +595,14 @@ class PlayQueue {
     }
 
     func seek(to seconds: TimeInterval) {
-        guard playing != nil else { return }
+        guard playing != nil || waitingPlace != nil else { return }
         let upper = duration > 0 ? duration : max(seconds, 0)
         let target = max(0, min(seconds, upper))
         elapsed = target
+        if playing == nil {
+            waitingPlace = target
+            return
+        }
         // Back to its start by hand: no fade in again.
         playing?.fadesIn = false
         handSince = Date()
@@ -652,6 +674,7 @@ class PlayQueue {
         wantsToPlay = false
         engineHalt()
         currentIndex = nil
+        waitingPlace = nil
         queue = []
         context = nil
         elapsed = 0
@@ -688,6 +711,7 @@ class PlayQueue {
             playing.entry = entry
             playing.copyID = playing.copyID.flatMap(map)
             playing.playlistID = playing.playlistID.map(mapped)
+            playing.stationID = playing.stationID.map { Station.retagged(id: $0, mapped) }
             self.playing = playing
         }
         if let context {
@@ -801,17 +825,42 @@ class PlayQueue {
     /// Another song chosen meanwhile wins (`homeWait`).
     private func waitForHome(_ url: URL, entry: QueueEntry, at index: Int, play: Bool, fadesIn: Bool) {
         homeWait = entry.id
+        homeWaitPlays = play
         Task { [weak self] in
             let refusal = await Task.detached { PlainHTTPGuard.refusal(for: url) }.value
-            guard let self, self.homeWait == entry.id, self.queue.indices.contains(index),
-                  self.queue[index].id == entry.id else { return }
+            guard let self, self.homeWait == entry.id, self.queue.indices.contains(index) else { return }
+            guard self.queue[index].id == entry.id else {
+                // A skip to a song taken out since (a thumbs down chooses
+                // the station's next ones again): to the one in its place.
+                guard index - 1 == self.currentIndex, !self.queue.contains(where: { $0.id == entry.id }) else { return }
+                self.load(index, play: self.homeWaitPlays, fadesIn: fadesIn)
+                return
+            }
             self.homeWait = nil
             if let refusal {
-                if !self.fallBackToKept(entry, at: index, play: play) { self.showError(refusal) }
+                if !self.fallBackToKept(entry, at: index, play: self.homeWaitPlays) { self.showError(refusal) }
             } else {
-                self.load(index, play: play, fadesIn: fadesIn)
+                self.load(index, play: self.homeWaitPlays, fadesIn: fadesIn)
             }
         }
+    }
+
+    /// A new queue whose first song waits for `waitForHome`: the song
+    /// before stops now and this one shows, paused, or that one would play
+    /// on under a player that shows nothing and stops nothing. Refused, it
+    /// stays so, and Play asks again.
+    private func showWaiting(_ entry: QueueEntry, at index: Int, play: Bool) {
+        let finished = finishCurrent()
+        if playingElsewhere != nil { remoteDo { try await $0.pause() } } else { engineHalt() }
+        currentIndex = index
+        wantsToPlay = play
+        isPlaying = false
+        elapsed = 0
+        duration = entry.track.duration
+        waitingPlace = 0
+        deliver(finished)
+        publishNowPlaying()
+        refreshRemoteFeedback()
     }
 
     /// Make `index` the current entry, from its start, in a fresh engine.
@@ -835,6 +884,7 @@ class PlayQueue {
         let playSessionID = UUID().uuidString
         guard let url = address(of: entry, playSessionID: playSessionID) else {
             if let server {
+                if currentIndex == nil { showWaiting(entry, at: start, play: play) }
                 waitForHome(server.streamURL(for: entry.track, quality: streamingQuality, playSessionID: playSessionID),
                             entry: entry, at: start, play: play, fadesIn: fadesIn)
             } else {
@@ -842,6 +892,8 @@ class PlayQueue {
             }
             return
         }
+        let place = playing == nil && start == currentIndex ? waitingPlace : nil
+        waitingPlace = nil
         let finished = finishCurrent()
         if playingElsewhere != nil {
             remoteLoad(from: start, at: 0, play: play)
@@ -857,6 +909,7 @@ class PlayQueue {
         if playingElsewhere == nil { engineStart(play) }
         deliver(finished)
         checkRadioSupply()
+        if let place, place > 1 { seek(to: place) }
     }
 
     /// Back to an entry before the current one. Going back is not "not
@@ -914,18 +967,39 @@ class PlayQueue {
     private var entryToPreload: QueueEntry? {
         // End of Song: nothing held, so the song ends by itself and
         // `entryEnded` stops there.
-        guard repeatMode != .one, sleepChoice != .endOfSong, let currentIndex, playing != nil,
+        guard !repeatsOne, sleepChoice != .endOfSong, let currentIndex, playing != nil,
               let next = indexAfter(currentIndex, wrapping: wraps) else { return nil }
         return queue[next]
     }
 
     /// Repeat All goes round, unless the sleep timer waits for the end.
     private var wraps: Bool { repeatMode == .all && sleepChoice != .endOfQueue }
+    /// And Repeat One goes on to the next: the song would never reach it.
+    var repeatsOne: Bool { repeatMode == .one && sleepChoice != .endOfQueue }
 
     /// The engine is told the next entry whenever it may have changed (an
     /// edit, shuffle, repeat, the radio choosing again).
     func preloadNext() {
         if playingElsewhere != nil { remoteQueueChanged() } else { enginePreload(entryToPreload) }
+    }
+
+    /// Each engine's, when `address(of:)` gave its preload none: a stream
+    /// over plain http that PlainHTTPGuard could not clear at once. Asked
+    /// off the main thread, as `waitForHome` does, then the entry is held
+    /// if it is still the next; without it the gapless move was a gap.
+    /// Refused, nothing is said: `load` says it at the song's own turn.
+    func askHomeForPreload(_ entry: QueueEntry, playSessionID: String) {
+        guard let server, preloadWait != entry.id else { return }
+        // The copy that plays, whose server was refused (`chooseCopy`).
+        let url = server.streamURL(for: playedAs(entry).track, quality: streamingQuality, playSessionID: playSessionID)
+        preloadWait = entry.id
+        Task { [weak self] in
+            let home = await Task.detached { PlainHTTPGuard.mayFetch(url) }.value
+            guard let self, self.preloadWait == entry.id else { return }
+            // Still set while it is asked again: once a wait, never a loop.
+            if home, self.playingElsewhere == nil, self.entryToPreload?.id == entry.id { self.preloadNext() }
+            self.preloadWait = nil
+        }
     }
 
     /// Nil while a Jellyfin client plays the queue: it tells the server itself.
@@ -939,7 +1013,8 @@ class PlayQueue {
     /// carry the account's token over plain http and PlainHTTPGuard cannot
     /// say at once that this device is on the server's network: AVPlayer
     /// and GStreamer fetch it themselves, past the transport's own check.
-    /// `load` then waits for the answer; a preload is left for `load`.
+    /// `load` then waits for the answer, and so does a preload
+    /// (`askHomeForPreload`).
     /// ponytail: a stream handed over at home keeps being fetched (range
     /// requests, the preload) after the device moves; asked again at the
     /// next song.
@@ -1447,7 +1522,7 @@ class PlayQueue {
             // at its start, for the morning.
             endSleep()
             load(indexAfter(currentIndex, wrapping: wraps) ?? currentIndex, play: false)
-        } else if repeatMode == .one {
+        } else if repeatsOne {
             load(currentIndex, play: true)
         } else if let next = indexAfter(currentIndex, wrapping: wraps) {
             load(next, play: true, fadesIn: true)

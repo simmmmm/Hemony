@@ -216,6 +216,30 @@ struct SubsonicMappingTests {
         #expect(one.requests("search3").count == 1)
     }
 
+    @Test("Every song: a page after the first lost on the way is asked again, the first is not")
+    func allTracksRetry() async throws {
+        func library(failingAt offset: String) -> SubsonicFake {
+            let whole = Self.library(albums: [("a", 3), ("b", 2)]), fake = SubsonicFake()
+            fake.on("getAlbumList2") { try whole.answer($0) }
+            fake.on("search3") { request in
+                if request.value("songOffset") == offset, fake.requests("search3").count { $0.value("songOffset") == offset } == 1 {
+                    throw URLError(.networkConnectionLost)
+                }
+                return try whole.answer(request)
+            }
+            return fake
+        }
+        let later = library(failingAt: "2")
+        #expect(try await F.client(later).allTracks(pageSize: 2, retryWaits: [.milliseconds(1)], progress: nil).map(\.id)
+                == ["a-1", "a-2", "a-3", "b-1", "b-2"])
+        #expect(later.requests("search3").map { $0.value("songOffset") } == ["0", "2", "2", "4"])
+        let first = library(failingAt: "0")
+        await #expect(throws: MusicServerError.self) {
+            _ = try await F.client(first).allTracks(pageSize: 2, retryWaits: [.milliseconds(1)], progress: nil)
+        }
+        #expect(first.requests("search3").count == 1)
+    }
+
     @Test("A server that does not page, or will not search for nothing: the missing albums are walked")
     func allTracksByAlbums() async throws {
         let stuck = Self.library(albums: [("a", 3), ("b", 2), ("c", 1)], paging: false)

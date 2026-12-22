@@ -14,7 +14,10 @@
 # SetAVTransportURI x-rincon-queue:…#0 and Seek TRACK_NR), going through it
 # song by song, Track in GetPositionInfo saying where; at its end STOPPED and
 # back at Track 1, as a Sonos is believed to (not measured).
-# FAKE_NO_QUEUE=1 faults on the queue's actions.
+# FAKE_NO_QUEUE=1 faults on the queue's actions. Each AddURIToQueue takes a
+# tenth of a second, as over Wi-Fi; a song named "lost" goes in but its
+# answer does not come back whole (a fault), one named "refused" does not go
+# in. GET /queue lists the queue's songs, for the check.
 #
 #   dev/fake-upnp-renderer.py 1400
 #   JUKEBOX_UPNP_DEVICE=http://127.0.0.1:1400/xml/device_description.xml \
@@ -88,6 +91,10 @@ def enqueue(songs, first):
     print(f"fake: queue {[u.rsplit('/', 1)[-1] for u, _ in state['queue']]}", flush=True)
 
 
+def names():
+    return [u.rsplit("/", 1)[-1].split("?")[0] for u, _ in state["queue"]]
+
+
 def seconds_of(metadata):
     length = re.search(r'duration="([0-9:.]+)"', metadata)
     if not length:
@@ -149,11 +156,18 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def fault(self):
+        self.send(500, "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><s:Fault>"
+                       "<faultstring>UPnPError</faultstring><detail><UPnPError><errorCode>401</errorCode>"
+                       "</UPnPError></detail></s:Fault></s:Body></s:Envelope>")
+
     def do_GET(self):
         if self.path == "/xml/device_description.xml":
             self.send(200, DESCRIPTION)
         elif self.path == "/xml/renderer.xml":
             self.send(200, RENDERER)
+        elif self.path == "/queue":
+            self.send(200, " ".join(names()))
         else:
             self.send(404, "")
 
@@ -169,8 +183,13 @@ class Handler(BaseHTTPRequestHandler):
             values["ZoneGroupState"] = TOPOLOGY
         elif action == "AddURIToQueue":
             uri = argument(body, "EnqueuedURI")
-            enqueue([(uri, seconds_of(argument(body, "EnqueuedURIMetaData")))],
-                    int(argument(body, "DesiredFirstTrackNumberEnqueued") or 0))
+            time.sleep(0.1)
+            if "/refused" not in uri:
+                enqueue([(uri, seconds_of(argument(body, "EnqueuedURIMetaData")))],
+                        int(argument(body, "DesiredFirstTrackNumberEnqueued") or 0))
+            if "/refused" in uri or "/lost" in uri:
+                self.fault()
+                return
         elif action == "RemoveTrackRangeFromQueue":
             start, count = int(argument(body, "StartingIndex")), int(argument(body, "NumberOfTracks"))
             del state["queue"][start - 1:start - 1 + count]
@@ -219,9 +238,7 @@ class Handler(BaseHTTPRequestHandler):
         elif action == "SetVolume":
             state["volume"] = int(argument(body, "DesiredVolume"))
         else:
-            self.send(500, "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><s:Fault>"
-                           "<faultstring>UPnPError</faultstring><detail><UPnPError><errorCode>401</errorCode>"
-                           "</UPnPError></detail></s:Fault></s:Body></s:Envelope>")
+            self.fault()
             return
         if not action.startswith("Get"):
             print(f"fake: {action} -> {state['transport']} at {position():.1f} volume {state['volume']}", flush=True)
@@ -233,7 +250,8 @@ class Handler(BaseHTTPRequestHandler):
 def answer_searches():
     """SSDP_ANSWER=1: answers every MediaRenderer M-SEARCH on this machine's
     own multicast loop with the plain renderer, so the app's SSDP is heard
-    (from the machine itself, which a host firewall lets through)."""
+    (from the machine itself, which a host firewall lets through). The print
+    is the proof: the app lists no speaker found on this computer."""
     import socket
     import struct
     listen = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)

@@ -3,7 +3,10 @@
 // dev/linux-errors.sh runs it after every build (JUKEBOX_CHECK=queue). Next
 // and previous, repeat, Play Next and Add to Queue with Up Next's "Then",
 // move and remove, shuffle and back, a station chosen again and trimmed,
-// the sleep timer, album gain; and Linux's volume, the stream's.
+// the sleep timer, album gain; Linux's volume, the stream's; a few of the
+// words every client shares; the letters of Songs, the library's index
+// (LibraryIndex.swift); and the names of On Your Hemony's bars
+// (YourYearLoader.swift).
 // Nothing is sent (Stats off, no server), and nothing is left written: no
 // song plays, so none is finished into the history, the settings are a
 // suite of the check's own, and what it changes of the machine's own
@@ -53,7 +56,50 @@ private final class Bench: PlayQueue {
     override var streamQuality: StreamQuality { .original }
 }
 
+/// The queue over plain http: the first `unclear` addresses asked for are
+/// not cleared at once (PlainHTTPGuard); `away`, the queue's own answer.
+private final class WaitingBench: PlayQueue {
+    var unclear = 0
+    var away = false
+    var loaded: UUID?
+    var halts = 0
+    var seeks: [TimeInterval] = []
+    /// The next entry held, and how often any was asked for.
+    var held: UUID?
+    var preloads = 0
+
+    override func enginePreload(_ entry: QueueEntry?) {
+        held = nil
+        guard let entry else { return }
+        preloads += 1
+        if address(of: entry, playSessionID: "held") != nil {
+            held = entry.id
+        } else {
+            askHomeForPreload(entry, playSessionID: "held")
+        }
+    }
+
+    override func address(of entry: QueueEntry, playSessionID: String) -> URL? {
+        if away { return super.address(of: entry, playSessionID: playSessionID) }
+        guard unclear == 0 else {
+            unclear -= 1
+            return nil
+        }
+        return URL(fileURLWithPath: "/dev/null")
+    }
+
+    override func engineReplace(with url: URL, entry: QueueEntry, playSessionID: String, play: Bool) { loaded = entry.id }
+    override func engineHalt() { halts += 1; loaded = nil }
+    override func engineSeek(to seconds: TimeInterval) { seeks.append(seconds) }
+}
+
 enum QueueCheck {
+    /// The main actor's tasks run until `done`, three seconds at most.
+    private static func settle(_ done: () -> Bool) {
+        let end = Date().addingTimeInterval(3)
+        while !done(), Date() < end { RunLoop.main.run(until: Date().addingTimeInterval(0.01)) }
+    }
+
     static func run() -> Int32 {
         // The settings in a suite of the check's own, wiped after. What the
         // queue and Stats keep in the machine's own defaults (the volume's
@@ -81,6 +127,14 @@ enum QueueCheck {
         let tracks = (1...5).map { Track(id: "t\($0)", name: "Song \($0)", duration: 200) }
         let album = QueueContext(.album("a"), title: "Album")
         let q = Bench(settings: AppSettings(defaults: suite), history: HistoryStore())
+
+        // The words every client shares.
+        expect([0, 1, 2].map(YourYearLoader.plays) == ["0 plays", "1 play", "2 plays"], "On Your Hemony: 1 play, 2 plays")
+        let year = YourYear.make(period: .year, source: .thisDevice,
+                                 plays: [YearPlay(trackID: "t1", date: Date(), seconds: 60)], track: { _ in nil })
+        expect(YourYearLoader.facts(year) == "1 minute · 1 play", "and 1 minute")
+        expect(TimeInterval(187).clock == "3:07" && TimeInterval(1e300).clock == "100000:00:00"
+               && LibraryText.length(count: 1, duration: 1e300) == "1 song, 100000 hr 0 min", "a length no song has is still written")
 
         q.play(tracks, context: album)
         expect(q.currentIndex == 0 && q.upNext.count == 4, "an album starts at its first")
@@ -125,6 +179,16 @@ enum QueueCheck {
         expect(ids(q.upNext) == ["t2", "t3", "x", "t4", "t5", "y"], "Move: before the offset given")
         q.removeUpcoming(atOffsets: [1])
         expect(ids(q.upNext) == ["t2", "x", "t4", "t5", "y"], "Remove")
+
+        // Several picked, found by id: taken out, or moved together.
+        let several = Bench(settings: AppSettings(defaults: suite), history: HistoryStore())
+        several.play(tracks, startingAt: 1, context: album)
+        let picked = Set([several.queue[2].id, several.queue[4].id])
+        expect(several.upNextOffsets(picked) == [0, 2], "picked entries: their places in Up Next")
+        several.moveUpcoming(fromOffsets: several.upNextOffsets(picked), toOffset: several.upNext.count)
+        expect(ids(several.upNext) == ["t4", "t3", "t5"], "moved to the bottom together")
+        several.removeUpcoming(atOffsets: several.upNextOffsets(picked))
+        expect(ids(several.queue) == ["t1", "t2", "t4"], "and taken out together")
 
         let order = ids(q.queue)
         q.toggleShuffle()
@@ -199,6 +263,17 @@ enum QueueCheck {
         expect(q.sleepTitle(.endOfQueue) == "End of Album" && q.held == nil, "End of Album: Repeat All does not go round")
         q.entryEnded()
         expect(q.currentIndex == 4 && !q.wantsToPlay && q.sleepChoice == nil, "and at its end it stops there")
+        q.play(tracks, startingAt: 3, context: album)
+        q.repeatMode = .one
+        expect(q.held == nil, "Repeat One holds nothing after the song")
+        q.setSleepTimer(.endOfQueue)
+        expect(q.held == q.queue[4].id, "End of Album: Repeat One does not stay on the song")
+        q.entryEnded()
+        expect(q.currentIndex == 4 && q.wantsToPlay, "the next plays")
+        q.entryEnded()
+        expect(q.currentIndex == 4 && !q.wantsToPlay && q.sleepChoice == nil, "and at the album's end it stops")
+        q.entryEnded()
+        expect(q.currentIndex == 4 && q.wantsToPlay, "the timer over, Repeat One repeats again")
         q.repeatMode = .off
 
         q.play(tracks, context: album)
@@ -265,6 +340,14 @@ enum QueueCheck {
         handover.offer("next")
         _ = handover.take()
         expect(!handover.started() && handover.started(), "a short song's own start is not the next one's")
+        // Stopping, the engine is given nothing: the two would wait for
+        // each other.
+        handover.offer("next")
+        var given: [String] = []
+        handover.whileStopping { handover.give { given.append($0) } }
+        expect(given.isEmpty && !handover.wasTaken(), "no address is given to an engine that is stopping")
+        handover.give { given.append($0) }
+        expect(given == ["next"], "and one is once it has stopped")
 
         // Songs added on the server play without a relaunch: back at the
         // window, a library read a while ago is read again
@@ -274,6 +357,36 @@ enum QueueCheck {
                "a library read a while ago is read again")
         expect(!LibraryStore.isStale(now.addingTimeInterval(-60), now: now), "nor one read a minute ago")
         expect(!LibraryStore.isStale(nil, now: now), "nor one not read yet")
+
+        // Songs' letters, made with the index: the letters each title has
+        // by itself, "The" skipped, accents folded, "#" last.
+        let titles = ["The Beatles", "Ångström", "1999", "Дорога", "apple", "Zoo", " Blue"]
+        let lettered = LibraryIndex(tracks: titles.map { Track(id: $0, name: $0, duration: 200) },
+                                    albums: [], artists: [], genres: [])
+        expect(lettered.titleSections.map(\.letter) == ["A", "B", "Z", "#"], "Songs: A to Z, then #")
+        expect(lettered.titleSections.allSatisfy { section in
+            section.positions.allSatisfy { LibraryIndex.sectionLetter(titles[$0]) == section.letter }
+                && section.positions == lettered.tracksByTitle.filter { section.positions.contains($0) }
+        }, "Songs: each under its own letter, in the titles' order")
+        expect(lettered.titleSections.flatMap(\.positions).sorted() == Array(titles.indices), "Songs: every song once")
+
+        // On Your Hemony's bars, read out: one full name a bar, a week from
+        // the calendar's first day, across a clock change too.
+        var dutch = Calendar(identifier: .gregorian)
+        dutch.locale = Locale(identifier: "en_NL")
+        dutch.timeZone = TimeZone(identifier: "Europe/Amsterdam") ?? .current
+        dutch.firstWeekday = 2
+        let october = dutch.date(from: DateComponents(year: 2026, month: 10, day: 31, hour: 12)) ?? Date()
+        func bars(_ period: YourYear.Period) -> (names: [String], count: Int) {
+            let made = YourYear.make(period: period, now: october, source: .thisDevice, plays: [], track: { _ in nil }, calendar: dutch)
+            return (YourYearLoader.spreadNames(made, calendar: dutch), made.spread.count)
+        }
+        let week = bars(.week), month = bars(.month), months = bars(.year)
+        expect(week.count == 7 && week.names == ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+               "a week's bars by their days")
+        expect(month.count == 31 && month.names.count == 31 && Set(month.names).count == 31
+               && month.names[0].contains("1") && month.names[30].contains("31"), "a month's by their dates")
+        expect(months.count == 12 && months.names.count == 12 && months.names.last == "December", "a year's by their months")
 
         // Album gain while the album is heard as one, the song's own
         // otherwise, and the song's when the album has none.
@@ -401,6 +514,78 @@ enum QueueCheck {
         expect(r.currentIndex == 2 && ids(r.queue) == tracks.map(\.id) && r.elapsed == 73, "and back, bare")
         r.stop()
 
+        // A new queue whose first address waits on PlainHTTPGuard: the song
+        // before stops and the new one shows, with its player, at once. The
+        // server here is the loopback, cleared as soon as it is asked, or an
+        // address on no network of this machine, refused; neither is called.
+        func subsonic(_ host: String) -> any MusicServer {
+            MusicServers.open(ServerCredentials(kind: .subsonic(flavour: .navidrome), serverURL: URL(string: "http://\(host):4533")!, serverID: host,
+                                                serverName: host, userID: "anna", userName: "anna",
+                                                secret: .subsonicPassword("t")), identity: identity)
+        }
+        let w = WaitingBench(settings: AppSettings(defaults: suite), history: HistoryStore())
+        w.server = subsonic("127.0.0.1")
+        w.play(tracks, context: album)
+        expect(w.loaded == w.queue[0].id, "a clear address loads at once")
+        w.unclear = 1
+        w.play(tracks, startingAt: 2, context: album)
+        expect(w.current?.track.id == "t3" && w.playing == nil && w.halts == 1, "one that waits: the song before stops, the new one shows")
+        w.seek(to: 73)
+        w.pause()
+        settle { w.playing != nil }
+        expect(w.loaded == w.queue[2].id && !w.wantsToPlay && w.seeks == [73] && w.elapsed == 73,
+               "paused and sought while it waits: it loads paused, at that place")
+        w.unclear = 1
+        w.next()
+        expect(w.current?.track.id == "t3" && w.playing != nil, "a skip that waits leaves the song before playing")
+        settle { w.current?.track.id == "t4" }
+        expect(w.current?.track.id == "t4" && w.wantsToPlay, "and then goes on")
+        // The song a skip waits for taken out meanwhile, as the radio's own
+        // are at a thumbs down: the skip goes to the one in its place.
+        w.play(tracks, context: album)
+        w.unclear = 1
+        w.next()
+        w.removeUpcoming(atOffsets: [0])
+        settle { w.current?.track.id == "t3" }
+        expect(w.current?.track.id == "t3" && w.loaded == w.queue[1].id, "a skip outlasts the song it waited for")
+        // Previous while a song waits part-way: from its start.
+        w.unclear = 1
+        w.play(tracks, startingAt: 2, context: album)
+        w.seek(to: 73)
+        w.seeks = []
+        w.previous()
+        settle { w.playing != nil }
+        expect(w.current?.track.id == "t3" && w.elapsed == 0 && !w.seeks.contains(73), "Previous starts a waiting song over")
+        w.play(tracks, startingAt: 3, context: album)
+        // The next song's address waits: held once it is cleared, asked
+        // once more only, and not when another song is next by then.
+        w.unclear = 1
+        w.preloadNext()
+        expect(w.held == nil, "a preload that waits is not held yet")
+        settle { w.held != nil }
+        expect(w.held == w.queue[4].id, "and is once its address is cleared")
+        w.unclear = 100
+        w.preloads = 0
+        w.preloadNext()
+        settle { w.preloads > 1 }
+        RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+        expect(w.held == nil && w.preloads == 2, "one never cleared is asked for once more, not for ever")
+        w.unclear = 1
+        w.preloadNext()
+        w.preloads = 0
+        w.playNext([Track(id: "x", name: "X", duration: 200)])
+        RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+        expect(w.held == w.queue[4].id && w.queue[4].track.id == "x" && w.preloads == 1, "a song no longer next is not held")
+        w.server = subsonic("192.168.213.77")
+        w.away = true
+        w.play(tracks, context: album)
+        settle { w.errorMessage != nil }
+        expect(w.current?.track.id == "t1" && w.playing == nil && w.errorMessage != nil, "refused: it stays, paused, and says why")
+        w.away = false
+        w.resume()
+        expect(w.loaded == w.queue[0].id && w.wantsToPlay, "and Play asks again")
+        w.stop()
+
         // Linux's engine (AudioPlayer.swift): the listener's volume is the
         // stream's, GNOME's per-app volume, both ways; the song's gain is
         // in Hemony's own `volume` element, never in the stream.
@@ -418,6 +603,43 @@ enum QueueCheck {
         expect(abs(player.streamVolume - 0.027) < 0.0001 && abs(player.volume - 0.3) < 0.001,
                "and never in the stream")
         engineSettings.normalizeVolume = false
+
+        // Its clock runs while a song plays and rests while it is paused; a
+        // seek then still ends at the place the engine landed on. Four
+        // seconds of silence, played to nowhere.
+        func followed(_ done: () -> Bool) {
+            let end = Date().addingTimeInterval(5)
+            while !done(), Date() < end {
+                while g_main_context_iteration(nil, 0) != 0 {}
+                usleep(5_000)
+            }
+        }
+        // A WAV header: PCM, one channel, 8000 samples a second of 8 bits.
+        let length: UInt32 = 4 * 8000
+        var wave = Data()
+        func put(_ text: String) { wave.append(contentsOf: Array(text.utf8)) }
+        func put(_ value: UInt32) { withUnsafeBytes(of: value.littleEndian) { wave.append(contentsOf: Array($0)) } }
+        put("RIFF"); put(36 + length); put("WAVEfmt "); put(16); put(0x0001_0001)
+        put(8000); put(8000); put(0x0008_0001); put("data"); put(length)
+        wave.append(Data(repeating: 128, count: Int(length)))
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("jukebox-queue-check.wav")
+        defer { try? FileManager.default.removeItem(at: file) }
+        try? wave.write(to: file)
+        expect(!player.isTicking, "nothing played: the clock rests")
+        player.engineReplace(with: file, entry: QueueEntry(track: tracks[0]), playSessionID: "c", play: true)
+        player.engineStart(true)
+        followed { player.elapsed > 0.2 }
+        expect(player.elapsed > 0.2 && player.isTicking && abs(player.duration - 4) < 0.1, "a song that plays is followed")
+        player.enginePause()
+        followed { !player.isTicking }
+        expect(!player.isTicking, "paused, the clock rests")
+        player.engineSeek(to: 3)
+        followed { abs(player.elapsed - 3) < 0.1 && !player.isTicking }
+        expect(abs(player.elapsed - 3) < 0.1 && !player.isTicking, "a seek while paused is followed, then it rests again")
+        player.setSleepTimer(.minutes(15))
+        expect(player.isTicking, "and a sleep timer runs while paused")
+        player.setSleepTimer(nil)
+        player.engineHalt()
 
         for what in failed { print("queue check failed: \(what)") }
         print("queue rules: \(checks - failed.count) of \(checks) checks pass")

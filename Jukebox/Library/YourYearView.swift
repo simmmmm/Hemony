@@ -79,6 +79,7 @@ struct YourYearView: View {
                         Text(made.isEmpty ? String(localized: "Nothing played yet") : YourYearLoader.facts(made))
                             .foregroundStyle(.secondary)
                         SpreadBars(minutes: made.spread, labels: YourYearLoader.spreadLabels(made),
+                                   names: YourYearLoader.spreadNames(made),
                                    name: YourYearLoader.spreadName(made))
                             .padding(.top, Theme.Space.m)
                     }
@@ -184,6 +185,8 @@ struct YourYearView: View {
 private struct SpreadBars: View {
     let minutes: [Int]
     let labels: [String]
+    /// Each bar's day or month in full, for VoiceOver.
+    let names: [String]
     let name: String
 
     var body: some View {
@@ -203,10 +206,13 @@ private struct SpreadBars: View {
                         .frame(maxWidth: .infinity, alignment: minutes.count > 12 ? .leading : .center)
                 }
                 .frame(maxWidth: .infinity)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: names.indices.contains(index) ? names[index] : ""))
+                .accessibilityValue(Text(verbatim: YourYearLoader.minutes(minutes[index])))
             }
         }
         .frame(height: 88, alignment: .bottom)
-        .accessibilityElement(children: .ignore)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim: name))
     }
 }

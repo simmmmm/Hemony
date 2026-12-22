@@ -10,6 +10,7 @@ shared with Linux ("On Linux", below). The kit's half is
 
 - `Offline.swift`: the manifest, the keep's plan, the download URL.
 - `Keep.swift`: how the keep ranks and fills.
+- `DownloadWords.swift`: what a server means that answers with words.
 - `OfflineDownload.swift`: a quality's rate, a file's name, whether the admin
   allows downloads.
 
@@ -107,7 +108,13 @@ its room to shorter ones further down. A kept song counts by its real bytes,
 the rest by `estimatedBytes`. Ties go by id, so the same inputs give the same
 plan in any library order (tested). A kept song that left the library is let
 go, unless more than a tenth of the kept songs left in one load: that is a
-load that came back short, and they stay until a load has them again. An
+load that came back short, and they stay until a load has them again. With
+several accounts on, a song's copies are one song (`shown`): a file kept
+under any copy's id holds it, and a second one goes. A song the server
+refused takes no room unless it is here already.
+The keep leaves 2 GB of the device free, after room for the chosen songs
+still to come (`reservedBytes`): nearly full, it stops growing and lets
+nothing go for it. An
 empty library (not loaded yet) plans nothing rather than empty the phone.
 
 **The margin**: a kept song stays unless one wanted 1.5 times as much needs
@@ -308,7 +315,9 @@ it is made again from the files (`rebuilt`) and written at once; until that
 write lands the old one stays in place. A file whose name does not say its
 song is moved to `unmapped/`, which only Remove All empties. Nothing is saved
 until the account's files are read; while plays go to the server only
-`reports.json` is written.
+`reports.json` is written. `collections.json` is written only when a
+collection changed, and songs that come are saved together, at most five
+seconds later.
 
 **Signing out removes the account's folder**, downloads in flight included.
 Every other saved account keeps its own (since 17 November 2026, when the
@@ -330,22 +339,25 @@ One background `URLSession` (`OfflineDownloader.swift`,
 `com.tijmen.Jukebox.downloads`). Downloads go on while the app is in the
 background, suspended or ended; the system wakes it with the news
 (`JukeboxAppDelegate`, `application(_:handleEventsForBackgroundURLSession:)`)
-and is told once the news is saved. This needs no capability or background
+and is told once the news is saved and the next songs are the session's (20 s
+at most). This needs no capability or background
 mode, so `project.yml` is unchanged. Each task's description is its tag
 (account, song, quality), so the news makes sense after a relaunch; news that
-comes before the account is read waits for it. On Apple a HEAD goes first
-and checks where the address leads: a background session follows a
-redirect without asking, and the address carries the token. Never down to
-plain http, and plain http only on the server's network, as Linux's
-downloader checks each redirect.
+comes before the account is read waits for it. A HEAD goes first
+and finds where the address leads: a background session follows a
+redirect without asking, on Linux two redirects at once can end the app, and
+the address carries the token. Never down to plain http, and plain http only
+on the server's network. On Linux a cancelled download is stopped while more
+than 4 MB of it is to come, and else ends unheard: a cancel that meets the
+end of its request can end the app there.
 
 | Case | Behaviour |
 |---|---|
 | Order | In queue order: what the listener chose first, then the keep's, best first. What was chosen goes at once, up to **200 songs**, so an album or a mix finishes in the background; the keep's go **24 at a time**, refilled as each finishes. |
 | Mobile data | Only with Settings › Downloads › Download over Cellular (off by default); a request that may not use it waits for Wi-Fi by itself. Toggling it cancels every download, which starts again asking anew. In Low Data Mode the keep neither plans nor fetches; what was chosen still comes. |
-| Refused (400, 404, 410, 415) | Not asked for again until chosen again. Its album or playlist gets no tick ("11 of 12 songs" in Downloaded), and the page offers Download again. |
-| Forbidden (403) | A failure on the way, and the server is asked again whether this user may download: when the admin turned it off, the queue waits (below). |
-| Failed on the way | Tried again after 1, 2, 4 minutes and so on, doubling up to once an hour, and never given up; a launch tries it anew. While the server is away a failure does not count, and everything waiting is tried at once when it answers. |
+| Refused (400, 404, 410, 415, a Subsonic error 70) | Not asked for again until chosen again. Its album or playlist gets no tick ("11 of 12 songs" in Downloaded), and the page offers Download again. |
+| Forbidden (403, a Subsonic error 50) | A failure on the way, and the server is asked again whether this user may download: when the admin turned it off, the queue waits (below). |
+| Failed on the way | Tried again after 1, 2, 4 minutes and so on, doubling up to once an hour, and never given up; a launch tries it anew. Words instead of a song (another Subsonic error, such as a changed password; a login page) count here too: `DownloadWords` reads them. While the server is away a failure does not count, and everything waiting is tried at once when it answers. |
 | Progress | Per song from the bytes written. A song Jellyfin converts has no Content-Length (a task's expected bytes are −1, and it cannot resume from the middle; the file itself can); its estimate (`KeepPolicy.estimatedBytes`, the rate asked and a little over) stands in, held under 99%. Published twice a second. A collection's progress is its songs on the phone plus the parts of those coming, over its songs. |
 
 **The server's admin** can turn downloads off for a user (Jellyfin's "Allow
@@ -364,7 +376,8 @@ ring in the accent around a stop square while it comes, then
 `checkmark.circle`. The ring and the checkmark are menus with Remove
 Download, asked first ("It still plays from your server. Songs another
 download holds stay."). Its songs nothing else holds go to the keep while it
-can run, added back with `[.kept]`; its plan a moment later lets go of only
+can run, added back with `[.kept]` (those the library no longer has are
+deleted); its plan a moment later lets go of only
 those it does not want, rather than delete songs it would fetch again. When
 the keep cannot run they are deleted at once.
 
@@ -416,7 +429,7 @@ not answer.
 
 | Part | Offline behaviour |
 |---|---|
-| Player | Plays a song on the phone from its file: no data, starts at once. Online on a network that costs nothing, a file kept lower than the stream would be (High's AAC 256 while streaming at Original) streams instead, and plays from the file if that stream fails (`PlayQueue.keptFile(for:)`, `DownloadQuality.isBelow`). Offline a list starts at its first song on the phone and holds only those; songs not on the phone are passed over in the queue; a song that streamed is left three seconds after it stops for want of the network; Play Next and Play Last take only songs on the phone. A tap on a song not on the phone shows why on the mini player's line for five seconds ("You’re offline. “…” isn’t on this iPhone.") and changes nothing. Lists dim such songs (secondary). |
+| Player | Plays a song on the phone from its file: no data, starts at once. Online on a network that costs nothing, a file kept lower than the stream would be (High's AAC 256 while streaming at Original) streams instead, and plays from the file if that stream fails (`PlayQueue.keptFile(for:)`, `DownloadQuality.isBelow`). Offline a list starts at its first song on the phone and holds only those; songs not on the phone are passed over in the queue; a song that streamed is left three seconds after it stops for want of the network, or of its server once that is found silent (asked after ten seconds of waiting; iPhone, iPad and Mac); Play Next and Play Last take only songs on the phone. A tap on a song not on the phone shows why on the mini player's line for five seconds ("You’re offline. “…” isn’t on this iPhone.") and changes nothing. Lists dim such songs (secondary). |
 | Radio | Chooses from a snapshot of the library's songs on the phone (`LibrarySnapshot(tracks:)`, remade when those songs or the library change). A station on the air when the network goes is chosen again from it at once, and from the whole library when it comes back. Instant Mix and Last.fm are not asked. A song's station of a song not on the phone becomes the kit's personal station among them. |
 | Plays | **Queued, not dropped.** Start and stop reports wait in `reports.json` and go to the server in order whenever it answers, at launch too (as `played` and `stopped`, `MusicServer.report`), so the server counts them and its Last.fm scrobbles them, at the time they arrive (the reports carry no time). A report leaves the queue once the server took it, or refused it for good (a song it no longer has); at the first that does not arrive the rest wait for its next answer. Each is marked sent before it goes, so a flush cut short (the app ended, a sign-out) sends nothing again; the one report on its way then may be lost. Progress reports made offline are dropped. At sign-out what waits is sent if the server answers, else it goes with the account. |
 | Home's notice | Why first ("You’re offline." or "Can’t reach …"), then "The songs on this iPhone still play." when there are some, else "Showing your library from last time." Back online the library is read again and the notice goes by itself. |

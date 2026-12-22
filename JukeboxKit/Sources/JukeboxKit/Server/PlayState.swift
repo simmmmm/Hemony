@@ -39,6 +39,7 @@ public struct PlayState: Codable, Sendable, Hashable {
     /// keeps none.
     public var title: String?
     /// The station that played, so it can play on, not only its next songs.
+    /// Made from a long playlist, it holds a sample of its songs (`carried`).
     public var station: Station?
     /// The device this one took the music over from ("Continue Here"), by
     /// its `deviceID`: that device, still playing, then stops — one room's
@@ -56,6 +57,32 @@ public struct PlayState: Codable, Sendable, Hashable {
     /// for an album or so, and short enough for a Subsonic server's URL.
     public static let before = 10
     public static let after = 50
+    /// How many songs of a playlist its station carries. The state is saved
+    /// every half minute and read every 15 s: all of a playlist of 2 000
+    /// songs made each some 74 KB.
+    public static let stationSongs = 100
+
+    /// `station` as it is saved: one made from more than `stationSongs`
+    /// songs keeps that many, evenly over the list, the same ones each
+    /// time. In the form every version reads: the list is only shorter.
+    static func carried(_ station: Station) -> Station {
+        guard case let .collection(id, name, trackIDs) = station.seed, trackIDs.count > stationSongs else { return station }
+        var short = station
+        short.seed = .collection(id: id, name: name, trackIDs: (0..<stationSongs).map {
+            trackIDs[$0 * trackIDs.count / stationSongs]
+        })
+        return short
+    }
+
+    /// The station to go on with here: `kept`, this device's own of the same
+    /// playlist, when `station` is a sample of it (`carried`), so the radio
+    /// chooses from all of it again.
+    public static func whole(_ station: Station, kept: Station?) -> Station {
+        guard case let .collection(_, _, sample) = station.seed, sample.count == stationSongs,
+              let kept, kept.id == station.id,
+              case let .collection(_, _, trackIDs) = kept.seed, trackIDs.count > stationSongs else { return station }
+        return kept
+    }
 
     /// `queue` whole, with `index` the current song's place in it: what is
     /// kept is the window around it.
@@ -73,7 +100,7 @@ public struct PlayState: Codable, Sendable, Hashable {
         self.index = current - start
         self.position = max(0, position)
         self.title = title
-        self.station = station
+        self.station = station.map(Self.carried)
         self.takenFrom = takenFrom
         self.takenAt = takenAt
     }
@@ -243,7 +270,7 @@ public extension SubsonicClient {
         var query = state.trackIDs.map { URLQueryItem(name: "id", value: $0) }
         if let current = state.currentTrackID {
             query.append(URLQueryItem(name: "current", value: current))
-            query.append(URLQueryItem(name: "position", value: String(Int(state.position * 1000))))
+            query.append(URLQueryItem(name: "position", value: String(Int(state.position.bounded * 1000))))
         }
         _ = try await connection.with(clientName: Self.savedBy(state.deviceName)).call("savePlayQueue", query)
     }

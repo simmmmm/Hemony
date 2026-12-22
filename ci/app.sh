@@ -36,6 +36,16 @@ finish() {
   REDACT_SECRETS=$redact_secrets bash ci/redact.sh build/logs "${GITHUB_STEP_SUMMARY:-}" || true
 }
 trap finish EXIT
+# The App Store Connect key only for a run that uploads, from main or a
+# "-testflight" branch: every other run, and everything it starts (the
+# tree's scripts, XcodeGen, xcodebuild's phases), never has it. In both
+# shells, as the outer one lives as long as the job, and before anything is
+# started. ponytail: a branch can still change this script; a GitHub
+# Environment for main is the lock that holds.
+case ${GITHUB_REF_NAME:-} in
+  main | *-testflight) [[ ${TESTFLIGHT:-false} == true ]] || unset ASC_KEY_P8 ASC_KEY_ID ASC_ISSUER_ID ;;
+  *) unset ASC_KEY_P8 ASC_KEY_ID ASC_ISSUER_ID ;;
+esac
 # The job's console without the runner's home, user or machine name, as the
 # logs below (ci/redact.sh): the script runs again with its output through
 # the redactor, a line at a time so the log still streams, and ends with
@@ -67,15 +77,6 @@ if [[ ${RUNNER_ENVIRONMENT:-} == self-hosted && $(uname) == Darwin ]]; then
   done
   echo $$ > "$job_lock/pid"
 fi
-# The App Store Connect key only for a run that uploads, from main or a
-# "-testflight" branch: every other run, and everything it starts (the
-# tree's scripts, XcodeGen, xcodebuild's phases), never has it. First, so
-# nothing below sees it. ponytail: a branch can still change this script;
-# a GitHub Environment for main is the lock that holds.
-case ${GITHUB_REF_NAME:-} in
-  main | *-testflight) [[ ${TESTFLIGHT:-false} == true ]] || unset ASC_KEY_P8 ASC_KEY_ID ASC_ISSUER_ID ;;
-  *) unset ASC_KEY_P8 ASC_KEY_ID ASC_ISSUER_ID ;;
-esac
 # GitHub's token only for the push of the screenshots branch
 # (screenshots()): XcodeGen, xcodebuild and the tree's own scripts run
 # without it. The copy actions/checkout leaves in .git/config goes too.

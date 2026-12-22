@@ -63,6 +63,9 @@ final class MixModel: Sendable {
     /// A thumbs down on this device in the last half year (today's
     /// included: that one acts at once), or a taste turned against it.
     let avoided: [Bool]
+    /// Played today by the server's account, and not on this device:
+    /// `dayTracks` cannot say when it was heard before.
+    let playedElsewhereToday: [Bool]
 
     static let recentDays = 30.0
     static let recentHalfLifeDays = 14.0
@@ -85,27 +88,33 @@ final class MixModel: Sendable {
         // it in the mixes (a song heard twice now counts as known), so the
         // plays this device made today are taken off and the last play
         // before today taken from the history. A play today on another
-        // device cannot be told and stays.
+        // device hides the one before it: its count stays, and
+        // `playedElsewhereToday` says so.
         let before = history.events.filter { $0.date < dayStart }
         var lastBefore = [Double](repeating: -.infinity, count: n)
         var playsToday = [Int](repeating: 0, count: n)
+        var heardHereToday = [Bool](repeating: false, count: n)
         for event in history.events {
             guard let t = index.track(of: event) else { continue }
             if event.date < dayStart {
                 lastBefore[t] = max(lastBefore[t], event.date.timeIntervalSinceReferenceDate)
-            } else if event.outcome == .completed || event.outcome == .liked {
-                playsToday[t] += 1
+            } else {
+                heardHereToday[t] = true
+                if event.outcome == .completed || event.outcome == .liked { playsToday[t] += 1 }
             }
         }
         var dayTracks = tracks
+        var playedElsewhereToday = [Bool](repeating: false, count: n)
         var changed = false
         for t in 0..<n {
             guard let last = tracks[t].lastPlayed, last >= dayStart else { continue }
             dayTracks[t].playCount = max(0, tracks[t].playCount - playsToday[t])
             dayTracks[t].lastPlayed = lastBefore[t].isFinite ? Date(timeIntervalSinceReferenceDate: lastBefore[t]) : nil
+            playedElsewhereToday[t] = !heardHereToday[t]
             changed = true
         }
         self.dayTracks = dayTracks
+        self.playedElsewhereToday = playedElsewhereToday
 
         // The taste as of midnight: the one given when it is that, else made
         // from the history before today and the tracks as they were (13 ms

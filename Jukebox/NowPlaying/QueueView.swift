@@ -346,7 +346,7 @@ struct QueueView: View {
                 }
                 #endif
                 .contextMenu {
-                    panelMenu(entry, playing: playing, picked: pickedEntries(at: i, in: items)).menuIcons()
+                    panelMenu(entry, isUpcoming: item.isUpcoming, picked: pickedEntries(at: i, in: items)).menuIcons()
                 }
                 // Played: there, but quieter than what is to come.
                 .opacity(style == .played ? 0.5 : 1)
@@ -391,19 +391,20 @@ struct QueueView: View {
     /// A song's menu: moved or taken out for the ones to come (a Mac's list
     /// has no Edit), then what every song has. Found by id when chosen: the
     /// list may have moved since.
-    @ViewBuilder private func panelMenu(_ entry: QueueEntry, playing: Bool, picked: [QueueEntry]) -> some View {
+    @ViewBuilder private func panelMenu(_ entry: QueueEntry, isUpcoming: Bool, picked: [QueueEntry]) -> some View {
         if picked.count > 1 {
             // Several: what the queue does with them all, as with one, then
             // what every song has (TrackMenu for several). On a station,
             // taking them out teaches it once a song (PlayQueue.removeUpcoming).
+            // Found by id when chosen: the list may have moved since.
             let ids = Set(picked.map(\.id))
             TrackMenu(track: entry.track, picked: picked.map(\.track), pickedPlace: PickedPlace(
-                moveToTop: { player.moveUpcoming(fromOffsets: upNextOffsets(ids), toOffset: 0) },
-                moveToBottom: { player.moveUpcoming(fromOffsets: upNextOffsets(ids), toOffset: player.upNext.count) },
-                remove: { player.removeUpcoming(atOffsets: upNextOffsets(ids)) },
+                moveToTop: { player.moveUpcoming(fromOffsets: player.upNextOffsets(ids), toOffset: 0) },
+                moveToBottom: { player.moveUpcoming(fromOffsets: player.upNextOffsets(ids), toOffset: player.upNext.count) },
+                remove: { player.removeUpcoming(atOffsets: player.upNextOffsets(ids)) },
                 removeWord: "Remove from Queue"))
         } else {
-            singlePanelMenu(entry, playing: playing)
+            singlePanelMenu(entry, isUpcoming: isUpcoming)
         }
     }
 
@@ -416,22 +417,20 @@ struct QueueView: View {
         }
     }
 
-    /// Found by id when chosen: the list may have moved since.
-    private func upNextOffsets(_ ids: Set<UUID>) -> IndexSet {
-        IndexSet(player.upNext.indices.filter { ids.contains(player.upNext[$0].id) })
-    }
-
-    @ViewBuilder private func singlePanelMenu(_ entry: QueueEntry, playing: Bool) -> some View {
-        if !playing, let at = player.upNext.firstIndex(where: { $0.id == entry.id }) {
+    /// The ends of the queue looked at in place: `upNext` is a copy of all
+    /// that is to come, and every row on screen has this menu.
+    @ViewBuilder private func singlePanelMenu(_ entry: QueueEntry, isUpcoming: Bool) -> some View {
+        if isUpcoming {
+            let next = (player.currentIndex ?? -1) + 1
             Section {
                 Button("Move Up", systemImage: "arrow.up") {
                     move(entry, by: -1)
                 }
-                .disabled(at == 0)
+                .disabled(player.queue.indices.contains(next) && player.queue[next].id == entry.id)
                 Button("Move Down", systemImage: "arrow.down") {
                     move(entry, by: 1)
                 }
-                .disabled(at == player.upNext.count - 1)
+                .disabled(player.queue.last?.id == entry.id)
                 Button("Remove from Queue", systemImage: "minus.circle", role: .destructive) {
                     remove(entry)
                 }
@@ -550,7 +549,7 @@ struct QueueView: View {
                 .desktopFont(Tokens.Size.body15.size, weight: .semibold, phone: .body.weight(.semibold), wide: inPanel)
                 .foregroundStyle(.primary)
                 .frame(width: 40, height: 32)
-                // A finger's 44 (QueueToggle).
+                // grid-ok: a finger's 44 (QueueToggle).
                 .contentShape(Rectangle().size(width: 44, height: 44).offset(x: -2, y: -6))
         }
         .menuStyle(.button)
@@ -714,6 +713,7 @@ private struct QueueToggle: View {
                 // Taken by a finger over 44 by 44, Apple's least, while
                 // the glyphs keep their places: 2 past each side, into the
                 // 8 between them, and 6 above and below.
+                // grid-ok: the finger's area, nothing drawn.
                 .contentShape(Rectangle().size(width: 44, height: 44).offset(x: -2, y: -6))
         }
         // Borderless: in a list row, only this button answers its tap.
@@ -745,14 +745,20 @@ private extension View {
 }
 
 private extension UpNextList.Item {
-    /// Its place in the list: a song by its entry, the words by what they are.
-    var panelKey: String {
+    /// Its place in the list: a song by its entry, the words by what they
+    /// are. Not a string: made for every row each time the panel is drawn,
+    /// and a whole library shuffled is a long queue.
+    nonisolated enum PanelKey: Hashable {
+        case song(UUID), then, history, note, foot
+    }
+
+    var panelKey: PanelKey {
         switch self {
-        case let .song(entry, _, _, _, _): entry.id.uuidString
-        case .then: "then"
-        case .history: "history"
-        case .note: "note"
-        case .foot: "foot"
+        case let .song(entry, _, _, _, _): .song(entry.id)
+        case .then: .then
+        case .history: .history
+        case .note: .note
+        case .foot: .foot
         }
     }
 

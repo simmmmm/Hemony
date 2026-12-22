@@ -120,6 +120,42 @@ extension Station {
     }
 }
 
+extension Station {
+    /// A station's id with its seed's own mapped, for what keeps the id
+    /// alone (PlayEvent.stationID).
+    public static func retagged(id: String, _ map: (ItemID) -> ItemID) -> String {
+        for prefix in ["track-", "album-"] where id.hasPrefix(prefix) {
+            return prefix + map(String(id.dropFirst(prefix.count)))
+        }
+        return id
+    }
+}
+
+extension AccountIDs {
+    /// A play read from the account's file, as memory keeps it: its song's
+    /// id and its station's. A file written before the station's was taken
+    /// off its tag may have one tagged already.
+    public func loadPlay(_ event: PlayEvent) -> PlayEvent {
+        guard let tag else { return event }
+        var event = event
+        event.trackID = tag.wrap(event.trackID)
+        event.stationID = event.stationID.map { Station.retagged(id: $0) { tag.wrap(tag.unwrap($0) ?? $0) } }
+        return event
+    }
+
+    /// This account's plays as its file keeps them. On a station of another
+    /// account's song the station's id is that server's own, which finds
+    /// nothing here; that it was a station's play is still known.
+    public func ownPlays(_ events: [PlayEvent]) -> [PlayEvent] {
+        guard tag != nil else { return events }
+        return own(events, id: \.trackID).map { event in
+            var event = event
+            event.stationID = event.stationID.map { Station.retagged(id: $0) { AccountTag.split($0)?.bare ?? $0 } }
+            return event
+        }
+    }
+}
+
 extension PlayState {
     public func retagged(_ map: (ItemID) -> ItemID) -> PlayState {
         var state = self

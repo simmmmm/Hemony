@@ -61,7 +61,7 @@ enum Mpris {
             let elapsed = app.player.elapsed
             let jumped = abs(elapsed - lastElapsed) > 2
             lastElapsed = elapsed
-            jb_mpris_set_position(gint64(elapsed * 1_000_000), jumped ? 1 : 0)
+            jb_mpris_set_position(gint64(elapsed.bounded * 1_000_000), jumped ? 1 : 0)
         }
     }
 
@@ -91,6 +91,6 @@ enum Mpris {
         let id = "/com/tijmen/Jukebox/track/" + entry.id.uuidString.replacingOccurrences(of: "-", with: "_")
         jb_mpris_update(player.isPlaying ? "Playing" : "Paused", id, track.name, track.artistLine,
                         track.albumName ?? "", file?.absoluteString ?? "",
-                        gint64(player.duration * 1_000_000), player.upNext.isEmpty ? 0 : 1, 1)
+                        gint64(player.duration.bounded * 1_000_000), player.upNext.isEmpty ? 0 : 1, 1)
     }
 }

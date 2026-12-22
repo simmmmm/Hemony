@@ -80,7 +80,7 @@ enum HomePage {
     /// stores and gives what it would show as words, and the widgets for
     /// it; they are made again only when those words differ. Everything a
     /// section's widgets show belongs in its words.
-    private static func section(of column: Widget, _ content: @escaping () -> (shows: [String], make: () -> [Widget])) {
+    static func section(of column: Widget, _ content: @escaping () -> (shows: [String], make: () -> [Widget])) {
         let box = vbox().css("group")
         append(box, to: column)
         var shown: [String]?
@@ -699,10 +699,7 @@ enum SearchPage {
     /// Genres, Start Radio on the secondary button. Search's genres were
     /// Apple's alone (SYSTEM.md's audit).
     private static func genreNames(_ genres: [Genre], in content: Widget) {
-        let heading = sectionTitle("Genres", below: 8)
-        let all = button("See All", "flat", "plain", "t15", "accent") { MainWindow.select(.genres) }
-        append(all.expand(horizontal: true).align(horizontal: GTK_ALIGN_END, vertical: GTK_ALIGN_CENTER), to: heading)
-        append(heading, to: content)
+        append(sectionTitle("Genres", below: 8, seeAll: { MainWindow.select(.genres) }), to: content)
         let grid = gtk_grid_new()!
         gtk_grid_set_column_spacing(ptr(grid), 12)
         gtk_grid_set_column_homogeneous(ptr(grid), 1)
@@ -888,31 +885,94 @@ enum LibraryPages {
     }
 
     static func favorites() -> Widget {
-        let content = vbox().css("group")
-        let column = vbox([pageTitle("Favorites"), content])
-        observe(content) {
-            clear(content)
-            defer { measure(column) }
-            let library = app.library
-            let artists = library.favoriteArtists, albums = library.favoriteAlbums, tracks = library.favoriteTracks
-            if artists.isEmpty && albums.isEmpty && tracks.isEmpty {
-                append(emptyLine("Mark a song, album or artist with ♡ and it appears here."), to: content)
-                return
-            }
-            if !artists.isEmpty {
-                append(sectionTitle("Artists"), to: content)
-                append(shelf(artists.map { artistTile($0) }), to: content)
-            }
-            if !albums.isEmpty {
-                append(sectionTitle("Albums"), to: content)
-                append(shelf(albums.map { albumTile($0) }), to: content)
-            }
-            if !tracks.isEmpty {
-                append(sectionTitle("Songs"), to: content)
-                append(trackList(tracks, context: { QueueContext(.favorites, title: "Favorites") }).widget, to: content)
-            }
+        let empty = emptyLine("Mark a song, album or artist with ♡ and it appears here.")
+        let column = vbox([pageTitle("Favorites"), empty])
+        // Each part made again only when what it shows changes, as Home's:
+        // every song played moves the library's play counts, and made anew
+        // the shelves went back to their start and the picked songs were lost.
+        HomePage.section(of: column) {
+            let artists = app.library.favoriteArtists
+            return (artists.map { "\($0.id)\($0.name)\(String(describing: $0.artwork))" }, {
+                guard !artists.isEmpty else { return [] }
+                let all = artists.count > shelfLimit ? { Nav.push("Favorite Artists", artistGrid("Favorite Artists") { app.library.favoriteArtists }) } : nil
+                return [sectionTitle("Artists", seeAll: all), shelf(artists.prefix(shelfLimit).map { artistTile($0) })]
+            })
         }
-        return pageColumn(column)
+        HomePage.section(of: column) {
+            let albums = app.library.favoriteAlbums
+            return (albums.map { "\($0.id)\($0.name)\($0.artistLine)\(String(describing: $0.artwork))" }, {
+                guard !albums.isEmpty else { return [] }
+                let all = albums.count > shelfLimit ? { Nav.push("Favorite Albums", albumGrid("Favorite Albums") { app.library.favoriteAlbums }) } : nil
+                return [sectionTitle("Albums", seeAll: all), shelf(albums.prefix(shelfLimit).map { albumTile($0) })]
+            })
+        }
+        let songsTitle = sectionTitle("Songs")
+        append(songsTitle, to: column)
+        let list = trackList([], context: { QueueContext(.favorites, title: "Favorites") })
+        var shown: [String] = []
+        observe(list.widget) {
+            let library = app.library
+            let tracks = library.favoriteTracks
+            songsTitle.isVisible = !tracks.isEmpty
+            empty.isVisible = tracks.isEmpty && library.favoriteArtists.isEmpty && library.favoriteAlbums.isEmpty
+            let words = tracks.map { "\($0.id)\($0.name)\($0.artistLine)\(String(describing: $0.artwork))\($0.duration)" }
+            guard words != shown else { return }
+            shown = words
+            list.set(tracks)
+        }
+        return pageList(column, list)
+    }
+
+    /// The most tiles a shelf of the listener's own holds, as Home's Recently
+    /// added: each is made at once, its cover with it. See All has the rest.
+    private static let shelfLimit = 20
+
+    /// Albums or artists as a page of their own, for See All: a grid that
+    /// makes only the tiles on screen.
+    static func albumGrid(_ title: String, _ albums: @escaping () -> [Album]) -> Widget {
+        let grid = ItemList<Album, GridCell<Album>>(
+            grid: true,
+            make: { GridCell.make { albumMenu($0) } },
+            fill: { cell, album, _ in
+                cell.item = album
+                cell.tile.show(album.artwork, album.name, album.artistLine, sleeve: TitleSleeve.Words(album: album))
+                cell.tile.download = .album(album.id)
+            },
+            activate: { album, _, _ in Pages.open(album) })
+        observe(grid.widget) {
+            let albums = albums()
+            if albums != grid.items { grid.set(albums) }
+        }
+        return listPage(pageTitle(title), grid.widget, grid: true)
+    }
+
+    private static func artistGrid(_ title: String, _ artists: @escaping () -> [Artist]) -> Widget {
+        let grid = ItemList<Artist, GridCell<Artist>>(
+            grid: true,
+            make: { GridCell.make { artistMenu($0) } },
+            fill: { cell, artist, _ in
+                cell.item = artist
+                cell.tile.show(artist.artwork, artist.name, "")
+            },
+            activate: { artist, _, _ in Pages.open(artist) })
+        observe(grid.widget) {
+            let artists = artists()
+            if artists != grid.items { grid.set(artists) }
+        }
+        return listPage(pageTitle(title), grid.widget, grid: true)
+    }
+
+    /// A tile in such a grid, and what it shows now (a grid reuses its
+    /// tiles), for its menu.
+    private final class GridCell<Item> {
+        let tile = Tile()
+        var item: Item?
+
+        static func make(_ menu: @escaping (Item) -> [(String, () -> Void)]) -> (Widget, GridCell) {
+            let cell = GridCell()
+            contextMenu(on: cell.tile.widget) { [weak cell] in cell?.item.map(menu) ?? [] }
+            return (cell.tile.widget, cell)
+        }
     }
 
     /// Every album, the newest first, as the Mac's Recently Added: the
@@ -993,11 +1053,13 @@ enum LibraryPages {
         let tile = Tile(round: round)
         tile.show(artist.artwork, artist.name, "")
         let button = tileButton(tile.widget) { Pages.open(artist) }
-        contextMenu(on: button) {
-            menuSections([("Start Radio", { app.radio.start(.artist(key: artist.key, name: artist.name, id: artist.id)) })],
-                         publicShareItems(.artist(artist)))
-        }
+        contextMenu(on: button) { artistMenu(artist) }
         return button
+    }
+
+    private static func artistMenu(_ artist: Artist) -> [(String, () -> Void)] {
+        menuSections([("Start Radio", { app.radio.start(.artist(key: artist.key, name: artist.name, id: artist.id)) })],
+                     publicShareItems(.artist(artist)))
     }
 
     static func playlistTile(_ playlist: Playlist) -> Widget {
@@ -1431,7 +1493,7 @@ enum Pages {
         // Empty, what to do about it, as the Mac's page says it.
         let empty = vbox()
         empty.isVisible = false
-        let column = vbox([top, rule(), list.widget, empty])
+        let column = vbox([top, rule(), empty])
         // Add Songs waits for the songs it has, to tick them: a song added
         // twice stays twice on Jellyfin.
         var isLoaded = false
@@ -1484,7 +1546,7 @@ enum Pages {
         // pressed again acts on the next song, or moves it on.
         func refocus(_ list: ItemList<Track, TrackRow>, at: Int) {
             guard !list.items.isEmpty else { return }
-            gtk_list_view_scroll_to(ptr(list.widget), guint(min(at, list.items.count - 1)), GTK_LIST_SCROLL_FOCUS, nil)
+            list.focus(min(at, list.items.count - 1))
         }
         // Several in one go: one answer from the server, one list shown.
         removeSongs = { [weak list] ats in
@@ -1560,9 +1622,9 @@ enum Pages {
         var end: [Widget] = []
         if own { end.append(iconButton("list-add-symbolic", "Add Songs", "flat") { addSongs() }.align(vertical: GTK_ALIGN_CENTER)) }
         if let start {
-            Nav.show(Nav.page(playlist.name, pageColumn(column), start: start, end: end, shows: .playlist(playlist.id)))
+            Nav.show(Nav.page(playlist.name, pageList(column, list), start: start, end: end, shows: .playlist(playlist.id)))
         } else {
-            Nav.push(playlist.name, pageColumn(column), end: end, shows: .playlist(playlist.id))
+            Nav.push(playlist.name, pageList(column, list), end: end, shows: .playlist(playlist.id))
         }
     }
 
@@ -1595,8 +1657,12 @@ enum Pages {
         keep(art, on: raw(top), as: "art")
         let column = vbox([top])
         if !albums.isEmpty {
-            append(sectionTitle("Albums"), to: column)
-            append(LibraryPages.flow(albums.map { albumTile($0) }), to: column)
+            // The first 60: a broad genre has a thousand, each tile and its
+            // cover made at once. See All has them all, making what shows.
+            let title = "\(genre.name) Albums"
+            let all = albums.count > 60 ? { Nav.push(title, LibraryPages.albumGrid(title) { app.library.albums(inGenre: genre) }) } : nil
+            append(sectionTitle("Albums", seeAll: all), to: column)
+            append(LibraryPages.flow(albums.prefix(60).map { albumTile($0) }), to: column)
         }
         Stats.track(.screen, ["name": "genre"])
         Nav.push(genre.name, pageColumn(column), shows: .genre(genre.id))
@@ -1619,7 +1685,11 @@ enum Pages {
         guard playlist.artwork == nil else { return }
         let key = "\(playlist.id) \(playlist.trackCount ?? -1)"
         if let known = playlistCovers[key] { return art.show(collage: known) }
+        // Held until its songs are in: its tile or row may be gone by then
+        // (songs added to a new playlist make the tiles again).
+        g_object_ref(raw(art.widget))
         Task {
+            defer { g_object_unref(raw(art.widget)) }
             guard let tracks = try? await app.library.tracks(in: playlist) else { return }
             let covers = LibraryIndex.firstCovers(tracks)
             playlistCovers[key] = covers
@@ -1653,9 +1723,8 @@ enum Pages {
         ])
         keep(art, on: raw(top), as: "art")
         let list = trackList(mix.tracks, context: { context })
-        let column = vbox([top, rule(), list.widget])
         Stats.track(.mixOpened)
-        Nav.push(mix.title, pageColumn(column), shows: .mix(mix.id))
+        Nav.push(mix.title, pageList(vbox([top, rule()]), list), shows: .mix(mix.id))
     }
 
     /// A station's page: what it would play, before it plays. Play plays

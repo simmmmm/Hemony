@@ -40,8 +40,8 @@ Mac's, is Linux's window, 1:1 (below).
   so the station learns from it. Each `AudioPlayer` is that class with its
   engine: AVQueuePlayer, or GStreamer in `Linux/App/AudioPlayer.swift`.
   `Linux/App/QueueCheck.swift` checks the rules, run by
-  `dev/linux-errors.sh` and by CI's kit job where libadwaita is
-  (`ci/kit.sh`).
+  `dev/linux-errors.sh` and by CI's kit job, which builds the Linux client
+  too (`ci/kit.sh`).
 - **Native first.** NavigationStack, List, ScrollView with
   LazyVGrid/LazyHStack, `.searchable`, `ContentUnavailableView`, `Menu`,
   `.contextMenu`, `.swipeActions`, `.refreshable`, `.toolbar`, sheets, SF
@@ -422,7 +422,10 @@ Plex's own players. It looks only while it is open: no local network prompt at l
   goes), the `castURL`s with DIDL-Lite for title and cover added
   (AddURIToQueue), played from there
   (x-rincon-queue, Seek TRACK_NR, play mode NORMAL), the first song before
-  the rest so it starts at once. Up Next's changes are made in it
+  the rest so it starts at once. The rest go in beside the other calls,
+  one a call, so Pause and Next do not wait for them; a Stop or a newer
+  load ends that, and a song that fails to go in ends it too: at the last
+  song it holds, the queue loads the next. Up Next's changes are made in it
   (RemoveTrackRangeFromQueue from the first difference, the new songs added
   at the end); where it is, GetPositionInfo's Track; the end, STOPPED after
   PLAYING; at Stop the queue is cleared, so no address with its token stays
@@ -499,7 +502,8 @@ Plex's own players. It looks only while it is open: no local network prompt at l
   Playstate and SetVolume), `CastProtocolTests`, `UPnPTests`; Linux's `JUKEBOX_CHECK=cast`
   against a fake TLS receiver, `JUKEBOX_CHECK=upnp` against a fake Sonos
   (`dev/fake-upnp-renderer.py`, which plays the next by itself: the check
-  stops asking for 12 s and must find it went on and ended there); Linux under Xvfb (`docs/LINUX.md`). No real
+  stops asking for 12 s and must find it went on and ended there; a long
+  queue is paused, skipped, stopped and broken off while it goes in); Linux under Xvfb (`docs/LINUX.md`). No real
   Chromecast yet; the real Sonos found (its room, "Living Room"), never played on.
 
 ## Scrobbling
@@ -603,8 +607,8 @@ Queue; not on a station). A timer of minutes is a deadline the player's own
 ticks look at, not a Timer iOS may suspend in the background; its last 8 s
 fade the music through `level(for:)`, then it pauses and the volume is the
 listener's again. End of Song holds nothing after the song, so it ends by
-itself and the next waits, paused; End of Album goes round no Repeat All and
-starts no Autoplay. On the iPhone in Now Playing's ⋮, saying when it
+itself and the next waits, paused; End of Album goes round no Repeat All,
+stays on no Repeat One and starts no Autoplay. On the iPhone in Now Playing's ⋮, saying when it
 stops, a small moon before ⋮ while set; on the iPad's and the Mac's Full
 Player a moon beside ⋮ with the time left, as Linux's
 (`SleepTimerMenu.swift`); on the Mac also Controls › Sleep Timer. Not in
@@ -705,7 +709,8 @@ Control Center have one): it is doors into the music.
   `App/WidgetDoors.swift` into the App Group `group.com.tijmen.Jukebox`
   (signed in, Your Station on the air, the mixes' ids and titles, their
   covers as 120-pixel JPEGs) when any of it changes, then
-  `WidgetCenter.reloadAllTimelines`. An account switch writes the next
+  `WidgetCenter.reloadAllTimelines`. At a launch it keeps the mixes it had
+  until the new ones are made. An account switch writes the next
   account's (the covers are named by the account's folder too); the last
   account's sign-out empties it. The widget never asks the server and
   holds no credentials. Signed out it says "Sign in in Hemony".

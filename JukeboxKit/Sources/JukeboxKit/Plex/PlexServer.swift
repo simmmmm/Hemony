@@ -683,8 +683,9 @@ struct PlexItem: Decodable {
         grandparentRatingKey = string("grandparentRatingKey"); grandparentTitle = string("grandparentTitle")
         originalTitle = string("originalTitle")
         thumb = string("thumb"); parentThumb = string("parentThumb"); composite = string("composite")
-        index = int("index"); parentIndex = int("parentIndex"); year = int("year"); parentYear = int("parentYear")
-        leafCount = int("leafCount"); childCount = int("childCount"); viewCount = int("viewCount")
+        func count(_ name: String) -> Int? { Plausible.count(int(name)) }
+        index = int("index"); parentIndex = int("parentIndex"); year = count("year"); parentYear = count("parentYear")
+        leafCount = count("leafCount"); childCount = count("childCount"); viewCount = count("viewCount")
         playlistItemID = string("playlistItemID")
         duration = double("duration"); userRating = double("userRating")
         addedAt = double("addedAt"); lastViewedAt = double("lastViewedAt")
@@ -711,7 +712,7 @@ struct PlexItem: Decodable {
         var track = Track(id: ratingKey, name: title ?? "", albumID: parentRatingKey, albumName: parentTitle,
                           artists: artists, albumArtist: albumArtist, genres: genres,
                           year: parentYear ?? year, trackNumber: index, discNumber: parentIndex,
-                          duration: (duration ?? 0) / 1000, imageTag: thumb, albumImageTag: parentThumb,
+                          duration: Plausible.songSeconds(duration.map { $0 / 1000 }) ?? 0, imageTag: thumb, albumImageTag: parentThumb,
                           isFavorite: isFavorite, playCount: viewCount ?? 0,
                           lastPlayed: Self.date(lastViewedAt), dateAdded: Self.date(addedAt),
                           playlistEntryID: playlistItemID,
@@ -740,7 +741,7 @@ struct PlexItem: Decodable {
         // Not a film's or a photo's: /hubs/search looks in every section.
         guard type == "playlist", playlistType.map({ $0 == "audio" }) ?? true, let ratingKey else { return nil }
         return Playlist(id: ratingKey, name: title ?? "", imageTag: composite ?? thumb, trackCount: leafCount,
-                        duration: duration.map { $0 / 1000 }, dateAdded: Self.date(addedAt),
+                        duration: Plausible.listSeconds(duration.map { $0 / 1000 }), dateAdded: Self.date(addedAt),
                         isReadOnly: smart ?? false)
     }
 }

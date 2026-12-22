@@ -65,11 +65,7 @@ final class HistoryStore {
             read = only
         } else {
             let events = readable.flatMap { file, history in
-                (history?.events ?? []).map { event in
-                    var event = event
-                    event.trackID = file.ids.load(event.trackID)
-                    return event
-                }
+                (history?.events ?? []).map(file.ids.loadPlay)
             }.sorted { $0.date < $1.date }
             // Uncut: each account keeps its own 20 000 as its file is
             // written (saveNow), however many the others have.
@@ -148,7 +144,7 @@ final class HistoryStore {
             // Each account's own (all of it with one account on), cut to
             // its own newest 20 000 here.
             for file in files {
-                try? ListeningHistory(events: file.ids.own(snapshot.events, id: \.trackID)).save(to: file.url)
+                try? ListeningHistory(events: file.ids.ownPlays(snapshot.events)).save(to: file.url)
             }
         }
     }

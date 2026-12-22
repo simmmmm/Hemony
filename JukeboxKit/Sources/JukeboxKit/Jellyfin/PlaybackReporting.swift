@@ -87,7 +87,7 @@ extension JellyfinClient {
         return (answer.results ?? []).compactMap { row in
             guard row.count >= 3, let text = row[0], let id = row[1], !id.isEmpty,
                   let date = Self.reportingDate(text, offset: offset) else { return nil }
-            return ServerPlay(date: date, itemID: id, seconds: TimeInterval(row[2] ?? "") ?? 0)
+            return ServerPlay(date: date, itemID: id, seconds: Plausible.songSeconds(TimeInterval(row[2] ?? "")) ?? 0)
         }
     }
 
@@ -114,8 +114,12 @@ extension JellyfinClient {
     }
 
     /// "2026-11-18 19:12:12.4449127", the server's time `offset` ahead of UTC.
+    /// By JellyfinDate: a year is thousands of plays, and a DateFormatter
+    /// made for each is slow. Nil without a time of day to the second,
+    /// which JellyfinDate would take for the start of it.
     static func reportingDate(_ text: String, offset: TimeInterval = 0) -> Date? {
-        reportingFormatter().date(from: String(text.prefix(19)))?.addingTimeInterval(-offset)
+        guard text.utf8.count >= 19 else { return nil }
+        return JellyfinDate.parse(String(text.prefix(19)))?.addingTimeInterval(-offset)
     }
 
     /// A moment as the server writes it, to the second: compared as text

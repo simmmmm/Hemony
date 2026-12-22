@@ -124,6 +124,12 @@ enum UPnPAddress {
         }
     }
 
+    /// This computer itself.
+    static func isLoopback(_ url: URL) -> Bool {
+        guard let host = url.host.map(bare) else { return false }
+        return host == "localhost" || host == "::1" || host.hasPrefix("127.")
+    }
+
     static func sameHost(_ one: URL, _ other: URL) -> Bool {
         guard let a = one.host, let b = other.host else { return false }
         return bare(a) == bare(b)
@@ -251,17 +257,21 @@ enum UPnPXML {
         return result
     }
 
+    /// Without the control characters XML has no way to say: one in a tag's
+    /// title makes the whole call unreadable.
     static func escape(_ text: String) -> String {
         var out = ""
-        out.reserveCapacity(text.count)
-        for character in text {
-            switch character {
+        out.reserveCapacity(text.utf8.count)
+        for scalar in text.unicodeScalars {
+            switch scalar {
             case "&": out += "&amp;"
             case "<": out += "&lt;"
             case ">": out += "&gt;"
             case "\"": out += "&quot;"
             case "'": out += "&apos;"
-            default: out.append(character)
+            case "\t", "\n", "\r": out.unicodeScalars.append(scalar)
+            case "\0"..<" ", "\u{FFFE}", "\u{FFFF}": break
+            default: out.unicodeScalars.append(scalar)
             }
         }
         return out
@@ -273,7 +283,9 @@ enum UPnPXML {
         var rest = Substring(text)
         while let amp = rest.firstIndex(of: "&") {
             out += rest[..<amp]
-            guard let semi = rest[amp...].firstIndex(of: ";"), rest.distance(from: amp, to: semi) <= 10 else {
+            // No further than an entity is long: looked for to the text's end,
+            // an answer of ampersands alone kept a core busy for minutes.
+            guard let semi = rest[amp...].prefix(11).firstIndex(of: ";") else {
                 out += "&"
                 rest = rest[rest.index(after: amp)...]
                 continue
@@ -454,16 +466,16 @@ public enum DIDLLite {
 /// UPnP's "H:MM:SS" (with a fraction at times), both ways.
 public enum UPnPTime {
     public static func string(_ seconds: TimeInterval) -> String {
-        let whole = max(0, Int(seconds.rounded(.down)))
+        let whole = Int(seconds.bounded.rounded(.down))
         return String(format: "%d:%02d:%02d", whole / 3600, whole / 60 % 60, whole % 60)
     }
 
-    /// Nil for "NOT_IMPLEMENTED" and the like.
+    /// Nil for "NOT_IMPLEMENTED" and the like, and for what no song lasts.
     public static func seconds(_ text: String) -> TimeInterval? {
         let parts = text.trimmingCharacters(in: .whitespaces).split(separator: ":")
         guard parts.count == 3, let hours = Double(parts[0]), let minutes = Double(parts[1]),
               let seconds = Double(parts[2]) else { return nil }
-        return hours * 3600 + minutes * 60 + seconds
+        return (hours * 3600 + minutes * 60 + seconds).plausibleSeconds
     }
 }
 
@@ -474,7 +486,16 @@ public struct UPnPRenderer: Sendable {
     public var avTransport: URL
     public var renderingControl: URL?
     /// A test's fake; the network otherwise.
-    var http: any HTTPTransport = URLSessionTransport()
+    var http: any HTTPTransport = UPnPRenderer.network
+
+    /// Every speaker's requests: its redirects stay on it, so none sends
+    /// this device to an address of the speaker's choosing.
+    public static let network: any HTTPTransport = {
+        var transport = URLSessionTransport()
+        transport.staysOnHost = true
+        transport.maximumBytes = maximumBytes
+        return transport
+    }()
 
     public init(avTransport: URL, renderingControl: URL?) {
         self.avTransport = avTransport
@@ -532,7 +553,7 @@ public struct UPnPRenderer: Sendable {
         return Position(elapsed: values["RelTime"].flatMap(UPnPTime.seconds) ?? 0,
                         duration: values["TrackDuration"].flatMap(UPnPTime.seconds),
                         trackURI: values["TrackURI"].flatMap { $0.isEmpty ? nil : $0 },
-                        track: values["Track"].flatMap { Int($0) })
+                        track: values["Track"].flatMap { Int($0) }.flatMap { (1...100_000).contains($0) ? $0 : nil })
     }
 
     // MARK: A Sonos's own queue
@@ -593,7 +614,7 @@ public struct UPnPRenderer: Sendable {
 
     /// One action. A device on the same network answers at once: 5 s is gone.
     public static func call(_ url: URL, _ service: String, _ action: String, _ arguments: [(String, String)],
-                            transport: any HTTPTransport = URLSessionTransport()) async throws -> [String: String] {
+                            transport: any HTTPTransport = UPnPRenderer.network) async throws -> [String: String] {
         var request = URLRequest(url: url, timeoutInterval: 5)
         request.httpMethod = "POST"
         request.setValue("text/xml; charset=\"utf-8\"", forHTTPHeaderField: "Content-Type")
@@ -608,7 +629,7 @@ public struct UPnPRenderer: Sendable {
 
     /// The description at `location`.
     public static func description(at location: URL,
-                                   transport: any HTTPTransport = URLSessionTransport()) async throws -> UPnPDescription {
+                                   transport: any HTTPTransport = UPnPRenderer.network) async throws -> UPnPDescription {
         let response = try await send(URLRequest(url: location, timeoutInterval: 5), transport)
         guard response.status == 200 else { throw UPnPError.http(response.status) }
         guard let description = UPnPDescription(xml: String(decoding: response.body, as: UTF8.self), location: location)
@@ -616,15 +637,19 @@ public struct UPnPRenderer: Sendable {
         return description
     }
 
+    /// Whether `location` is on this computer: no speaker is, so what the
+    /// network names there is not asked.
+    public static func isLoopback(_ location: URL) -> Bool { UPnPAddress.isLoopback(location) }
+
     /// More than any description or answer a speaker gives (a Sonos's
     /// description is some 30 KB).
     static let maximumBytes = 256 * 1024
 
     /// Every request to a speaker: only to an address in the house, its
-    /// redirects as RedirectPolicy lets them go (URLSessionTransport) and
-    /// answered by the host asked, and no bigger than a speaker's answer
-    /// (checked once it is in: Linux's URLSession cannot safely be stopped
-    /// mid-way, HTTPTransport.swift).
+    /// redirects on that host alone (`network`) and answered by it, and no
+    /// bigger than a speaker's answer (Apple's stops there; Linux's
+    /// URLSession cannot safely be stopped mid-way, HTTPTransport.swift, so
+    /// it is checked once it is in).
     static func send(_ request: URLRequest, _ transport: any HTTPTransport) async throws -> HTTPResponse {
         guard let url = request.url, UPnPAddress.isLocal(url) else { throw UPnPError.notLocal }
         let response = try await transport.send(request)

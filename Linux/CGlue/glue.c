@@ -62,13 +62,23 @@ gboolean jb_secret_store(const char *account, const char *json) {
                                       json, NULL, NULL, "account", account, NULL);
 }
 
-char *jb_secret_load(const char *account, gboolean *failed) {
+char *jb_secret_load(const char *account, gboolean *failed, gboolean *locked) {
     GError *error = NULL;
     char *found = secret_password_lookup_sync(schema(), NULL, &error, "account", account, NULL);
     // No item is no error; a keyring that would not answer (locked, gone) is.
     *failed = error != NULL;
+    *locked = FALSE;
     g_clear_error(&error);
-    if (!found) return NULL;
+    if (!found) {
+        // An unlock prompt that was dismissed is no error either: the lookup
+        // finds nothing. The search asks for no unlock and lists what is
+        // locked too, so an item it finds is there but was not read.
+        GList *items = *failed ? NULL : secret_password_search_sync(schema(), SECRET_SEARCH_NONE, NULL, NULL,
+                                                                    "account", account, NULL);
+        *locked = items != NULL;
+        g_list_free_full(items, g_object_unref);
+        return NULL;
+    }
     char *copy = g_strdup(found);
     secret_password_free(found);
     return copy;

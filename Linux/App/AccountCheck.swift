@@ -5,7 +5,10 @@
 // install from before the list (its history and recent stations become its
 // one account's, and a second run moves nothing), each account's history
 // and stations read back after a switch, every saved account's songs kept
-// when another opens, and a sign-out of one taking only its own files.
+// when another opens, and a sign-out of one taking only its own files. Also
+// what a station's session is told of thumbs and a network that comes back,
+// as that needs an account's library, here from its cache, and that the
+// mixes are made once from it.
 //
 // It runs in a folder of its own: XDG_DATA_HOME and XDG_CACHE_HOME are set
 // to a fresh one before anything asks where to write, and the check stops
@@ -15,6 +18,9 @@
 import CAdw
 import CGlue
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 import JukeboxKit
 
 enum AccountCheck {
@@ -163,11 +169,41 @@ enum AccountCheck {
         // (Its stray file, wanted by nothing, went at its own load, as before.)
         expect(files.fileExists(atPath: OfflinePaths.folder(OfflinePaths.account(for: home)).path), "the other's folder stays")
 
+        expect((OfflineDisk.freeBytes() ?? 0) > 0, "the disk says what it has left, for the keep")
+
+        // collections.json is written when the collections change, not at
+        // every song that comes; the manifest is.
+        let folder = OfflinePaths.account(for: home)
+        let chosen = OfflineCollection(album: Album(id: "al-1", name: "Album"), tracks: [Track(id: "song-1", name: "Song")])
+        var state = OfflineDisk.load(folder)
+        state.collections = [chosen]
+        let written = OfflineWritten()
+        OfflineDisk.save(state, of: folder, written: written)
+        expect(OfflineDisk.load(folder).collections == [chosen], "the collections are written, and read back")
+        let list = OfflinePaths.collections(folder), manifest = OfflinePaths.manifest(folder)
+        try? Data("untouched".utf8).write(to: list)
+        try? files.removeItem(at: manifest)
+        OfflineDisk.save(state, of: folder, written: written)
+        expect((try? Data(contentsOf: list)) == Data("untouched".utf8) && files.fileExists(atPath: manifest.path),
+               "a save that changes no collection leaves their file, and writes the manifest")
+        try? files.removeItem(at: list)
+        OfflineDisk.save(state, of: folder, written: written)
+        expect(OfflineDisk.load(folder).collections == [chosen], "a collections file that is gone is written again")
+        state.collections = []
+        OfflineDisk.save(state, of: folder, written: written)
+        expect(OfflineDisk.load(folder).collections.isEmpty, "and so is one that changed")
+
         // The library cache stays at a switch, goes at a sign-out.
         // In Application Support's Libraries now (LibraryStore.cacheFolder), not Caches.
         try? files.createDirectory(at: LibraryStore.cacheURL(for: shared).deletingLastPathComponent(), withIntermediateDirectories: true)
         _ = files.createFile(atPath: LibraryStore.cacheURL(for: shared).path, contents: Data([1]))
+        // Last.fm's answers of the accounts on together: every set with it.
+        let third = account("third678", "anna")
+        let sets = [[home, shared], [shared, home], [home, third]].map { AccountFiles.similarity(set: $0) }
+        for set in sets { try? files.createDirectory(at: set, withIntermediateDirectories: true) }
         AccountFiles.forget(shared)
+        expect(sets.map { files.fileExists(atPath: $0.path) } == [false, false, true],
+               "a sign-out of an account takes the Last.fm answers of every set it was in, and no other")
         expect(!files.fileExists(atPath: LibraryStore.cacheURL(for: shared).path), "a sign-out of an account takes its library cache")
         expect(files.fileExists(atPath: AccountFiles.history(shared).path), "and leaves its history, for a sign-in again")
 
@@ -194,11 +230,210 @@ enum AccountCheck {
         expect(unasked.radioChoiceMade && unasked.enhancesRadio,
                "and once answered, it is on")
 
+        hearts(expect)
+        stationSession(settings, identity, expect)
         twoAccounts(root: root, expect)
 
         print("account check: \(checks - failed.count) of \(checks) passed")
         for what in failed { print("  failed: \(what)") }
         return failed.isEmpty ? 0 : 1
+    }
+
+    /// A heart and a star tapped again before the server answered, against
+    /// a server that answers when told to (LibraryStore.choose).
+    private static func hearts(_ expect: (Bool, String) -> Void) {
+        let slow = SlowServer()
+        let who = ServerCredentials(kind: .subsonic(flavour: .navidrome), serverURL: URL(string: "https://slow.local")!, serverID: "slow01",
+                                    serverName: "Slow", userID: "anna", userName: "anna",
+                                    secret: .subsonicToken(token: "t", salt: "s"))
+        let identity = ClientIdentity(clientName: "Jukebox", clientVersion: "check", deviceName: "Account check", deviceID: "check")
+        let server = MusicServers.open(who, identity: identity, transport: slow)
+        let song = ItemRef.track("song-1")
+        try? LibraryCache.save(CachedLibrary(savedAt: Date(), tracks: [Track(id: "song-1", name: "Song")], albums: [],
+                                             artists: [], playlists: [], genres: []), to: LibraryStore.cacheURL(for: who))
+        let library = LibraryStore()
+        func turn(until done: () -> Bool) {
+            let deadline = Date().addingTimeInterval(10)
+            while !done(), Date() < deadline {
+                if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+            }
+        }
+        var isOpen = false
+        Task { @MainActor in
+            await library.open(server: server)
+            isOpen = true
+        }
+        turn { isOpen && !library.tracks.isEmpty }
+
+        /// `taps` one after another, the first answered only after the last
+        /// came; `answers` in the order the server is asked.
+        func tap<Choice: Sendable>(_ taps: [Choice], answers: [Bool],
+                                   _ choose: @escaping @MainActor (Choice) async -> Bool) -> [String] {
+            slow.reset(answers)
+            var left = taps.count
+            for tap in taps {
+                Task { @MainActor in
+                    _ = await choose(tap)
+                    left -= 1
+                }
+                // Each is on its way before the next, as two taps are.
+                let soon = Date().addingTimeInterval(0.05)
+                turn { Date() > soon }
+            }
+            slow.go()
+            turn { left == 0 }
+            return slow.asked
+        }
+        func heart(_ taps: [Bool], answers: [Bool]) -> [String] {
+            tap(taps, answers: answers) { await library.setFavorite($0, item: song) }
+        }
+        expect(heart([true, false], answers: [true, true]) == ["star", "unstar"] && !library.isFavorite(song),
+               "a heart on and off again: asked in order, and off")
+        expect(heart([true, false], answers: [true, false]) == ["star", "unstar"] && library.isFavorite(song),
+               "and off refused: on, as the server has it")
+        expect(heart([false, true], answers: [false, false]) == ["unstar", "star"] && library.isFavorite(song),
+               "both refused: as it was")
+        expect(heart([false, true, false], answers: [true, true]) == ["unstar", "unstar"] && !library.isFavorite(song),
+               "three taps: the one in the middle is not sent")
+        func rate(_ taps: [Int], answers: [Bool]) -> [String] {
+            tap(taps, answers: answers) { await library.setRating($0, item: song) }
+        }
+        expect(rate([2, 4, 5], answers: [true, true]) == ["setRating 2", "setRating 5"] && library.rating(song) == 5,
+               "stars the same: the last one stays")
+        expect(rate([2, 4], answers: [true, false]).count == 2 && library.rating(song) == 2,
+               "and the last refused: the stars the server took")
+        library.reset()
+    }
+
+    /// Kept to the end: the engine's timer goes on for as long as the app.
+    private static var stationPlayer: AudioPlayer?
+
+    /// What the radio's session is told (RadioController), against a copy
+    /// of it told by hand: the same seed and the same words give the same
+    /// songs ahead, so one word more, or in another order, shows.
+    private static func stationSession(_ settings: AppSettings, _ identity: ClientIdentity, _ expect: (Bool, String) -> Void) {
+        // The songs' address: a port that takes the connection and never
+        // answers, so the engine waits and no error moves the queue on.
+        let port = socket(AF_INET, Int32(SOCK_STREAM.rawValue), 0)
+        defer { close(port) }
+        var address = sockaddr_in()
+        address.sin_family = sa_family_t(AF_INET)
+        address.sin_addr.s_addr = inet_addr("127.0.0.1")
+        var size = socklen_t(MemoryLayout<sockaddr_in>.size)
+        withUnsafeMutablePointer(to: &address) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                _ = bind(port, $0, size)
+                _ = listen(port, 64)
+                _ = getsockname(port, $0, &size)
+            }
+        }
+        let account = ServerCredentials(kind: .jellyfin, serverURL: URL(string: "http://127.0.0.1:\(UInt16(bigEndian: address.sin_port))")!,
+                                        serverID: "silent", serverName: "silent", userID: "anna", userName: "anna",
+                                        secret: .jellyfinToken("t"))
+
+        func until(_ done: () -> Bool) {
+            let deadline = Date().addingTimeInterval(20)
+            while !done(), Date() < deadline {
+                if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+            }
+        }
+
+        // Ten artists of twelve songs, in three genres, read while the clock
+        // ran an hour ahead.
+        let genres = [["Rock"], ["Rock", "Indie"], ["Folk"]]
+        let songs = (0..<120).map { k -> Track in
+            let artist = ArtistRef(id: "a\(k / 12)", name: "Artist \(k / 12)")
+            return Track(id: "s\(k)", name: "Song \(k)", albumID: "al\(k / 6)", albumName: "Album \(k / 6)", artists: [artist],
+                         albumArtist: artist, genres: genres[(k / 12) % 3], year: 2000, trackNumber: k % 6 + 1, duration: 200)
+        }
+        let part = CachedLibrary(savedAt: Date().addingTimeInterval(3600), tracks: songs, albums: [], artists: [], playlists: [], genres: [])
+        try? FileManager.default.createDirectory(at: LibraryStore.cacheURL(for: account).deletingLastPathComponent(),
+                                                 withIntermediateDirectories: true)
+        _ = try? LibraryCache.save(part, to: LibraryStore.cacheURL(for: account))
+        let server = MusicServers.open(account, identity: identity)
+        let library = LibraryStore()
+        Task { @MainActor in await library.open(server: server) }
+        until { !library.tracks.isEmpty }
+        settings.adventurousness = 0.35
+        let history = HistoryStore()
+        let mixes = MixStore()
+        var made = false
+        Task { @MainActor in
+            await mixes.rebuild(library: library, history: history, settings: settings)
+            made = true
+        }
+        until { made }
+        expect(made && !mixes.isBuilding, "the mixes are made once, though the library's date lies ahead")
+        let builtAt = mixes.builtAt
+        made = false
+        Task { @MainActor in
+            await mixes.rebuildIfStale(library: library, history: history, settings: settings)
+            made = true
+        }
+        until { made }
+        expect(mixes.builtAt == builtAt, "nor again while it is the same library")
+        mixes.reset() // ends a build still going round
+        let player = AudioPlayer(settings: settings, history: history)
+        let radio = RadioController(player: player, library: library, history: history, settings: settings)
+        stationPlayer = player
+        player.radio = radio
+        player.library = library
+        player.server = server
+        defer {
+            player.stop()
+            radio.stop()
+        }
+        func ahead() -> [ItemID] { player.upNext.map(\.track.id) }
+
+        // A station from a song, which opens it.
+        radio.start(radio.station(for: .track("s0")))
+        until { player.current != nil }
+        guard var session = radio.session, let first = player.currentTrack, ahead().count == RadioController.ahead else {
+            expect(false, "a station starts, with \(RadioController.ahead) ahead")
+            return
+        }
+        expect(first.id == "s0", "a song's station opens with the song")
+
+        // A thumbs up: what was queued goes back, then the thumb.
+        session.returnUnplayed(ahead())
+        session.record(.liked(first.id))
+        var expected = session.next(RadioController.ahead).map(\.id)
+        radio.like(first)
+        expect(ahead() == expected, "a thumbs up is told once the songs ahead are back")
+
+        // A thumbs down on the song playing: the thumb alone, though the
+        // player moves on, and the song's own end is in the history.
+        player.engineRuns(true)
+        session.returnUnplayed(Array(expected.dropFirst()))
+        session.record(.disliked(first.id))
+        let next = expected[0]
+        expected = session.next(RadioController.ahead).map(\.id)
+        radio.dislike(first)
+        expect(player.currentTrack?.id == next, "a thumbs down moves on")
+        expect(ahead() == expected, "and is told alone, not as a skip too")
+        expect(history.history.events.suffix(2).map(\.outcome) == [.skipped, .disliked], "the history has both")
+
+        // The network came back: the station goes on, and does not open again.
+        radio.start(radio.station(for: .track("s0")))
+        until { player.currentTrack?.id == "s0" }
+        let before = player.upNext.map(\.id)
+        radio.connectivityChanged()
+        until { player.upNext.map(\.id) != before }
+        expect(ahead().count == RadioController.ahead && !ahead().contains("s0"),
+               "back online, a song's station does not play the song again")
+
+        // The dial let go while the first songs are chosen, or chosen again.
+        radio.start(radio.station(for: .personal))
+        settings.adventurousness = 0.9
+        radio.adventurousnessChanged()
+        until { player.context?.station?.seed == .personal }
+        expect(radio.session?.settings.adventurousness == 0.9, "the dial moved as a station starts is its dial")
+        let started = player.upNext.map(\.id)
+        radio.connectivityChanged()
+        settings.adventurousness = 0.1
+        radio.adventurousnessChanged()
+        until { player.upNext.map(\.id) != started }
+        expect(radio.session?.settings.adventurousness == 0.1, "and as one goes on after the network came back")
     }
 
     /// Two accounts on at once, one library (docs/MULTI-SERVER.md step 4),
@@ -309,7 +544,7 @@ enum AccountCheck {
         // Navidrome's, and the song still plays. A TV is handed Jellyfin's
         // song alone while the next would come from Navidrome: a mixed
         // queue goes one song at a time (section 6).
-        let songs = app.library.copies.keys.prefix(2).compactMap { app.library.track(id: $0) }
+        let songs = Array(app.library.copies.keys.lazy.compactMap { app.library.track(id: $0) }.prefix(2))
         if songs.count == 2 {
             func port(_ track: Track) -> Int? {
                 app.player.address(of: QueueEntry(track: track), playSessionID: "check")?.port
@@ -494,4 +729,43 @@ private final class CaptureRemote: RemotePlayer {
     func setVolume(_ level: Double) async throws {}
     func stop() async {}
     func status() async throws -> RemoteStatus { RemoteStatus() }
+}
+
+/// A Subsonic server that holds each heart and star until told to answer,
+/// and knows no other call.
+private final class SlowServer: HTTPTransport, @unchecked Sendable {
+    private let lock = NSLock()
+    private var answers: [Bool] = []
+    private var calls: [String] = []
+    private var isHeld = true
+
+    /// What was asked, in order: "star", "setRating 4".
+    var asked: [String] { lock.withLock { calls } }
+
+    func reset(_ answers: [Bool]) {
+        lock.withLock {
+            self.answers = answers
+            calls = []
+            isHeld = true
+        }
+    }
+
+    func go() { lock.withLock { isHeld = false } }
+
+    func send(_ request: URLRequest) async throws -> HTTPResponse {
+        guard let url = request.url else { throw URLError(.badURL) }
+        let name = url.deletingPathExtension().lastPathComponent
+        var isTaken = false
+        if ["star", "unstar", "setRating"].contains(name) {
+            let stars = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "rating" }?.value
+            isTaken = lock.withLock {
+                calls.append(name + (stars.map { " " + $0 } ?? ""))
+                return answers.isEmpty ? false : answers.removeFirst()
+            }
+            while lock.withLock({ isHeld }) { try await Task.sleep(for: .milliseconds(5)) }
+        }
+        let body = isTaken ? #"{"subsonic-response":{"status":"ok","version":"1.16.1"}}"#
+            : #"{"subsonic-response":{"status":"failed","version":"1.16.1","error":{"code":0,"message":"no"}}}"#
+        return HTTPResponse(status: 200, body: Data(body.utf8), url: url)
+    }
 }

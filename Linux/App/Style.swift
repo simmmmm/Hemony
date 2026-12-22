@@ -231,6 +231,13 @@ enum Style {
         /* min-width: an empty list's least stays 0 under its -16 of margin. */
         listview.rows { margin: 0 -8px; min-width: 16px; }
         listview.rows > row { padding: 0 8px; }
+        /* The songs under a page's head (Parts.swift's pageList): the list the
+           page's width, its rows on the page's margin, 40 or 24, less the 8
+           of their hover; the head its first row, with margins of its own. */
+        listview.rows.headed { margin: 0; padding-bottom: 40px; }
+        listview.rows.headed > row { margin: 0 32px; }
+        listview.rows.headed.narrow > row { margin: 0 16px; }
+        listview.rows.headed > row.head { margin: 0; padding: 0; background: none; }
         .track-row { min-height: \(px(Tokens.Row.wideNumbered)); }
         /* Songs picked with Ctrl or Shift (TrackPicks): libadwaita's own
            selected row, not the accent, which means on air. */

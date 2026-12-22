@@ -146,7 +146,8 @@ listener's scrobbles.
   its accent still finds the right one. An artist the lookup names
   together with another (a duet), or not at all, is kept as "not found"
   for 30 days, as Last.fm's empty answers were.
-- One request a second to the labs host, one every two seconds to
+- One request a second to the labs host, the sound lookup's
+  (`SoundService`) included, and one every two seconds to
   MusicBrainz: its limit is per address, shared by the devices of a home.
   A "busy" from MusicBrainz is asked again after 4, 8 and 16 seconds
   before the radio rests.
@@ -1088,8 +1089,10 @@ The library is RadioFixtures' unless said.
 - **The app** (`RadioController`):
   - a station holds 15 ahead (`RadioController.ahead`), topped up below
     11: enough to see what comes and take one out first (20 November 2026);
-  - after a skip or a thumbs: `record`, then `returnUnplayed(queued ids)`,
-    then `next(n)`;
+  - after a skip or a thumbs: `returnUnplayed(queued ids)`, then `record`
+    (so its fade starts from where the station then stands), then
+    `next(n)`; the end of the song a thumbs down skips is not told beside
+    the thumb;
   - after a song taken out of Up Next (`PlayQueue.removeUpcoming`):
     `record(.removed)`, `returnUnplayed` of it, `ruledOut(queued)` out and
     returned too, then `next` to 15 at the end: the rows the listener is
@@ -1103,6 +1106,9 @@ The library is RadioFixtures' unless said.
     stays off the radio for half a year;
   - pass `history.trackIDs(since: now − noRepeatHours, in: snapshot)` as
     `recentlyPlayed`;
+  - a session made for a station already playing (the network came back,
+    taken over from another device, accounts turned on or off) is made with
+    `joining`, so it does not open with its seed song again;
   - Last.fm's similar tracks at a weight of about 0.8 via `addCandidates`;
   - Last.fm's later tags and graph via `takeUp`, then `returnUnplayed`
     and `next`;

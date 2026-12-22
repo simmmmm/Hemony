@@ -178,7 +178,7 @@ struct DownloadedView: View {
     /// longer has are left out.
     private var keptTracks: [Track] {
         let fetching = offline.wanted
-            .filter { $0.reasons.contains(.kept) && offline.fetchProgress(of: $0.trackID) != nil }
+            .filter { $0.reasons.contains(.kept) && offline.fetching.contains($0.trackID) }
             .map(\.trackID)
         return (fetching + offline.keptTrackIDs.filter { !fetching.contains($0) })
             .compactMap { library.track(id: $0) }

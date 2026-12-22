@@ -35,7 +35,7 @@ public actor ListenBrainzClient: SimilaritySource {
     let userAgent: String
     var minimumInterval: Duration = .seconds(1)
     var musicBrainzInterval: Duration = .seconds(2)
-    private var nextSlot: ContinuousClock.Instant?
+    let labsPacer: RequestPacer
     private var nextMusicBrainzSlot: ContinuousClock.Instant?
     /// By NameKey.artist, from `prepare`: the artist's MusicBrainz ID, or
     /// "" when the lookup did not name them alone. In memory: the service
@@ -57,7 +57,8 @@ public actor ListenBrainzClient: SimilaritySource {
 
     public init(userAgent: String = LRCLIBClient.userAgent(
                     appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1"),
-                transport: any HTTPTransport = URLSessionTransport()) {
+                transport: any HTTPTransport = URLSessionTransport(), labsPacer: RequestPacer = .labs) {
+        self.labsPacer = labsPacer
         self.userAgent = userAgent
         self.transport = transport
     }
@@ -213,7 +214,11 @@ public actor ListenBrainzClient: SimilaritySource {
         request.timeoutInterval = 30
         request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        try await waitForSlot(musicBrainz: request.url?.host == "musicbrainz.org")
+        if request.url?.host == "musicbrainz.org" {
+            try await waitForMusicBrainz()
+        } else {
+            try await labsPacer.wait(minimumInterval)
+        }
         let response = try await transport.send(request)
         switch response.status {
         case 200..<300: return response.body
@@ -235,16 +240,10 @@ public actor ListenBrainzClient: SimilaritySource {
         }
     }
 
-    private func waitForSlot(musicBrainz: Bool) async throws {
+    private func waitForMusicBrainz() async throws {
         let clock = ContinuousClock()
-        let slot: ContinuousClock.Instant
-        if musicBrainz {
-            slot = max(clock.now, nextMusicBrainzSlot ?? clock.now)
-            nextMusicBrainzSlot = slot.advanced(by: musicBrainzInterval)
-        } else {
-            slot = max(clock.now, nextSlot ?? clock.now)
-            nextSlot = slot.advanced(by: minimumInterval)
-        }
+        let slot = max(clock.now, nextMusicBrainzSlot ?? clock.now)
+        nextMusicBrainzSlot = slot.advanced(by: musicBrainzInterval)
         if slot > clock.now { try await clock.sleep(until: slot, tolerance: nil) }
         try Task.checkCancellation()
     }

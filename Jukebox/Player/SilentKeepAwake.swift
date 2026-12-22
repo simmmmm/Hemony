@@ -5,15 +5,61 @@ import AVFoundation
 /// Hemony the playing app while its music plays on another device
 /// (AudioPlayer.followElsewhere). Zeros, not a quiet volume, so nothing is
 /// heard even on the phone's own speaker.
+///
+/// The system stops the engine for a call, and when the output changes
+/// (AirPods connecting may do it): it is started again after both. While
+/// another app has the sound it stays off, until that app lets go of it or
+/// the music elsewhere is paused and played again.
 final class SilentKeepAwake {
-    private let engine = AVAudioEngine()
-    private let node = AVAudioPlayerNode()
+    private var engine = AVAudioEngine()
+    private var node = AVAudioPlayerNode()
     private var buffer: AVAudioPCMBuffer?
+    private var configurationToken: (any NSObjectProtocol)?
+    /// Between an interruption's two ends the sound is another's: a change
+    /// of output then does not take it back.
+    private var isInterrupted = false
+
+    init() { watchConfiguration() }
 
     var isOn = false {
         didSet {
             guard isOn != oldValue else { return }
+            isInterrupted = false
             if isOn { start() } else { stop() }
+        }
+    }
+
+    func interruptionBegan() { isInterrupted = true }
+
+    func interruptionEnded() {
+        isInterrupted = false
+        restartIfNeeded()
+    }
+
+    /// The media services restarted: an engine made before is dead.
+    func rebuild() {
+        engine = AVAudioEngine()
+        node = AVAudioPlayerNode()
+        buffer = nil
+        isInterrupted = false
+        watchConfiguration()
+        if isOn { start() }
+    }
+
+    private func restartIfNeeded() {
+        guard isOn, !isInterrupted, !engine.isRunning else { return }
+        node.stop()
+        start()
+    }
+
+    private func watchConfiguration() {
+        if let configurationToken { NotificationCenter.default.removeObserver(configurationToken) }
+        configurationToken = NotificationCenter.default.addObserver(
+            forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.restartIfNeeded()
+            }
         }
     }
 

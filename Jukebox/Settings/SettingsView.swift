@@ -667,7 +667,7 @@ private struct SettingsDownloadsSection: View {
                 Button("Remove All Downloads", role: .destructive) {
                     isConfirmingRemoveAll = true
                 }
-                .disabled(offline.songCount == 0 && offline.queuedCount == 0)
+                .disabled(offline.songCount == 0 && !offline.hasQueue)
                 .confirmationDialog("Remove all downloads from this \(Device.model)?",
                                     isPresented: $isConfirmingRemoveAll, titleVisibility: .visible) {
                     Button("Remove All Downloads", role: .destructive) {
@@ -727,13 +727,9 @@ private struct SettingsDownloadsSection: View {
         case .network?: return "Waiting for a Connection"
         case .notAllowed?: return "Paused"
         case nil:
-            if offline.isLowPower && !hasChosenQueued { return "Paused in Low Power Mode" }
+            if offline.isLowPower && !offline.hasChosenQueued { return "Paused in Low Power Mode" }
             return "Downloading"
         }
-    }
-
-    private var hasChosenQueued: Bool {
-        offline.wanted.contains { $0.isChosen }
     }
 }
 

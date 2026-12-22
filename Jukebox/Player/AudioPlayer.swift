@@ -14,8 +14,9 @@
 // its new current item is the preloaded one, and the queue follows
 // (`engineCurrentItemChanged`).
 //
-// Offline, a song that streamed is left once what it had loaded runs out
-// (`watchOfflineStall`); the rest of offline is the queue's.
+// Offline, or its server silent, a song that streamed is left once what it
+// had loaded runs out (`watchOfflineStall`); the rest of offline is the
+// queue's.
 
 import AVFoundation
 import Foundation
@@ -61,6 +62,8 @@ final class AudioPlayer: PlayQueue {
     private var timeObserver: Any?
     /// Offline, waiting on a song that streamed: left after a moment.
     private var stallTask: Task<Void, Never>?
+    /// Waiting on a stream while its server should answer: is it there?
+    private var waitCheck: Task<Void, Never>?
 
     override init(settings: AppSettings, history: HistoryStore) {
         network = NetworkCost()
@@ -176,8 +179,11 @@ final class AudioPlayer: PlayQueue {
         preloaded = nil
         let playSessionID = UUID().uuidString
         guard let wanted, let current = playingItem,
-              engine.items().contains(where: { $0 === current }),
-              let url = address(of: wanted, playSessionID: playSessionID) else { return }
+              engine.items().contains(where: { $0 === current }) else { return }
+        guard let url = address(of: wanted, playSessionID: playSessionID) else {
+            askHomeForPreload(wanted, playSessionID: playSessionID)
+            return
+        }
         let loaded = makeLoaded(url, entryID: wanted.id, playSessionID: playSessionID)
         guard engine.canInsert(loaded.item, after: current) else { return }
         engine.insert(loaded.item, after: current)
@@ -313,6 +319,7 @@ final class AudioPlayer: PlayQueue {
         let buffering = status == .waitingToPlayAtSpecifiedRate
         if isBuffering != buffering { isBuffering = buffering }
         if buffering { watchOfflineStall() }
+        checkServerIfWaiting(buffering)
         // Playing while waiting for the network too: the button shows Pause.
         showPlaying(status != .paused, justStarted: justStarted)
         publishPlayback()
@@ -362,7 +369,7 @@ final class AudioPlayer: PlayQueue {
         guard let item = playingItem, ObjectIdentifier(item) == id else { return }
         // Preloaded: the engine moves on by itself, and
         // engineCurrentItemChanged follows it. (Repeat One preloads nothing.)
-        if repeatMode != .one, let preloaded, engine.items().contains(where: { $0 === preloaded.item }) { return }
+        if !repeatsOne, let preloaded, engine.items().contains(where: { $0 === preloaded.item }) { return }
         entryEnded()
     }
 
@@ -433,15 +440,24 @@ final class AudioPlayer: PlayQueue {
     /// another device (Play On): a call here does not stop it there, nor
     /// leave the queue to load there paused next.
     private func interruption(type rawType: UInt?, options rawOptions: UInt?) {
-        guard playingElsewhere == nil, let rawType,
-              let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
+        guard let rawType, let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
+        guard playingElsewhere == nil else {
+            // The silence that keeps the phone awake did stop here.
+            if type == .began { keepAwake.interruptionBegan() } else if type == .ended { keepAwake.interruptionEnded() }
+            return
+        }
         switch type {
         case .began:
             resumeAfterInterruption = wantsToPlay
             wantsToPlay = false
         case .ended:
             let options = AVAudioSession.InterruptionOptions(rawValue: rawOptions ?? 0)
-            if resumeAfterInterruption, options.contains(.shouldResume) { resume() }
+            // The sleep timer ran out meanwhile, unseen as the ticks rest:
+            // it ends now and the music stays off. Only a Play by hand
+            // after the deadline goes on (`resume`).
+            let slept = sleepDeadline.map { $0 <= Date() } ?? false
+            checkSleep()
+            if !slept, resumeAfterInterruption, options.contains(.shouldResume) { resume() }
             resumeAfterInterruption = false
         @unknown default:
             break
@@ -469,12 +485,14 @@ final class AudioPlayer: PlayQueue {
         timeObserver = nil
         observations = []
         stallTask?.cancel()
+        waitCheck?.cancel()
         isSeeking = false
         pendingSeek = nil
         playingLoaded = nil
         preloaded = nil
         engine = AVQueuePlayer()
         setUpEngine()
+        keepAwake.rebuild()
         guard playingElsewhere == nil, let entry = current, let playing else { return }
         let play = wantsToPlay
         let position = elapsed
@@ -573,21 +591,41 @@ final class AudioPlayer: PlayQueue {
         if isBuffering { watchOfflineStall() }
     }
 
-    /// Offline, a song that streams stops when what it had loaded runs out,
-    /// and AVPlayer would wait for the network for ever: after three seconds
-    /// of waiting it is left for its kept copy when it streamed past one
-    /// (`fallBackToKept`), else for the next song on the phone.
+    /// A song waits on its stream for ten seconds with the network up: its
+    /// server may have gone without a word, which AVPlayer takes long to
+    /// say. The servers are asked (`checkServer`); one that is silent comes
+    /// back through `connectivityChanged` to `watchOfflineStall`. One that
+    /// answers is only slow, and the song goes on waiting.
+    private func checkServerIfWaiting(_ waiting: Bool) {
+        waitCheck?.cancel()
+        waitCheck = nil
+        guard waiting else { return }
+        waitCheck = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(10))
+            guard !Task.isCancelled, let self, self.isBuffering, self.playingElsewhere == nil,
+                  let entry = self.current, let offline = self.offline,
+                  !offline.has(entry.track.id) || self.streamsPastKept(entry),
+                  offline.answers(self.playedAs(entry).track.id) else { return }
+            offline.checkServer()
+        }
+    }
+
+    /// Offline, or with its server silent while another answers, a song
+    /// that streams stops when what it had loaded runs out, and AVPlayer
+    /// would wait for the network for ever: after three seconds of waiting
+    /// it is left for its kept copy when it streamed past one
+    /// (`fallBackToKept`), else for the next song that can play.
     private func watchOfflineStall() {
-        guard let offline, offline.isOffline, let entry = current,
+        guard let offline, let entry = current, !offline.answers(playedAs(entry).track.id),
               !offline.has(entry.track.id) || streamsPastKept(entry) else { return }
         let entryID = entry.id
         stallTask?.cancel()
         stallTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(3))
-            guard !Task.isCancelled, let self, self.isBuffering, self.current?.id == entryID,
-                  self.offline?.isOffline == true else { return }
-            if let entry = self.current, let index = self.currentIndex,
-               self.fallBackToKept(entry, at: index, play: self.wantsToPlay) { return }
+            guard !Task.isCancelled, let self, self.isBuffering,
+                  let entry = self.current, entry.id == entryID,
+                  self.offline?.answers(self.playedAs(entry).track.id) == false else { return }
+            if let index = self.currentIndex, self.fallBackToKept(entry, at: index, play: self.wantsToPlay) { return }
             self.next()
         }
     }

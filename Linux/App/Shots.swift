@@ -114,6 +114,7 @@ enum Shots {
             await step("08-playlists", wait: 2)
             await hovering([find(visiblePage(), { gtk_widget_has_css_class($0, "tile") != 0 })], "08a-playlists-hover")
             await playlistPicked()
+            await longPlaylist()
             // Search, through the header's fields themselves: Ctrl+F with
             // nothing searched yet; typed in Playlists' field, which goes to
             // the Search page; Enter twice; emptied, the searches kept; a
@@ -664,6 +665,19 @@ enum Shots {
         }
         picked.picks.clear()
         adw_navigation_view_pop(ptr(Nav.view))
+    }
+
+    /// A playlist of 300 songs at its end (07d): the last songs are there, as
+    /// GTK makes 200 rows at most in a list that is not its scroller's own.
+    /// Made on the fake server for the picture, and gone after it.
+    private static func longPlaylist() async {
+        guard let playlist = try? await app.library.createPlaylist(named: "Long", with: Array(app.library.tracks.prefix(300)))
+        else { return }
+        Pages.open(playlist)
+        try? await Task.sleep(for: .seconds(2))
+        await scrolled(visiblePage(), to: 1, "07d-playlist-end")
+        adw_navigation_view_pop(ptr(Nav.view))
+        try? await app.library.delete(playlist)
     }
 
     /// The primary menu: the accounts, Add Account…, Sign Out… (16f).

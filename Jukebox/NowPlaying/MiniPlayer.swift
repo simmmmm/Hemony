@@ -200,6 +200,7 @@ struct MiniPlayer: View {
     static let fling: CGFloat = 140
     /// The words follow the finger at this part of its way, and no further
     /// than `slide`: they lean the way the song goes, and come back.
+    // grid-ok: a share of the way, not a distance.
     static let follow: CGFloat = 0.4
     static let slide: CGFloat = 36
 
@@ -747,6 +748,7 @@ struct TabRow: View {
                     .lineLimit(1)
             }
             .foregroundStyle(isShown ? AnyShapeStyle(Color(playingAccent.accent)) : AnyShapeStyle(.secondary))
+            // grid-ok: the system's own tab bar is 49 high.
             .frame(maxWidth: .infinity, minHeight: 49)
             .contentShape(.rect)
         }
@@ -840,7 +842,7 @@ struct MiniPlayerCover: View {
         // to learn whether the server has a cover at all.
         .task(id: url) {
             guard let url else { return }
-            let image = await ImagePipeline.shared.image(for: url)
+            let image = await ImagePipeline.shared.image(for: url, maxPixelSize: pixels)
             guard !Task.isCancelled else { return }
             if image == nil, ImagePipeline.shared.isMissing(url) { missingURL = url }
         }
@@ -848,8 +850,10 @@ struct MiniPlayerCover: View {
 
     private var url: URL? {
         guard let artwork = player.currentTrack?.artwork, let server = app.server else { return nil }
-        return server.artworkURL(artwork, maxPixelSize: ImagePipeline.bucket(Int(size * displayScale)))
+        return server.artworkURL(artwork, maxPixelSize: pixels)
     }
+
+    private var pixels: Int { ImagePipeline.bucket(Int(size * displayScale)) }
 
     private var hasNoCover: Bool {
         guard player.currentTrack != nil else { return false }

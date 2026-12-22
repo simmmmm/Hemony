@@ -65,6 +65,25 @@ struct AccountTagTests {
         #expect(ListeningHistory(events: many).events.first?.trackID == "t5000")
     }
 
+    /// A play on a song's station names that song in the station's id too:
+    /// a tag left there found no station once the other account was off.
+    @Test func aStationsIdInTheHistoryIsTheAccountsOwn() {
+        func play(_ track: String, on station: String?) -> PlayEvent {
+            PlayEvent(trackID: track, date: Date(timeIntervalSince1970: 1_000), listened: 200, duration: 200, outcome: .completed, stationID: station)
+        }
+        let mine = Self.tag.wrap("s1"), ids = AccountIDs(Self.tag)
+        let memory = [play(mine, on: "track-" + mine), play(mine, on: "album-" + Self.tag.wrap("al:1")), play(mine, on: "genre-folk"),
+                      play(mine, on: nil), play(mine, on: "track-" + Self.other.wrap("s9")), play(Self.other.wrap("s9"), on: "track-" + mine)]
+        let kept = ids.ownPlays(memory)
+        #expect(kept.map(\.trackID) == Array(repeating: "s1", count: 5))
+        #expect(kept.map(\.stationID) == ["track-s1", "album-al:1", "genre-folk", nil, "track-s9"])
+        #expect(kept.prefix(4).map { ids.loadPlay($0) } == Array(memory.prefix(4)))
+        // A file from before, its station's id written with the tag.
+        #expect(ids.loadPlay(play("s1", on: "track-" + mine)).stationID == "track-" + mine)
+        // One account on: as it is.
+        #expect(AccountIDs(nil).ownPlays(memory) == memory && ids.loadPlay(kept[2]).stationID == "genre-folk")
+    }
+
     /// Every field set, so a field the walk forgets shows.
     static func track(_ id: String) -> Track {
         var track = Track(

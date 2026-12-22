@@ -71,6 +71,54 @@ struct PlayStateWindowTests {
         #expect(kept.deviceToStop(now: now) == nil)
     }
 
+    private func playlist(_ count: Int) -> Station {
+        let ids = (0..<count).map { String(format: "%032x", $0) }
+        return Station(id: "collection:p", seed: .collection(id: "p", name: "Road Trip", trackIDs: ids), title: "Road Trip Radio")
+    }
+
+    private func saved(_ station: Station) -> PlayState {
+        PlayState(deviceID: "a", deviceName: "A", isPlaying: true, queue: (0..<200).map { String(format: "%032x", $0) },
+                  index: 20, position: 12, station: station)
+    }
+
+    @Test("A long playlist's station is saved with 100 of its songs, in order, the same ones each time")
+    func longPlaylist() throws {
+        let whole = playlist(2_000)
+        let state = saved(whole)
+        let station = try #require(state.station)
+        guard case let .collection(id, name, trackIDs) = station.seed, case let .collection(_, _, all) = whole.seed else {
+            Issue.record("not a playlist's station")
+            return
+        }
+        #expect(id == "p" && name == "Road Trip" && station.id == whole.id && station.title == whole.title)
+        #expect(trackIDs.count == 100 && trackIDs.first == all.first && trackIDs == trackIDs.sorted())
+        #expect(Set(trackIDs).count == 100 && Set(trackIDs).isSubset(of: all))
+        #expect(saved(whole).station == station)
+        #expect(saved(station).station == station, "saved again by the device that took it over: the same")
+        #expect(try JSONEncoder().encode(state).count < 12_000)
+        // Read by any version: the same JSON, a shorter list.
+        #expect(try JSONDecoder().decode(PlayState.self, from: JSONEncoder().encode(state)) == state)
+    }
+
+    @Test("Other stations are saved as they are")
+    func otherStations() {
+        let short = playlist(12)
+        #expect(saved(short).station == short)
+        let own = Station(seed: .personal, snapshot: .empty)
+        #expect(saved(own).station == own)
+    }
+
+    @Test("Going on with a long playlist's station: this device's whole one, else as it came")
+    func wholeStation() throws {
+        let whole = playlist(2_000)
+        let sample = try #require(saved(whole).station)
+        #expect(PlayState.whole(sample, kept: whole) == whole)
+        #expect(PlayState.whole(sample, kept: nil) == sample)
+        // One an older version saved whole, or a short one, is the newest there is.
+        #expect(PlayState.whole(playlist(1_900), kept: whole) == playlist(1_900))
+        #expect(PlayState.whole(playlist(12), kept: whole) == playlist(12))
+    }
+
     @Test("A newer client's station this build does not know is no station; the rest, the taking over too, reads")
     func unknownStation() throws {
         var saved = state(count: 3, index: 1)
@@ -122,9 +170,10 @@ struct PlayStateServerTests {
         #expect(again.deviceName == "iPhone" && again.trackIDs == Array(queue.reversed()) && again.index == 0)
     }
 
-    @Test("A station that played comes back with its queue (Jellyfin keeps it)")
+    @Test("A station that played comes back with its queue (Jellyfin keeps it)",
+          .enabled(if: TestServers.available.contains { $0.name == "Jellyfin" }))
     func station() async throws {
-        guard let jellyfin = TestServers.available.first(where: { $0.name == "Jellyfin" }) else { return }
+        let jellyfin = try #require(TestServers.available.first { $0.name == "Jellyfin" })
         let server = try await jellyfin.open()
         let ids = try await server.allTracks(progress: nil).prefix(3).map(\.id)
         let station = Station(id: "personal", seed: .personal, title: "Your Station")

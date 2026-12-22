@@ -153,7 +153,7 @@ nonisolated struct PendingPlay: Codable, Sendable, Hashable {
 /// queue.json, but for its songs still to fetch (`wanted`, read one by one).
 private nonisolated struct OfflineQueueRest: Decodable {
     /// The songs the server would not give for good (no such file, one it
-    /// cannot send, words for a song). Until 30 November 2026 a song that
+    /// cannot send). Until 30 November 2026 a song that
     /// failed six times on the way went there too, as "failed", and was
     /// never asked again: that list is not read, so those are asked once
     /// more, and a lasting one is back here at its answer.
@@ -342,6 +342,19 @@ nonisolated enum OfflinePaths {
     }
 }
 
+/// Each account's collections as collections.json has them now, so a save
+/// that changes none leaves that file: every finished song wrote the whole
+/// list again, megabytes of it with thousands of songs chosen. Only read
+/// and written on the store's writer queue.
+nonisolated final class OfflineWritten: @unchecked Sendable {
+    struct Lists: Equatable {
+        var collections: [OfflineCollection]
+        var unread: [Data]
+    }
+
+    var lists: [String: Lists] = [:]
+}
+
 /// The account's files. `prepareBase`, the folder made once a launch, is
 /// each platform's (OfflineStore+Apple.swift, Linux's Platform.swift).
 nonisolated enum OfflineDisk {
@@ -454,11 +467,16 @@ nonisolated enum OfflineDisk {
                                    downloadsAllowed: rest.downloadsAllowed ?? true, unread: unread)
     }
 
-    static func save(_ state: OfflineAccountState, of account: String) {
+    static func save(_ state: OfflineAccountState, of account: String, written: OfflineWritten) {
         try? FileManager.default.createDirectory(at: OfflinePaths.folder(account), withIntermediateDirectories: true)
         try? state.manifest.save(to: OfflinePaths.manifest(account))
-        writeJSON(StoredList.elements(state.collections, keeping: state.unread.collections),
-                  to: OfflinePaths.collections(account))
+        let lists = OfflineWritten.Lists(collections: state.collections, unread: state.unread.collections)
+        let url = OfflinePaths.collections(account)
+        if written.lists[account] != lists || !FileManager.default.fileExists(atPath: url.path) {
+            // A write that failed (a full disk) is tried at the next save.
+            let isWritten = writeJSON(StoredList.elements(lists.collections, keeping: lists.unread), to: url)
+            written.lists[account] = isWritten ? lists : nil
+        }
         if let wanted = StoredList.elements(state.wanted, keeping: state.unread.wanted) {
             let queue: [String: Any] = ["wanted": wanted, "refused": state.failed,
                                         "downloadsAllowed": state.downloadsAllowed]
@@ -507,6 +525,13 @@ nonisolated enum OfflineDisk {
         return Int64(size)
     }
 
+    /// What the disk the songs are on has left, for the keep; nil when it
+    /// does not say. Asked for that alone (PrivacyInfo.xcprivacy, E174.1).
+    static func freeBytes() -> Int64? {
+        let disk = try? FileManager.default.attributesOfFileSystem(forPath: OfflinePaths.base.path)
+        return (disk?[.systemFreeSize] as? NSNumber)?.int64Value
+    }
+
     /// An account's plays heard offline and not yet told to its server.
     static func reports(of account: String) -> [PendingPlay] {
         readList(PendingPlay.self, from: OfflinePaths.reports(account)).items
@@ -518,9 +543,10 @@ nonisolated enum OfflineDisk {
         return names.contains { !$0.hasPrefix(".") }
     }
 
-    private static func writeJSON(_ object: Any?, to url: URL) {
-        guard let object, let data = try? JSONSerialization.data(withJSONObject: object) else { return }
-        try? data.write(to: url, options: .atomic)
+    @discardableResult
+    private static func writeJSON(_ object: Any?, to url: URL) -> Bool {
+        guard let object, let data = try? JSONSerialization.data(withJSONObject: object) else { return false }
+        return (try? data.write(to: url, options: .atomic)) != nil
     }
 
     /// The file's JSON; nil when there is no file. One that is not JSON is
@@ -592,7 +618,7 @@ nonisolated enum OfflineDownloadEvent: Sendable {
     /// `permanent`: the server said it has no such file, or cannot give it in
     /// that form; asking again would not help.
     case failed(OfflineDownloadTag, permanent: Bool)
-    /// 403: passing, as a failure is, but the administrator may have turned
+    /// 403, or a Subsonic error 50: passing, as a failure is, but the administrator may have turned
     /// downloads off (Jellyfin 12.4 measured so), which is asked again.
     case refused(OfflineDownloadTag)
     case cancelled(OfflineDownloadTag)

@@ -71,19 +71,11 @@ func downloadControl(_ reason: OfflineReason, name: String, square: Bool = false
 /// The ring and the tick's menu: what it waits for, when it waits, and
 /// Remove Download.
 private func removalMenu(waiting: String?, name: String, reason: OfflineReason) -> Widget {
-    let menu = g_menu_new()!
-    let actions = g_simple_action_group_new()!
-    // An item without an action is shown as words, not as something to click.
-    if let waiting { g_menu_append(menu, waiting, "menu.none") }
-    let remove = g_simple_action_new("remove", nil)!
-    on(raw(remove), "activate") {
+    // Greyed: words, not something to click.
+    let waits: [(String, () -> Void)] = waiting.map { [(submenuItem("", $0, enabled: false), {})] } ?? []
+    return popoverMenu(waits + [("Remove Download", {
         confirmRemoval("Remove “\(name)” from this \(Device.model)?", "Remove Download") { app.offline.remove(reason) }
-    }
-    g_action_map_add_action(ptr(actions), ptr(remove))
-    g_menu_append(menu, "Remove Download", "menu.remove")
-    let popover = gtk_popover_menu_new_from_model(ptr(menu))!
-    gtk_widget_insert_action_group(popover, "menu", ptr(actions))
-    return popover
+    })])
 }
 
 /// How much is here, as the Mac's OfflineProgressRing: a thin ring in the
@@ -95,7 +87,11 @@ func showRing(_ percent: Int, in image: Widget, if wanted: @escaping () -> Bool)
     let accent = Style.tokens.accent.hex(dark: dark)
     let track: UInt32 = dark ? 0xFFFFFF : 0x000000
     let scale = Screen.shared.scale
+    // Held until it is drawn: its row or page may be gone by then, and the
+    // caller's `wanted` knows the percent only.
+    g_object_ref(raw(image))
     Task {
+        defer { g_object_unref(raw(image)) }
         guard let texture = await drawn("download ring \(percent) \(accent)", width: 16, height: 16, scale: scale, { cr, _ in
             cairo_set_line_width(cr, 1.4)
             Draw.color(cr, track, 0.2)
@@ -149,12 +145,11 @@ enum DownloadedPage {
         // while the keep fetches, and the page above stays as it is.
         let songsTitle = sectionTitle("Songs you play", below: 8)
         let songs = trackList([], context: { QueueContext(.other, title: "Downloaded") }, fetching: true)
-        let column = vbox([pageTitle("Downloaded"), content, songsTitle, songs.widget])
+        let column = vbox([pageTitle("Downloaded"), content, songsTitle])
         observe(songs.widget) {
             let kept = keptTracks()
             if kept.map(\.id) != songs.items.map(\.id) { songs.set(kept) }
             songsTitle.isVisible = !kept.isEmpty
-            songs.widget.isVisible = !kept.isEmpty
         }
         var shown: Shown?
         observe(content) {
@@ -183,7 +178,7 @@ enum DownloadedPage {
                 append(LibraryPages.flow(group.map(tile)), to: content)
             }
         }
-        return pageColumn(column)
+        return pageList(column, songs)
     }
 
     /// The Mac's line, its arrow in it, wrapping as one line of words does:
@@ -241,7 +236,7 @@ enum DownloadedPage {
     /// Those the library no longer has are left out.
     private static func keptTracks() -> [Track] {
         let offline = app.offline
-        let coming = offline.wanted.filter { $0.reasons.contains(.kept) && offline.fetchProgress(of: $0.trackID) != nil }
+        let coming = offline.wanted.filter { $0.reasons.contains(.kept) && offline.fetching.contains($0.trackID) }
             .map(\.trackID)
         return (coming + offline.keptTrackIDs.filter { !coming.contains($0) })
             .compactMap { app.library.track(id: $0) }

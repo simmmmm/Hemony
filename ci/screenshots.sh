@@ -68,9 +68,9 @@ fi
 # (docs/RELEASE.md, Screenshots).
 iphone=${SHOTS_IPHONE:-iPhone 17 Pro}
 # The fake Jellyfin's port, and the snapshots' own one up. On the self-hosted Mac
-# two runners walk at once (mac-5, mac-6): each its own pair, from its
-# name, so neither signs in to the other's server (run 44759219953: mac-6's
-# server held 8096, and this run's walks found nothing to sign in to). The
+# two runners walk at once: each its own pair, from its
+# name, so neither signs in to the other's server (run 44759219953: the other
+# runner's server held 8096, and this run's walks found nothing to sign in to). The
 # walks are told it (JUKEBOX_SERVER in the tests).
 port=8096
 if [[ ${RUNNER_ENVIRONMENT:-} == self-hosted ]]; then
@@ -169,8 +169,8 @@ stop_server() {
   server=
 }
 # What the Mac's round changes on the runner, put back as it was: on
-# GitHub's machines it goes with the machine, but the self-hosted Mac is
-# also used as a desktop. Saved in mac_settings before the round.
+# GitHub's machines it goes with the machine, but the self-hosted Mac
+# outlives the job. Saved in mac_settings before the round.
 mac_saved=false
 wallpaper_store="$HOME/Library/Application Support/com.apple.wallpaper/Store/Index.plist"
 restore_mac() {
@@ -344,11 +344,11 @@ pick() {
       end'
 }
 
-# On the self-hosted Mac two runners (mac-5, mac-6) walk at once, so each walks a
+# On the self-hosted Mac two runners walk at once, so each walks a
 # device of its own and never boots the other's: "<device> (runner
 # <name>)", of the same kind and system as the walk's, made once and used
-# again on every later run (the disk has some 20 GB to spare; a device per
-# run would fill it). The original devices stay as they are. Its udid, from
+# again on every later run (a device per
+# run would fill the disk). The original devices stay as they are. Its udid, from
 # the picked device's udid and name.
 own_device() {
   local picked=$1 name="$2 (runner ${RUNNER_NAME:-local})" found type runtime_id
@@ -555,18 +555,22 @@ collect() {
 # <label>-crash-<n>.ips, and the simulator's own log of the app's last
 # five minutes as <label>-device.log. Why: a walk that ends "Lost connection
 # to the application" or "stopped running" says nothing of where (589adbe
-# crashed right after sign-in, and nobody here has a Mac to look).
+# crashed right after sign-in, and nobody here has a Mac to look). The app's
+# reports are named Hemony-*, the test runner's Jukebox*. On a simulator only
+# those that name it: a Hemony installed on the runner itself writes to the
+# same folder, and these logs are public.
 crashes() {
   local kind=$1 udid=$2 label=$3 report n=0
   while IFS= read -r report; do
+    [[ $kind == mac ]] || grep -qE 'CoreSimulator|launchd_sim' "$report" || continue
     n=$(( n + 1 ))
     cp "$report" "$out/$label-crash-$n.ips"
     echo "$label: the app crashed: ${report##*/} (logs/$label-crash-$n.ips)"
     # The decisive lines in the run's log too: the exception and the
     # crashed thread's first frames of the report's readable half.
     grep -E '"(type|signal|subtype|codes|indicator|message)"|"symbol"' "$report" | head -40
-  done < <(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 -name 'Jukebox*.ips' \
-    -newer "$work/started-$label" 2> /dev/null)
+  done < <(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 2 \
+    \( -name 'Hemony*.ips' -o -name 'Jukebox*.ips' \) -newer "$work/started-$label" 2> /dev/null)
   if [[ $kind != mac ]]; then
     bounded 120 xcrun simctl spawn "$udid" log show --predicate 'process == "Hemony"' \
       --last 5m --style compact 2> /dev/null | tail -600 > "$out/$label-device.log"
@@ -639,7 +643,7 @@ walk_again() {
 
 # The Mac's snapshots: the app's screens drawn offscreen against the fake
 # Jellyfin, dark and light, into mac-snap/. Its files go to a home of its
-# own (CFFIXED_USER_HOME), not the laptop's Application Support; what
+# own (CFFIXED_USER_HOME), not the runner's own Application Support; what
 # UserDefaults keeps of it (an id) goes after.
 snapshots_round() {
   local started=$SECONDS limit pictures
@@ -654,7 +658,7 @@ snapshots_round() {
   mkdir -p "$work/snap-home"
   # A fake Jellyfin of their own, one port up: what the snapshots make ready
   # (a queue, this Mac as a device) never shows in the walks' pictures, a
-  # "Playing on" card for the laptop on the iPhone's Home.
+  # "Playing on" card for the Mac on the iPhone's Home.
   local snap_server
   # shellcheck disable=SC2086 # two words, or none
   "$work/fake-jellyfin" --port "$snap_port" --data dev/demo --song-lengths $handoff \
@@ -979,7 +983,7 @@ if [[ -n ${push_token} && -n $repo && ${NO_PUSH:-} != 1 ]] && ls "$out"/*/*.png 
   # The branch as it is, with this round's place emptied and filled again,
   # as one new commit without a parent, so the branch stays one commit. The
   # lease refuses the push when another round pushed since the clone (main's
-  # and a work branch's runs can end together, mac-5's and mac-6's): then
+  # and a work branch's runs can end together): then
   # once more, from the newer branch. No branch at all yet: the lease
   # expects none; a clone that fails while the branch is there fails the try.
   # The folder of a branch no longer on origin goes, store-walk's and

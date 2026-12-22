@@ -219,6 +219,8 @@ struct RadioEngine: Sendable {
     /// 0.40).
     var mix: [Int: Double] = [:]
     var started = false
+    /// Made for a station already playing (`join`): it never opens again.
+    var joined = false
 
     static let minCloseness = 0.02
     /// An artist reached through a song Last.fm finds like the seed song
@@ -330,6 +332,17 @@ struct RadioEngine: Sendable {
         closeness = [Double](repeating: 0, count: n)
         base = [Double](repeating: 0, count: n)
         channel = [Channel](repeating: .none, count: n)
+    }
+
+    /// The station plays already: no first pick, and its seed song, heard
+    /// when it started, waits as what was heard lately does. A device that
+    /// took the station over may not have it in its own history.
+    mutating func join() {
+        joined = true
+        started = true
+        if case let .track(id) = seed, let t = index.trackByID[id] {
+            recently.formUnion(index.songTracks[index.trackSong[t]])
+        }
     }
 
     var adventurousness: Double {
@@ -1772,7 +1785,7 @@ struct RadioEngine: Sendable {
             total += seconds(t)
             handedEnd.append(total)
         }
-        if handed.isEmpty { started = false }
+        if handed.isEmpty { started = joined }
     }
 }
 
@@ -1821,6 +1834,7 @@ extension RadioEngine {
         e.addedReason = addedReason
         e.mix = mix
         e.started = started
+        e.joined = joined
         e.loudPressure = loudPressure
         e.loudMark = loudMark
         e.driftWeight = driftWeight

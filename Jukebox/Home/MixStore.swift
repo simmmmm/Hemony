@@ -17,6 +17,10 @@ final class MixStore {
     /// Bumped by every build and by `reset`: a build that ends after a newer
     /// one began, or after a sign-out, is dropped rather than shown.
     @ObservationIgnored private var generation = 0
+    /// The library's `lastLoaded` the mixes were made from. Another one is
+    /// another library; not compared with the time now, as a clock that ran
+    /// ahead when it was loaded would make it newer than every build.
+    @ObservationIgnored private var madeFrom: Date?
 
     init() {}
 
@@ -29,6 +33,7 @@ final class MixStore {
         // the next load, or Home appearing, asks again.
         guard !snapshot.isEmpty else { return }
         let events = history.history
+        let loaded = library.lastLoaded
         let now = Date()
         generation += 1
         let generation = self.generation
@@ -48,17 +53,18 @@ final class MixStore {
         mixes = newMixes
         stations = newStations
         builtAt = now
+        madeFrom = loaded
         isBuilding = false
         // The server's library came in while these were made from the
         // cache's, and rebuildIfStale was turned away meanwhile: made again
         // from it, or Home keeps last session's New Arrivals.
-        if let loaded = library.lastLoaded, loaded > now {
+        if library.lastLoaded != loaded {
             await rebuild(library: library, history: history, settings: settings)
         }
     }
 
     /// Rebuild when the last build is from another day, older than `maxAge`,
-    /// or older than the library (Home calls this when it appears and when
+    /// or made from another load of the library (Home calls this when it appears and when
     /// the library has loaded).
     func rebuildIfStale(library: LibraryStore, history: HistoryStore, settings: AppSettings,
                         maxAge: TimeInterval = 3 * 3600) async {
@@ -72,7 +78,7 @@ final class MixStore {
             // Made from the cached library at launch, then the server's came
             // in (LibraryStore.open loads it behind the cache): New Arrivals
             // and play counts are the server's now, so the mixes are made again.
-            let libraryIsNewer = library.lastLoaded.map { $0 > builtAt } ?? false
+            let libraryIsNewer = library.lastLoaded != madeFrom
             if sameDay && now.timeIntervalSince(builtAt) < maxAge && !libraryIsNewer { return }
         }
         await rebuild(library: library, history: history, settings: settings)
@@ -84,5 +90,6 @@ final class MixStore {
         stations = []
         isBuilding = false
         builtAt = nil
+        madeFrom = nil
     }
 }

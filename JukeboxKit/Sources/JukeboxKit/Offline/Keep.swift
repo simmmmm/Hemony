@@ -52,6 +52,10 @@ extension KeepPolicy {
         static let standard = Tuning()
     }
 
+    /// What the keep leaves free on the device: it comes by itself, so it
+    /// is not what fills a small phone. What was chosen may.
+    static let reservedBytes: Int64 = 2_000_000_000
+
     /// What one play on this device says. A completed play counts most; a
     /// thumbs up comes with a play of its own (recorded too), so it adds to
     /// that rather than standing for one. A skip is "not now" as often as
@@ -141,13 +145,25 @@ extension KeepPolicy {
     }
 
     static func plan(tracks: [Track], history: ListeningHistory, manifest: OfflineManifest,
-                     limitBytes: Int64, quality: DownloadQuality, now: Date, tuning: Tuning) -> KeepPlan {
+                     limitBytes: Int64, quality: DownloadQuality, now: Date, tuning: Tuning,
+                     shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = [],
+                     freeBytes: Int64? = nil, comingBytes: Int64 = 0) -> KeepPlan {
         // No library (not loaded yet, or a server that answered nothing) is
         // no reason to empty the phone: nothing is planned until there is.
         guard !tracks.isEmpty else { return KeepPlan(download: [], remove: []) }
 
         let score = scores(tracks: tracks, history: history, now: now, tuning: tuning)
+        // Each song's files, under any copy's id: the shown one's first.
+        // By the exact id alone, a copy kept before its server was merged
+        // was no song of the library's: never let go, and fetched again.
+        // An id the library has is its own song: `shown` holds albums too,
+        // and a Subsonic song and album may share one.
+        let here = Set(tracks.map(\.id))
+        let song = { (id: ItemID) in here.contains(id) ? id : shown[id] ?? id }
+        var filesOf: [ItemID: [OfflineFile]] = [:]
+        for file in manifest.files.values { filesOf[song(file.trackID), default: []].append(file) }
         struct Candidate {
+            /// The file's when it is held, else the song's.
             var id: ItemID
             var rank: Double
             var bytes: Int64
@@ -156,15 +172,15 @@ extension KeepPolicy {
         var candidates: [Candidate] = []
         var seen = Set<ItemID>()
         for track in tracks where seen.insert(track.id).inserted {
-            let file = manifest.file(track.id)
+            let files = filesOf[track.id] ?? []
             // Chosen songs are on the phone for their own reasons: not the
             // keep's to fetch or to let go, and not in its room.
-            if file?.isChosen == true { continue }
+            if files.contains(where: \.isChosen) { continue }
             guard let s = score[track.id], s >= tuning.minimumScore else { continue }
-            if let file {
-                candidates.append(Candidate(id: track.id, rank: s * tuning.incumbentBonus,
+            if let file = files.first(where: { $0.trackID == track.id }) ?? files.min(by: { $0.trackID < $1.trackID }) {
+                candidates.append(Candidate(id: file.trackID, rank: s * tuning.incumbentBonus,
                                             bytes: max(0, file.bytes), isHeld: true))
-            } else {
+            } else if !refused.contains(track.id) {
                 // Let go of before: what it really took, not the estimate.
                 let bytes = manifest.bytesLetGo(track.id, at: quality) ?? estimatedBytes(of: track, quality: quality)
                 candidates.append(Candidate(id: track.id, rank: s, bytes: bytes, isHeld: false))
@@ -176,6 +192,12 @@ extension KeepPolicy {
         // Best first, each that still fits: a long song that does not fit
         // leaves its room to shorter ones further down rather than to none.
         var room = max(0, limitBytes)
+        if let freeBytes {
+            // What is held keeps its room: a full disk stops the keep from
+            // growing, it does not empty it.
+            let held = candidates.reduce(Int64(0)) { $1.isHeld ? $0 + $1.bytes : $0 }
+            room = min(room, held + max(0, freeBytes - Self.reservedBytes - comingBytes))
+        }
         var keep = Set<ItemID>()
         var download: [ItemID] = []
         for candidate in candidates where candidate.bytes <= room {
@@ -183,25 +205,26 @@ extension KeepPolicy {
             keep.insert(candidate.id)
             if !candidate.isHeld { download.append(candidate.id) }
         }
-        // What the keep alone holds and no longer wants, or whose song has
-        // left the library. Not a song found again with no reason known
-        // (`isFound`): it may be one chosen in a newer build.
+        // What the keep alone holds and no longer wants (a second copy of a
+        // song held or chosen too), or whose song has left the library. Not
+        // a song found again with no reason known (`isFound`): it may be
+        // one chosen in a newer build.
         let letGo = manifest.files.values
             .filter { !$0.isChosen && !keep.contains($0.trackID) && !manifest.isFound($0.trackID) }
         // More than a tenth of the kept songs gone from the library at once
         // is a load that came back short (Plex stopping at its first page,
         // a scan under way), not songs taken off the server: those stay
-        // until a load has them again (`seen` is this load's songs). A
+        // until a load has them again (`here` is this load's songs). A
         // smaller loss goes as before.
         // ponytail: a real removal of more than a tenth (or a rescan that
         // gave every song a new id) stays on the device until the listener
         // removes downloads, beside the limit, which counts only songs the
         // library has; the last load's size, kept, would tell them apart.
         let kept = manifest.files.values.filter { !$0.isChosen }.count
-        let gone = letGo.filter { !seen.contains($0.trackID) }.count
+        let gone = letGo.filter { !here.contains(song($0.trackID)) }.count
         let holdsGone = gone * 10 > kept
         let remove = letGo
-            .filter { !holdsGone || seen.contains($0.trackID) }
+            .filter { !holdsGone || here.contains(song($0.trackID)) }
             .map(\.trackID)
             .sorted()
         return KeepPlan(download: download, remove: remove)

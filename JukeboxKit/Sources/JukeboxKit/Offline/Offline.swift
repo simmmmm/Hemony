@@ -323,11 +323,20 @@ public enum KeepPolicy {
     /// What to fetch and what to let go of so the keep holds the best songs
     /// that fit in `limitBytes`. Songs someone chose are on the phone anyway:
     /// they are never in either list and do not count against the limit.
+    /// `shown`: with several accounts on, each copy's id and the id its song
+    /// is in `tracks` by (LibraryMerge.Merged.mergedInto): a file under
+    /// either is the song's. `refused`: songs the server will not give,
+    /// which take no room. `freeBytes`: what the disk has left (nil when it
+    /// does not say); `comingBytes`: the chosen songs still to fetch, which
+    /// go before the keep's.
     public static func plan(tracks: [Track], history: ListeningHistory, manifest: OfflineManifest,
-                            limitBytes: Int64, quality: DownloadQuality, now: Date) -> KeepPlan {
+                            limitBytes: Int64, quality: DownloadQuality, now: Date,
+                            shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = [],
+                            freeBytes: Int64? = nil, comingBytes: Int64 = 0) -> KeepPlan {
         // How it ranks and fills, and why each number: Keep.swift.
         plan(tracks: tracks, history: history, manifest: manifest, limitBytes: limitBytes,
-             quality: quality, now: now, tuning: .standard)
+             quality: quality, now: now, tuning: .standard, shown: shown, refused: refused,
+             freeBytes: freeBytes, comingBytes: comingBytes)
     }
 
     /// A song's size before it is fetched, for the limit and for Settings'
@@ -348,7 +357,7 @@ public enum KeepPolicy {
     /// it must let go of again. A song of no known length counts as four
     /// minutes, not as nothing.
     public static func estimatedBytes(of track: Track, quality: DownloadQuality) -> Int64 {
-        let seconds = track.duration.isFinite && track.duration > 0 ? track.duration : 240
+        let seconds = Plausible.songSeconds(track.duration).flatMap { $0 > 0 ? $0 : nil } ?? 240
         let bitsPerSecond: Double = switch quality {
         case .original: 900_000
         case .high, .normal: Double(quality.aacBitrate ?? 0) + 3_000

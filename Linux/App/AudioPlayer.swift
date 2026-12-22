@@ -30,6 +30,31 @@ nonisolated final class Handover: @unchecked Sendable {
     /// starts, while its own start still waits on the main loop. Taken for
     /// the next song's, that start moved the queue on one song early.
     private var ownStartDue = false
+    /// Held while GStreamer is given the next address, and to say the
+    /// engine is stopping.
+    private let gate = NSLock()
+    private var stopping = false
+
+    /// GStreamer's thread asks for the next address, which `set` gives it.
+    func give(_ set: (String) -> Void) {
+        gate.lock(); defer { gate.unlock() }
+        guard !stopping, let uri = take() else { return }
+        set(uri)
+    }
+
+    /// The engine stopped by `stop`, with no address given meanwhile. An
+    /// address set on GStreamer's thread waits for the engine's state, and
+    /// the engine stopping waits for that thread: a song skipped or failed
+    /// just as the next one was asked for froze the app for good.
+    func whileStopping(_ stop: () -> Void) {
+        gate.lock()
+        stopping = true
+        gate.unlock()
+        stop()
+        gate.lock()
+        stopping = false
+        gate.unlock()
+    }
 
     /// An address loaded by hand: nothing offered yet, and the next stream
     /// start is its own.
@@ -197,7 +222,7 @@ final class AudioPlayer: PlayQueue {
 
     override func engineReplace(with url: URL, entry: QueueEntry, playSessionID: String, play: Bool) {
         // NULL drops what the bus still held of the stream before.
-        gst_element_set_state(engine, GST_STATE_NULL)
+        handover.whileStopping { _ = gst_element_set_state(engine, GST_STATE_NULL) }
         handover.loaded()
         offered = nil
         jb_set_string(engine, "uri", url.absoluteString)
@@ -230,8 +255,11 @@ final class AudioPlayer: PlayQueue {
         // the queue no longer wants it, `streamStarted` loads what it does).
         if offered?.entryID == entry.id || handover.wasTaken() { return }
         let playSessionID = UUID().uuidString
-        guard let url = address(of: entry, playSessionID: playSessionID),
-              handover.offerUnlessTaken(url.absoluteString) else { return }
+        guard let url = address(of: entry, playSessionID: playSessionID) else {
+            askHomeForPreload(entry, playSessionID: playSessionID)
+            return
+        }
+        guard handover.offerUnlessTaken(url.absoluteString) else { return }
         offered = (entry.id, playSessionID)
     }
 
@@ -262,11 +290,12 @@ final class AudioPlayer: PlayQueue {
         gst_element_seek_simple(engine, GST_FORMAT_TIME,
                                 GstSeekFlags(GST_SEEK_FLAG_FLUSH.rawValue | GST_SEEK_FLAG_KEY_UNIT.rawValue),
                                 jb_seconds(target))
+        startTicks()
         reportProgress()
     }
 
     override func engineHalt() {
-        gst_element_set_state(engine, GST_STATE_NULL)
+        handover.whileStopping { _ = gst_element_set_state(engine, GST_STATE_NULL) }
         handover.offer(nil)
         offered = nil
         // In NULL GStreamer says nothing more, so not that it stopped.
@@ -291,7 +320,7 @@ final class AudioPlayer: PlayQueue {
         g_signal_connect_data(engine, "about-to-finish", unsafeBitCast({ engine, data in
             guard let engine, let data else { return }
             let handover = Unmanaged<Handover>.fromOpaque(data).takeUnretainedValue()
-            if let uri = handover.take() { jb_set_string(engine, "uri", uri) }
+            handover.give { jb_set_string(engine, "uri", $0) }
         } as @convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?) -> Void, to: GCallback.self),
                               handover, nil, GConnectFlags(rawValue: 0))
         // GNOME's slider, or the server's, moved the stream's volume: told
@@ -310,12 +339,37 @@ final class AudioPlayer: PlayQueue {
             return 1
         }, box)
         gst_object_unref(bus)
-        g_timeout_add(500, { data in
+    }
+
+    /// The clock's source, 0 while it rests.
+    private var ticks: guint = 0
+    /// For the queue check.
+    var isTicking: Bool { ticks != 0 }
+
+    /// The clock, twice a second while there is something to follow: the
+    /// music, a wait, a sleep timer. Paused it rests, after one more tick
+    /// for the place and the length a seek or a stream just loaded has, so
+    /// Hemony left open wakes nothing. Every change of the engine's state
+    /// starts it again.
+    private func startTicks() {
+        guard ticks == 0 else { return }
+        // Normalisation may have been turned on or off while it rested.
+        if let playing { engineVolume(level(for: playing.entry.track)) }
+        ticks = g_timeout_add(500, { data in
             guard let data else { return 0 }
             let player = Unmanaged<AudioPlayer>.fromOpaque(data).takeUnretainedValue()
-            MainActor.assumeIsolated { player.tick() }
-            return 1
-        }, box)
+            return MainActor.assumeIsolated {
+                player.tick()
+                guard !player.isPlaying, !player.isBuffering, player.sleepDeadline == nil else { return 1 }
+                player.ticks = 0
+                return 0
+            }
+        }, Unmanaged.passUnretained(self).toOpaque())
+    }
+
+    override func setSleepTimer(_ choice: SleepChoice?, now: Date = Date()) {
+        super.setSleepTimer(choice, now: now)
+        if sleepDeadline != nil { startTicks() }
     }
 
     private func engineSaid(_ message: UnsafeMutablePointer<GstMessage>) {
@@ -353,7 +407,11 @@ final class AudioPlayer: PlayQueue {
             // one playing is all read, and would stop short of its end.
             // Going on always, so a 100% that comes after the take still
             // wakes a stream paused before it.
-            if wantsToPlay, !(buffering && engineFetchesNext) {
+            // Not a stream that has failed, whose error waits on the bus
+            // behind this: started again half-way down, playbin3 (1.24)
+            // ends the app with an assertion at the song after it.
+            if wantsToPlay, !(buffering && engineFetchesNext),
+               gst_element_get_state(engine, nil, nil, 0) != GST_STATE_CHANGE_FAILURE {
                 gst_element_set_state(engine, buffering ? GST_STATE_PAUSED : GST_STATE_PLAYING)
             }
         case GST_MESSAGE_STATE_CHANGED:
@@ -408,6 +466,7 @@ final class AudioPlayer: PlayQueue {
         // Playing while waiting for the network too: the button shows Pause.
         showPlaying(playing != nil && (state == GST_STATE_PLAYING || (isBuffering && wantsToPlay)),
                     justStarted: justStarted)
+        startTicks()
     }
 
     private func tick() {

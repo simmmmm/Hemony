@@ -54,6 +54,13 @@ public enum RedirectPolicy {
         return stripped
     }
 
+    /// `next`, and only while the host stays the same: a speaker's answer
+    /// leads nowhere else (UPnPRenderer).
+    static func nextOnSameHost(_ proposed: URLRequest, after current: URLRequest) -> URLRequest? {
+        guard let from = current.url, let to = proposed.url, UPnPAddress.sameHost(from, to) else { return nil }
+        return next(proposed, after: current)
+    }
+
     /// The same host and port, or plain http's default port moved up to
     /// https's on the same host. Another port of the same host is another
     /// server as far as credentials go: whoever runs something there was
@@ -85,8 +92,23 @@ public final class RedirectGuard: NSObject, URLSessionTaskDelegate, Sendable {
     }
 }
 
+/// RedirectPolicy.nextOnSameHost as a request's own delegate, on Apple's.
+private final class SameHostRedirects: NSObject, URLSessionTaskDelegate, Sendable {
+    static let shared = SameHostRedirects()
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+        completionHandler(task.currentRequest.flatMap { RedirectPolicy.nextOnSameHost(request, after: $0) })
+    }
+}
+
 public struct URLSessionTransport: HTTPTransport {
     public let session: URLSession
+    /// Redirects followed only on the host asked; another's 3xx is the answer.
+    var staysOnHost = false
+    /// An answer longer than this is given up while it comes in. Apple's
+    /// only: Linux's transfer cannot be stopped safely (`uncancelledData`).
+    var maximumBytes: Int?
 
     /// URLSession.shared without its disk cache: a Subsonic call's address
     /// carries the account's credentials, and URLCache keeps answers by
@@ -104,11 +126,18 @@ public struct URLSessionTransport: HTTPTransport {
     }
 
     public func send(_ request: URLRequest) async throws -> HTTPResponse {
-        if let refusal = PlainHTTPGuard.refusal(request) { throw JellyfinError.transport(refusal) }
+        if let refusal = await PlainHTTPGuard.refusal(asking: request) { throw JellyfinError.transport(refusal) }
         #if canImport(FoundationNetworking)
-        let (data, response) = try await Self.followingRedirects(session, request)
+        let (data, response) = try await Self.followingRedirects(
+            request, next: staysOnHost ? RedirectPolicy.nextOnSameHost : RedirectPolicy.next
+        ) { [session] in try await Self.uncancelledData(session, $0) }
         #else
-        let (data, response) = try await session.data(for: request, delegate: RedirectGuard.shared)
+        let redirects: any URLSessionTaskDelegate = staysOnHost ? SameHostRedirects.shared : RedirectGuard.shared
+        let (data, response) = if let maximumBytes {
+            try await bounded(request, by: maximumBytes, delegate: redirects)
+        } else {
+            try await session.data(for: request, delegate: redirects)
+        }
         #endif
         guard let http = response as? HTTPURLResponse else {
             throw JellyfinError.transport("No HTTP response.")
@@ -120,7 +149,32 @@ public struct URLSessionTransport: HTTPTransport {
         return HTTPResponse(status: http.statusCode, headers: headers, body: data, url: http.url)
     }
 
-    #if canImport(FoundationNetworking)
+    #if !canImport(FoundationNetworking)
+    /// The answer, given up once it is over `limit` or takes 15 s: a
+    /// request's own timeout is only for one that falls silent.
+    private func bounded(_ request: URLRequest, by limit: Int,
+                         delegate: any URLSessionTaskDelegate) async throws -> (Data, URLResponse) {
+        let deadline = ContinuousClock.now + .seconds(15)
+        let (bytes, response) = try await session.bytes(for: request, delegate: delegate)
+        guard response.expectedContentLength <= Int64(limit) else {
+            bytes.task.cancel()
+            throw URLError(.dataLengthExceedsMaximum)
+        }
+        var data = Data()
+        for try await byte in bytes {
+            data.append(byte)
+            guard data.count <= limit, ContinuousClock.now < deadline else {
+                bytes.task.cancel()
+                throw URLError(data.count > limit ? .dataLengthExceedsMaximum : .timedOut)
+            }
+        }
+        return (data, response)
+    }
+    #endif
+
+    /// Linux's redirects, each by `send` (`uncancelledData`; a test's own
+    /// answers): on every platform, so the tests run it anywhere.
+    ///
     /// Linux's URLSession (swift-corelibs-foundation 6.2.4) crashes when
     /// two requests at once are redirected: "EasyHandle.swift:293: Fatal
     /// error: … libcurl.Easy Code=43", its redirect setting an option of
@@ -130,16 +184,9 @@ public struct URLSessionTransport: HTTPTransport {
     /// URLSession follows none (RefusesRedirects), and each redirect is a
     /// request of its own, as Apple's URLSession would make it (303, and a
     /// POST's 301 or 302, become a GET without the body), and only where
-    /// RedirectPolicy lets it go.
-    private static func followingRedirects(_ session: URLSession,
-                                           _ first: URLRequest) async throws -> PendingRequest.Answer {
-        try await followingRedirects(first) { try await uncancelledData(session, $0) }
-    }
-    #endif
-
-    /// Linux's redirects, each by `send` (`uncancelledData`; a test's own
-    /// answers): on every platform, so the tests run it anywhere.
+    /// RedirectPolicy (`next`) lets it go.
     static func followingRedirects(_ first: URLRequest,
+                                   next: (URLRequest, URLRequest) -> URLRequest? = { RedirectPolicy.next($0, after: $1) },
                                    send: (URLRequest) async throws -> (Data, URLResponse?)) async throws -> (Data, URLResponse?) {
         var request = first
         for _ in 0..<10 {
@@ -154,8 +201,8 @@ public struct URLSessionTransport: HTTPTransport {
                 proposed.httpBody = nil
                 proposed.setValue(nil, forHTTPHeaderField: "Content-Type")
             }
-            guard let next = RedirectPolicy.next(proposed, after: request) else { return answer }
-            request = next
+            guard let following = next(proposed, request) else { return answer }
+            request = following
         }
         throw URLError(.httpTooManyRedirects)
     }

@@ -264,9 +264,10 @@ struct SavedAccountsTests {
     /// does (one DeviceId): two accounts, and neither sign-in ends the
     /// other's session (Jellyfin 12.4 ends only the same user's older token
     /// on that device), so a switch back finds the first still signed in.
-    @Test("Two users of one Jellyfin are two accounts, each still signed in")
+    @Test("Two users of one Jellyfin are two accounts, each still signed in",
+          .enabled(if: JellyfinTestServer.url != nil))
     func twoUsersOnOneServer() async throws {
-        guard let url = JellyfinTestServer.url else { return }
+        let url = try #require(JellyfinTestServer.url)
         let identity = JellyfinTestServer.identity("accounts")
         let found = try await MusicServers.detect(url.absoluteString, identity: identity)
         let first = try await MusicServers.signIn(to: found, identity: identity)

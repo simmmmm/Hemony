@@ -86,7 +86,8 @@ final class RadioController {
     private let history: HistoryStore
     private let settings: AppSettings
 
-    @ObservationIgnored private var session: RadioSession?
+    /// Read by Linux's AccountCheck, which follows a copy beside it.
+    @ObservationIgnored private(set) var session: RadioSession?
     @ObservationIgnored private var service: SimilarityService?
     /// The account's: where its recent stations are kept, and what Last.fm
     /// said of its library (its answers name the library's songs by id).
@@ -121,9 +122,13 @@ final class RadioController {
     @ObservationIgnored private var dialTask: Task<Void, Never>?
     @ObservationIgnored private var factTask: Task<Void, Never>?
     @ObservationIgnored private var isWatchingLibrary = false
-    /// Set while the radio itself moves the player on (a thumbs down skips
-    /// the track): that skip is the listener's thumbs, already acted on.
+    /// Set while the radio itself starts a station's songs: the end of the
+    /// song before is no skip that chooses them again.
     @ObservationIgnored private var isHandlingFeedback = false
+    /// The song a thumbs down skips, while the player moves on: the thumb
+    /// says it all, and its end is no skip or listen beside it. Kept with
+    /// the thumb's event while the skip waits for the next song's address.
+    @ObservationIgnored private var thumbedDown: (track: ItemID, event: PlayEvent?)?
     /// The station was started from its page and still plays the songs the
     /// page showed: what the server's mix and Last.fm add then shapes the songs
     /// after those, not those. The listener's own skip, thumbs or dial
@@ -265,8 +270,11 @@ final class RadioController {
     /// A station that was on the air on another device, taken over with
     /// its queue (HandoffStore): the song that plays goes on where it is,
     /// and the station chooses what comes after it, as it would have there.
+    /// A long playlist's comes with some of its songs (PlayState.carried):
+    /// this device's own of it, when it has one, holds them all.
     func continueStation(_ station: Station) {
-        begin(station, excluding: player.currentTrack?.id, continuing: true)
+        let station = PlayState.whole(station, kept: recentStations.first { $0.id == station.id })
+        begin(station, excluding: player.currentTrack?.id, continuing: true, joining: true)
     }
 
     /// Music's Autoplay, from the player when an album or a playlist ends:
@@ -283,7 +291,7 @@ final class RadioController {
     /// after the song playing from the library now on; that song goes on.
     func resume(_ station: Station) {
         guard let current = player.currentTrack else { return }
-        begin(station, excluding: current.id, continuing: true)
+        begin(station, excluding: current.id, continuing: true, joining: true)
     }
 
     /// - Parameter continuing: the station is the song that plays, which
@@ -292,7 +300,10 @@ final class RadioController {
     /// - Parameter shown: a station's page's songs from the one tapped on,
     ///   when its list is no longer the kept one: they play first, and the
     ///   station chooses what comes after them.
-    private func begin(_ station: Station, excluding excluded: ItemID?, continuing: Bool, shown: [RadioPick] = []) {
+    /// - Parameter joining: the station was playing already, so it does not
+    ///   open with its seed song again.
+    private func begin(_ station: Station, excluding excluded: ItemID?, continuing: Bool, joining: Bool = false,
+                       shown: [RadioPick] = []) {
         generation += 1
         let generation = self.generation
         cancelSources()
@@ -308,11 +319,13 @@ final class RadioController {
         let inputs = startInputs(playingNow: continuing ? nil : player.currentTrack?.id, shown: shown.map(\.id))
         let wasOffline = offline?.isOffline == true
         let randomSeed = UInt64.random(in: 0...UInt64.max)
+        // A page's songs open the station themselves.
+        let joining = joining || !shown.isEmpty
 
         Task { [weak self] in
             let (session, picks, index) = await Task.detached(priority: .userInitiated) {
                 () async -> (RadioSession, [RadioPick], LibrarySnapshot) in
-                let made = inputs.session(for: station, randomSeed: randomSeed)
+                let made = inputs.session(for: station, randomSeed: randomSeed, joining: joining)
                 var session = made.session
                 var picks = session.next(4)
                 if let excluded {
@@ -329,6 +342,7 @@ final class RadioController {
                 // played goes on as it was.
                 self.station = previous.station
                 self.session = previous.session
+                self.session?.settings.adventurousness = self.settings.adventurousness
                 if self.offline?.isOffline == true {
                     self.player.showError(OfflineText.nothingForStation(station.title))
                 } else if self.library.tracks.isEmpty {
@@ -343,6 +357,9 @@ final class RadioController {
                 return
             }
             self.session = session
+            // The dial moved while these were chosen, when there was no
+            // session to tell.
+            let dialMoved = session.settings.adventurousness != self.settings.adventurousness
             self.remember(station)
             self.isHandlingFeedback = true
             if continuing, self.player.currentTrack?.id == excluded {
@@ -356,6 +373,7 @@ final class RadioController {
                 self.player.playRadio(shown + picks, station: station)
             }
             self.isHandlingFeedback = false
+            if dialMoved { self.adventurousnessChanged() }
             self.gatherSources(for: station, in: index, generation: generation)
             // Last.fm's tags and similar artists for the station's own
             // artists before anyone else's, and the station takes them up
@@ -553,6 +571,18 @@ final class RadioController {
     /// From the player, for every track of a station that ended: heard to
     /// the end, or left after `listened` seconds.
     func trackEnded(_ track: Track, listened: TimeInterval) {
+        if let thumb = thumbedDown, thumb.track == track.id {
+            // It is told already. A skip that waited for an address ends the
+            // song only now, after the thumb: written again, the thumb is
+            // the song's newest event, and taking it back finds it.
+            if let event = thumb.event {
+                thumbedDown = nil
+                history.remove(event)
+                history.record(PlayEvent(track: track, date: Date(), listened: 0, outcome: .disliked, stationID: event.stationID))
+            }
+            return
+        }
+        thumbedDown = nil
         guard session != nil else { return }
         switch PlayOutcome.of(listened: listened, duration: track.duration) {
         case .completed:
@@ -567,7 +597,6 @@ final class RadioController {
                 // (with fifteen ahead, told first it kept 0.98^14 of what
                 // came before: RadioQueueTests).
                 rechooseUpcoming(keepingNext: false) { $0.record(.skipped(track.id, after: listened)) }
-                // The listener's skip, not the one a thumbs down made (counted as that).
                 Stats.track(.radioFeedback, ["kind": "skip"])
             }
         case .partial:
@@ -594,11 +623,14 @@ final class RadioController {
         }
         liked.insert(track.id)
         disliked.remove(track.id)
-        session?.record(.liked(track.id))
+        // Its thumbs down, whose skip still waits, is not written again.
+        if thumbedDown?.track == track.id { thumbedDown = nil }
         // Kept in the history too, so the taste remembers it tomorrow.
         history.record(PlayEvent(track: track, date: Date(), listened: 0, outcome: .liked, stationID: station?.id))
         player.refreshRemoteFeedback()
-        rechooseUpcoming(keepingNext: false)
+        // Told once what was queued is back, as a skip is (`trackEnded`):
+        // marked before, its fade began only after as many songs again.
+        rechooseUpcoming(keepingNext: false) { $0.record(.liked(track.id)) }
     }
 
     /// Thumbs down: skip it if it plays, and less like it from here. A
@@ -615,27 +647,29 @@ final class RadioController {
         Stats.track(.radioFeedback, ["kind": disliked.contains(track.id) ? "undo" : "dislike"])
         if disliked.contains(track.id) {
             disliked.remove(track.id)
+            thumbedDown = nil
             history.removeLatest(.disliked, of: track)
             player.refreshRemoteFeedback()
             return
         }
         disliked.insert(track.id)
         liked.remove(track.id)
-        session?.record(.disliked(track.id))
         // The station as it was before the skip, which can move the player
         // on to something else.
         let stationID = station?.id
         if isCurrent {
-            isHandlingFeedback = true
+            thumbedDown = (track.id, nil)
             player.next()
-            isHandlingFeedback = false
         }
         // Written after the skip, whose own event (the seconds heard) the
         // player writes as the song stops: so the thumb is the song's newest
         // event, and taking it back finds it.
-        history.record(PlayEvent(track: track, date: Date(), listened: 0, outcome: .disliked, stationID: stationID))
+        let thumb = PlayEvent(track: track, date: Date(), listened: 0, outcome: .disliked, stationID: stationID)
+        history.record(thumb)
+        // Still playing: the skip waits for an address, or nothing follows.
+        thumbedDown = isCurrent && player.currentTrack?.id == track.id ? (track.id, thumb) : nil
         player.refreshRemoteFeedback()
-        rechooseUpcoming(keepingNext: false)
+        rechooseUpcoming(keepingNext: false) { $0.record(.disliked(track.id)) }
     }
 
     /// The dial moved: the tracks ahead are chosen again.
@@ -1099,11 +1133,13 @@ final class RadioController {
         Task { [weak self] in
             let (made, index) = await Task.detached(priority: .userInitiated) {
                 () async -> (RadioSession, LibrarySnapshot) in
-                let made = inputs.session(for: station, randomSeed: randomSeed)
+                let made = inputs.session(for: station, randomSeed: randomSeed, joining: true)
                 return (made.session, made.index)
             }.value
             guard let self, self.generation == generation, self.station?.id == station.id else { return }
             var session = made
+            // The dial may have moved while it was made.
+            session.settings.adventurousness = self.settings.adventurousness
             let removed = self.player.removeUpcomingRadioPicks()
             let picks = session.next(max(removed.count, Self.ahead - self.player.upNext.count))
             self.session = session
@@ -1407,14 +1443,15 @@ nonisolated private struct RadioStartInputs: Sendable {
     /// history only when they end.
     let playingNow: [ItemID]
 
-    func session(for station: Station, randomSeed: UInt64) -> (session: RadioSession, index: LibrarySnapshot) {
+    func session(for station: Station, randomSeed: UInt64, joining: Bool = false) -> (session: RadioSession, index: LibrarySnapshot) {
         let index = snapshot.isEmpty && !fallback.isEmpty ? LibrarySnapshot(tracks: fallback) : snapshot
         let taste = TasteProfile(snapshot: index, history: history, scrobbles: scrobbles, now: now)
         // Heard anywhere in the last hours: it waits (RadioSettings).
         var recent = history.trackIDs(since: now.addingTimeInterval(-settings.noRepeatHours * 3600), in: index)
         recent.formUnion(playingNow)
         let session = RadioSession(station: station, snapshot: index, taste: taste, graph: graph,
-                                   settings: settings, recentlyPlayed: recent, randomSeed: randomSeed, sound: sound)
+                                   settings: settings, recentlyPlayed: recent, randomSeed: randomSeed, sound: sound,
+                                   joining: joining)
         return (session, index)
     }
 }

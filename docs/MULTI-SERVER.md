@@ -226,7 +226,7 @@ work by artist and title keys.
 | On Your Hemony | each account's Playback Reporting where it answers (every device), added up, with this device's plays that none of those holds. The source line names each: "Jellyfin: every device. Navidrome: this device." |
 | Scrobbling | each server scrobbles what it streamed: once |
 | Downloads | one limit for the device; each song from its winning copy; a server that forbids downloads is passed over for a copy that allows them |
-| The automatic keep | on the merged history |
+| The automatic keep | on the merged history; a song kept from any server is that song, held once |
 
 Handoff and Play On take a queue, and a queue can now be mixed:
 

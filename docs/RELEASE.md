@@ -378,4 +378,5 @@ number.
 
 Each release adds its line to `Linux/data/io.github.simmmmm.Jukebox.metainfo.xml`,
 newest first: `<release version="1.4" date="2026-11-25"/>`, the version of
-`Linux/App/Version.swift`.
+`Linux/App/Version.swift`. `release` stops when that line is missing, and when
+the release is already another commit's (`dev/release-check.sh`).

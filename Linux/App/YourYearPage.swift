@@ -119,6 +119,7 @@ enum YourYearPage {
         let minutes = made.spread
         let most = max(1, minutes.max() ?? 1)
         let labels = YourYearLoader.spreadLabels(made)
+        let names = YourYearLoader.spreadNames(made)
         let many = minutes.count > 12
         let grid = gtk_grid_new()!.margins(horizontal: 0, vertical: 12)
         gtk_grid_set_column_homogeneous(ptr(grid), 1)
@@ -127,6 +128,7 @@ enum YourYearPage {
         for (index, value) in minutes.enumerated() {
             let height = Int32(max(1, 64 * value / most))
             let bar = adw_bin_new()!.css("year-bar").size(height: height).align(vertical: GTK_ALIGN_END)
+            jb_accessible_label(bar, "\(names[index]), \(YourYearLoader.minutes(value))")
             gtk_grid_attach(ptr(grid), vbox(spacing: 0, [bar.expand(vertical: true)]).size(height: 64), Int32(index), 0, 1, 1)
         }
         for (index, text) in labels.enumerated() where !text.isEmpty {

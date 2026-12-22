@@ -54,6 +54,8 @@ public actor SoundService {
     /// Who asks, with the app's real version: MetaBrainz asks clients to
     /// say so. The app passes it (Linux has no Info.plist).
     let userAgent: String
+    let labsPacer: RequestPacer
+    private let acousticBrainzPacer = RequestPacer()
     /// Between two requests: MetaBrainz asks for one a second.
     var minimumInterval: Duration = .seconds(1)
     /// A song that matched nothing, or a recording AcousticBrainz has no
@@ -79,9 +81,14 @@ public actor SoundService {
     private var songs: [String: Entry] = [:]
     private var loaded = false
     private var version = 0
+    /// `songs(in:)` of the last library: it folds every title, and a first
+    /// pass over a large library asked for it twice in each of its rounds.
+    private var listed: (index: LibrarySnapshot.Index, songs: [Song])?
     private var made: (index: LibrarySnapshot.Index, version: Int, profiles: [ItemID: SoundProfile])?
 
-    public init(directory: URL, appVersion: String = "1", transport: any HTTPTransport = URLSessionTransport()) {
+    public init(directory: URL, appVersion: String = "1", transport: any HTTPTransport = URLSessionTransport(),
+                labsPacer: RequestPacer = .labs) {
+        self.labsPacer = labsPacer
         self.directory = directory
         self.transport = transport
         userAgent = "Hemony/\(appVersion) (music player; radio)"
@@ -93,7 +100,7 @@ public actor SoundService {
         load()
         if let made, made.index === snapshot.index, made.version == version { return made.profiles }
         var profiles: [ItemID: SoundProfile] = [:]
-        for song in Self.songs(in: snapshot) {
+        for song in listedSongs(snapshot) {
             guard let profile = songs[song.key]?.profile else { continue }
             for i in song.members { profiles[snapshot.tracks[i].id] = profile }
         }
@@ -111,7 +118,7 @@ public actor SoundService {
         load()
         var due: [(key: String, artist: String, title: String, album: String)] = []
         var seen = Set<String>()
-        let all = Self.songs(in: snapshot)
+        let all = listedSongs(snapshot)
         let first = Set(priority.compactMap { snapshot.index.trackByID[$0].map { snapshot.index.trackSong[$0] } })
         let ordered = all.filter { first.contains($0.song) } + all.filter { !first.contains($0.song) }
         for (key, _, track, _) in ordered where due.count < maxSongs {
@@ -191,12 +198,23 @@ public actor SoundService {
         return profiles(for: snapshot)
     }
 
+    typealias Song = (key: String, song: Int, track: Track, members: [Int])
+
+    /// Snapshots that share an index have the same names, artists and
+    /// albums, which is all that is read of a track here.
+    private func listedSongs(_ snapshot: LibrarySnapshot) -> [Song] {
+        if let listed, listed.index === snapshot.index { return listed.songs }
+        let songs = Self.songs(in: snapshot)
+        listed = (snapshot.index, songs)
+        return songs
+    }
+
     /// The library's songs (LibrarySnapshot's: "Eden", "Eden (Live)" and
     /// the best-of's copy are one), each asked once by its shortest title,
     /// and kept by the artist it is filed under and that title.
-    static func songs(in snapshot: LibrarySnapshot) -> [(key: String, song: Int, track: Track, members: [Int])] {
+    static func songs(in snapshot: LibrarySnapshot) -> [Song] {
         let index = snapshot.index
-        var made: [(key: String, song: Int, track: Track, members: [Int])] = []
+        var made: [Song] = []
         for (song, members) in index.songTracks.enumerated() {
             guard let shortest = members.min(by: { snapshot.tracks[$0].name.count < snapshot.tracks[$1].name.count }) else { continue }
             let track = snapshot.tracks[shortest]
@@ -216,18 +234,9 @@ public actor SoundService {
         stride(from: 0, to: items.count, by: size).map { Array(items[$0..<min($0 + size, items.count)]) }
     }
 
-    private var nextSlot: ContinuousClock.Instant?
-
-    private func waitForSlot() async -> Bool {
-        let clock = ContinuousClock()
-        let slot = max(clock.now, nextSlot ?? clock.now)
-        nextSlot = slot.advanced(by: minimumInterval)
-        if slot > clock.now { try? await clock.sleep(until: slot, tolerance: nil) }
-        return !Task.isCancelled
-    }
-
     private func send(_ request: URLRequest) async -> Data? {
-        guard await waitForSlot(), let response = try? await transport.send(request),
+        let pacer = request.url?.host == "labs.api.listenbrainz.org" ? labsPacer : acousticBrainzPacer
+        guard (try? await pacer.wait(minimumInterval)) != nil, let response = try? await transport.send(request),
               (200..<300).contains(response.status) else { return nil }
         return response.body
     }

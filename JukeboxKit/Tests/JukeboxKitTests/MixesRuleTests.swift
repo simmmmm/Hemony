@@ -128,6 +128,24 @@ final class MixesRuleTests: XCTestCase {
         XCTAssertEqual(Set(mix.tracks.map(\.id)), Set(rediscover.map { tracks[$0 * 3].id }))
     }
 
+    func testRediscoverLeavesOutWhatAnotherDevicePlayedToday() throws {
+        var tracks = Self.library(artists: 4, perArtist: 5)
+        for i in tracks.indices { tracks[i].playCount = 6 }
+        // Long ago as far as anyone knows, but for three played today: on
+        // another device, on this one, and on another where this one's last
+        // play was months ago.
+        let today = T.now.addingTimeInterval(-3600)
+        for i in [0, 6, 12] { tracks[i].lastPlayed = today }
+        let history = Self.history([PlayEvent(track: tracks[6], date: today, listened: 200, outcome: .completed)]
+                                   + Self.events(tracks[12], times: 4, daysAgo: { Double(100 + $0) }))
+        let mix = try XCTUnwrap(T.generator(tracks, history: history).mixes().first { $0.kind == .rediscover })
+        let ids = Set(mix.tracks.map(\.id))
+        XCTAssertFalse(ids.contains(tracks[0].id))
+        XCTAssertTrue(ids.contains(tracks[6].id), "heard from the mix itself: it stays today")
+        XCTAssertFalse(ids.contains(tracks[12].id))
+        XCTAssertEqual(ids.count, 18, "no date: long ago")
+    }
+
     func testDeepCutsAreTheUnplayedSongsOfTheArtistsLikedMost() throws {
         var tracks = Self.library(artists: 5, perArtist: 20)
         // Artists 0, 1 and 2 loved: half their songs played a lot, lately.

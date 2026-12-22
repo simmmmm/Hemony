@@ -80,6 +80,9 @@ final class OfflineStore {
     private(set) var failed: Set<ItemID> = []
     /// The songs downloading, 0…1, a couple of times a second.
     private(set) var progress: [ItemID: Double] = [:]
+    /// Which songs those are: for a list of them, which would otherwise be
+    /// made again at every step of their progress.
+    private(set) var fetching: Set<ItemID> = []
     /// Moves whenever the songs on the phone change: the radio's songs on the
     /// phone are made again from it.
     private(set) var revision = 0
@@ -125,6 +128,8 @@ final class OfflineStore {
     @ObservationIgnored private var system: AnyObject?
     /// One writer, in order: a slow write never lands after a newer one.
     private let writer = DispatchQueue(label: "Jukebox.offline", qos: .utility)
+    /// What the writer wrote last of the collections; the writer's alone.
+    private let written = OfflineWritten()
 
     @ObservationIgnored private var server: (any MusicServer)?
     /// The accounts open, as one key (`key(of:)`): one account's folder, or
@@ -142,6 +147,12 @@ final class OfflineStore {
     /// waits (`held`): at a launch in the background, before the sign-in is
     /// restored, a finished song would otherwise look unwanted and be thrown away.
     @ObservationIgnored private(set) var isLoaded = false
+    /// Its queue goes on, the next songs started: when the system may be
+    /// told that the app is done (OfflineBackgroundEvents).
+    /// Nor while it asks whether this is the server's network
+    /// (`waitForHome`): the next songs start only after the answer.
+    var isReady: Bool { isLoaded && isAdopted && !isAskingHome }
+    @ObservationIgnored private var isAskingHome = false
     @ObservationIgnored private var held: [OfflineDownloadEvent] = []
     @ObservationIgnored private var failures: [ItemID: Int] = [:]
     @ObservationIgnored private var retryAt: [ItemID: Date] = [:]
@@ -235,8 +246,14 @@ final class OfflineStore {
         // On the writer: after a write of this account still under way (a
         // close() just before, signing in again to the account open).
         let writer = self.writer
+        let written = self.written
         let states = await Task.detached(priority: .userInitiated) {
-            writer.sync { folders.map { OfflineDisk.load($0) } }
+            writer.sync {
+                // The first save after a read writes everything: a file that
+                // did not read is written over then.
+                written.lists = [:]
+                return folders.map { OfflineDisk.load($0) }
+            }
         }.value
         guard self.account == account else { return }
         for at in members.indices {
@@ -320,6 +337,7 @@ final class OfflineStore {
         wanted = []
         failed = []
         progress = [:]
+        fetching = []
         latestProgress = [:]
         inFlight = []
         failures = [:]
@@ -333,6 +351,7 @@ final class OfflineStore {
         saveTask = nil
         keepTask = nil
         pumpTask = nil
+        isAskingHome = false
         flushTask = nil
         recheckTask = nil
         probeTask = nil
@@ -437,8 +456,13 @@ final class OfflineStore {
     var keptBytes: Int64 { manifest.keptBytes }
     /// The songs only the keep holds, or that the keep holds too.
     var keptTrackIDs: [ItemID] { manifest.tracks(with: .kept) }
-    /// Songs still to come.
-    var queuedCount: Int { wanted.count }
+    /// Songs still to come: not those the server would not give, which
+    /// stay in the queue and would count as downloading for ever.
+    var queuedCount: Int { wanted.count { !failed.contains($0.trackID) } }
+    /// Whether one of them the listener chose.
+    var hasChosenQueued: Bool { wanted.contains { $0.isChosen && !failed.contains($0.trackID) } }
+    /// Anything queued at all, refused songs too: for Remove All.
+    var hasQueue: Bool { !wanted.isEmpty }
 
     /// The song being fetched, 0…1, about twice a second; nil when it is
     /// not: the ring on a kept song's row in Downloaded. A tile's mark is `state(of:)`.
@@ -512,6 +536,7 @@ final class OfflineStore {
         failed = []
         inFlight = []
         progress = [:]
+        fetching = []
         latestProgress = [:]
         failures = [:]
         retryAt = [:]
@@ -697,7 +722,8 @@ final class OfflineStore {
             part.downloadsAllowed = member.downloadsAllowed
             part.unread = member.unread
             let mine = part
-            writer.async { OfflineDisk.save(mine, of: folder) }
+            let written = self.written
+            writer.async { OfflineDisk.save(mine, of: folder, written: written) }
         }
     }
 
@@ -858,14 +884,19 @@ private extension OfflineStore {
     /// Songs a removed download left with no reason. The keep may want some
     /// of them: while it can run they go to it, and its plan, a moment
     /// later, lets go of those it does not want — rather than delete them
-    /// and fetch them again (the kit's OFFLINE.md, "For the app"). Else they go.
+    /// and fetch them again (the kit's OFFLINE.md, "For the app"). Else they
+    /// go, as do those the library no longer has: the plan would hold them
+    /// as a load come back short, when the listener asked them gone.
     func release(_ files: [OfflineFile]) {
         guard !files.isEmpty else { return }
         guard keepCanRun else {
             deleteFiles(files)
             return
         }
-        for file in files {
+        let hasLibrary = !library.tracks.isEmpty
+        let gone = files.filter { hasLibrary && library.track(id: $0.trackID) == nil }
+        deleteFiles(gone)
+        for file in files where !gone.contains(file) {
             var kept = file
             kept.reasons = [.kept]
             manifest.add(kept)
@@ -971,8 +1002,12 @@ private extension OfflineStore {
     /// home by itself, wherever the device is then.
     private func waitForHome(_ url: URL) {
         pumpTask?.cancel()
+        isAskingHome = true
         pumpTask = Task { [weak self] in
-            let home = await Task.detached { PlainHTTPGuard.mayFetch(url) }.value
+            let home = await PlainHTTPGuard.mayFetchWaiting(url)
+            // Another wait took this one's place: the flag is its own.
+            guard !Task.isCancelled else { return }
+            self?.isAskingHome = false
             if !home { try? await Task.sleep(for: .seconds(60)) }
             guard !Task.isCancelled else { return }
             self?.pump()
@@ -993,6 +1028,7 @@ private extension OfflineStore {
 
     func schedulePump(at date: Date) {
         pumpTask?.cancel()
+        isAskingHome = false
         let wait = max(1, date.timeIntervalSinceNow)
         pumpTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(wait))
@@ -1074,7 +1110,7 @@ private extension OfflineStore {
             writer.async { OfflineDisk.removeFiles([stale], of: account) }
         }
         songsChanged()
-        scheduleSave()
+        saveFinished()
         pump()
     }
 
@@ -1107,12 +1143,15 @@ private extension OfflineStore {
             guard let self, !Task.isCancelled else { return }
             self.progressTask = nil
             self.progress = self.latestProgress
+            let now = Set(self.progress.keys)
+            if self.fetching != now { self.fetching = now }
         }
     }
 
     func clearProgress(_ id: ItemID) {
         latestProgress[id] = nil
         if progress[id] != nil { progress[id] = nil }
+        if fetching.contains(id) { fetching.remove(id) }
     }
 
     // MARK: The keep
@@ -1146,9 +1185,13 @@ private extension OfflineStore {
         let current = manifest
         let limit = settings.keepLimitBytes
         let quality = settings.downloadQuality
+        let shown = library.mergedInto
+        let refused = failed
+        let coming = wanted.reduce(Int64(0)) { $1.isChosen && !refused.contains($1.trackID) ? $0 + $1.estimate : $0 }
         let plan = await Task.detached(priority: .utility) {
             KeepPolicy.plan(tracks: tracks, history: events, manifest: current, limitBytes: limit,
-                            quality: quality, now: Date())
+                            quality: quality, now: Date(), shown: shown, refused: refused,
+                            freeBytes: OfflineDisk.freeBytes(), comingBytes: coming)
         }.value
         guard self.account == account, settings.keepSongs else { return }
         applyKeep(plan)
@@ -1385,13 +1428,23 @@ private extension OfflineStore {
 
     // MARK: Writing
 
-    func scheduleSave() {
+    func scheduleSave(after seconds: Double = 1) {
         saveTask?.cancel()
         saveTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(1))
+            try? await Task.sleep(for: .seconds(seconds))
             guard !Task.isCancelled else { return }
             self?.saveNow()
         }
+    }
+
+    /// A song came: saved with those of the next five seconds, not each on
+    /// its own, unless a save waits already. The app ended meanwhile loses
+    /// none: a file the manifest does not know joins it by the queue's
+    /// reasons (OfflineDisk.load), and the background's news is saved at
+    /// once (`saveNowThenTellSystem`).
+    func saveFinished() {
+        guard saveTask == nil else { return }
+        scheduleSave(after: 5)
     }
 
     /// The plays alone, in the writer's order with every other save: each

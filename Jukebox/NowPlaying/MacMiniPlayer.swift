@@ -44,16 +44,26 @@ struct MacMiniPlayer: View {
             .labelStyle(.iconOnly)
             .buttonStyle(.borderless)
             .disabled(track == nil)
-            ProgressView(value: progress(track))
+            MacMiniPlayerPosition()
         }
         .padding(Theme.Space.l)
         .frame(width: 360)
         .background(Theme.ground)
     }
+}
 
-    private func progress(_ track: Track?) -> Double {
-        guard let length = track?.duration, length > 0 else { return 0 }
-        return min(1, max(0, player.position / length))
+/// Where the song is, from the player's `elapsed`: `position` asks the
+/// engine and tells no view when it moves. A view of its own, as the clock
+/// ticks twice a second and the rest changes only with the song.
+private struct MacMiniPlayerPosition: View {
+    @Environment(AudioPlayer.self) private var player
+
+    var body: some View {
+        let duration = player.duration
+        let shown = min(max(0, player.elapsed), duration)
+        ProgressView(value: duration > 0 ? shown / duration : 0)
+            .accessibilityLabel("Position")
+            .accessibilityValue(duration > 0 ? String(localized: "\(shown.clock) of \(duration.clock)") : "")
     }
 }
 #endif

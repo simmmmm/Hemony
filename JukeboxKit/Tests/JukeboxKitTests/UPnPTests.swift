@@ -185,6 +185,23 @@ import Testing
         #expect(UPnPXML.text("title", in: didl) == "Rock & Roll <live>")
     }
 
+    @Test func escapesOnlyWhatXMLCanSay() {
+        #expect(UPnPXML.escape("a\u{1}b\u{B}c\0\u{FFFF}") == "abc")
+        #expect(UPnPXML.escape("\ta\r\nb \u{1F468}\u{200D}\u{1F3A4} \u{E9}e\u{301}") == "\ta\r\nb \u{1F468}\u{200D}\u{1F3A4} \u{E9}e\u{301}")
+        // An accent after an ampersand hides it from nothing.
+        #expect(UPnPXML.escape("&\u{301}") == "&amp;\u{301}")
+    }
+
+    @Test(.timeLimit(.minutes(1))) func readsEntitiesNoFurtherThanTheyAreLong() {
+        #expect(UPnPXML.unescape("&amp;&#x1F600;&#39;&lt;") == "&\u{1F600}'<")
+        #expect(UPnPXML.unescape("a & b, one&two or three &amp;") == "a & b, one&two or three &")
+        // The semicolon ten characters on is the last one taken.
+        #expect(UPnPXML.unescape("&#00000065;") == "A")
+        #expect(UPnPXML.unescape("&#000000065;") == "&#000000065;")
+        let ampersands = String(repeating: "&", count: 200_000)
+        #expect(UPnPXML.unescape(ampersands) == ampersands)
+    }
+
     @Test func theHeaderNamesServiceAndAction() {
         #expect(UPnPSOAP.header("Play", service: UPnPSOAP.avTransport)
             == "\"urn:schemas-upnp-org:service:AVTransport:1#Play\"")
@@ -269,6 +286,23 @@ import Testing
         #expect(UPnPTime.string(3725) == "1:02:05")
         #expect(UPnPTime.seconds("0:03:21.500") == 201.5)
         #expect(UPnPTime.seconds("NOT_IMPLEMENTED") == nil)
+        #expect(UPnPTime.seconds("0:03:07.5") == 187.5)
+        for text in ["1e300:0:0", "inf:0:0", "nan:0:0", "-1:00:00"] { #expect(UPnPTime.seconds(text) == nil, "\(text)") }
+        #expect(UPnPTime.string(.infinity) == "0:00:00")
+        #expect(!UPnPTime.string(1e300).isEmpty)
+    }
+
+    @Test func aPlaceNoQueueHasIsNone() async throws {
+        let control = try #require(URL(string: "http://10.0.0.5:1400/MediaRenderer/AVTransport/Control"))
+        for (track, expected) in [("3", 3), ("0", nil), ("-9223372036854775808", nil), ("9223372036854775807", nil)] as [(String, Int?)] {
+            let answer = "<Envelope><Body><GetPositionInfoResponse><Track>\(track)</Track>"
+                + "<RelTime>1e300:0:0</RelTime></GetPositionInfoResponse></Body></Envelope>"
+            var renderer = UPnPRenderer(avTransport: control, renderingControl: nil)
+            renderer.http = SpeakerFake(HTTPResponse(status: 200, body: Data(answer.utf8), url: control))
+            let position = try await renderer.position()
+            #expect(position.track == expected)
+            #expect(position.elapsed == 0)
+        }
     }
 
     @Test func takesOnlyAnswersToItsOwnQuestion() {
@@ -296,6 +330,30 @@ import Testing
                     "http://[fc::1]/", "file:///etc/passwd", "ftp://192.168.1.2/"]
         for text in local { #expect(UPnPAddress.isLocal(URL(string: text)!), "\(text)") }
         for text in away { #expect(!UPnPAddress.isLocal(URL(string: text)!), "\(text)") }
+    }
+
+    @Test func thisComputerIsNoSpeaker() {
+        for text in ["http://127.0.0.1:8080/", "http://127.9.9.9/", "http://LOCALHOST:9/", "http://[::1]/"] {
+            #expect(UPnPRenderer.isLoopback(URL(string: text)!), "\(text)")
+        }
+        for text in ["http://192.168.1.2:1400/", "http://[fe80::1]:1400/"] {
+            #expect(!UPnPRenderer.isLoopback(URL(string: text)!), "\(text)")
+        }
+    }
+
+    @Test func aRedirectStaysOnTheSpeaker() async throws {
+        let first = URLRequest(url: try #require(URL(string: "http://10.0.0.5:1400/d.xml")))
+        for (location, followed) in [("/e.xml", true), ("http://10.0.0.5:1401/e.xml", true),
+                                     ("http://10.0.0.6/e.xml", false), ("http://127.0.0.1:8080/", false)] {
+            var asked: [URL?] = []
+            let answer = try await URLSessionTransport.followingRedirects(first, next: RedirectPolicy.nextOnSameHost) { request in
+                asked.append(request.url)
+                return (Data(), HTTPURLResponse(url: request.url!, statusCode: asked.count == 1 ? 302 : 200, httpVersion: nil,
+                                                headerFields: asked.count == 1 ? ["Location": location] : nil))
+            }
+            #expect(asked.count == (followed ? 2 : 1), "\(location)")
+            #expect((answer.1 as? HTTPURLResponse)?.statusCode == (followed ? 200 : 302), "\(location)")
+        }
     }
 
     @Test func controlsStayOnTheDescriptionsHost() throws {

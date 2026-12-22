@@ -6,6 +6,7 @@
 // scrolling back never refetches; a Subsonic server's carry the coverArt id
 // (Navidrome's has the image's hash in it).
 
+import ImageIO
 import JukeboxKit
 import SwiftUI
 
@@ -17,7 +18,10 @@ final class ImagePipeline {
     private let session: URLSession
     /// The covers on disk, by CoverKey, in a folder of their own.
     private let disk: URLCache
-    private var inFlight: [URL: Task<PlatformImage?, Never>] = [:]
+    private var inFlight: [URL: Download] = [:]
+    /// Raised by removeAll: a cover asked for before it is still shown, but
+    /// kept nowhere.
+    private var generation = 0
 
     init() {
         let configuration = URLSessionConfiguration.default
@@ -48,6 +52,8 @@ final class ImagePipeline {
         missing = []
         averages = [:]
         accents = [:]
+        inFlight = [:]
+        generation += 1
     }
 
     /// Before this the covers were kept by their address, credentials and
@@ -72,52 +78,109 @@ final class ImagePipeline {
         UserDefaults.standard.set(true, forKey: done)
     }
 
+    /// One cover on its way, for every view that waits for it.
+    private struct Download {
+        let id = UUID()
+        let task: Task<PlatformImage?, Never>
+        var waiters = 0
+    }
+
     func cached(_ url: URL) -> PlatformImage? {
         memory.object(forKey: url as NSURL)
     }
 
     /// Covers the server said it has not (a 404, or bytes that are no
-    /// picture), this session: their album's title sleeve shows at once,
-    /// not after asking again. A network that failed is not in it, nor
-    /// another answer (a 502 while the server restarts, a 401 of a token
-    /// gone): that cover is asked again next time.
+    /// picture, or far too large a one), this session: their album's title
+    /// sleeve shows at once, not after asking again. A network that failed
+    /// is not in it, nor another answer (a 502 while the server restarts, a
+    /// 401 of a token gone): that cover is asked again next time.
     private var missing: Set<URL> = []
 
     func isMissing(_ url: URL) -> Bool { missing.contains(url) }
 
-    func image(for url: URL) async -> PlatformImage? {
+    /// The cover, from memory, the disk or the server. A cancelled caller
+    /// (a tile scrolled away) stops waiting for it, and a download nobody
+    /// waits for any more is cancelled, so the covers scrolled past do not
+    /// go before the ones on screen. `maxPixelSize`: the size `url` asks
+    /// for, or the largest there is.
+    func image(for url: URL, maxPixelSize: Int = 1600) async -> PlatformImage? {
         if let image = cached(url) { return image }
-        if let task = inFlight[url] { return await task.value }
+        let generation = self.generation
+        var download = inFlight[url] ?? Download(task: load(url, maxPixelSize: maxPixelSize))
+        download.waiters += 1
+        inFlight[url] = download
+        let (id, task) = (download.id, download.task)
+        let image = await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            Task { @MainActor in self.leave(url, id) }
+        }
+        if inFlight[url]?.id == id { inFlight[url] = nil }
+        if let image, generation == self.generation {
+            memory.setObject(image, forKey: url as NSURL, cost: image.pixelCount * 4)
+        }
+        return image
+    }
+
+    private func leave(_ url: URL, _ id: UUID) {
+        guard var download = inFlight[url], download.id == id else { return }
+        download.waiters -= 1
+        // Out at once, so whoever asks for it again starts a new download.
+        inFlight[url] = download.waiters > 0 ? download : nil
+        if download.waiters == 0 { download.task.cancel() }
+    }
+
+    private func load(_ url: URL, maxPixelSize: Int) -> Task<PlatformImage?, Never> {
         let session = self.session
         let disk = self.disk
         let key = URLRequest(url: CoverKey.of(url))
-        let task = Task<PlatformImage?, Never> {
+        let generation = self.generation
+        return Task {
             let kept = await Task.detached(priority: .userInitiated) { disk.cachedResponse(for: key)?.data }.value
-            if let kept, let image = PlatformImage(data: kept) { return await image.preparedForDisplay() }
+            if let kept, let image = await Self.decoded(kept, maxPixelSize: maxPixelSize) { return image }
             // A cover's address may carry the account's token: not over
             // plain http to a home address while away from that network.
-            guard await Task.detached(operation: { PlainHTTPGuard.mayFetch(url) }).value,
+            guard !Task.isCancelled, await PlainHTTPGuard.mayFetchWaiting(url),
                   let (data, response) = try? await session.data(from: url) else { return nil }
             let status = (response as? HTTPURLResponse)?.statusCode
-            guard status == 200, let image = PlatformImage(data: data) else {
-                if status == 200 || status == 404 { self.missing.insert(url) }
+            guard status == 200, let image = await Self.decoded(data, maxPixelSize: maxPixelSize) else {
+                if status == 200 || status == 404, generation == self.generation { self.missing.insert(url) }
                 return nil
             }
             // Kept under the key with an answer made for it: the server's
             // own answer names the address.
-            if let keyURL = key.url,
+            if generation == self.generation, let keyURL = key.url,
                let answer = HTTPURLResponse(url: keyURL, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: nil) {
                 disk.storeCachedResponse(CachedURLResponse(response: answer, data: data), for: key)
             }
-            return await image.preparedForDisplay()
+            return image
         }
-        inFlight[url] = task
-        let image = await task.value
-        inFlight[url] = nil
-        if let image {
-            memory.setObject(image, forKey: url as NSURL, cost: image.pixelCount * 4)
+    }
+
+    /// The cover in `data`, decoded; nil for no picture. A server may send
+    /// its original whatever size is asked, 36 MB decoded at 3000 pixels a
+    /// side: one past twice the size asked is decoded at that. Twice, so a
+    /// picture that is not square, sized by its shorter side, stays as it
+    /// came. One past 100 million pixels is not decoded at all.
+    private static func decoded(_ data: Data, maxPixelSize: Int) async -> PlatformImage? {
+        let limit = maxPixelSize * 2
+        let source = CGImageSourceCreateWithData(data as CFData, nil)
+        let properties = source.flatMap { CGImageSourceCopyPropertiesAtIndex($0, 0, nil) } as? [CFString: Any]
+        let width = properties?[kCGImagePropertyPixelWidth] as? Double ?? 0
+        let height = properties?[kCGImagePropertyPixelHeight] as? Double ?? 0
+        guard max(width, height) > Double(limit) else {
+            return await PlatformImage(data: data)?.preparedForDisplay()
         }
-        return image
+        guard width * height <= 100_000_000 else { return nil }
+        let made = await Task.detached(priority: .userInitiated) {
+            LandBitmap(image: smallerCover(data, maxPixelSize: limit))
+        }.value
+        guard let image = made.image else { return nil }
+        #if os(iOS)
+        return PlatformImage(cgImage: image)
+        #else
+        return PlatformImage(cgImage: image, size: CGSize(width: image.width, height: image.height))
+        #endif
     }
 
     // MARK: A cover's colour
@@ -134,8 +197,9 @@ final class ImagePipeline {
     /// The average colour of the image at `url`, worked out once.
     func averageColor(for url: URL) async -> AverageColor? {
         if let known = averages[url] { return known }
+        let generation = self.generation
         guard let image = await image(for: url), let average = Self.averageColor(of: image) else { return nil }
-        averages[url] = average
+        if generation == self.generation { averages[url] = average }
         return average
     }
 
@@ -171,13 +235,14 @@ final class ImagePipeline {
     /// own (or did not load: then it is asked again next time).
     func accent(for url: URL) async -> AccentColor? {
         if let known = accents[url] { return known }
+        let generation = self.generation
         guard let image = await image(for: url), let pixels = Self.pixels(of: image, side: CoverAccent.side) else {
             return nil
         }
         let found = CoverAccent.accent(rgba: pixels, width: CoverAccent.side, height: CoverAccent.side)
         // updateValue, not a subscript: `accents[url] = nil` would remove
         // the key rather than keep "no colour".
-        accents.updateValue(found, forKey: url)
+        if generation == self.generation { accents.updateValue(found, forKey: url) }
         return found
     }
 
@@ -208,6 +273,17 @@ final class ImagePipeline {
         for step in [120, 240, 400, 600, 900, 1200] where pixels <= step { return step }
         return 1600
     }
+}
+
+/// The picture at `maxPixelSize` on its longer side, upright and decoded.
+nonisolated private func smallerCover(_ data: Data, maxPixelSize: Int) -> CGImage? {
+    guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+    return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+        kCGImageSourceCreateThumbnailFromImageAlways: true,
+        kCGImageSourceCreateThumbnailWithTransform: true,
+        kCGImageSourceShouldCacheImmediately: true,
+        kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
+    ] as CFDictionary)
 }
 
 /// A square cover. `size` nil: as wide as offered.
@@ -289,11 +365,10 @@ struct ArtworkView: View {
             }
             .task(id: url) {
                 guard let url else { loaded = nil; return }
-                let image = await ImagePipeline.shared.image(for: url)
+                let image = await ImagePipeline.shared.image(for: url, maxPixelSize: pixels)
                 // Cancelled: the view has gone, or a newer url has its own
-                // task. The download went on regardless (and is cached), but
-                // this cover is not the one to show: written now, a slow old
-                // cover would replace the new one.
+                // task. This cover is not the one to show: written now, a
+                // slow old cover would replace the new one.
                 guard !Task.isCancelled else { return }
                 loaded = (url, image)
                 if image == nil, ImagePipeline.shared.isMissing(url) { missingURL = url }
@@ -306,8 +381,10 @@ struct ArtworkView: View {
         // 240-pixel cover, not 900 (DATA.md: "at the size shown"). Rounded
         // up to a bucket, so a window drawn a little wider asks nothing new.
         guard let artwork, let server = app.server, let points = size ?? drawnWidth, points > 0 else { return nil }
-        return server.artworkURL(artwork, maxPixelSize: ImagePipeline.bucket(Int(points * displayScale)))
+        return server.artworkURL(artwork, maxPixelSize: pixels)
     }
+
+    private var pixels: Int { ImagePipeline.bucket(Int((size ?? drawnWidth ?? 0) * displayScale)) }
 }
 
 /// An album without a cover as a printed sleeve (TitleSleeve, the rule for

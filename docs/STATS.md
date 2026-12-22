@@ -189,7 +189,8 @@ the app itself, with no SDK of Google's, and the other devices are the
 listener's own; only its `play_on` count is new, under Product Interaction.
 
 `Jukebox/Resources/PrivacyInfo.xcprivacy` declares the same, with
-UserDefaults' reason CA92.1 (the app's own settings). XcodeGen puts the
+UserDefaults' reason CA92.1 (the app's own settings) and disk space's E174.1
+(room for the songs kept by themselves). XcodeGen puts the
 manifest in the app's resources: `project.yml` takes everything under
 `Jukebox/`, and XcodeGen (2.40.1 and later) gives a file of a type it has no
 rule for, `.xcprivacy` among them, the Copy Bundle Resources phase.

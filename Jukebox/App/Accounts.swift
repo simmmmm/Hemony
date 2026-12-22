@@ -211,8 +211,10 @@ enum AccountFiles {
     /// song answers name the merged library's ids, so the set has its own.
     static func similarity(set accounts: [ServerCredentials]) -> URL {
         let tags = accounts.map { AccountTag($0).value }.joined(separator: "-")
-        return caches.appendingPathComponent("similarity-set-\(tags)", isDirectory: true)
+        return caches.appendingPathComponent(setPrefix + tags, isDirectory: true)
     }
+
+    private static let setPrefix = "similarity-set-"
 
     /// The migration: the one account of an install from before the list
     /// takes what the device kept for it then, by a rename. Only what is
@@ -238,6 +240,16 @@ enum AccountFiles {
         LibraryStore.removeCache(for: account)
         UserDefaults.standard.removeObject(forKey: "recentSearches." + account.folder)
         try? FileManager.default.removeItem(at: similarity(account))
+        // And every set of accounts it was on in, whatever the order. The
+        // set still on is without it.
+        // ponytail: a look-up cancelled as the set closed can still write
+        // its folder once more after this; it is a cache, and goes with the
+        // next account of the set signed out of.
+        let tag = AccountTag(account).value
+        for name in (try? FileManager.default.contentsOfDirectory(atPath: caches.path)) ?? []
+        where name.hasPrefix(setPrefix) && name.dropFirst(setPrefix.count).split(separator: "-").contains(tag[...]) {
+            try? FileManager.default.removeItem(at: caches.appendingPathComponent(name, isDirectory: true))
+        }
         UserDefaults.standard.removeObject(forKey: recentStationsKey(account))
         // Its Last.fm name (AppSettings.lastFMUser, one an account).
         UserDefaults.standard.removeObject(forKey: "lastFMUser." + name(account))

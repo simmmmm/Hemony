@@ -459,11 +459,10 @@ final class UpNextRow {
         }
         guard entries.count > 1 else { return nil }
         let ids = Set(entries.map(\.id))
-        func offsets() -> IndexSet { IndexSet(app.player.upNext.indices.filter { ids.contains(app.player.upNext[$0].id) }) }
         return trackMenu(entries.map(\.track), place: [
-            ("Move to Top", { app.player.moveUpcoming(fromOffsets: offsets(), toOffset: 0) }),
-            ("Move to Bottom", { app.player.moveUpcoming(fromOffsets: offsets(), toOffset: app.player.upNext.count) }),
-            ("Remove from Queue", { app.player.removeUpcoming(atOffsets: offsets()) }),
+            ("Move to Top", { app.player.moveUpcoming(fromOffsets: app.player.upNextOffsets(ids), toOffset: 0) }),
+            ("Move to Bottom", { app.player.moveUpcoming(fromOffsets: app.player.upNextOffsets(ids), toOffset: app.player.upNext.count) }),
+            ("Remove from Queue", { app.player.removeUpcoming(atOffsets: app.player.upNextOffsets(ids)) }),
         ])
     }
 

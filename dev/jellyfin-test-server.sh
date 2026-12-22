@@ -16,8 +16,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # The version the kit's tests and docs/SERVERS.md were measured on, not
-# :latest: docker run takes whatever a machine pulled first, so the PC's
-# runner and a fresh GitHub runner tested different servers. Raised on
+# :latest: docker run takes whatever a machine pulled first, so the
+# self-hosted runner and a fresh GitHub runner tested different servers. Raised on
 # purpose, with dev/fake-jellyfin.swift, which answers as this one does.
 # Jellyfin 12.4.0: the image tags it by its build.
 IMAGE=jellyfin/jellyfin:12.4.20261026-211555

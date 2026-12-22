@@ -126,7 +126,9 @@ enum DefaultsFile {
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".config")
         return config.appendingPathComponent("jukebox/settings.plist")
     }()
-    private static var written: Data?
+    /// What the file holds, as values: a dictionary's order is its own, so
+    /// the same settings can be other bytes the next time.
+    private static var written: NSDictionary?
     /// A file that could not be read and could not be put aside either:
     /// this launch writes none over it.
     private static var keepsOff = false
@@ -147,7 +149,7 @@ enum DefaultsFile {
             return
         }
         for (key, value) in saved { UserDefaults.standard.set(value, forKey: key) }
-        written = data
+        written = NSDictionary(dictionary: saved)
     }
 
     /// What UserDefaults holds now, less the system's own keys.
@@ -157,11 +159,12 @@ enum DefaultsFile {
             !key.hasPrefix("Apple") && !key.hasPrefix("NS")
                 && PropertyListSerialization.propertyList(value, isValidFor: .binary)
         }
-        guard let data = try? PropertyListSerialization.data(fromPropertyList: kept, format: .binary, options: 0),
-              data != written else { return }
+        let now = NSDictionary(dictionary: kept)
+        guard written?.isEqual(now) != true,
+              let data = try? PropertyListSerialization.data(fromPropertyList: kept, format: .binary, options: 0) else { return }
         try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         if (try? data.write(to: url, options: .atomic)) != nil {
-            written = data
+            written = now
             chmod(url.path, 0o600)
         }
     }

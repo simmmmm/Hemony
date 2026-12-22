@@ -366,8 +366,10 @@ enum PlayerBar {
         // on one edge, 18 in, and the check sits at the row's end.
         let rows = gtk_list_box_new()!
         gtk_list_box_set_selection_mode(ptr(rows), GTK_SELECTION_NONE)
+        // grid-ok: a menu's own 6, as the rows'.
         let heading = label("Play On", "heading").align(horizontal: GTK_ALIGN_START).margins(horizontal: 12, vertical: 6)
         let popover = gtk_popover_new()!.css("menu")
+        // grid-ok: the menu's own 6 around.
         gtk_popover_set_child(ptr(popover), vbox([heading, rows]).margins(6))
         let button = gtk_menu_button_new()!.css("flat").named("Play On")
         gtk_menu_button_set_icon_name(ptr(button), Glyphs.name("play-on"))

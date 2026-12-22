@@ -28,7 +28,7 @@ final class UPnPFinder: PlayOnFinder {
         stop()
         rooms.start(found)
         if let test = Self.testLocation {
-            consider(test)
+            rooms.consider(test, allowingLoopback: true)
             return
         }
         let box = Unmanaged.passRetained(self)

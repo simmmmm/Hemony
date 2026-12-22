@@ -123,6 +123,14 @@ struct WideShell: View {
             .onChange(of: folds) { _, _ in
                 showsPlaces = false
             }
+            .onChange(of: player.errorMessage) { _, message in
+                // Shown in the bar silently, and not at all with no song;
+                // VoiceOver is told, as on the iPhone (MiniPlayer). Not
+                // while Now Playing is open: it tells VoiceOver itself.
+                if let message, !navigator.isNowPlayingPresented {
+                    AccessibilityNotification.Announcement(message).post()
+                }
+            }
         }
         .background(Theme.ground.ignoresSafeArea())
         .environment(lit)
@@ -382,6 +390,9 @@ private struct Places: View {
         .frame(maxHeight: .infinity)
         // One step up from the page's (Theme.raised).
         .background(Theme.raised.ignoresSafeArea())
+        // The rows grow with the text, but the places stay 240 wide: past
+        // this size even two lines hold little of a name.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     #if os(iOS)
@@ -398,7 +409,7 @@ private struct Places: View {
         }
         .padding(.leading, 20)
         .padding(.trailing, Theme.Space.s)
-        .frame(height: 48)
+        .frame(minHeight: 48)
     }
     #endif
 
@@ -576,6 +587,7 @@ private struct SearchBesidePanelItems: ToolbarContent {
                 // Nothing to see or press: the panel's width, less the
                 // bar's own inset at its end.
                 Color.clear
+                    // grid-ok: clear, only its width counts.
                     .frame(width: CGFloat(DesktopMeasures.panel) - Theme.Space.s, height: 1)
                     .accessibilityHidden(true)
                     .allowsHitTesting(false)
@@ -662,11 +674,13 @@ private struct LightsPlace: ViewModifier {
 }
 
 /// One place: its icon (16 at 60 %, full when chosen) or a playlist's cover,
-/// 12, its name; 40 tall, 48 with a cover; inset 8, padding 12.
+/// 12, its name; 40 tall, 48 with a cover, and taller for the largest text,
+/// whose names take two lines; inset 8, padding 12.
 private struct PlaceRow<Icon: View>: View {
     @Environment(Navigator.self) var navigator
     @Environment(AppSettings.self) var settings
     @Environment(LitPlace.self) var lit
+    @Environment(\.dynamicTypeSize) var dynamicTypeSize
     let place: Place
     var height: CGFloat = 40
     var dimsIcon = true
@@ -692,11 +706,12 @@ private struct PlaceRow<Icon: View>: View {
                 title
                     .desktopFont(Tokens.Size.body15.size)
                     .foregroundStyle(.primary)
-                    .lineLimit(1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, Theme.Space.m)
-            .frame(height: height)
+            .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? Theme.Space.xs : 0)
+            .frame(minHeight: height)
             .background(fill(isChosen), in: .rect(cornerRadius: 6))
             .contentShape(.rect)
         }

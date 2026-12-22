@@ -121,7 +121,10 @@ without sound.
   through a file descriptor when it has work, and GLib's loop watches it.
   Every `await` comes back between two GTK events.
 - **Lists that make only what shows** (`ItemList`): GtkListView and
-  GtkGridView, so Songs is as quick with 20 000 songs as with 20.
+  GtkGridView, so Songs is as quick with 20 000 songs as with 20. Such a
+  list must be its scroller's own child: in a box with a page's head over it
+  GTK makes 200 rows and leaves the rest blank. A playlist's, Favorites' and
+  Downloaded's head is therefore the list's first row (`setHead`, `pageList`).
 - **Gapless** (`AudioPlayer`). GStreamer asks for the next address a moment
   before a song ends; the queue follows when the new stream starts, as it
   follows AVQueuePlayer on the iPhone. A short song over a quick network
@@ -244,6 +247,8 @@ KWallet): the one signed in as "credentials", as before, and the list of
 accounts as "accounts". Where there is none, or it does not answer, they go
 in `~/.local/share/Jukebox/credentials.json` and `accounts.json`, readable by
 their user alone. A keyring that does not answer is asked once a launch.
+One that stays locked, its prompt dismissed, shows the welcome, and the next
+sign-in asks again, so the accounts in it are kept.
 Measured on a session bus without a keyring: the app starts at once and
 stays signed in. The Flatpak goes through the desktop's Secret portal
 instead: libsecret keeps the sessions in the app's own keyring file, with
@@ -303,9 +308,6 @@ Ready, and waiting on a step outside this repository:
 
 - Flathub: the manifest is ready (below, "Flathub"); sending it is the
   maintainer's step.
-- Linux on GitHub's runners. CI's kit job builds it and runs its checks
-  only where libadwaita is, the PC's runner (`ci/kit.sh`); GitHub's Ubuntu
-  has none.
 
 ## Tried so far
 
@@ -338,7 +340,8 @@ the fake one, unless it says otherwise.
 - **A Sonos**: `JUKEBOX_CHECK=upnp` with a fake Sonos ("Fake Room + Fake
   Kitchen", its surround no row) given its queue, paused, played, sought,
   set the level, Up Next changed in it, and followed through four songs to
-  the end alone; the fake's plain renderer (`/xml/renderer.xml`) the same
+  the end alone, and a long queue stopped midway, of which nothing stayed;
+  the fake's plain renderer (`/xml/renderer.xml`) the same
   with the next ahead. On a real network Avahi found a Sonos
   One SL; a ufw firewall dropped SSDP's answers.
 
