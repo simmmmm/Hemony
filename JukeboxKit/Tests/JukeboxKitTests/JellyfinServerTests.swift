@@ -78,6 +78,20 @@ final class JellyfinPlaylistFake: @unchecked Sendable {
 
 @Suite("Jellyfin: as a MusicServer")
 struct JellyfinServerTests {
+    @Test("Every album in pages of 1000: one that cannot be read is left out, the next not listed twice")
+    func albumPages() async throws {
+        let transport = JellyfinMockTransport { request in
+            let start = Int(request.jellyfinQuery["StartIndex"] ?? "0") ?? 0
+            let items = (start..<max(start, min(start + 1000, 1500))).map {
+                #"{"Id":"a\#($0)","Name":"A","Type":"MusicAlbum","UserData":{"PlayCount":\#($0 == 7 ? #""many""# : "1")}}"#
+            }
+            return JellyfinMockTransport.respond(200, JellyfinFixtures.page(items, total: 1500, start: start))
+        }
+        let ids = try await ClassicalTrackTests.server(transport).allAlbums().map(\.id)
+        #expect(ids.count == 1499 && Set(ids).count == 1499)
+        #expect(transport.requests.count == 2)
+    }
+
     @Test("A playlist without repeats keeps Jellyfin's entry ids and Jellyfin's own calls")
     func ownCalls() async throws {
         let fake = JellyfinPlaylistFake(["A", "B", "C", "D"])

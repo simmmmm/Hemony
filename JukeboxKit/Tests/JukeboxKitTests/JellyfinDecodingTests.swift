@@ -69,6 +69,21 @@ struct JellyfinDecodingTests {
         #expect(result.totalRecordCount == 3)
     }
 
+    @Test("An item with a field of another type is dropped, not the page; a page of nothing else is an error")
+    func itemOfAnotherShape() throws {
+        func page(_ json: String) throws -> JellyfinItemsResult {
+            try JSONDecoder().decode(JellyfinItemsResult.self, from: Data(json.utf8))
+        }
+        let odd = #"{"Id":"odd","Name":"Odd","UserData":{"PlayCount":"many"}}"#
+        let read = try page(#"{"Items":[{"Id":"a","Name":"A"},\#(odd),{"Id":"b","Name":"B"}],"TotalRecordCount":3,"StartIndex":0}"#)
+        #expect(read.items?.compactMap(\.id) == ["a", "b"])
+        #expect(read.totalRecordCount == 3 && read.startIndex == 0)
+        #expect(throws: DecodingError.self) { _ = try page(#"{"Items":[\#(odd),\#(odd)],"TotalRecordCount":2}"#) }
+        #expect(try page(#"{"Items":[],"TotalRecordCount":0}"#).items?.isEmpty == true)
+        #expect(try page(#"{"TotalRecordCount":0}"#).items == nil)
+        #expect(try page(#"{"Items":null}"#).items == nil)
+    }
+
     @Test("An album: ChildCount, RunTimeTicks, album artists before performers")
     func album() throws {
         let album = try #require(try item(JellyfinFixtures.album).asAlbum())

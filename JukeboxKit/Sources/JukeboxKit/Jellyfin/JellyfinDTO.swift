@@ -3,8 +3,8 @@
 // Genre (Library/Models.swift). Nothing above the client reads these.
 //
 // Almost every field is optional on purpose: one odd item (no name, a date
-// in a shape nobody expected) must cost that item, not the whole page of
-// 2000 tracks it came in. Dates arrive as strings and are read by
+// in a shape nobody expected, a word where a number belongs) must cost that
+// item, not the whole page of 2000 tracks it came in. Dates arrive as strings and are read by
 // JellyfinDate, so a date that cannot be read is nil rather than a
 // decoding error.
 //
@@ -157,6 +157,28 @@ struct JellyfinItemsResult: Decodable, Sendable {
         case items = "Items"
         case totalRecordCount = "TotalRecordCount"
         case startIndex = "StartIndex"
+    }
+
+    private struct Lenient: Decodable {
+        var item: JellyfinItem?
+
+        init(from decoder: any Decoder) throws {
+            item = try? JellyfinItem(from: decoder)
+        }
+    }
+
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        totalRecordCount = try c.decodeIfPresent(Int.self, forKey: .totalRecordCount)
+        startIndex = try c.decodeIfPresent(Int.self, forKey: .startIndex)
+        guard let sent = try c.decodeIfPresent([Lenient].self, forKey: .items) else { return }
+        let read = sent.compactMap(\.item)
+        // Not one that reads is another format, not an empty library: an
+        // error, so the library shown stays.
+        if read.isEmpty, !sent.isEmpty {
+            throw DecodingError.dataCorruptedError(forKey: .items, in: c, debugDescription: "none of \(sent.count) items could be read")
+        }
+        items = read
     }
 }
 

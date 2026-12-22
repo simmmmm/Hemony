@@ -129,14 +129,18 @@ public struct JellyfinServer: MusicServer {
         return tracks
     }
 
-    /// 1000 a page, as LibraryStore asked for them.
+    /// 1000 a page, as LibraryStore asked for them. The next page starts by
+    /// what was asked for, not by what was kept: an item that could not be
+    /// read is left out.
     public func allAlbums() async throws -> [Album] {
         try await mapped {
             var albums: [Album] = []
+            var start = 0
             while true {
-                let page = try await client.albums(AlbumQuery(sort: .name, start: albums.count, limit: 1000))
+                let page = try await client.albums(AlbumQuery(sort: .name, start: start, limit: 1000))
                 albums += page.items
-                if page.items.isEmpty || albums.count >= page.totalCount { return albums }
+                start += 1000
+                if page.items.isEmpty || start >= page.totalCount { return albums }
             }
         }
     }
@@ -144,10 +148,12 @@ public struct JellyfinServer: MusicServer {
     public func allArtists() async throws -> [Artist] {
         try await mapped {
             var artists: [Artist] = []
+            var start = 0
             while true {
-                let page = try await client.artists(start: artists.count, limit: 1000)
+                let page = try await client.artists(start: start, limit: 1000)
                 artists += page.items
-                if page.items.isEmpty || artists.count >= page.totalCount { return artists }
+                start += 1000
+                if page.items.isEmpty || start >= page.totalCount { return artists }
             }
         }
     }
