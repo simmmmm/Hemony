@@ -23,19 +23,7 @@ version=$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"$/\1/p' project.yml)
 work=.build-linux/appimage
 out=build/appimage/Hemony-$version-x86_64.AppImage
 
-# As dev/linux-flatpak.sh release: the tag names a commit and the file is
-# built from the tree, the same only when everything is committed and
-# pushed; and a version is released once, as a second file under its name
-# would replace the one people already have.
-if [[ $step == release ]]; then
-  [[ -z $(git status --porcelain --untracked-files=no) ]] || { echo "Uncommitted changes: commit first." >&2; exit 1; }
-  git fetch -q origin
-  [[ -n $(git branch -r --contains HEAD) ]] || { echo "HEAD is not on GitHub: push first." >&2; exit 1; }
-  if gh release view "v$version" --json assets -q '.assets[].name' 2>/dev/null | grep -qxF "${out##*/}"; then
-    echo "Hemony $version already has its AppImage: raise MARKETING_VERSION in project.yml first." >&2
-    exit 1
-  fi
-fi
+if [[ $step == release ]]; then dev/release-check.sh "$version" "${out##*/}"; fi
 
 # appimagetool, and the runtime it puts in front of the image (without
 # --runtime-file it would fetch the newest one, unpinned).

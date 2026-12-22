@@ -19,19 +19,7 @@ version=$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"$/\1/p' project.yml)
 work=.build-linux/flatpak
 bundle=build/flatpak/Hemony-$version-x86_64.flatpak
 
-if [[ $step == release ]]; then
-  # The release's tag names a commit, and the file is built from the tree:
-  # the two are the same only when nothing is uncommitted or unpushed.
-  [[ -z $(git status --porcelain --untracked-files=no) ]] || { echo "Uncommitted changes: commit first." >&2; exit 1; }
-  git fetch -q origin
-  [[ -n $(git branch -r --contains HEAD) ]] || { echo "HEAD is not on GitHub: push first." >&2; exit 1; }
-  # A version is released once: a second file under its name would replace
-  # the one people already have.
-  if gh release view "v$version" --json assets -q '.assets[].name' 2>/dev/null | grep -qxF "${bundle##*/}"; then
-    echo "Hemony $version already has its Flatpak: raise MARKETING_VERSION in project.yml first." >&2
-    exit 1
-  fi
-fi
+if [[ $step == release ]]; then dev/release-check.sh "$version" "${bundle##*/}"; fi
 
 dev/linux-build.sh release
 mkdir -p build/flatpak
