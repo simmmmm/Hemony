@@ -61,8 +61,7 @@ enum Preferences {
         adw_preferences_group_add(ptr(streaming), toggle(
             "Adjust to the Connection", "On a metered connection, when a song has to wait for the network, the next ones stream lower until it holds again.",
             settings.adjustsToConnection) { settings.adjustsToConnection = $0 })
-        adw_preferences_group_set_description(
-            ptr(streaming), "Original plays your files as they are. The others have \(app.library.serverKind) convert them to \(app.credentials?.kind.convertedFormat ?? "AAC") at that rate, which uses less data.\(opus ? StreamQuality.efficientNote : "")")
+        describe(streaming, "Original plays your files as they are. The others have \(app.library.serverKind) convert them to \(app.credentials?.kind.convertedFormat ?? "AAC") at that rate, which uses less data.\(opus ? StreamQuality.efficientNote : "")")
         adw_preferences_group_add(ptr(playing), toggle(
             "Autoplay", "When an album or a playlist ends, play on with a station from its last song.",
             settings.autoplay) { settings.autoplay = $0 })
@@ -122,7 +121,7 @@ enum Preferences {
         // ListenBrainz out of reach, said once and calmly by the switch, as
         // the Mac's footer (RadioController.sourceTrouble).
         observe(enhance) {
-            adw_preferences_group_set_description(ptr(enhance), app.radio.sourceTrouble?.text)
+            describe(enhance, app.radio.sourceTrouble?.text)
         }
 
         // Which places the sidebar shows (AppSettings.hiddenPages), in its
@@ -130,7 +129,7 @@ enum Preferences {
         // sidebar is.
         library(on: libraryPage)
         let pages = group("Pages", on: libraryPage)
-        adw_preferences_group_set_description(ptr(pages), "Home is always there. Pages that are off stay reachable from Home and Search.")
+        describe(pages, "Home is always there. Pages that are off stay reachable from Home and Search.")
         let titles: [AppSettings.Page: String] = [
             .radio: "Radio", .albums: "Albums", .artists: "Artists", .songs: "Songs", .playlists: "Playlists",
             .favorites: "Favorites", .genres: "Genres", .recentlyAdded: "Recently Added", .downloaded: "Downloaded",
@@ -156,7 +155,7 @@ enum Preferences {
         adw_switch_row_set_active(ptr(usage), settings.shareUsage ? 1 : 0)
         on(usage, "notify::active") { settings.shareUsage = adw_switch_row_get_active(ptr(usage)) != 0 }
         adw_preferences_group_add(ptr(privacy), usage)
-        adw_preferences_group_set_description(ptr(privacy), "Hemony counts starts and problems, such as a sign-in or a song that fails, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps fix what goes wrong.")
+        describe(privacy, "Hemony counts starts and problems, such as a sign-in or a song that fails, never titles, artists, searches, server addresses or names, on the developer's own server, without cookies or a device id. It helps fix what goes wrong.")
 
         accounts(on: accountsPage, in: dialog)
         downloads(on: downloadsPage)
@@ -251,7 +250,7 @@ enum Preferences {
             // group's own description, where GNOME puts a group's note.
             // About the server, so beside its cards; On Your Hemony itself is in
             // the sidebar now.
-            adw_preferences_group_set_description(ptr(group), active.flatMap(ServerWords.playbackReportingNote))
+            describe(group, active.flatMap(ServerWords.playbackReportingNote))
             let saved = app.accounts.saved.isEmpty ? (active.map { [$0] } ?? []) : app.accounts.saved
             for (place, account) in saved.enumerated() {
                 let isOn = accountsOn.contains { $0.isSameAccount(as: account) } || (accountsOn.isEmpty && active?.isSameAccount(as: account) == true)
@@ -436,7 +435,7 @@ enum Preferences {
             let quality = convertsToMP3
                 ? "Original is each file as it is, or MP3 at 320 kbit/s when this computer cannot play it; High and Normal have \(app.library.serverKind) convert songs to MP3 at that rate, so more of them fit. Kept songs wait while the power saver is on."
                 : "Original is each file as it is, or AAC at 256 kbit/s when this computer cannot play it; High and Normal have \(app.library.serverKind) convert songs to AAC at that rate, so more of them fit. Kept songs wait while the power saver is on."
-            adw_preferences_group_set_description(ptr(group), offline.downloadsAllowed
+            describe(group, offline.downloadsAllowed
                 ? quality : "\(server) doesn’t allow downloads for this account. " + quality)
         }
     }
@@ -445,7 +444,7 @@ enum Preferences {
     /// its name and its two ends, the panel's dial's twin (Panel.swift).
     private static func dial(on page: Widget) {
         let group = group(nil, on: page)
-        adw_preferences_group_set_description(ptr(group), "Familiar stays close to where a station started and to songs you know. Adventurous goes further out and plays more that is new to you.")
+        describe(group, "Familiar stays close to where a station started and to songs you know. Adventurous goes further out and plays more that is new to you.")
         let dial = gtk_scale_new_with_range(GTK_ORIENTATION_HORIZONTAL, 0, 1, 0.05)!.css("dial")
         gtk_scale_set_draw_value(ptr(dial), 0)
         dial.named("Adventurousness")
@@ -524,11 +523,7 @@ enum Preferences {
             }
             if !isLoading { gtk_button_set_label(ptr(refresh), "Refresh Library") }
             gtk_widget_set_sensitive(refresh, isLoading ? 0 : 1)
-            // A group's description is Pango markup, and a failure's words
-            // can be the server's: escaped, so they show as they are.
-            let escaped = g_markup_escape_text(failure ?? "Hemony keeps a copy of the list of your music, so it opens at once. It reads the server again each time it starts.", -1)
-            adw_preferences_group_set_description(ptr(group), escaped)
-            g_free(escaped)
+            describe(group, failure ?? "Hemony keeps a copy of the list of your music, so it opens at once. It reads the server again each time it starts.")
         }
     }
 
@@ -538,7 +533,7 @@ enum Preferences {
     private static func history(on page: Widget) {
         let history = app.history
         let group = group("History", on: page)
-        adw_preferences_group_set_description(ptr(group), "What you play, skip and give a thumbs up or down to is how the radio and your mixes learn your taste. It stays on this computer.")
+        describe(group, "What you play, skip and give a thumbs up or down to is how the radio and your mixes learn your taste. It stays on this computer.")
         let count = fact("Plays Remembered")
         adw_preferences_group_add(ptr(group), count)
         let clear = button("Clear Listening History", "destructive-action") {
@@ -569,6 +564,7 @@ enum Preferences {
     /// A row of one fact: its name, and what it is under it.
     private static func fact(_ title: String) -> Widget {
         let row = adw_action_row_new()!
+        adw_preferences_row_set_use_markup(ptr(row), 0)
         adw_preferences_row_set_title(ptr(row), title)
         gtk_widget_add_css_class(row, "property")
         return row
@@ -594,8 +590,18 @@ enum Preferences {
         return group
     }
 
+    /// The words under a group's title. Pango markup to libadwaita, and a
+    /// server's name or a failure's words can be in them: escaped, so they
+    /// show as they are. The rows below read theirs as plain words too.
+    private static func describe(_ group: Widget, _ text: String?) {
+        let escaped = text.map { g_markup_escape_text($0, -1)! }
+        adw_preferences_group_set_description(ptr(group), escaped)
+        g_free(escaped)
+    }
+
     private static func toggle(_ title: String, _ subtitle: String, _ isOn: Bool, _ changed: @escaping (Bool) -> Void) -> Widget {
         let row = adw_switch_row_new()!
+        adw_preferences_row_set_use_markup(ptr(row), 0)
         adw_preferences_row_set_title(ptr(row), title)
         adw_action_row_set_subtitle(ptr(row), subtitle)
         adw_switch_row_set_active(ptr(row), isOn ? 1 : 0)
@@ -605,6 +611,7 @@ enum Preferences {
 
     private static func combo(_ title: String, _ names: [String], selected: Int, _ changed: @escaping (Int) -> Void) -> Widget {
         let row = adw_combo_row_new()!
+        adw_preferences_row_set_use_markup(ptr(row), 0)
         adw_preferences_row_set_title(ptr(row), title)
         var strings: [UnsafePointer<CChar>?] = names.map { UnsafePointer(strdup($0)) }
         strings.append(nil)
