@@ -511,9 +511,11 @@ Downloads turned off (`ND_ENABLEDOWNLOADS=false`, a second Navidrome):
 `downloadsAllowed()` is what keeps to what the admin said, as on Jellyfin.
 An unknown id: 200, application/json, error 70; no credentials: error 10.
 
-Every Subsonic error is HTTP 200 with JSON, so `OfflineDownloader` fails for
-good a 2xx answer whose Content-Type contains json or xml or starts with
-`text/`, instead of keeping it as a song.
+Every Subsonic error is HTTP 200 with JSON, so `OfflineDownloader` never
+keeps as a song a 2xx answer whose Content-Type contains json or xml or
+starts with `text/`. The words decide what it is instead (`DownloadWords`):
+error 70 fails for good, 50 is a 403, anything else passes and is asked
+again later.
 
 `getUser` (Navidrome 0.64.2, the test user, its admin): `streamRole` and
 `downloadRole` true, `playlistRole` **false**, and it makes playlists all the

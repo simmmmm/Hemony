@@ -7,7 +7,8 @@
 //
 // The same checks as the iPhone's on what came: an HTTP error is no song
 // (and 400, 404, 410 and 415 will not become one), nor are words (a
-// Subsonic server's errors come as HTTP 200 with JSON or XML), nor nothing.
+// Subsonic server's errors come as HTTP 200 with JSON or XML, and say which
+// kind: DownloadWords), nor nothing.
 // A song is moved into the account's folder only once it is whole: a file
 // there is a finished download (OfflineDisk.load takes it as one).
 
@@ -133,7 +134,11 @@ nonisolated final class OfflineDownloader: NSObject, URLSessionDownloadDelegate,
         }
         let contentType = response?.value(forHTTPHeaderField: "Content-Type") ?? response?.mimeType
         if let type = contentType?.lowercased(), type.contains("json") || type.contains("xml") || type.hasPrefix("text/") {
-            emit(.failed(tag, permanent: true))
+            switch DownloadWords.read(contentsOf: location) {
+            case .gone: emit(.failed(tag, permanent: true))
+            case .notAllowed: emit(.refused(tag))
+            case .passing: emit(.failed(tag, permanent: false))
+            }
             return
         }
         // Named by what the server sent, as on the iPhone: GStreamer reads

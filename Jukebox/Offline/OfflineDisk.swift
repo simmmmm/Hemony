@@ -153,7 +153,7 @@ nonisolated struct PendingPlay: Codable, Sendable, Hashable {
 /// queue.json, but for its songs still to fetch (`wanted`, read one by one).
 private nonisolated struct OfflineQueueRest: Decodable {
     /// The songs the server would not give for good (no such file, one it
-    /// cannot send, words for a song). Until 30 November 2026 a song that
+    /// cannot send). Until 30 November 2026 a song that
     /// failed six times on the way went there too, as "failed", and was
     /// never asked again: that list is not read, so those are asked once
     /// more, and a lasting one is back here at its answer.
@@ -592,7 +592,7 @@ nonisolated enum OfflineDownloadEvent: Sendable {
     /// `permanent`: the server said it has no such file, or cannot give it in
     /// that form; asking again would not help.
     case failed(OfflineDownloadTag, permanent: Bool)
-    /// 403: passing, as a failure is, but the administrator may have turned
+    /// 403, or a Subsonic error 50: passing, as a failure is, but the administrator may have turned
     /// downloads off (Jellyfin 12.4 measured so), which is asked again.
     case refused(OfflineDownloadTag)
     case cancelled(OfflineDownloadTag)

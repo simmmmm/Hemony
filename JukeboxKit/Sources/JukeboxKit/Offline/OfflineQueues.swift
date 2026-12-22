@@ -11,8 +11,8 @@ import Foundation
 public enum OfflineQueue {
     /// The wait after the `failures`th failure in a row: a minute, then two,
     /// four, eight, sixteen, and so on up to an hour, never given up. Only
-    /// a lasting answer (no such file, a file it cannot send, words instead
-    /// of a song) is not asked again: a server that gave 500 for half an
+    /// a lasting answer (no such file, a file it cannot send, words that say
+    /// so: DownloadWords) is not asked again: a server that gave 500 for half an
     /// hour after an update, or a phone that was full, gives the song once
     /// it is better, the keep's songs too.
     public static func wait(afterFailures failures: Int) -> TimeInterval {

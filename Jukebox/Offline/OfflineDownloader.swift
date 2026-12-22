@@ -214,9 +214,15 @@ nonisolated final class OfflineDownloader: NSObject, URLSessionDownloadDelegate,
         let contentType = response?.value(forHTTPHeaderField: "Content-Type") ?? response?.mimeType
         // Words, not a song: every Subsonic error is HTTP 200 with JSON or
         // XML (Navidrome's refused download measured so, docs/SERVERS.md),
-        // which would otherwise be kept as a song that never plays.
+        // which would otherwise be kept as a song that never plays. Read
+        // here, before the system takes the file, for whether it is about
+        // this song or passes (DownloadWords).
         if let type = contentType?.lowercased(), type.contains("json") || type.contains("xml") || type.hasPrefix("text/") {
-            emit(.failed(tag, permanent: true))
+            switch DownloadWords.read(contentsOf: location) {
+            case .gone: emit(.failed(tag, permanent: true))
+            case .notAllowed: emit(.refused(tag))
+            case .passing: emit(.failed(tag, permanent: false))
+            }
             return
         }
         // Named by what the server sent, not by the quality asked for: the

@@ -10,6 +10,7 @@ shared with Linux ("On Linux", below). The kit's half is
 
 - `Offline.swift`: the manifest, the keep's plan, the download URL.
 - `Keep.swift`: how the keep ranks and fills.
+- `DownloadWords.swift`: what a server means that answers with words.
 - `OfflineDownload.swift`: a quality's rate, a file's name, whether the admin
   allows downloads.
 
@@ -343,9 +344,9 @@ downloader checks each redirect.
 |---|---|
 | Order | In queue order: what the listener chose first, then the keep's, best first. What was chosen goes at once, up to **200 songs**, so an album or a mix finishes in the background; the keep's go **24 at a time**, refilled as each finishes. |
 | Mobile data | Only with Settings › Downloads › Download over Cellular (off by default); a request that may not use it waits for Wi-Fi by itself. Toggling it cancels every download, which starts again asking anew. In Low Data Mode the keep neither plans nor fetches; what was chosen still comes. |
-| Refused (400, 404, 410, 415) | Not asked for again until chosen again. Its album or playlist gets no tick ("11 of 12 songs" in Downloaded), and the page offers Download again. |
-| Forbidden (403) | A failure on the way, and the server is asked again whether this user may download: when the admin turned it off, the queue waits (below). |
-| Failed on the way | Tried again after 1, 2, 4 minutes and so on, doubling up to once an hour, and never given up; a launch tries it anew. While the server is away a failure does not count, and everything waiting is tried at once when it answers. |
+| Refused (400, 404, 410, 415, a Subsonic error 70) | Not asked for again until chosen again. Its album or playlist gets no tick ("11 of 12 songs" in Downloaded), and the page offers Download again. |
+| Forbidden (403, a Subsonic error 50) | A failure on the way, and the server is asked again whether this user may download: when the admin turned it off, the queue waits (below). |
+| Failed on the way | Tried again after 1, 2, 4 minutes and so on, doubling up to once an hour, and never given up; a launch tries it anew. Words instead of a song (another Subsonic error, such as a changed password; a login page) count here too: `DownloadWords` reads them. While the server is away a failure does not count, and everything waiting is tried at once when it answers. |
 | Progress | Per song from the bytes written. A song Jellyfin converts has no Content-Length (a task's expected bytes are −1, and it cannot resume from the middle; the file itself can); its estimate (`KeepPolicy.estimatedBytes`, the rate asked and a little over) stands in, held under 99%. Published twice a second. A collection's progress is its songs on the phone plus the parts of those coming, over its songs. |
 
 **The server's admin** can turn downloads off for a user (Jellyfin's "Allow

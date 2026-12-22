@@ -86,4 +86,24 @@ struct OfflineDownloadTests {
         #expect(!DownloadQuality.normal.isBelow(.low))
         #expect(!DownloadQuality.normal.isBelow(.efficient))
     }
+
+    @Test("Words instead of a song: only error 70 is the song's; 50 is the user's; the rest passes")
+    func words() {
+        func json(_ code: Int) -> String {
+            #"{"subsonic-response":{"status":"failed","version":"1.16.1","error":{"code":\#(code),"message":"code=\"70\""}}}"#
+        }
+        func xml(_ code: Int) -> String {
+            #"<?xml version="1.0"?><subsonic-response status="failed"><error message="no" code="\#(code)"/></subsonic-response>"#
+        }
+        func read(_ text: String) -> DownloadWords { DownloadWords.read(Data(text.utf8)) }
+        #expect(read(json(70)) == .gone && read(xml(70)) == .gone)
+        #expect(read(json(50)) == .notAllowed && read(xml(50)) == .notAllowed)
+        #expect([0, 10, 20, 30, 40, 44].allSatisfy { read(json($0)) == .passing && read(xml($0)) == .passing })
+        #expect(read(#"{"subsonic-response":{"status":"ok"}}"#) == .passing)
+        #expect(read("<html><body>Sign in, code=\"70\"</body></html>") == .passing)
+        #expect(read("") == .passing && read(String(json(70).prefix(60))) == .passing)
+        // A whole file sent as text is no error page: not fetched each hour.
+        #expect(DownloadWords.read(Data(count: DownloadWords.limit + 1)) == .gone)
+        #expect(DownloadWords.read(contentsOf: URL(fileURLWithPath: "/nowhere")) == .passing)
+    }
 }
