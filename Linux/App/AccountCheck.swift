@@ -165,6 +165,28 @@ enum AccountCheck {
 
         expect((OfflineDisk.freeBytes() ?? 0) > 0, "the disk says what it has left, for the keep")
 
+        // collections.json is written when the collections change, not at
+        // every song that comes; the manifest is.
+        let folder = OfflinePaths.account(for: home)
+        let chosen = OfflineCollection(album: Album(id: "al-1", name: "Album"), tracks: [Track(id: "song-1", name: "Song")])
+        var state = OfflineDisk.load(folder)
+        state.collections = [chosen]
+        let written = OfflineWritten()
+        OfflineDisk.save(state, of: folder, written: written)
+        expect(OfflineDisk.load(folder).collections == [chosen], "the collections are written, and read back")
+        let list = OfflinePaths.collections(folder), manifest = OfflinePaths.manifest(folder)
+        try? Data("untouched".utf8).write(to: list)
+        try? files.removeItem(at: manifest)
+        OfflineDisk.save(state, of: folder, written: written)
+        expect((try? Data(contentsOf: list)) == Data("untouched".utf8) && files.fileExists(atPath: manifest.path),
+               "a save that changes no collection leaves their file, and writes the manifest")
+        try? files.removeItem(at: list)
+        OfflineDisk.save(state, of: folder, written: written)
+        expect(OfflineDisk.load(folder).collections == [chosen], "a collections file that is gone is written again")
+        state.collections = []
+        OfflineDisk.save(state, of: folder, written: written)
+        expect(OfflineDisk.load(folder).collections.isEmpty, "and so is one that changed")
+
         // The library cache stays at a switch, goes at a sign-out.
         // In Application Support's Libraries now (LibraryStore.cacheFolder), not Caches.
         try? files.createDirectory(at: LibraryStore.cacheURL(for: shared).deletingLastPathComponent(), withIntermediateDirectories: true)

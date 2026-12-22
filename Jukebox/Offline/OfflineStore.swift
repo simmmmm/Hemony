@@ -125,6 +125,8 @@ final class OfflineStore {
     @ObservationIgnored private var system: AnyObject?
     /// One writer, in order: a slow write never lands after a newer one.
     private let writer = DispatchQueue(label: "Jukebox.offline", qos: .utility)
+    /// What the writer wrote last of the collections; the writer's alone.
+    private let written = OfflineWritten()
 
     @ObservationIgnored private var server: (any MusicServer)?
     /// The accounts open, as one key (`key(of:)`): one account's folder, or
@@ -235,8 +237,14 @@ final class OfflineStore {
         // On the writer: after a write of this account still under way (a
         // close() just before, signing in again to the account open).
         let writer = self.writer
+        let written = self.written
         let states = await Task.detached(priority: .userInitiated) {
-            writer.sync { folders.map { OfflineDisk.load($0) } }
+            writer.sync {
+                // The first save after a read writes everything: a file that
+                // did not read is written over then.
+                written.lists = [:]
+                return folders.map { OfflineDisk.load($0) }
+            }
         }.value
         guard self.account == account else { return }
         for at in members.indices {
@@ -702,7 +710,8 @@ final class OfflineStore {
             part.downloadsAllowed = member.downloadsAllowed
             part.unread = member.unread
             let mine = part
-            writer.async { OfflineDisk.save(mine, of: folder) }
+            let written = self.written
+            writer.async { OfflineDisk.save(mine, of: folder, written: written) }
         }
     }
 
@@ -1084,7 +1093,7 @@ private extension OfflineStore {
             writer.async { OfflineDisk.removeFiles([stale], of: account) }
         }
         songsChanged()
-        scheduleSave()
+        saveFinished()
         pump()
     }
 
@@ -1399,13 +1408,23 @@ private extension OfflineStore {
 
     // MARK: Writing
 
-    func scheduleSave() {
+    func scheduleSave(after seconds: Double = 1) {
         saveTask?.cancel()
         saveTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(1))
+            try? await Task.sleep(for: .seconds(seconds))
             guard !Task.isCancelled else { return }
             self?.saveNow()
         }
+    }
+
+    /// A song came: saved with those of the next five seconds, not each on
+    /// its own, unless a save waits already. The app ended meanwhile loses
+    /// none: a file the manifest does not know joins it by the queue's
+    /// reasons (OfflineDisk.load), and the background's news is saved at
+    /// once (`saveNowThenTellSystem`).
+    func saveFinished() {
+        guard saveTask == nil else { return }
+        scheduleSave(after: 5)
     }
 
     /// The plays alone, in the writer's order with every other save: each

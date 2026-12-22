@@ -342,6 +342,19 @@ nonisolated enum OfflinePaths {
     }
 }
 
+/// Each account's collections as collections.json has them now, so a save
+/// that changes none leaves that file: every finished song wrote the whole
+/// list again, megabytes of it with thousands of songs chosen. Only read
+/// and written on the store's writer queue.
+nonisolated final class OfflineWritten: @unchecked Sendable {
+    struct Lists: Equatable {
+        var collections: [OfflineCollection]
+        var unread: [Data]
+    }
+
+    var lists: [String: Lists] = [:]
+}
+
 /// The account's files. `prepareBase`, the folder made once a launch, is
 /// each platform's (OfflineStore+Apple.swift, Linux's Platform.swift).
 nonisolated enum OfflineDisk {
@@ -454,11 +467,16 @@ nonisolated enum OfflineDisk {
                                    downloadsAllowed: rest.downloadsAllowed ?? true, unread: unread)
     }
 
-    static func save(_ state: OfflineAccountState, of account: String) {
+    static func save(_ state: OfflineAccountState, of account: String, written: OfflineWritten) {
         try? FileManager.default.createDirectory(at: OfflinePaths.folder(account), withIntermediateDirectories: true)
         try? state.manifest.save(to: OfflinePaths.manifest(account))
-        writeJSON(StoredList.elements(state.collections, keeping: state.unread.collections),
-                  to: OfflinePaths.collections(account))
+        let lists = OfflineWritten.Lists(collections: state.collections, unread: state.unread.collections)
+        let url = OfflinePaths.collections(account)
+        if written.lists[account] != lists || !FileManager.default.fileExists(atPath: url.path) {
+            // A write that failed (a full disk) is tried at the next save.
+            let isWritten = writeJSON(StoredList.elements(lists.collections, keeping: lists.unread), to: url)
+            written.lists[account] = isWritten ? lists : nil
+        }
         if let wanted = StoredList.elements(state.wanted, keeping: state.unread.wanted) {
             let queue: [String: Any] = ["wanted": wanted, "refused": state.failed,
                                         "downloadsAllowed": state.downloadsAllowed]
@@ -525,9 +543,10 @@ nonisolated enum OfflineDisk {
         return names.contains { !$0.hasPrefix(".") }
     }
 
-    private static func writeJSON(_ object: Any?, to url: URL) {
-        guard let object, let data = try? JSONSerialization.data(withJSONObject: object) else { return }
-        try? data.write(to: url, options: .atomic)
+    @discardableResult
+    private static func writeJSON(_ object: Any?, to url: URL) -> Bool {
+        guard let object, let data = try? JSONSerialization.data(withJSONObject: object) else { return false }
+        return (try? data.write(to: url, options: .atomic)) != nil
     }
 
     /// The file's JSON; nil when there is no file. One that is not JSON is

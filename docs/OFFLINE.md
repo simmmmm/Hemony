@@ -315,7 +315,9 @@ it is made again from the files (`rebuilt`) and written at once; until that
 write lands the old one stays in place. A file whose name does not say its
 song is moved to `unmapped/`, which only Remove All empties. Nothing is saved
 until the account's files are read; while plays go to the server only
-`reports.json` is written.
+`reports.json` is written. `collections.json` is written only when a
+collection changed, and songs that come are saved together, at most five
+seconds later.
 
 **Signing out removes the account's folder**, downloads in flight included.
 Every other saved account keeps its own (since 17 November 2026, when the
