@@ -230,10 +230,11 @@ struct PlayerBar: View {
     /// from (NowPlayingGround), into ImagePipeline's cache.
     private func prefetchRoom(_ track: Track) {
         guard let artwork = track.artwork, let server = app.server else { return }
-        let sleeve = server.artworkURL(artwork, maxPixelSize: ImagePipeline.bucket(Int(560 * displayScale)))
+        let pixels = ImagePipeline.bucket(Int(560 * displayScale))
+        let sleeve = server.artworkURL(artwork, maxPixelSize: pixels)
         let tone = server.artworkURL(artwork, maxPixelSize: 120)
         Task {
-            _ = await ImagePipeline.shared.image(for: sleeve)
+            _ = await ImagePipeline.shared.image(for: sleeve, maxPixelSize: pixels)
             _ = await ImagePipeline.shared.averageColor(for: tone)
         }
     }

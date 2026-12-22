@@ -840,7 +840,7 @@ struct MiniPlayerCover: View {
         // to learn whether the server has a cover at all.
         .task(id: url) {
             guard let url else { return }
-            let image = await ImagePipeline.shared.image(for: url)
+            let image = await ImagePipeline.shared.image(for: url, maxPixelSize: pixels)
             guard !Task.isCancelled else { return }
             if image == nil, ImagePipeline.shared.isMissing(url) { missingURL = url }
         }
@@ -848,8 +848,10 @@ struct MiniPlayerCover: View {
 
     private var url: URL? {
         guard let artwork = player.currentTrack?.artwork, let server = app.server else { return nil }
-        return server.artworkURL(artwork, maxPixelSize: ImagePipeline.bucket(Int(size * displayScale)))
+        return server.artworkURL(artwork, maxPixelSize: pixels)
     }
+
+    private var pixels: Int { ImagePipeline.bucket(Int(size * displayScale)) }
 
     private var hasNoCover: Bool {
         guard player.currentTrack != nil else { return false }
