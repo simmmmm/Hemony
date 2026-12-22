@@ -346,7 +346,7 @@ struct QueueView: View {
                 }
                 #endif
                 .contextMenu {
-                    panelMenu(entry, playing: playing, picked: pickedEntries(at: i, in: items)).menuIcons()
+                    panelMenu(entry, isUpcoming: item.isUpcoming, picked: pickedEntries(at: i, in: items)).menuIcons()
                 }
                 // Played: there, but quieter than what is to come.
                 .opacity(style == .played ? 0.5 : 1)
@@ -391,7 +391,7 @@ struct QueueView: View {
     /// A song's menu: moved or taken out for the ones to come (a Mac's list
     /// has no Edit), then what every song has. Found by id when chosen: the
     /// list may have moved since.
-    @ViewBuilder private func panelMenu(_ entry: QueueEntry, playing: Bool, picked: [QueueEntry]) -> some View {
+    @ViewBuilder private func panelMenu(_ entry: QueueEntry, isUpcoming: Bool, picked: [QueueEntry]) -> some View {
         if picked.count > 1 {
             // Several: what the queue does with them all, as with one, then
             // what every song has (TrackMenu for several). On a station,
@@ -404,7 +404,7 @@ struct QueueView: View {
                 remove: { player.removeUpcoming(atOffsets: player.upNextOffsets(ids)) },
                 removeWord: "Remove from Queue"))
         } else {
-            singlePanelMenu(entry, playing: playing)
+            singlePanelMenu(entry, isUpcoming: isUpcoming)
         }
     }
 
@@ -417,17 +417,20 @@ struct QueueView: View {
         }
     }
 
-    @ViewBuilder private func singlePanelMenu(_ entry: QueueEntry, playing: Bool) -> some View {
-        if !playing, let at = player.upNext.firstIndex(where: { $0.id == entry.id }) {
+    /// The ends of the queue looked at in place: `upNext` is a copy of all
+    /// that is to come, and every row on screen has this menu.
+    @ViewBuilder private func singlePanelMenu(_ entry: QueueEntry, isUpcoming: Bool) -> some View {
+        if isUpcoming {
+            let next = (player.currentIndex ?? -1) + 1
             Section {
                 Button("Move Up", systemImage: "arrow.up") {
                     move(entry, by: -1)
                 }
-                .disabled(at == 0)
+                .disabled(player.queue.indices.contains(next) && player.queue[next].id == entry.id)
                 Button("Move Down", systemImage: "arrow.down") {
                     move(entry, by: 1)
                 }
-                .disabled(at == player.upNext.count - 1)
+                .disabled(player.queue.last?.id == entry.id)
                 Button("Remove from Queue", systemImage: "minus.circle", role: .destructive) {
                     remove(entry)
                 }
@@ -741,14 +744,20 @@ private extension View {
 }
 
 private extension UpNextList.Item {
-    /// Its place in the list: a song by its entry, the words by what they are.
-    var panelKey: String {
+    /// Its place in the list: a song by its entry, the words by what they
+    /// are. Not a string: made for every row each time the panel is drawn,
+    /// and a whole library shuffled is a long queue.
+    nonisolated enum PanelKey: Hashable {
+        case song(UUID), then, history, note, foot
+    }
+
+    var panelKey: PanelKey {
         switch self {
-        case let .song(entry, _, _, _, _): entry.id.uuidString
-        case .then: "then"
-        case .history: "history"
-        case .note: "note"
-        case .foot: "foot"
+        case let .song(entry, _, _, _, _): .song(entry.id)
+        case .then: .then
+        case .history: .history
+        case .note: .note
+        case .foot: .foot
         }
     }
 
