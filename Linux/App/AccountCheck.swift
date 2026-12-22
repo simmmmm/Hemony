@@ -544,7 +544,7 @@ enum AccountCheck {
         // Navidrome's, and the song still plays. A TV is handed Jellyfin's
         // song alone while the next would come from Navidrome: a mixed
         // queue goes one song at a time (section 6).
-        let songs = app.library.copies.keys.prefix(2).compactMap { app.library.track(id: $0) }
+        let songs = Array(app.library.copies.keys.lazy.compactMap { app.library.track(id: $0) }.prefix(2))
         if songs.count == 2 {
             func port(_ track: Track) -> Int? {
                 app.player.address(of: QueueEntry(track: track), playSessionID: "check")?.port

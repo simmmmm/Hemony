@@ -30,6 +30,31 @@ nonisolated final class Handover: @unchecked Sendable {
     /// starts, while its own start still waits on the main loop. Taken for
     /// the next song's, that start moved the queue on one song early.
     private var ownStartDue = false
+    /// Held while GStreamer is given the next address, and to say the
+    /// engine is stopping.
+    private let gate = NSLock()
+    private var stopping = false
+
+    /// GStreamer's thread asks for the next address, which `set` gives it.
+    func give(_ set: (String) -> Void) {
+        gate.lock(); defer { gate.unlock() }
+        guard !stopping, let uri = take() else { return }
+        set(uri)
+    }
+
+    /// The engine stopped by `stop`, with no address given meanwhile. An
+    /// address set on GStreamer's thread waits for the engine's state, and
+    /// the engine stopping waits for that thread: a song skipped or failed
+    /// just as the next one was asked for froze the app for good.
+    func whileStopping(_ stop: () -> Void) {
+        gate.lock()
+        stopping = true
+        gate.unlock()
+        stop()
+        gate.lock()
+        stopping = false
+        gate.unlock()
+    }
 
     /// An address loaded by hand: nothing offered yet, and the next stream
     /// start is its own.
@@ -197,7 +222,7 @@ final class AudioPlayer: PlayQueue {
 
     override func engineReplace(with url: URL, entry: QueueEntry, playSessionID: String, play: Bool) {
         // NULL drops what the bus still held of the stream before.
-        gst_element_set_state(engine, GST_STATE_NULL)
+        handover.whileStopping { _ = gst_element_set_state(engine, GST_STATE_NULL) }
         handover.loaded()
         offered = nil
         jb_set_string(engine, "uri", url.absoluteString)
@@ -270,7 +295,7 @@ final class AudioPlayer: PlayQueue {
     }
 
     override func engineHalt() {
-        gst_element_set_state(engine, GST_STATE_NULL)
+        handover.whileStopping { _ = gst_element_set_state(engine, GST_STATE_NULL) }
         handover.offer(nil)
         offered = nil
         // In NULL GStreamer says nothing more, so not that it stopped.
@@ -295,7 +320,7 @@ final class AudioPlayer: PlayQueue {
         g_signal_connect_data(engine, "about-to-finish", unsafeBitCast({ engine, data in
             guard let engine, let data else { return }
             let handover = Unmanaged<Handover>.fromOpaque(data).takeUnretainedValue()
-            if let uri = handover.take() { jb_set_string(engine, "uri", uri) }
+            handover.give { jb_set_string(engine, "uri", $0) }
         } as @convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?) -> Void, to: GCallback.self),
                               handover, nil, GConnectFlags(rawValue: 0))
         // GNOME's slider, or the server's, moved the stream's volume: told
@@ -382,7 +407,11 @@ final class AudioPlayer: PlayQueue {
             // one playing is all read, and would stop short of its end.
             // Going on always, so a 100% that comes after the take still
             // wakes a stream paused before it.
-            if wantsToPlay, !(buffering && engineFetchesNext) {
+            // Not a stream that has failed, whose error waits on the bus
+            // behind this: started again half-way down, playbin3 (1.24)
+            // ends the app with an assertion at the song after it.
+            if wantsToPlay, !(buffering && engineFetchesNext),
+               gst_element_get_state(engine, nil, nil, 0) != GST_STATE_CHANGE_FAILURE {
                 gst_element_set_state(engine, buffering ? GST_STATE_PAUSED : GST_STATE_PLAYING)
             }
         case GST_MESSAGE_STATE_CHANGED:

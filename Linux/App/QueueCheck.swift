@@ -340,6 +340,14 @@ enum QueueCheck {
         handover.offer("next")
         _ = handover.take()
         expect(!handover.started() && handover.started(), "a short song's own start is not the next one's")
+        // Stopping, the engine is given nothing: the two would wait for
+        // each other.
+        handover.offer("next")
+        var given: [String] = []
+        handover.whileStopping { handover.give { given.append($0) } }
+        expect(given.isEmpty && !handover.wasTaken(), "no address is given to an engine that is stopping")
+        handover.give { given.append($0) }
+        expect(given == ["next"], "and one is once it has stopped")
 
         // Songs added on the server play without a relaunch: back at the
         // window, a library read a while ago is read again
@@ -373,12 +381,12 @@ enum QueueCheck {
             let made = YourYear.make(period: period, now: october, source: .thisDevice, plays: [], track: { _ in nil }, calendar: dutch)
             return (YourYearLoader.spreadNames(made, calendar: dutch), made.spread.count)
         }
-        let week = bars(.week), month = bars(.month), year = bars(.year)
+        let week = bars(.week), month = bars(.month), months = bars(.year)
         expect(week.count == 7 && week.names == ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                "a week's bars by their days")
         expect(month.count == 31 && month.names.count == 31 && Set(month.names).count == 31
                && month.names[0].contains("1") && month.names[30].contains("31"), "a month's by their dates")
-        expect(year.count == 12 && year.names.count == 12 && year.names.last == "December", "a year's by their months")
+        expect(months.count == 12 && months.names.count == 12 && months.names.last == "December", "a year's by their months")
 
         // Album gain while the album is heard as one, the song's own
         // otherwise, and the song's when the album has none.
