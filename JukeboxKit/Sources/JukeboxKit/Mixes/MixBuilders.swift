@@ -501,14 +501,15 @@ extension MixModel {
     /// than 60 days.
     func rediscover() -> Made? {
         var weighted: [(track: Int, weight: Double)] = []
-        for t in 0..<trackCount where welcome(t) && affinity[t] > -0.1 {
+        for t in 0..<trackCount where welcome(t) && affinity[t] > -0.1 && !playedElsewhereToday[t] {
             let track = dayTracks[t]
             let plays = max(track.playCount, heardCount[t])
             guard plays > 0 else { continue }
             let hours = hoursSince[t]
             // Unknown when: played (Jellyfin counts it) but not when, which a
-            // server only forgets for something long ago; or played today
-            // on another device, which hides the play before (MixModel).
+            // server only forgets for something long ago. Or first heard
+            // here today, which does not take it out of today's mix; a play
+            // elsewhere last week is then not known of.
             let days = hours.isFinite ? hours / 24 : 365
             guard days > 60 else { continue }
             guard plays >= 3 || track.isFavorite || affinity[t] >= 0.35 else { continue }
