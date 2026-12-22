@@ -265,7 +265,10 @@ final class RadioController {
     /// A station that was on the air on another device, taken over with
     /// its queue (HandoffStore): the song that plays goes on where it is,
     /// and the station chooses what comes after it, as it would have there.
+    /// A long playlist's comes with some of its songs (PlayState.carried):
+    /// this device's own of it, when it has one, holds them all.
     func continueStation(_ station: Station) {
+        let station = PlayState.whole(station, kept: recentStations.first { $0.id == station.id })
         begin(station, excluding: player.currentTrack?.id, continuing: true, joining: true)
     }
 
