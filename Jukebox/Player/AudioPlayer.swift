@@ -433,8 +433,12 @@ final class AudioPlayer: PlayQueue {
     /// another device (Play On): a call here does not stop it there, nor
     /// leave the queue to load there paused next.
     private func interruption(type rawType: UInt?, options rawOptions: UInt?) {
-        guard playingElsewhere == nil, let rawType,
-              let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
+        guard let rawType, let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
+        guard playingElsewhere == nil else {
+            // The silence that keeps the phone awake did stop here.
+            if type == .began { keepAwake.interruptionBegan() } else if type == .ended { keepAwake.interruptionEnded() }
+            return
+        }
         switch type {
         case .began:
             resumeAfterInterruption = wantsToPlay
@@ -475,6 +479,7 @@ final class AudioPlayer: PlayQueue {
         preloaded = nil
         engine = AVQueuePlayer()
         setUpEngine()
+        keepAwake.rebuild()
         guard playingElsewhere == nil, let entry = current, let playing else { return }
         let play = wantsToPlay
         let position = elapsed
