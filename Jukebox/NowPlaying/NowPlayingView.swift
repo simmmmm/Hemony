@@ -195,6 +195,9 @@ struct NowPlayingView: View {
                 return
             }
             let found = await ImagePipeline.shared.accent(for: url)
+            // Cancelled, the accent may be nil because it never came: walls
+            // made with Glow then would be kept as this cover's.
+            guard !Task.isCancelled else { return }
             let walls = await NowPlayingWallCache.shared.walls(for: url, accent: found)
             // A newer cover has its own task; these colours are not its.
             guard !Task.isCancelled, shownAccent?.url != url else { return }

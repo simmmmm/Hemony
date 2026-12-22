@@ -17,7 +17,7 @@ final class ImagePipeline {
     private let session: URLSession
     /// The covers on disk, by CoverKey, in a folder of their own.
     private let disk: URLCache
-    private var inFlight: [URL: Task<PlatformImage?, Never>] = [:]
+    private var inFlight: [URL: Download] = [:]
     /// Raised by removeAll: a cover asked for before it is still shown, but
     /// kept nowhere.
     private var generation = 0
@@ -77,6 +77,13 @@ final class ImagePipeline {
         UserDefaults.standard.set(true, forKey: done)
     }
 
+    /// One cover on its way, for every view that waits for it.
+    private struct Download {
+        let id = UUID()
+        let task: Task<PlatformImage?, Never>
+        var waiters = 0
+    }
+
     func cached(_ url: URL) -> PlatformImage? {
         memory.object(forKey: url as NSURL)
     }
@@ -90,19 +97,48 @@ final class ImagePipeline {
 
     func isMissing(_ url: URL) -> Bool { missing.contains(url) }
 
+    /// The cover, from memory, the disk or the server. A cancelled caller
+    /// (a tile scrolled away) stops waiting for it, and a download nobody
+    /// waits for any more is cancelled, so the covers scrolled past do not
+    /// go before the ones on screen.
     func image(for url: URL) async -> PlatformImage? {
         if let image = cached(url) { return image }
-        if let task = inFlight[url] { return await task.value }
+        let generation = self.generation
+        var download = inFlight[url] ?? Download(task: load(url))
+        download.waiters += 1
+        inFlight[url] = download
+        let (id, task) = (download.id, download.task)
+        let image = await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            Task { @MainActor in self.leave(url, id) }
+        }
+        if inFlight[url]?.id == id { inFlight[url] = nil }
+        if let image, generation == self.generation {
+            memory.setObject(image, forKey: url as NSURL, cost: image.pixelCount * 4)
+        }
+        return image
+    }
+
+    private func leave(_ url: URL, _ id: UUID) {
+        guard var download = inFlight[url], download.id == id else { return }
+        download.waiters -= 1
+        // Out at once, so whoever asks for it again starts a new download.
+        inFlight[url] = download.waiters > 0 ? download : nil
+        if download.waiters == 0 { download.task.cancel() }
+    }
+
+    private func load(_ url: URL) -> Task<PlatformImage?, Never> {
         let session = self.session
         let disk = self.disk
         let key = URLRequest(url: CoverKey.of(url))
         let generation = self.generation
-        let task = Task<PlatformImage?, Never> {
+        return Task {
             let kept = await Task.detached(priority: .userInitiated) { disk.cachedResponse(for: key)?.data }.value
             if let kept, let image = PlatformImage(data: kept) { return await image.preparedForDisplay() }
             // A cover's address may carry the account's token: not over
             // plain http to a home address while away from that network.
-            guard await PlainHTTPGuard.mayFetchWaiting(url),
+            guard !Task.isCancelled, await PlainHTTPGuard.mayFetchWaiting(url),
                   let (data, response) = try? await session.data(from: url) else { return nil }
             let status = (response as? HTTPURLResponse)?.statusCode
             guard status == 200, let image = PlatformImage(data: data) else {
@@ -117,14 +153,6 @@ final class ImagePipeline {
             }
             return await image.preparedForDisplay()
         }
-        inFlight[url] = task
-        let image = await task.value
-        guard generation == self.generation else { return image }
-        inFlight[url] = nil
-        if let image {
-            memory.setObject(image, forKey: url as NSURL, cost: image.pixelCount * 4)
-        }
-        return image
     }
 
     // MARK: A cover's colour
@@ -300,9 +328,8 @@ struct ArtworkView: View {
                 guard let url else { loaded = nil; return }
                 let image = await ImagePipeline.shared.image(for: url)
                 // Cancelled: the view has gone, or a newer url has its own
-                // task. The download went on regardless (and is cached), but
-                // this cover is not the one to show: written now, a slow old
-                // cover would replace the new one.
+                // task. This cover is not the one to show: written now, a
+                // slow old cover would replace the new one.
                 guard !Task.isCancelled else { return }
                 loaded = (url, image)
                 if image == nil, ImagePipeline.shared.isMissing(url) { missingURL = url }
