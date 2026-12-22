@@ -228,6 +228,7 @@ enum AccountCheck {
                "and once answered, it is on")
 
         hearts(expect)
+        stationSession(settings, identity, expect)
         twoAccounts(root: root, expect)
 
         print("account check: \(checks - failed.count) of \(checks) passed")
@@ -299,6 +300,106 @@ enum AccountCheck {
         expect(rate([2, 4], answers: [true, false]).count == 2 && library.rating(song) == 2,
                "and the last refused: the stars the server took")
         library.reset()
+    }
+
+    /// Kept to the end: the engine's timer goes on for as long as the app.
+    private static var stationPlayer: AudioPlayer?
+
+    /// What the radio's session is told (RadioController), against a copy
+    /// of it told by hand: the same seed and the same words give the same
+    /// songs ahead, so one word more, or in another order, shows.
+    private static func stationSession(_ settings: AppSettings, _ identity: ClientIdentity, _ expect: (Bool, String) -> Void) {
+        // The songs' address: a port that takes the connection and never
+        // answers, so the engine waits and no error moves the queue on.
+        let port = socket(AF_INET, Int32(SOCK_STREAM.rawValue), 0)
+        defer { close(port) }
+        var address = sockaddr_in()
+        address.sin_family = sa_family_t(AF_INET)
+        address.sin_addr.s_addr = inet_addr("127.0.0.1")
+        var size = socklen_t(MemoryLayout<sockaddr_in>.size)
+        withUnsafeMutablePointer(to: &address) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                _ = bind(port, $0, size)
+                _ = listen(port, 64)
+                _ = getsockname(port, $0, &size)
+            }
+        }
+        let account = ServerCredentials(kind: .jellyfin, serverURL: URL(string: "http://127.0.0.1:\(UInt16(bigEndian: address.sin_port))")!,
+                                        serverID: "silent", serverName: "silent", userID: "anna", userName: "anna",
+                                        secret: .jellyfinToken("t"))
+
+        func until(_ done: () -> Bool) {
+            let deadline = Date().addingTimeInterval(20)
+            while !done(), Date() < deadline {
+                if g_main_context_iteration(nil, 0) == 0 { usleep(1_000) }
+            }
+        }
+
+        // Ten artists of twelve songs, in three genres.
+        let genres = [["Rock"], ["Rock", "Indie"], ["Folk"]]
+        let songs = (0..<120).map { k -> Track in
+            let artist = ArtistRef(id: "a\(k / 12)", name: "Artist \(k / 12)")
+            return Track(id: "s\(k)", name: "Song \(k)", albumID: "al\(k / 6)", albumName: "Album \(k / 6)", artists: [artist],
+                         albumArtist: artist, genres: genres[(k / 12) % 3], year: 2000, trackNumber: k % 6 + 1, duration: 200)
+        }
+        let part = CachedLibrary(savedAt: Date(), tracks: songs, albums: [], artists: [], playlists: [], genres: [])
+        try? FileManager.default.createDirectory(at: LibraryStore.cacheURL(for: account).deletingLastPathComponent(),
+                                                 withIntermediateDirectories: true)
+        _ = try? LibraryCache.save(part, to: LibraryStore.cacheURL(for: account))
+        let server = MusicServers.open(account, identity: identity)
+        let library = LibraryStore()
+        Task { @MainActor in await library.open(server: server) }
+        until { !library.tracks.isEmpty }
+        settings.adventurousness = 0.35
+        let history = HistoryStore()
+        let player = AudioPlayer(settings: settings, history: history)
+        let radio = RadioController(player: player, library: library, history: history, settings: settings)
+        stationPlayer = player
+        player.radio = radio
+        player.library = library
+        player.server = server
+        defer {
+            player.stop()
+            radio.stop()
+        }
+        func ahead() -> [ItemID] { player.upNext.map(\.track.id) }
+
+        // A station from a song, which opens it.
+        radio.start(radio.station(for: .track("s0")))
+        until { player.current != nil }
+        guard var session = radio.session, let first = player.currentTrack, ahead().count == RadioController.ahead else {
+            expect(false, "a station starts, with \(RadioController.ahead) ahead")
+            return
+        }
+        expect(first.id == "s0", "a song's station opens with the song")
+
+        // A thumbs up: what was queued goes back, then the thumb.
+        session.returnUnplayed(ahead())
+        session.record(.liked(first.id))
+        var expected = session.next(RadioController.ahead).map(\.id)
+        radio.like(first)
+        expect(ahead() == expected, "a thumbs up is told once the songs ahead are back")
+
+        // A thumbs down on the song playing: the thumb alone, though the
+        // player moves on, and the song's own end is in the history.
+        player.engineRuns(true)
+        session.returnUnplayed(Array(expected.dropFirst()))
+        session.record(.disliked(first.id))
+        let next = expected[0]
+        expected = session.next(RadioController.ahead).map(\.id)
+        radio.dislike(first)
+        expect(player.currentTrack?.id == next, "a thumbs down moves on")
+        expect(ahead() == expected, "and is told alone, not as a skip too")
+        expect(history.history.events.suffix(2).map(\.outcome) == [.skipped, .disliked], "the history has both")
+
+        // The network came back: the station goes on, and does not open again.
+        radio.start(radio.station(for: .track("s0")))
+        until { player.currentTrack?.id == "s0" }
+        let before = player.upNext.map(\.id)
+        radio.connectivityChanged()
+        until { player.upNext.map(\.id) != before }
+        expect(ahead().count == RadioController.ahead && !ahead().contains("s0"),
+               "back online, a song's station does not play the song again")
     }
 
     /// Two accounts on at once, one library (docs/MULTI-SERVER.md step 4),

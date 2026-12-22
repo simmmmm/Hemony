@@ -1089,8 +1089,10 @@ The library is RadioFixtures' unless said.
 - **The app** (`RadioController`):
   - a station holds 15 ahead (`RadioController.ahead`), topped up below
     11: enough to see what comes and take one out first (20 November 2026);
-  - after a skip or a thumbs: `record`, then `returnUnplayed(queued ids)`,
-    then `next(n)`;
+  - after a skip or a thumbs: `returnUnplayed(queued ids)`, then `record`
+    (so its fade starts from where the station then stands), then
+    `next(n)`; the end of the song a thumbs down skips is not told beside
+    the thumb;
   - after a song taken out of Up Next (`PlayQueue.removeUpcoming`):
     `record(.removed)`, `returnUnplayed` of it, `ruledOut(queued)` out and
     returned too, then `next` to 15 at the end: the rows the listener is

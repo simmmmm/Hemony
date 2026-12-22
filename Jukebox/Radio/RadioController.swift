@@ -86,7 +86,8 @@ final class RadioController {
     private let history: HistoryStore
     private let settings: AppSettings
 
-    @ObservationIgnored private var session: RadioSession?
+    /// Read by Linux's AccountCheck, which follows a copy beside it.
+    @ObservationIgnored private(set) var session: RadioSession?
     @ObservationIgnored private var service: SimilarityService?
     /// The account's: where its recent stations are kept, and what Last.fm
     /// said of its library (its answers name the library's songs by id).
@@ -121,9 +122,12 @@ final class RadioController {
     @ObservationIgnored private var dialTask: Task<Void, Never>?
     @ObservationIgnored private var factTask: Task<Void, Never>?
     @ObservationIgnored private var isWatchingLibrary = false
-    /// Set while the radio itself moves the player on (a thumbs down skips
-    /// the track): that skip is the listener's thumbs, already acted on.
+    /// Set while the radio itself starts a station's songs: the end of the
+    /// song before is no skip that chooses them again.
     @ObservationIgnored private var isHandlingFeedback = false
+    /// The song a thumbs down skips, while the player moves on: the thumb
+    /// says it all, and its end is no skip or listen beside it.
+    @ObservationIgnored private var thumbedDown: ItemID?
     /// The station was started from its page and still plays the songs the
     /// page showed: what the server's mix and Last.fm add then shapes the songs
     /// after those, not those. The listener's own skip, thumbs or dial
@@ -561,7 +565,7 @@ final class RadioController {
     /// From the player, for every track of a station that ended: heard to
     /// the end, or left after `listened` seconds.
     func trackEnded(_ track: Track, listened: TimeInterval) {
-        guard session != nil else { return }
+        guard session != nil, track.id != thumbedDown else { return }
         switch PlayOutcome.of(listened: listened, duration: track.duration) {
         case .completed:
             session?.record(.finished(track.id))
@@ -575,7 +579,6 @@ final class RadioController {
                 // (with fifteen ahead, told first it kept 0.98^14 of what
                 // came before: RadioQueueTests).
                 rechooseUpcoming(keepingNext: false) { $0.record(.skipped(track.id, after: listened)) }
-                // The listener's skip, not the one a thumbs down made (counted as that).
                 Stats.track(.radioFeedback, ["kind": "skip"])
             }
         case .partial:
@@ -602,11 +605,12 @@ final class RadioController {
         }
         liked.insert(track.id)
         disliked.remove(track.id)
-        session?.record(.liked(track.id))
         // Kept in the history too, so the taste remembers it tomorrow.
         history.record(PlayEvent(track: track, date: Date(), listened: 0, outcome: .liked, stationID: station?.id))
         player.refreshRemoteFeedback()
-        rechooseUpcoming(keepingNext: false)
+        // Told once what was queued is back, as a skip is (`trackEnded`):
+        // marked before, its fade began only after as many songs again.
+        rechooseUpcoming(keepingNext: false) { $0.record(.liked(track.id)) }
     }
 
     /// Thumbs down: skip it if it plays, and less like it from here. A
@@ -629,21 +633,20 @@ final class RadioController {
         }
         disliked.insert(track.id)
         liked.remove(track.id)
-        session?.record(.disliked(track.id))
         // The station as it was before the skip, which can move the player
         // on to something else.
         let stationID = station?.id
         if isCurrent {
-            isHandlingFeedback = true
+            thumbedDown = track.id
             player.next()
-            isHandlingFeedback = false
+            thumbedDown = nil
         }
         // Written after the skip, whose own event (the seconds heard) the
         // player writes as the song stops: so the thumb is the song's newest
         // event, and taking it back finds it.
         history.record(PlayEvent(track: track, date: Date(), listened: 0, outcome: .disliked, stationID: stationID))
         player.refreshRemoteFeedback()
-        rechooseUpcoming(keepingNext: false)
+        rechooseUpcoming(keepingNext: false) { $0.record(.disliked(track.id)) }
     }
 
     /// The dial moved: the tracks ahead are chosen again.
