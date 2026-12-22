@@ -345,8 +345,11 @@ final class UPnPPlayer: RemotePlayer {
     }
 
     func resume() async throws {
+        // A Play that waited behind a load, the speaker left meanwhile.
+        guard !stopped else { return }
         wantsToPlay = true
         try await renderer.play()
+        _ = await leftStopped()
     }
 
     func pause() async throws {

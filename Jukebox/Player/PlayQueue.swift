@@ -584,7 +584,9 @@ class PlayQueue {
     func previous() {
         guard let currentIndex else { return }
         if elapsed > 3 || (currentIndex == 0 && repeatMode != .all) {
-            if playing == nil { load(currentIndex, play: true) } else { seek(to: 0) }
+            // Also the place kept for a song that waits (`waitingPlace`).
+            seek(to: 0)
+            if playing == nil { load(currentIndex, play: true) }
         } else if currentIndex > 0 {
             goBack(to: currentIndex - 1)
         } else {
@@ -826,8 +828,14 @@ class PlayQueue {
         homeWaitPlays = play
         Task { [weak self] in
             let refusal = await Task.detached { PlainHTTPGuard.refusal(for: url) }.value
-            guard let self, self.homeWait == entry.id, self.queue.indices.contains(index),
-                  self.queue[index].id == entry.id else { return }
+            guard let self, self.homeWait == entry.id, self.queue.indices.contains(index) else { return }
+            guard self.queue[index].id == entry.id else {
+                // A skip to a song taken out since (a thumbs down chooses
+                // the station's next ones again): to the one in its place.
+                guard index - 1 == self.currentIndex, !self.queue.contains(where: { $0.id == entry.id }) else { return }
+                self.load(index, play: self.homeWaitPlays, fadesIn: fadesIn)
+                return
+            }
             self.homeWait = nil
             if let refusal {
                 if !self.fallBackToKept(entry, at: index, play: self.homeWaitPlays) { self.showError(refusal) }

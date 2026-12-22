@@ -540,6 +540,23 @@ enum QueueCheck {
         expect(w.current?.track.id == "t3" && w.playing != nil, "a skip that waits leaves the song before playing")
         settle { w.current?.track.id == "t4" }
         expect(w.current?.track.id == "t4" && w.wantsToPlay, "and then goes on")
+        // The song a skip waits for taken out meanwhile, as the radio's own
+        // are at a thumbs down: the skip goes to the one in its place.
+        w.play(tracks, context: album)
+        w.unclear = 1
+        w.next()
+        w.removeUpcoming(atOffsets: [0])
+        settle { w.current?.track.id == "t3" }
+        expect(w.current?.track.id == "t3" && w.loaded == w.queue[1].id, "a skip outlasts the song it waited for")
+        // Previous while a song waits part-way: from its start.
+        w.unclear = 1
+        w.play(tracks, startingAt: 2, context: album)
+        w.seek(to: 73)
+        w.seeks = []
+        w.previous()
+        settle { w.playing != nil }
+        expect(w.current?.track.id == "t3" && w.elapsed == 0 && !w.seeks.contains(73), "Previous starts a waiting song over")
+        w.play(tracks, startingAt: 3, context: album)
         // The next song's address waits: held once it is cleared, asked
         // once more only, and not when another song is next by then.
         w.unclear = 1

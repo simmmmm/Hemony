@@ -149,7 +149,10 @@ final class OfflineStore {
     @ObservationIgnored private(set) var isLoaded = false
     /// Its queue goes on, the next songs started: when the system may be
     /// told that the app is done (OfflineBackgroundEvents).
-    var isReady: Bool { isLoaded && isAdopted }
+    /// Nor while it asks whether this is the server's network
+    /// (`waitForHome`): the next songs start only after the answer.
+    var isReady: Bool { isLoaded && isAdopted && !isAskingHome }
+    @ObservationIgnored private var isAskingHome = false
     @ObservationIgnored private var held: [OfflineDownloadEvent] = []
     @ObservationIgnored private var failures: [ItemID: Int] = [:]
     @ObservationIgnored private var retryAt: [ItemID: Date] = [:]
@@ -348,6 +351,7 @@ final class OfflineStore {
         saveTask = nil
         keepTask = nil
         pumpTask = nil
+        isAskingHome = false
         flushTask = nil
         recheckTask = nil
         probeTask = nil
@@ -998,8 +1002,12 @@ private extension OfflineStore {
     /// home by itself, wherever the device is then.
     private func waitForHome(_ url: URL) {
         pumpTask?.cancel()
+        isAskingHome = true
         pumpTask = Task { [weak self] in
-            let home = await Task.detached { PlainHTTPGuard.mayFetch(url) }.value
+            let home = await PlainHTTPGuard.mayFetchWaiting(url)
+            // Another wait took this one's place: the flag is its own.
+            guard !Task.isCancelled else { return }
+            self?.isAskingHome = false
             if !home { try? await Task.sleep(for: .seconds(60)) }
             guard !Task.isCancelled else { return }
             self?.pump()
@@ -1020,6 +1028,7 @@ private extension OfflineStore {
 
     func schedulePump(at date: Date) {
         pumpTask?.cancel()
+        isAskingHome = false
         let wait = max(1, date.timeIntervalSinceNow)
         pumpTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(wait))

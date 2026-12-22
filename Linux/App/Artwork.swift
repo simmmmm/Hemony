@@ -202,7 +202,7 @@ final class ArtworkLoader {
                 try? response.body.write(to: file, options: .atomic)
                 return Self.decoded(response.body, from: file)
             }.value
-            giveBackPlace()
+            giveBackPlace(of: load)
         }
         guard let (texture, missing) = found else { return nil }
         guard load.generation == generation else {
@@ -231,6 +231,7 @@ final class ArtworkLoader {
     /// One cover on its way, for everyone who asked for it.
     private final class Load {
         let url: URL
+        let server: String
         let generation: Int
         var task: Task<Texture?, Never>?
         /// Who still wants it: with none, it is not asked of the server.
@@ -238,13 +239,15 @@ final class ArtworkLoader {
 
         init(_ url: URL, generation: Int) {
             self.url = url
+            server = "\(url.scheme ?? "")://\(url.host ?? ""):\(url.port ?? 0)"
             self.generation = generation
         }
     }
 
-    /// Requests under way: four at a time, of the session's six a host, so
-    /// the library's own calls do not wait behind a page of covers.
-    private var asking = 0
+    /// Requests under way, by server: four at a time each, of the session's
+    /// six a host, so the library's own calls do not wait behind a page of
+    /// covers, and a server that is silent holds up its own covers alone.
+    private var asking: [String: Int] = [:]
     private var queue: [(load: Load, burst: Int, go: CheckedContinuation<Bool, Never>)] = []
     /// Covers asked for close together are one page or one scroll: the
     /// newest such burst goes first, in its own order, top row first.
@@ -254,8 +257,8 @@ final class ArtworkLoader {
     /// cover any more.
     private func place(for load: Load) async -> Bool {
         guard load.waiters > 0 else { return false }
-        if asking < 4 {
-            asking += 1
+        if asking[load.server, default: 0] < 4 {
+            asking[load.server, default: 0] += 1
             return true
         }
         let now = Date()
@@ -263,12 +266,15 @@ final class ArtworkLoader {
         return await withCheckedContinuation { queue.append((load, burst.number, $0)) }
     }
 
-    /// A request ended, whatever came of it: its place goes to the next.
-    private func giveBackPlace() {
-        if let newest = queue.last?.burst, let next = queue.firstIndex(where: { $0.burst == newest }) {
+    /// A request ended, whatever came of it: its place goes to the next
+    /// of the same server.
+    private func giveBackPlace(of load: Load) {
+        let server = load.server
+        if let newest = queue.last(where: { $0.load.server == server })?.burst,
+           let next = queue.firstIndex(where: { $0.burst == newest && $0.load.server == server }) {
             queue.remove(at: next).go.resume(returning: true)
         } else {
-            asking -= 1
+            asking[server, default: 1] -= 1
         }
     }
 

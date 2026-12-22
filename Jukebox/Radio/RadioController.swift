@@ -126,8 +126,9 @@ final class RadioController {
     /// song before is no skip that chooses them again.
     @ObservationIgnored private var isHandlingFeedback = false
     /// The song a thumbs down skips, while the player moves on: the thumb
-    /// says it all, and its end is no skip or listen beside it.
-    @ObservationIgnored private var thumbedDown: ItemID?
+    /// says it all, and its end is no skip or listen beside it. Kept with
+    /// the thumb's event while the skip waits for the next song's address.
+    @ObservationIgnored private var thumbedDown: (track: ItemID, event: PlayEvent?)?
     /// The station was started from its page and still plays the songs the
     /// page showed: what the server's mix and Last.fm add then shapes the songs
     /// after those, not those. The listener's own skip, thumbs or dial
@@ -570,7 +571,19 @@ final class RadioController {
     /// From the player, for every track of a station that ended: heard to
     /// the end, or left after `listened` seconds.
     func trackEnded(_ track: Track, listened: TimeInterval) {
-        guard session != nil, track.id != thumbedDown else { return }
+        if let thumb = thumbedDown, thumb.track == track.id {
+            // It is told already. A skip that waited for an address ends the
+            // song only now, after the thumb: written again, the thumb is
+            // the song's newest event, and taking it back finds it.
+            if let event = thumb.event {
+                thumbedDown = nil
+                history.remove(event)
+                history.record(PlayEvent(track: track, date: Date(), listened: 0, outcome: .disliked, stationID: event.stationID))
+            }
+            return
+        }
+        thumbedDown = nil
+        guard session != nil else { return }
         switch PlayOutcome.of(listened: listened, duration: track.duration) {
         case .completed:
             session?.record(.finished(track.id))
@@ -632,6 +645,7 @@ final class RadioController {
         Stats.track(.radioFeedback, ["kind": disliked.contains(track.id) ? "undo" : "dislike"])
         if disliked.contains(track.id) {
             disliked.remove(track.id)
+            thumbedDown = nil
             history.removeLatest(.disliked, of: track)
             player.refreshRemoteFeedback()
             return
@@ -642,14 +656,16 @@ final class RadioController {
         // on to something else.
         let stationID = station?.id
         if isCurrent {
-            thumbedDown = track.id
+            thumbedDown = (track.id, nil)
             player.next()
-            thumbedDown = nil
         }
         // Written after the skip, whose own event (the seconds heard) the
         // player writes as the song stops: so the thumb is the song's newest
         // event, and taking it back finds it.
-        history.record(PlayEvent(track: track, date: Date(), listened: 0, outcome: .disliked, stationID: stationID))
+        let thumb = PlayEvent(track: track, date: Date(), listened: 0, outcome: .disliked, stationID: stationID)
+        history.record(thumb)
+        // Still playing: the skip waits for an address, or nothing follows.
+        thumbedDown = isCurrent && player.currentTrack?.id == track.id ? (track.id, thumb) : nil
         player.refreshRemoteFeedback()
         rechooseUpcoming(keepingNext: false) { $0.record(.disliked(track.id)) }
     }
