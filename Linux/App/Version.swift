@@ -4,7 +4,7 @@
 // dev/linux-build.sh
 // stops when the two differ.
 
-let appVersion = "1.5"
+let appVersion = "1.5.1"
 
 /// "1.4 (607.1)": the version with the build, as TestFlight shows it, so a
 /// Linux build can be matched to the Apple build of the same commit.
