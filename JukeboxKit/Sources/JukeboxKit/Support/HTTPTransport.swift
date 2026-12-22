@@ -106,6 +106,9 @@ public struct URLSessionTransport: HTTPTransport {
     public let session: URLSession
     /// Redirects followed only on the host asked; another's 3xx is the answer.
     var staysOnHost = false
+    /// An answer longer than this is given up while it comes in. Apple's
+    /// only: Linux's transfer cannot be stopped safely (`uncancelledData`).
+    var maximumBytes: Int?
 
     /// URLSession.shared without its disk cache: a Subsonic call's address
     /// carries the account's credentials, and URLCache keeps answers by
@@ -130,7 +133,11 @@ public struct URLSessionTransport: HTTPTransport {
         ) { [session] in try await Self.uncancelledData(session, $0) }
         #else
         let redirects: any URLSessionTaskDelegate = staysOnHost ? SameHostRedirects.shared : RedirectGuard.shared
-        let (data, response) = try await session.data(for: request, delegate: redirects)
+        let (data, response) = if let maximumBytes {
+            try await bounded(request, by: maximumBytes, delegate: redirects)
+        } else {
+            try await session.data(for: request, delegate: redirects)
+        }
         #endif
         guard let http = response as? HTTPURLResponse else {
             throw JellyfinError.transport("No HTTP response.")
@@ -141,6 +148,29 @@ public struct URLSessionTransport: HTTPTransport {
         }
         return HTTPResponse(status: http.statusCode, headers: headers, body: data, url: http.url)
     }
+
+    #if !canImport(FoundationNetworking)
+    /// The answer, given up once it is over `limit` or takes 15 s: a
+    /// request's own timeout is only for one that falls silent.
+    private func bounded(_ request: URLRequest, by limit: Int,
+                         delegate: any URLSessionTaskDelegate) async throws -> (Data, URLResponse) {
+        let deadline = ContinuousClock.now + .seconds(15)
+        let (bytes, response) = try await session.bytes(for: request, delegate: delegate)
+        guard response.expectedContentLength <= Int64(limit) else {
+            bytes.task.cancel()
+            throw URLError(.dataLengthExceedsMaximum)
+        }
+        var data = Data()
+        for try await byte in bytes {
+            data.append(byte)
+            guard data.count <= limit, ContinuousClock.now < deadline else {
+                bytes.task.cancel()
+                throw URLError(data.count > limit ? .dataLengthExceedsMaximum : .timedOut)
+            }
+        }
+        return (data, response)
+    }
+    #endif
 
     /// Linux's redirects, each by `send` (`uncancelledData`; a test's own
     /// answers): on every platform, so the tests run it anywhere.

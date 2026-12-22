@@ -489,6 +489,7 @@ public struct UPnPRenderer: Sendable {
     public static let network: any HTTPTransport = {
         var transport = URLSessionTransport()
         transport.staysOnHost = true
+        transport.maximumBytes = maximumBytes
         return transport
     }()
 
@@ -641,9 +642,10 @@ public struct UPnPRenderer: Sendable {
     static let maximumBytes = 256 * 1024
 
     /// Every request to a speaker: only to an address in the house, its
-    /// redirects on that host alone (`network`) and answered by it, and no bigger than a speaker's answer
-    /// (checked once it is in: Linux's URLSession cannot safely be stopped
-    /// mid-way, HTTPTransport.swift).
+    /// redirects on that host alone (`network`) and answered by it, and no
+    /// bigger than a speaker's answer (Apple's stops there; Linux's
+    /// URLSession cannot safely be stopped mid-way, HTTPTransport.swift, so
+    /// it is checked once it is in).
     static func send(_ request: URLRequest, _ transport: any HTTPTransport) async throws -> HTTPResponse {
         guard let url = request.url, UPnPAddress.isLocal(url) else { throw UPnPError.notLocal }
         let response = try await transport.send(request)
