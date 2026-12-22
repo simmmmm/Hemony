@@ -77,11 +77,22 @@ nonisolated final class OfflineDownloader: NSObject, URLSessionDownloadDelegate,
         lock.lock()
         asking[ask] = tag
         lock.unlock()
+        #if os(iOS)
+        Task { @MainActor in OfflineAskingTime.hold() }
+        #endif
         Task.detached(priority: isChosen ? .userInitiated : .utility) { [self] in
             let destination = await Self.destination(of: url)
             begin(ask, tag, at: destination, overCellular: overCellular, inLowDataMode: inLowDataMode,
                   expectedBytes: expectedBytes, isChosen: isChosen)
         }
+    }
+
+    /// Songs whose address is still being asked: the app does that itself,
+    /// so put to sleep now, those songs would wait until it is opened.
+    var isAsking: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return !asking.isEmpty
     }
 
     /// The task, once `start` knows where the song is; nil where it may
@@ -308,8 +319,12 @@ enum OfflineBackgroundEvents {
             // A launch for this news alone opens the account only now (the
             // app delegate's restore): until its folder is read the news
             // waits in the store, and saved before that it would be lost.
-            // At most 20 of the system's 30 seconds.
-            for _ in 0..<200 where !store.isLoaded { try? await Task.sleep(for: .milliseconds(100)) }
+            // Then until the next songs are the session's: asleep while
+            // their addresses are asked, none would come after these.
+            // At most 20 of the system's 30 seconds for both.
+            for _ in 0..<200 where !store.isReady || OfflineDownloader.shared.isAsking {
+                try? await Task.sleep(for: .milliseconds(100))
+            }
             store.saveNowThenTellSystem()
         }
     }
@@ -322,6 +337,31 @@ enum OfflineBackgroundEvents {
 }
 
 #if os(iOS)
+/// The system's leave to go on a moment in the background, held while song
+/// addresses are being asked: a phone locked right after Download on a long
+/// playlist else left the songs not yet asked where they were.
+enum OfflineAskingTime {
+    private static var task = UIBackgroundTaskIdentifier.invalid
+
+    static func hold() {
+        guard task == .invalid, OfflineDownloader.shared.isAsking else { return }
+        task = UIApplication.shared.beginBackgroundTask(withName: "Downloads") {
+            // Called on the main thread, when the leave runs out.
+            MainActor.assumeIsolated { release() }
+        }
+        Task {
+            while OfflineDownloader.shared.isAsking, task != .invalid { try? await Task.sleep(for: .milliseconds(200)) }
+            release()
+        }
+    }
+
+    private static func release() {
+        guard task != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(task)
+        task = .invalid
+    }
+}
+
 /// UIKit's delegate, for the one thing SwiftUI has no place for: the
 /// downloads' news while the app was in the background or not running. A
 /// Mac app is not woken for them; its session hands them over as it runs.

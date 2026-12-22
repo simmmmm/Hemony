@@ -147,6 +147,9 @@ final class OfflineStore {
     /// waits (`held`): at a launch in the background, before the sign-in is
     /// restored, a finished song would otherwise look unwanted and be thrown away.
     @ObservationIgnored private(set) var isLoaded = false
+    /// Its queue goes on, the next songs started: when the system may be
+    /// told that the app is done (OfflineBackgroundEvents).
+    var isReady: Bool { isLoaded && isAdopted }
     @ObservationIgnored private var held: [OfflineDownloadEvent] = []
     @ObservationIgnored private var failures: [ItemID: Int] = [:]
     @ObservationIgnored private var retryAt: [ItemID: Date] = [:]

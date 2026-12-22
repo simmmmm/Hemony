@@ -339,7 +339,8 @@ One background `URLSession` (`OfflineDownloader.swift`,
 `com.tijmen.Jukebox.downloads`). Downloads go on while the app is in the
 background, suspended or ended; the system wakes it with the news
 (`JukeboxAppDelegate`, `application(_:handleEventsForBackgroundURLSession:)`)
-and is told once the news is saved. This needs no capability or background
+and is told once the news is saved and the next songs are the session's (20 s
+at most). This needs no capability or background
 mode, so `project.yml` is unchanged. Each task's description is its tag
 (account, song, quality), so the news makes sense after a relaunch; news that
 comes before the account is read waits for it. A HEAD goes first
