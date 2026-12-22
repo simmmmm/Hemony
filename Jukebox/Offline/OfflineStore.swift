@@ -437,8 +437,13 @@ final class OfflineStore {
     var keptBytes: Int64 { manifest.keptBytes }
     /// The songs only the keep holds, or that the keep holds too.
     var keptTrackIDs: [ItemID] { manifest.tracks(with: .kept) }
-    /// Songs still to come.
-    var queuedCount: Int { wanted.count }
+    /// Songs still to come: not those the server would not give, which
+    /// stay in the queue and would count as downloading for ever.
+    var queuedCount: Int { wanted.count { !failed.contains($0.trackID) } }
+    /// Whether one of them the listener chose.
+    var hasChosenQueued: Bool { wanted.contains { $0.isChosen && !failed.contains($0.trackID) } }
+    /// Anything queued at all, refused songs too: for Remove All.
+    var hasQueue: Bool { !wanted.isEmpty }
 
     /// The song being fetched, 0…1, about twice a second; nil when it is
     /// not: the ring on a kept song's row in Downloaded. A tile's mark is `state(of:)`.
@@ -858,14 +863,19 @@ private extension OfflineStore {
     /// Songs a removed download left with no reason. The keep may want some
     /// of them: while it can run they go to it, and its plan, a moment
     /// later, lets go of those it does not want — rather than delete them
-    /// and fetch them again (the kit's OFFLINE.md, "For the app"). Else they go.
+    /// and fetch them again (the kit's OFFLINE.md, "For the app"). Else they
+    /// go, as do those the library no longer has: the plan would hold them
+    /// as a load come back short, when the listener asked them gone.
     func release(_ files: [OfflineFile]) {
         guard !files.isEmpty else { return }
         guard keepCanRun else {
             deleteFiles(files)
             return
         }
-        for file in files {
+        let hasLibrary = !library.tracks.isEmpty
+        let gone = files.filter { hasLibrary && library.track(id: $0.trackID) == nil }
+        deleteFiles(gone)
+        for file in files where !gone.contains(file) {
             var kept = file
             kept.reasons = [.kept]
             manifest.add(kept)
@@ -1146,9 +1156,11 @@ private extension OfflineStore {
         let current = manifest
         let limit = settings.keepLimitBytes
         let quality = settings.downloadQuality
+        let shown = library.mergedInto
+        let refused = failed
         let plan = await Task.detached(priority: .utility) {
             KeepPolicy.plan(tracks: tracks, history: events, manifest: current, limitBytes: limit,
-                            quality: quality, now: Date())
+                            quality: quality, now: Date(), shown: shown, refused: refused)
         }.value
         guard self.account == account, settings.keepSongs else { return }
         applyKeep(plan)

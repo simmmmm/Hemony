@@ -254,7 +254,7 @@ enum MainWindow {
     /// Songs to fetch and the network to fetch them on: the chosen ones'
     /// and the keep's.
     private static var downloading: Bool {
-        app.offline.waiting == nil && !app.offline.wanted.isEmpty
+        app.offline.waiting == nil && app.offline.queuedCount > 0
     }
 
     static func quit() {

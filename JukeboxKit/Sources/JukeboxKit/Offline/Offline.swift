@@ -323,11 +323,16 @@ public enum KeepPolicy {
     /// What to fetch and what to let go of so the keep holds the best songs
     /// that fit in `limitBytes`. Songs someone chose are on the phone anyway:
     /// they are never in either list and do not count against the limit.
+    /// `shown`: with several accounts on, each copy's id and the id its song
+    /// is in `tracks` by (LibraryMerge.Merged.mergedInto): a file under
+    /// either is the song's. `refused`: songs the server will not give,
+    /// which take no room.
     public static func plan(tracks: [Track], history: ListeningHistory, manifest: OfflineManifest,
-                            limitBytes: Int64, quality: DownloadQuality, now: Date) -> KeepPlan {
+                            limitBytes: Int64, quality: DownloadQuality, now: Date,
+                            shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = []) -> KeepPlan {
         // How it ranks and fills, and why each number: Keep.swift.
         plan(tracks: tracks, history: history, manifest: manifest, limitBytes: limitBytes,
-             quality: quality, now: now, tuning: .standard)
+             quality: quality, now: now, tuning: .standard, shown: shown, refused: refused)
     }
 
     /// A song's size before it is fetched, for the limit and for Settings'

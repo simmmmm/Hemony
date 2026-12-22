@@ -46,9 +46,10 @@ enum KeepFixtures {
     }
 
     static func plan(_ tracks: [Track], _ events: [PlayEvent] = [], manifest: OfflineManifest = OfflineManifest(),
-                     limit: Int64 = 1_000_000_000, quality: DownloadQuality = .normal) -> KeepPlan {
+                     limit: Int64 = 1_000_000_000, quality: DownloadQuality = .normal,
+                     shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = []) -> KeepPlan {
         KeepPolicy.plan(tracks: tracks, history: history(events), manifest: manifest, limitBytes: limit,
-                        quality: quality, now: now)
+                        quality: quality, now: now, shown: shown, refused: refused)
     }
 }
 
@@ -199,6 +200,35 @@ struct KeepPolicyTests {
         #expect(F.plan(Array(tracks.dropFirst()), manifest: held, limit: F.normalSong)
                     == KeepPlan(download: [], remove: Array(here.dropFirst(2))))
         #expect(F.plan([], F.events("here0", .completed, 3), manifest: held) == KeepPlan(download: [], remove: []))
+    }
+
+    @Test("Two servers merged: a copy kept under its own id is the shown song's, one limit for both")
+    func copies() {
+        let names = (0..<20).map { String(format: "%02d", $0) }
+        let tracks = names.map { F.track("a" + $0, playCount: 3, lastPlayedDaysAgo: 1) }
+        let shown = Dictionary(uniqueKeysWithValues: names.map { ("b" + $0, "a" + $0) })
+        let held = F.manifest(kept: Dictionary(uniqueKeysWithValues: names.map { ("b" + $0, F.normalSong) }))
+        #expect(F.plan(tracks, manifest: held, shown: shown) == KeepPlan(download: [], remove: []))
+        // Half the room: half go, none is fetched under the shown id.
+        #expect(F.plan(tracks, manifest: held, limit: F.normalSong * 10, shown: shown)
+                    == KeepPlan(download: [], remove: names.suffix(10).map { "b" + $0 }))
+        // Kept on both: once.
+        let both = F.manifest(kept: ["a00": F.normalSong, "b00": F.normalSong])
+        #expect(F.plan([tracks[0]], manifest: both, shown: shown) == KeepPlan(download: [], remove: ["b00"]))
+        // Chosen on one: not the keep's, nor its other copy.
+        let chosen = F.manifest(kept: ["a00": F.normalSong], chosen: ["b00": ([.album("al1")], F.normalSong)])
+        #expect(F.plan([tracks[0]], manifest: chosen, shown: shown) == KeepPlan(download: [], remove: ["a00"]))
+        // An album merged away under a song's own id is not the song.
+        #expect(F.plan([tracks[0]], manifest: F.manifest(kept: ["a00": F.normalSong]), shown: ["a00": "album"])
+                    == KeepPlan(download: [], remove: []))
+    }
+
+    @Test("A song the server refuses is not planned and takes no room; one already here stays")
+    func refused() {
+        let tracks = [F.track("a", playCount: 9, lastPlayedDaysAgo: 1), F.track("b", playCount: 3, lastPlayedDaysAgo: 1)]
+        #expect(F.plan(tracks, limit: F.normalSong, refused: ["a"]).download == ["b"])
+        #expect(F.plan(tracks, manifest: F.manifest(kept: ["a": F.normalSong]), limit: F.normalSong, refused: ["a"])
+                    == KeepPlan(download: [], remove: []))
     }
 
     @Test("No room: every song only the keep holds is let go, the chosen stay")

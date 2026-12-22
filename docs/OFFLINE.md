@@ -108,7 +108,10 @@ its room to shorter ones further down. A kept song counts by its real bytes,
 the rest by `estimatedBytes`. Ties go by id, so the same inputs give the same
 plan in any library order (tested). A kept song that left the library is let
 go, unless more than a tenth of the kept songs left in one load: that is a
-load that came back short, and they stay until a load has them again. An
+load that came back short, and they stay until a load has them again. With
+several accounts on, a song's copies are one song (`shown`): a file kept
+under any copy's id holds it, and a second one goes. A song the server
+refused takes no room unless it is here already. An
 empty library (not loaded yet) plans nothing rather than empty the phone.
 
 **The margin**: a kept song stays unless one wanted 1.5 times as much needs
@@ -365,7 +368,8 @@ ring in the accent around a stop square while it comes, then
 `checkmark.circle`. The ring and the checkmark are menus with Remove
 Download, asked first ("It still plays from your server. Songs another
 download holds stay."). Its songs nothing else holds go to the keep while it
-can run, added back with `[.kept]`; its plan a moment later lets go of only
+can run, added back with `[.kept]` (those the library no longer has are
+deleted); its plan a moment later lets go of only
 those it does not want, rather than delete songs it would fetch again. When
 the keep cannot run they are deleted at once.
 

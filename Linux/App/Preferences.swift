@@ -425,11 +425,11 @@ enum Preferences {
             case .wifi?: doing = "Waiting for Wi-Fi"
             case .network?: doing = "Waiting for a Connection"
             case .notAllowed?: doing = "Paused"
-            case nil: doing = offline.isLowPower && !offline.wanted.contains { $0.isChosen } ? "Paused in Power Saver" : "Downloading"
+            case nil: doing = offline.isLowPower && !offline.hasChosenQueued ? "Paused in Power Saver" : "Downloading"
             }
             adw_preferences_row_set_title(ptr(status), doing)
             adw_action_row_set_subtitle(ptr(status), LibraryText.songs(offline.queuedCount))
-            gtk_widget_set_sensitive(removeAll, offline.songCount > 0 || offline.queuedCount > 0 ? 1 : 0)
+            gtk_widget_set_sensitive(removeAll, offline.songCount > 0 || offline.hasQueue ? 1 : 0)
             // What each quality means on this kind of server (the Mac's
             // footer, docs/OFFLINE.md); first, when the server's admin
             // turned downloads off for this account, that, as a fact.
