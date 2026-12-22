@@ -1053,6 +1053,7 @@ private struct OnboardingWideForm: View {
             serverSignIn = nil
             detectedAt = ""
             usesAPIKey = false
+            apiKeyHelp = nil
         }
         .insecureQuestion(insecure)
     }
