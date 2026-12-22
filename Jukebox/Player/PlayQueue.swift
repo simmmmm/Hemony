@@ -194,6 +194,8 @@ class PlayQueue {
     @ObservationIgnored private var homeWait: UUID?
     /// Whether it plays then: a Pause while it waits holds.
     @ObservationIgnored private var homeWaitPlays = false
+    /// The entry whose preload waits on it (`askHomeForPreload`).
+    @ObservationIgnored private var preloadWait: UUID?
     /// Where a new queue's first song is to start, while its address waits
     /// (`showWaiting`): sought there before the engine has it. Kept when it
     /// is refused, for the next Play; nil once a song has loaded.
@@ -972,6 +974,25 @@ class PlayQueue {
         if playingElsewhere != nil { remoteQueueChanged() } else { enginePreload(entryToPreload) }
     }
 
+    /// Each engine's, when `address(of:)` gave its preload none: a stream
+    /// over plain http that PlainHTTPGuard could not clear at once. Asked
+    /// off the main thread, as `waitForHome` does, then the entry is held
+    /// if it is still the next; without it the gapless move was a gap.
+    /// Refused, nothing is said: `load` says it at the song's own turn.
+    func askHomeForPreload(_ entry: QueueEntry, playSessionID: String) {
+        guard let server, preloadWait != entry.id else { return }
+        // The copy that plays, whose server was refused (`chooseCopy`).
+        let url = server.streamURL(for: playedAs(entry).track, quality: streamingQuality, playSessionID: playSessionID)
+        preloadWait = entry.id
+        Task { [weak self] in
+            let home = await Task.detached { PlainHTTPGuard.mayFetch(url) }.value
+            guard let self, self.preloadWait == entry.id else { return }
+            // Still set while it is asked again: once a wait, never a loop.
+            if home, self.playingElsewhere == nil, self.entryToPreload?.id == entry.id { self.preloadNext() }
+            self.preloadWait = nil
+        }
+    }
+
     /// Nil while a Jellyfin client plays the queue: it tells the server itself.
     var reportingServer: (any MusicServer)? { playingElsewhere?.reportsItself == true ? nil : server }
     /// Where the song is for the reports: elsewhere, as the remote last said.
@@ -983,7 +1004,8 @@ class PlayQueue {
     /// carry the account's token over plain http and PlainHTTPGuard cannot
     /// say at once that this device is on the server's network: AVPlayer
     /// and GStreamer fetch it themselves, past the transport's own check.
-    /// `load` then waits for the answer; a preload is left for `load`.
+    /// `load` then waits for the answer, and so does a preload
+    /// (`askHomeForPreload`).
     /// ponytail: a stream handed over at home keeps being fetched (range
     /// requests, the preload) after the device moves; asked again at the
     /// next song.

@@ -230,8 +230,11 @@ final class AudioPlayer: PlayQueue {
         // the queue no longer wants it, `streamStarted` loads what it does).
         if offered?.entryID == entry.id || handover.wasTaken() { return }
         let playSessionID = UUID().uuidString
-        guard let url = address(of: entry, playSessionID: playSessionID),
-              handover.offerUnlessTaken(url.absoluteString) else { return }
+        guard let url = address(of: entry, playSessionID: playSessionID) else {
+            askHomeForPreload(entry, playSessionID: playSessionID)
+            return
+        }
+        guard handover.offerUnlessTaken(url.absoluteString) else { return }
         offered = (entry.id, playSessionID)
     }
 

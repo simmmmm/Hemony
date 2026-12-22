@@ -179,8 +179,11 @@ final class AudioPlayer: PlayQueue {
         preloaded = nil
         let playSessionID = UUID().uuidString
         guard let wanted, let current = playingItem,
-              engine.items().contains(where: { $0 === current }),
-              let url = address(of: wanted, playSessionID: playSessionID) else { return }
+              engine.items().contains(where: { $0 === current }) else { return }
+        guard let url = address(of: wanted, playSessionID: playSessionID) else {
+            askHomeForPreload(wanted, playSessionID: playSessionID)
+            return
+        }
         let loaded = makeLoaded(url, entryID: wanted.id, playSessionID: playSessionID)
         guard engine.canInsert(loaded.item, after: current) else { return }
         engine.insert(loaded.item, after: current)

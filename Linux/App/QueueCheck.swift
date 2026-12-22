@@ -62,6 +62,20 @@ private final class WaitingBench: PlayQueue {
     var loaded: UUID?
     var halts = 0
     var seeks: [TimeInterval] = []
+    /// The next entry held, and how often any was asked for.
+    var held: UUID?
+    var preloads = 0
+
+    override func enginePreload(_ entry: QueueEntry?) {
+        held = nil
+        guard let entry else { return }
+        preloads += 1
+        if address(of: entry, playSessionID: "held") != nil {
+            held = entry.id
+        } else {
+            askHomeForPreload(entry, playSessionID: "held")
+        }
+    }
 
     override func address(of entry: QueueEntry, playSessionID: String) -> URL? {
         if away { return super.address(of: entry, playSessionID: playSessionID) }
@@ -486,6 +500,25 @@ enum QueueCheck {
         expect(w.current?.track.id == "t3" && w.playing != nil, "a skip that waits leaves the song before playing")
         settle { w.current?.track.id == "t4" }
         expect(w.current?.track.id == "t4" && w.wantsToPlay, "and then goes on")
+        // The next song's address waits: held once it is cleared, asked
+        // once more only, and not when another song is next by then.
+        w.unclear = 1
+        w.preloadNext()
+        expect(w.held == nil, "a preload that waits is not held yet")
+        settle { w.held != nil }
+        expect(w.held == w.queue[4].id, "and is once its address is cleared")
+        w.unclear = 100
+        w.preloads = 0
+        w.preloadNext()
+        settle { w.preloads > 1 }
+        RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+        expect(w.held == nil && w.preloads == 2, "one never cleared is asked for once more, not for ever")
+        w.unclear = 1
+        w.preloadNext()
+        w.preloads = 0
+        w.playNext([Track(id: "x", name: "X", duration: 200)])
+        RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+        expect(w.held == w.queue[4].id && w.queue[4].track.id == "x" && w.preloads == 1, "a song no longer next is not held")
         w.server = subsonic("192.168.213.77")
         w.away = true
         w.play(tracks, context: album)
