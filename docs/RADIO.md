@@ -1104,6 +1104,9 @@ The library is RadioFixtures' unless said.
     stays off the radio for half a year;
   - pass `history.trackIDs(since: now − noRepeatHours, in: snapshot)` as
     `recentlyPlayed`;
+  - a session made for a station already playing (the network came back,
+    taken over from another device, accounts turned on or off) is made with
+    `joining`, so it does not open with its seed song again;
   - Last.fm's similar tracks at a weight of about 0.8 via `addCandidates`;
   - Last.fm's later tags and graph via `takeUp`, then `returnUnplayed`
     and `next`;

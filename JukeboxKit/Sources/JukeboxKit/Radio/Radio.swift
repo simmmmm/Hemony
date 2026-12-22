@@ -516,13 +516,18 @@ public struct RadioSession: Sendable {
     ///     station, for the tests.
     ///   - sound: how songs sound (`SoundService.profiles`); empty, the
     ///     station is as it was without.
+    ///   - joining: the station has been playing already (on another device,
+    ///     before the network came back): it does not open again, and the
+    ///     song it was started from waits as one heard lately.
     public init(station: Station, snapshot: LibrarySnapshot, taste: TasteProfile, graph: SimilarityGraph,
                 settings: RadioSettings = RadioSettings(), recentlyPlayed: Set<ItemID> = [],
-                randomSeed: UInt64 = UInt64.random(in: 0...UInt64.max), sound: [ItemID: SoundProfile] = [:]) {
+                randomSeed: UInt64 = UInt64.random(in: 0...UInt64.max), sound: [ItemID: SoundProfile] = [:],
+                joining: Bool = false) {
         self.station = station
         self.settings = settings
         engine = RadioEngine(seed: station.seed, snapshot: snapshot, taste: taste, graph: graph,
                              settings: settings, recentlyPlayed: recentlyPlayed, randomSeed: randomSeed, sound: sound)
+        if joining { engine.join() }
     }
 
     /// Tracks from outside the library's own knowledge, raised by `weight`

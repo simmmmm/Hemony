@@ -266,7 +266,7 @@ final class RadioController {
     /// its queue (HandoffStore): the song that plays goes on where it is,
     /// and the station chooses what comes after it, as it would have there.
     func continueStation(_ station: Station) {
-        begin(station, excluding: player.currentTrack?.id, continuing: true)
+        begin(station, excluding: player.currentTrack?.id, continuing: true, joining: true)
     }
 
     /// Music's Autoplay, from the player when an album or a playlist ends:
@@ -283,7 +283,7 @@ final class RadioController {
     /// after the song playing from the library now on; that song goes on.
     func resume(_ station: Station) {
         guard let current = player.currentTrack else { return }
-        begin(station, excluding: current.id, continuing: true)
+        begin(station, excluding: current.id, continuing: true, joining: true)
     }
 
     /// - Parameter continuing: the station is the song that plays, which
@@ -292,7 +292,10 @@ final class RadioController {
     /// - Parameter shown: a station's page's songs from the one tapped on,
     ///   when its list is no longer the kept one: they play first, and the
     ///   station chooses what comes after them.
-    private func begin(_ station: Station, excluding excluded: ItemID?, continuing: Bool, shown: [RadioPick] = []) {
+    /// - Parameter joining: the station was playing already, so it does not
+    ///   open with its seed song again.
+    private func begin(_ station: Station, excluding excluded: ItemID?, continuing: Bool, joining: Bool = false,
+                       shown: [RadioPick] = []) {
         generation += 1
         let generation = self.generation
         cancelSources()
@@ -308,11 +311,13 @@ final class RadioController {
         let inputs = startInputs(playingNow: continuing ? nil : player.currentTrack?.id, shown: shown.map(\.id))
         let wasOffline = offline?.isOffline == true
         let randomSeed = UInt64.random(in: 0...UInt64.max)
+        // A page's songs open the station themselves.
+        let joining = joining || !shown.isEmpty
 
         Task { [weak self] in
             let (session, picks, index) = await Task.detached(priority: .userInitiated) {
                 () async -> (RadioSession, [RadioPick], LibrarySnapshot) in
-                let made = inputs.session(for: station, randomSeed: randomSeed)
+                let made = inputs.session(for: station, randomSeed: randomSeed, joining: joining)
                 var session = made.session
                 var picks = session.next(4)
                 if let excluded {
@@ -1099,7 +1104,7 @@ final class RadioController {
         Task { [weak self] in
             let (made, index) = await Task.detached(priority: .userInitiated) {
                 () async -> (RadioSession, LibrarySnapshot) in
-                let made = inputs.session(for: station, randomSeed: randomSeed)
+                let made = inputs.session(for: station, randomSeed: randomSeed, joining: true)
                 return (made.session, made.index)
             }.value
             guard let self, self.generation == generation, self.station?.id == station.id else { return }
@@ -1407,14 +1412,15 @@ nonisolated private struct RadioStartInputs: Sendable {
     /// history only when they end.
     let playingNow: [ItemID]
 
-    func session(for station: Station, randomSeed: UInt64) -> (session: RadioSession, index: LibrarySnapshot) {
+    func session(for station: Station, randomSeed: UInt64, joining: Bool = false) -> (session: RadioSession, index: LibrarySnapshot) {
         let index = snapshot.isEmpty && !fallback.isEmpty ? LibrarySnapshot(tracks: fallback) : snapshot
         let taste = TasteProfile(snapshot: index, history: history, scrobbles: scrobbles, now: now)
         // Heard anywhere in the last hours: it waits (RadioSettings).
         var recent = history.trackIDs(since: now.addingTimeInterval(-settings.noRepeatHours * 3600), in: index)
         recent.formUnion(playingNow)
         let session = RadioSession(station: station, snapshot: index, taste: taste, graph: graph,
-                                   settings: settings, recentlyPlayed: recent, randomSeed: randomSeed, sound: sound)
+                                   settings: settings, recentlyPlayed: recent, randomSeed: randomSeed, sound: sound,
+                                   joining: joining)
         return (session, index)
     }
 }

@@ -488,6 +488,30 @@ final class RadioSessionTests: XCTestCase {
         XCTAssertEqual(picks.filter { $0.track.id == song.id }.count, 1)
     }
 
+    /// The network came back, or another device takes the station over: the
+    /// song it was started from was heard already, whether this device's
+    /// history says so or not.
+    func testAStationJoinedDoesNotOpenAgain() {
+        let w = world
+        let song = w.snapshot.tracks[77]
+        func joined(_ seed: StationSeed) -> RadioSession {
+            RadioSession(station: Station(seed: seed, snapshot: w.snapshot), snapshot: w.snapshot,
+                         taste: w.taste, graph: w.graph, randomSeed: 5, joining: true)
+        }
+        var session = joined(.track(song.id))
+        let first = session.next(15).map(\.track.id)
+        XCTAssertEqual(first.count, 15)
+        XCTAssertFalse(first.contains(song.id))
+        // A thumb while the same song still plays puts all of them back.
+        session.returnUnplayed(first)
+        XCTAssertEqual(session.handedOut, [])
+        let again = session.next(15).map(\.track.id)
+        XCTAssertEqual(again.count, 15)
+        XCTAssertFalse(again.contains(song.id))
+        var artist = joined(w.artistSeed(w.library.artists[3]))
+        XCTAssertEqual(artist.next(15).count, 15)
+    }
+
     func testReturnUnplayedPutsTracksBack() {
         let w = world
         var session = w.session(.personal, randomSeed: 9)
