@@ -38,6 +38,9 @@ final class ArtworkLoader {
     /// in it: that cover is asked again next time.
     private var missing: Set<URL> = []
     private let folder: URL
+    /// Raised by removeAll: a cover asked for before it is still shown, but
+    /// neither kept in memory nor left on disk.
+    private var generation = 0
 
     init() {
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
@@ -87,7 +90,7 @@ final class ArtworkLoader {
     /// The cover's file on disk, fetched first if it is not there: the
     /// media controls' size may be one no screen has shown yet.
     func fetchFile(for url: URL) async -> URL? {
-        let file = fileURL(for: url)
+        let file = fileURL(for: url), generation = generation
         if FileManager.default.fileExists(atPath: file.path) { return file }
         let written = await Task.detached(priority: .utility) { () -> Bool in
             // By `send`, which follows a redirect a request at a time: Linux's
@@ -103,7 +106,17 @@ final class ArtworkLoader {
             guard !type.contains("json"), !type.contains("xml"), !type.hasPrefix("text/") else { return false }
             return (try? response.body.write(to: file, options: .atomic)) != nil
         }.value
+        guard generation == self.generation else {
+            forget(file, of: url)
+            return nil
+        }
         return written ? file : nil
+    }
+
+    /// A file written after removeAll goes again, unless the cover has been
+    /// asked for anew since: then it is that load's.
+    private func forget(_ file: URL, of url: URL) {
+        if loading[url] == nil { try? FileManager.default.removeItem(at: file) }
     }
 
     /// Named by a number made of the cover's CoverKey, not of its address:
@@ -119,6 +132,8 @@ final class ArtworkLoader {
         memory = [:]
         recent = []
         missing = []
+        loading = [:]
+        generation += 1
         let files = FileManager.default
         for file in (try? files.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [] {
             try? files.removeItem(at: file)
@@ -128,7 +143,7 @@ final class ArtworkLoader {
     func texture(for url: URL) async -> Texture? {
         if let found = memory[url] { return found }
         if let task = loading[url] { return await task.value }
-        let file = fileURL(for: url)
+        let file = fileURL(for: url), generation = generation
         // The texture, or none and whether the server has none.
         let fetch = Task.detached(priority: .utility) { () -> (Texture?, missing: Bool) in
             var data = try? Data(contentsOf: file)
@@ -154,11 +169,15 @@ final class ArtworkLoader {
         }
         let task = Task { () -> Texture? in
             let (texture, missing) = await fetch.value
-            if missing { self.missing.insert(url) }
+            if missing, generation == self.generation { self.missing.insert(url) }
             return texture
         }
         loading[url] = task
         let texture = await task.value
+        guard generation == self.generation else {
+            forget(file, of: url)
+            return texture
+        }
         loading[url] = nil
         if let texture {
             memory[url] = texture

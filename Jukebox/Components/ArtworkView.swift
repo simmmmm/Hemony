@@ -18,6 +18,9 @@ final class ImagePipeline {
     /// The covers on disk, by CoverKey, in a folder of their own.
     private let disk: URLCache
     private var inFlight: [URL: Task<PlatformImage?, Never>] = [:]
+    /// Raised by removeAll: a cover asked for before it is still shown, but
+    /// kept nowhere.
+    private var generation = 0
 
     init() {
         let configuration = URLSessionConfiguration.default
@@ -48,6 +51,8 @@ final class ImagePipeline {
         missing = []
         averages = [:]
         accents = [:]
+        inFlight = [:]
+        generation += 1
     }
 
     /// Before this the covers were kept by their address, credentials and
@@ -91,6 +96,7 @@ final class ImagePipeline {
         let session = self.session
         let disk = self.disk
         let key = URLRequest(url: CoverKey.of(url))
+        let generation = self.generation
         let task = Task<PlatformImage?, Never> {
             let kept = await Task.detached(priority: .userInitiated) { disk.cachedResponse(for: key)?.data }.value
             if let kept, let image = PlatformImage(data: kept) { return await image.preparedForDisplay() }
@@ -100,12 +106,12 @@ final class ImagePipeline {
                   let (data, response) = try? await session.data(from: url) else { return nil }
             let status = (response as? HTTPURLResponse)?.statusCode
             guard status == 200, let image = PlatformImage(data: data) else {
-                if status == 200 || status == 404 { self.missing.insert(url) }
+                if status == 200 || status == 404, generation == self.generation { self.missing.insert(url) }
                 return nil
             }
             // Kept under the key with an answer made for it: the server's
             // own answer names the address.
-            if let keyURL = key.url,
+            if generation == self.generation, let keyURL = key.url,
                let answer = HTTPURLResponse(url: keyURL, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: nil) {
                 disk.storeCachedResponse(CachedURLResponse(response: answer, data: data), for: key)
             }
@@ -113,6 +119,7 @@ final class ImagePipeline {
         }
         inFlight[url] = task
         let image = await task.value
+        guard generation == self.generation else { return image }
         inFlight[url] = nil
         if let image {
             memory.setObject(image, forKey: url as NSURL, cost: image.pixelCount * 4)
@@ -134,8 +141,9 @@ final class ImagePipeline {
     /// The average colour of the image at `url`, worked out once.
     func averageColor(for url: URL) async -> AverageColor? {
         if let known = averages[url] { return known }
+        let generation = self.generation
         guard let image = await image(for: url), let average = Self.averageColor(of: image) else { return nil }
-        averages[url] = average
+        if generation == self.generation { averages[url] = average }
         return average
     }
 
@@ -171,13 +179,14 @@ final class ImagePipeline {
     /// own (or did not load: then it is asked again next time).
     func accent(for url: URL) async -> AccentColor? {
         if let known = accents[url] { return known }
+        let generation = self.generation
         guard let image = await image(for: url), let pixels = Self.pixels(of: image, side: CoverAccent.side) else {
             return nil
         }
         let found = CoverAccent.accent(rgba: pixels, width: CoverAccent.side, height: CoverAccent.side)
         // updateValue, not a subscript: `accents[url] = nil` would remove
         // the key rather than keep "no colour".
-        accents.updateValue(found, forKey: url)
+        if generation == self.generation { accents.updateValue(found, forKey: url) }
         return found
     }
 
