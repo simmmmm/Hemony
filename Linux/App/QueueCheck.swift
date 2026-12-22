@@ -370,6 +370,14 @@ enum QueueCheck {
         }, "Songs: each under its own letter, in the titles' order")
         expect(lettered.titleSections.flatMap(\.positions).sorted() == Array(titles.indices), "Songs: every song once")
 
+        // A collage's covers: an album without one is passed over, unless
+        // none has one.
+        let tags: [String?] = [nil, "a", "a", nil, "b", "c", "d", "e"]
+        let covered = tags.enumerated().map { i, tag in Artwork(itemID: tag ?? "none \(i)", tag: tag) }
+        expect(LibraryIndex.firstCovers(of: covered).map(\.itemID) == ["a", "b", "c", "d"], "a collage: four albums that have a cover")
+        expect(LibraryIndex.firstCovers(of: covered.prefix(4)).map(\.itemID) == ["a"], "one of four has a cover: that one alone")
+        expect(LibraryIndex.firstCovers(of: covered.filter { $0.tag == nil }).count == 2, "none has one: as they are")
+
         // On Your Hemony's bars, read out: one full name a bar, a week from
         // the calendar's first day, across a clock change too.
         var dutch = Calendar(identifier: .gregorian)

@@ -29,7 +29,9 @@ final class ImagePipeline {
         configuration.urlCache = nil
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
         session = URLSession(configuration: configuration, delegate: RedirectGuard.shared, delegateQueue: nil)
-        disk = URLCache(memoryCapacity: 32 << 20, diskCapacity: 512 << 20, directory: Self.folder)
+        // On disk alone: `memory` has the covers decoded, and their files
+        // in memory beside them were the same covers twice, 32 MB of them.
+        disk = URLCache(memoryCapacity: 0, diskCapacity: 512 << 20, directory: Self.folder)
         memory.countLimit = 500
         // Decoded bytes, not a count: a 900 px cover is 3.2 MB once prepared
         // for display, so 500 of them would be 1.6 GB. 256 MB is about 80.

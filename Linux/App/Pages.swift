@@ -1040,7 +1040,7 @@ enum LibraryPages {
     /// The covers of a genre's first four albums: its tile's and its page's
     /// art (the Mac's LibraryGenreArt).
     static func genreCovers(_ genre: Genre) -> [Artwork] {
-        Array(app.library.albums(inGenre: genre).lazy.compactMap(\.artwork).prefix(4))
+        LibraryIndex.firstCovers(of: app.library.albums(inGenre: genre).lazy.compactMap(\.artwork))
     }
 
     /// The library's own songs in the genre, else the server's count.

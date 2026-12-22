@@ -111,6 +111,8 @@ nonisolated struct LibraryIndex: Sendable {
 
         trackNames.reserveCapacity(tracks.count)
         trackArtistNames.reserveCapacity(tracks.count)
+        // An artist's songs share the one folded name.
+        var words = SharedWords()
         for (i, track) in tracks.enumerated() {
             trackPosition[track.id] = i
             if track.isFavorite { favorites.insert(.track(track.id)) }
@@ -127,7 +129,7 @@ nonisolated struct LibraryIndex: Sendable {
                 if let albumIndex { albumsOfGenre[key, default: []].insert(albumIndex) }
             }
             trackNames.append(Self.fold(track.name))
-            trackArtistNames.append(Self.fold(track.artistLine))
+            trackArtistNames.append(words.word(Self.fold(track.artistLine)))
         }
 
         // Sort keys once, so the sorts below compare plain strings.
@@ -324,14 +326,19 @@ nonisolated struct LibraryIndex: Sendable {
     /// when it has no image of its own, here once so every client draws the
     /// same one.
     static func firstCovers(_ tracks: [Track]) -> [Artwork] {
+        firstCovers(of: tracks.lazy.compactMap(\.artwork))
+    }
+
+    /// The first four different `artworks`. One the server names no image
+    /// for would be an empty place: only when none of them has one.
+    static func firstCovers(of artworks: some Sequence<Artwork>) -> [Artwork] {
         var seen = Set<Artwork>()
-        var covers: [Artwork] = []
-        for track in tracks {
-            guard let artwork = track.artwork, seen.insert(artwork).inserted else { continue }
-            covers.append(artwork)
+        var covers: [Artwork] = [], unnamed: [Artwork] = []
+        for artwork in artworks where seen.insert(artwork).inserted {
+            if artwork.tag != nil { covers.append(artwork) } else if unnamed.count < 4 { unnamed.append(artwork) }
             if covers.count == 4 { break }
         }
-        return covers
+        return covers.isEmpty ? unnamed : covers
     }
 
     // MARK: Names

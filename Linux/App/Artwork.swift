@@ -446,8 +446,11 @@ final class Art {
                 guard !Task.isCancelled else { return }
                 if let texture = await ArtworkLoader.shared.texture(for: url) { covers.append(texture) }
             }
-            guard covers.count == 4, !self.isGone, self.wanted == key,
-                  let drawing = await drawn(key, width: side, height: side, scale: scale, covers: covers, { cr, covers in
+            // One the server has not, or that did not come: the first that
+            // did, alone (Draw.collage), under a name of its own, so the
+            // four are tried again at the next showing.
+            guard !covers.isEmpty, !self.isGone, self.wanted == key,
+                  let drawing = await drawn(covers.count == 4 ? key : "\(key) \(covers.count)", width: side, height: side, scale: scale, covers: covers, { cr, covers in
                       Draw.collage(cr, side: side, covers: covers)
                   }),
                   !self.isGone, self.wanted == key else { return }

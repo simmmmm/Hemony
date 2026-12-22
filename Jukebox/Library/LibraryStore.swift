@@ -10,7 +10,8 @@
 // so every list, the hearts and the next snapshot agree without a reload.
 // The snapshot is made from its own copy of the tracks (`.map { $0 }`
 // below): one sharing their storage would make that one change a copy of
-// every track on the main actor.
+// every track on the main actor. The words songs repeat are held once
+// (SharedWords): for 20 000 songs 20 MB, not 45.
 //
 // The server is a MusicServer, Jellyfin or Subsonic (docs/SERVERS.md): each
 // gives "everything" in the pages that suit it, and every change here is the
@@ -972,7 +973,7 @@ private extension LibraryStore {
                     parts[i].playlists = fresh.playlists
                     continue
                 }
-                parts[i] = fresh
+                parts[i] = fresh.sharingWords()
                 changed = true
             }
             return (parts, changed ? Self.combine(parts) : nil)
@@ -1272,7 +1273,7 @@ private extension LibraryStore {
         (library.albums, library.tracks) = AlbumMerge.merge(albums: library.albums, tracks: library.tracks)
         return AccountLibrary(tracks: library.tracks, albums: library.albums, artists: library.artists,
                               playlists: library.playlists, genres: library.genres,
-                              savedAt: library.savedAt).tagged(ids)
+                              savedAt: library.savedAt).tagged(ids).sharingWords()
     }
 
     /// The accounts' libraries as one (LibraryMerge, in the members' order)
@@ -1364,6 +1365,14 @@ nonisolated struct AccountLibrary: Sendable {
             artists: artists.map { $0.retagged(map) }, playlists: playlists.map { $0.retagged(map) },
             genres: genres?.filter { !$0.id.hasPrefix(LibraryIndex.syntheticGenrePrefix) }.map { $0.retagged(map) },
             savedAt: savedAt)
+    }
+
+    /// Every word its songs repeat (an album's name, an artist, a genre,
+    /// an id) held once (SharedWords). After `tagged`, which makes ids anew.
+    func sharingWords() -> AccountLibrary {
+        var shared = self
+        SharedWords.share(tracks: &shared.tracks, albums: &shared.albums, artists: &shared.artists)
+        return shared
     }
 
     /// As its cache keeps it: the server's own ids.

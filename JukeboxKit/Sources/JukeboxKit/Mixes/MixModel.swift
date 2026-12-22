@@ -405,16 +405,18 @@ final class MixModel: Sendable {
 
     /// Up to four covers of different albums in the mix, the first tracks
     /// (the lanes' best) first; different artists before a second album of
-    /// one artist.
+    /// one artist. An album the server names no image for would be an empty
+    /// place: only when no album in the mix has one.
     func covers(_ tracks: [Int]) -> [Artwork] {
         var out: [Artwork] = []
         var albums = Set<Int>()
         var artists = Set<Int>()
         var seen = Set<Artwork>()
-        for pass in 0..<2 {
+        for (hasImage, pass) in [(true, 0), (true, 1), (false, 0), (false, 1)] {
+            if !hasImage, out.contains(where: { $0.tag != nil }) { break }
             for t in tracks {
                 if out.count == 4 { return out }
-                guard let art = snapshot.tracks[t].artwork, !seen.contains(art) else { continue }
+                guard let art = snapshot.tracks[t].artwork, (art.tag != nil) == hasImage, !seen.contains(art) else { continue }
                 let album = index.trackAlbum[t]
                 if album >= 0, albums.contains(album) { continue }
                 let artist = primaryArtist(t) ?? -1
