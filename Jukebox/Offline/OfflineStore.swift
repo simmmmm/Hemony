@@ -1158,9 +1158,11 @@ private extension OfflineStore {
         let quality = settings.downloadQuality
         let shown = library.mergedInto
         let refused = failed
+        let coming = wanted.reduce(Int64(0)) { $1.isChosen && !refused.contains($1.trackID) ? $0 + $1.estimate : $0 }
         let plan = await Task.detached(priority: .utility) {
             KeepPolicy.plan(tracks: tracks, history: events, manifest: current, limitBytes: limit,
-                            quality: quality, now: Date(), shown: shown, refused: refused)
+                            quality: quality, now: Date(), shown: shown, refused: refused,
+                            freeBytes: OfflineDisk.freeBytes(), comingBytes: coming)
         }.value
         guard self.account == account, settings.keepSongs else { return }
         applyKeep(plan)

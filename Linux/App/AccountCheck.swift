@@ -163,6 +163,8 @@ enum AccountCheck {
         // (Its stray file, wanted by nothing, went at its own load, as before.)
         expect(files.fileExists(atPath: OfflinePaths.folder(OfflinePaths.account(for: home)).path), "the other's folder stays")
 
+        expect((OfflineDisk.freeBytes() ?? 0) > 0, "the disk says what it has left, for the keep")
+
         // The library cache stays at a switch, goes at a sign-out.
         // In Application Support's Libraries now (LibraryStore.cacheFolder), not Caches.
         try? files.createDirectory(at: LibraryStore.cacheURL(for: shared).deletingLastPathComponent(), withIntermediateDirectories: true)

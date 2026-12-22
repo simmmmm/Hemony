@@ -111,7 +111,10 @@ go, unless more than a tenth of the kept songs left in one load: that is a
 load that came back short, and they stay until a load has them again. With
 several accounts on, a song's copies are one song (`shown`): a file kept
 under any copy's id holds it, and a second one goes. A song the server
-refused takes no room unless it is here already. An
+refused takes no room unless it is here already.
+The keep leaves 2 GB of the device free, after room for the chosen songs
+still to come (`reservedBytes`): nearly full, it stops growing and lets
+nothing go for it. An
 empty library (not loaded yet) plans nothing rather than empty the phone.
 
 **The margin**: a kept song stays unless one wanted 1.5 times as much needs

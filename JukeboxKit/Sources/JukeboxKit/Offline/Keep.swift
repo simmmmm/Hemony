@@ -52,6 +52,10 @@ extension KeepPolicy {
         static let standard = Tuning()
     }
 
+    /// What the keep leaves free on the device: it comes by itself, so it
+    /// is not what fills a small phone. What was chosen may.
+    static let reservedBytes: Int64 = 2_000_000_000
+
     /// What one play on this device says. A completed play counts most; a
     /// thumbs up comes with a play of its own (recorded too), so it adds to
     /// that rather than standing for one. A skip is "not now" as often as
@@ -142,7 +146,8 @@ extension KeepPolicy {
 
     static func plan(tracks: [Track], history: ListeningHistory, manifest: OfflineManifest,
                      limitBytes: Int64, quality: DownloadQuality, now: Date, tuning: Tuning,
-                     shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = []) -> KeepPlan {
+                     shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = [],
+                     freeBytes: Int64? = nil, comingBytes: Int64 = 0) -> KeepPlan {
         // No library (not loaded yet, or a server that answered nothing) is
         // no reason to empty the phone: nothing is planned until there is.
         guard !tracks.isEmpty else { return KeepPlan(download: [], remove: []) }
@@ -187,6 +192,12 @@ extension KeepPolicy {
         // Best first, each that still fits: a long song that does not fit
         // leaves its room to shorter ones further down rather than to none.
         var room = max(0, limitBytes)
+        if let freeBytes {
+            // What is held keeps its room: a full disk stops the keep from
+            // growing, it does not empty it.
+            let held = candidates.reduce(Int64(0)) { $1.isHeld ? $0 + $1.bytes : $0 }
+            room = min(room, held + max(0, freeBytes - Self.reservedBytes - comingBytes))
+        }
         var keep = Set<ItemID>()
         var download: [ItemID] = []
         for candidate in candidates where candidate.bytes <= room {

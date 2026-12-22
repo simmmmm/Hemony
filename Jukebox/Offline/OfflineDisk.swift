@@ -507,6 +507,13 @@ nonisolated enum OfflineDisk {
         return Int64(size)
     }
 
+    /// What the disk the songs are on has left, for the keep; nil when it
+    /// does not say. Asked for that alone (PrivacyInfo.xcprivacy, E174.1).
+    static func freeBytes() -> Int64? {
+        let disk = try? FileManager.default.attributesOfFileSystem(forPath: OfflinePaths.base.path)
+        return (disk?[.systemFreeSize] as? NSNumber)?.int64Value
+    }
+
     /// An account's plays heard offline and not yet told to its server.
     static func reports(of account: String) -> [PendingPlay] {
         readList(PendingPlay.self, from: OfflinePaths.reports(account)).items

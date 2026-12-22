@@ -47,9 +47,11 @@ enum KeepFixtures {
 
     static func plan(_ tracks: [Track], _ events: [PlayEvent] = [], manifest: OfflineManifest = OfflineManifest(),
                      limit: Int64 = 1_000_000_000, quality: DownloadQuality = .normal,
-                     shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = []) -> KeepPlan {
+                     shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = [],
+                     free: Int64? = nil, coming: Int64 = 0) -> KeepPlan {
         KeepPolicy.plan(tracks: tracks, history: history(events), manifest: manifest, limitBytes: limit,
-                        quality: quality, now: now, shown: shown, refused: refused)
+                        quality: quality, now: now, shown: shown, refused: refused,
+                        freeBytes: free, comingBytes: coming)
     }
 }
 
@@ -229,6 +231,21 @@ struct KeepPolicyTests {
         #expect(F.plan(tracks, limit: F.normalSong, refused: ["a"]).download == ["b"])
         #expect(F.plan(tracks, manifest: F.manifest(kept: ["a": F.normalSong]), limit: F.normalSong, refused: ["a"])
                     == KeepPlan(download: [], remove: []))
+    }
+
+    @Test("A device nearly full: the keep stops growing 2 GB before, after what was chosen, and lets nothing go")
+    func freeSpace() {
+        let tracks = ["a", "b", "c", "d"].map { F.track($0, playCount: 5, lastPlayedDaysAgo: 1) }
+        let held = F.manifest(kept: ["a": F.normalSong, "b": F.normalSong])
+        let reserve = KeepPolicy.reservedBytes
+        #expect(F.plan(tracks, manifest: held, free: nil).download == ["c", "d"])
+        #expect(F.plan(tracks, manifest: held, free: reserve * 2).download == ["c", "d"])
+        #expect(F.plan(tracks, manifest: held, free: reserve + F.normalSong) == KeepPlan(download: ["c"], remove: []))
+        #expect(F.plan(tracks, manifest: held, free: reserve + F.normalSong, coming: F.normalSong)
+                    == KeepPlan(download: [], remove: []))
+        #expect(F.plan(tracks, manifest: held, free: 0) == KeepPlan(download: [], remove: []))
+        // The listener's limit still holds.
+        #expect(F.plan(tracks, manifest: held, limit: F.normalSong, free: reserve * 2) == KeepPlan(download: [], remove: ["b"]))
     }
 
     @Test("No room: every song only the keep holds is let go, the chosen stay")

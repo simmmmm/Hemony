@@ -326,13 +326,17 @@ public enum KeepPolicy {
     /// `shown`: with several accounts on, each copy's id and the id its song
     /// is in `tracks` by (LibraryMerge.Merged.mergedInto): a file under
     /// either is the song's. `refused`: songs the server will not give,
-    /// which take no room.
+    /// which take no room. `freeBytes`: what the disk has left (nil when it
+    /// does not say); `comingBytes`: the chosen songs still to fetch, which
+    /// go before the keep's.
     public static func plan(tracks: [Track], history: ListeningHistory, manifest: OfflineManifest,
                             limitBytes: Int64, quality: DownloadQuality, now: Date,
-                            shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = []) -> KeepPlan {
+                            shown: [ItemID: ItemID] = [:], refused: Set<ItemID> = [],
+                            freeBytes: Int64? = nil, comingBytes: Int64 = 0) -> KeepPlan {
         // How it ranks and fills, and why each number: Keep.swift.
         plan(tracks: tracks, history: history, manifest: manifest, limitBytes: limitBytes,
-             quality: quality, now: now, tuning: .standard, shown: shown, refused: refused)
+             quality: quality, now: now, tuning: .standard, shown: shown, refused: refused,
+             freeBytes: freeBytes, comingBytes: comingBytes)
     }
 
     /// A song's size before it is fetched, for the limit and for Settings'

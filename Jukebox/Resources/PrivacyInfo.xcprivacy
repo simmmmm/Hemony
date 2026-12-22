@@ -21,6 +21,8 @@
   - User defaults: the listener's settings, the device id Jellyfin lists
     this phone by, the recent stations and searches, the sign-in's address
     and user name, all read only by this app (CA92.1).
+  - Disk space: whether there is room for the songs kept by themselves,
+    which stop coming when the device is nearly full (E174.1).
 -->
 <plist version="1.0">
 <dict>
@@ -87,6 +89,14 @@
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>E174.1</string>
 			</array>
 		</dict>
 	</array>
