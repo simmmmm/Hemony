@@ -55,7 +55,7 @@ struct OnboardingView: View {
     /// page, so it starts there and its Cancel comes back to the page.
     @State private var startsQuickConnect = false
     /// Settings' Add Account: the same screen in a sheet, with Cancel; it
-    /// closes once the new account is the one signed in.
+    /// closes once the new account has signed in (AppModel.signIns).
     let isAdding: Bool
     @Environment(\.dismiss) private var dismiss
 
@@ -70,8 +70,8 @@ struct OnboardingView: View {
             // window behind keeps the cover's colour (the audit's #102).
             .environment(\.holdsBrand, true)
             .tint(Color(AccentTokens.brand.accent))
-            .onChange(of: app.credentials) { _, signedIn in
-                if isAdding, signedIn != nil { dismiss() }
+            .onChange(of: app.signIns) {
+                if isAdding { dismiss() }
             }
     }
 

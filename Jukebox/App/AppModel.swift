@@ -38,6 +38,9 @@ final class AppModel {
     private(set) var server: (any MusicServer)?
     /// Asking the server of an account being turned on (`setAccount`).
     private(set) var isSwitching = false
+    /// Raised at every sign-in, for Add Account's sheet to close on: an
+    /// account coming on beside another leaves `credentials` the first's.
+    private(set) var signIns = 0
     /// Why the last account did not come on, for the alert RootView shows
     /// (a switch from a menu has no place of its own to say it).
     var switchProblem: String?
@@ -165,6 +168,7 @@ final class AppModel {
             Stats.track(.accountAdded, ["server": Stats.server(credentials.kind),
                                         "count": Stats.accountCount(accounts.saved.count)])
         }
+        signIns += 1
         // A new account comes on beside the others, merged, and the music
         // plays on (docs/MULTI-SERVER.md section 8, "Add Account").
         if wasSignedIn, accounts.on.count > 1 {
