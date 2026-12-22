@@ -2,7 +2,7 @@
 
 Hemony plays the music on your own server. It has no account
 of ours, no ads and no tracking. This page says what leaves your device, and
-where it goes. 30 November 2026.
+where it goes. 22 December 2026.
 
 ## Your music stays with your server
 
@@ -87,7 +87,7 @@ ID. AcousticBrainz (`acousticbrainz.org`) gives how each song sounds
 nothing of Last.fm.
 
 The lookups over your whole library (the rounds of similar artists and
-genres, your scrobbles, and each song's sound) wait, on every client, for
+genres, and each song's sound) wait, on every client, for
 a network that costs no data: Wi-Fi or Ethernet, on Linux one that is not
 metered. A station's own artists are asked at once, a few requests. Nothing
 else about you is sent with any of them, apart from your IP address, as
@@ -96,8 +96,8 @@ with any request.
 You choose right after signing in (Better Radio): Turn On or Not Now, and
 none of them is asked anything before you have chosen. **To
 change it: Settings › Radio › Enhance Radio** (Preferences › Radio on
-Linux). Off, Hemony makes no request to Last.fm, ListenBrainz,
-MusicBrainz or AcousticBrainz, and the radio chooses from your library and from what they
+Linux). Off, Hemony makes no request to ListenBrainz, MusicBrainz or
+AcousticBrainz, and the radio chooses from your library and from what they
 answered before, which stays on your device.
 
 ## Sharing
