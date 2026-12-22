@@ -1619,7 +1619,11 @@ enum Pages {
         guard playlist.artwork == nil else { return }
         let key = "\(playlist.id) \(playlist.trackCount ?? -1)"
         if let known = playlistCovers[key] { return art.show(collage: known) }
+        // Held until its songs are in: its tile or row may be gone by then
+        // (songs added to a new playlist make the tiles again).
+        g_object_ref(raw(art.widget))
         Task {
+            defer { g_object_unref(raw(art.widget)) }
             guard let tracks = try? await app.library.tracks(in: playlist) else { return }
             let covers = LibraryIndex.firstCovers(tracks)
             playlistCovers[key] = covers
