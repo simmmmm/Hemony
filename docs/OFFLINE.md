@@ -342,11 +342,13 @@ background, suspended or ended; the system wakes it with the news
 and is told once the news is saved. This needs no capability or background
 mode, so `project.yml` is unchanged. Each task's description is its tag
 (account, song, quality), so the news makes sense after a relaunch; news that
-comes before the account is read waits for it. On Apple a HEAD goes first
-and checks where the address leads: a background session follows a
-redirect without asking, and the address carries the token. Never down to
-plain http, and plain http only on the server's network, as Linux's
-downloader checks each redirect.
+comes before the account is read waits for it. A HEAD goes first
+and finds where the address leads: a background session follows a
+redirect without asking, on Linux two redirects at once can end the app, and
+the address carries the token. Never down to plain http, and plain http only
+on the server's network. On Linux a cancelled download is stopped while more
+than 4 MB of it is to come, and else ends unheard: a cancel that meets the
+end of its request can end the app there.
 
 | Case | Behaviour |
 |---|---|
