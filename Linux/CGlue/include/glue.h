@@ -8,13 +8,14 @@
 
 // The keyring (libsecret's calls take attribute lists as "...").
 // jb_secret_load's answer is the caller's, freed with g_free; NULL with
-// `failed` false is no such item, with it true a keyring that did not answer.
+// `failed` false is no such item, with it true a keyring that did not answer,
+// with `locked` true an item its listener chose not to unlock.
 // Whether the desktop has a keyring at all (GNOME Keyring, KWallet): a
 // bare Hyprland or XFCE may have none, and asking one that is not there
 // waits out D-Bus's 25 seconds.
 gboolean jb_secret_available(void);
 gboolean jb_secret_store(const char *account, const char *json);
-char *jb_secret_load(const char *account, gboolean *failed);
+char *jb_secret_load(const char *account, gboolean *failed, gboolean *locked);
 void jb_secret_clear(const char *account);
 
 // g_object_set, one property of each kind used.

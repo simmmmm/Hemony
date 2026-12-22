@@ -244,6 +244,8 @@ KWallet): the one signed in as "credentials", as before, and the list of
 accounts as "accounts". Where there is none, or it does not answer, they go
 in `~/.local/share/Jukebox/credentials.json` and `accounts.json`, readable by
 their user alone. A keyring that does not answer is asked once a launch.
+One that stays locked, its prompt dismissed, shows the welcome, and the next
+sign-in asks again, so the accounts in it are kept.
 Measured on a session bus without a keyring: the app starts at once and
 stays signed in. The Flatpak goes through the desktop's Secret portal
 instead: libsecret keeps the sessions in the app's own keyring file, with

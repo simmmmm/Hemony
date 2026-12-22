@@ -44,9 +44,9 @@ enum Keychain {
 
     /// The session signed in, and every account kept (nil: no list yet).
     /// Nil as a whole when the session could not be read (a keyring that
-    /// did not answer); `listKnown` false when the list could not, so
-    /// nothing is written over it from what was not read. `unknown`: the
-    /// accounts in it a newer build kept.
+    /// did not answer, or stayed locked); `listKnown` false when the list
+    /// could not, so nothing is written over it from what was not read.
+    /// `unknown`: the accounts in it a newer build kept.
     static func loadAccounts() -> (active: ServerCredentials?, saved: [ServerCredentials]?, unknown: [Data], listKnown: Bool)? {
         guard case let .read(signedIn) = read(active) else { return nil }
         let session = signedIn.flatMap { try? JSONDecoder().decode(ServerCredentials.self, from: $0) }
@@ -76,11 +76,14 @@ enum Keychain {
     /// answer, and no file: not known.
     private static func read(_ item: String) -> Answer {
         if let kept = try? Data(contentsOf: file(item)) { return .read(kept) }
-        var failed: gboolean = 0
-        if hasKeyring, let found = jb_secret_load(item, &failed) {
+        var failed: gboolean = 0, locked: gboolean = 0
+        if hasKeyring, let found = jb_secret_load(item, &failed, &locked) {
             defer { g_free(found) }
             return .read(Data(String(cString: found).utf8))
         }
+        // The unlock prompt dismissed: it is there, so the next sign-in asks
+        // again rather than writing over it. The keyring did answer.
+        if locked != 0 { return .unreadable }
         // Each question to a keyring that does not answer waits out D-Bus's
         // 25 seconds: asked once a launch, not for every item.
         if failed != 0 { keyringAnswers = false }
