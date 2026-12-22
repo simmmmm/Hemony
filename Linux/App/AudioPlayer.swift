@@ -265,6 +265,7 @@ final class AudioPlayer: PlayQueue {
         gst_element_seek_simple(engine, GST_FORMAT_TIME,
                                 GstSeekFlags(GST_SEEK_FLAG_FLUSH.rawValue | GST_SEEK_FLAG_KEY_UNIT.rawValue),
                                 jb_seconds(target))
+        startTicks()
         reportProgress()
     }
 
@@ -313,12 +314,37 @@ final class AudioPlayer: PlayQueue {
             return 1
         }, box)
         gst_object_unref(bus)
-        g_timeout_add(500, { data in
+    }
+
+    /// The clock's source, 0 while it rests.
+    private var ticks: guint = 0
+    /// For the queue check.
+    var isTicking: Bool { ticks != 0 }
+
+    /// The clock, twice a second while there is something to follow: the
+    /// music, a wait, a sleep timer. Paused it rests, after one more tick
+    /// for the place and the length a seek or a stream just loaded has, so
+    /// Hemony left open wakes nothing. Every change of the engine's state
+    /// starts it again.
+    private func startTicks() {
+        guard ticks == 0 else { return }
+        // Normalisation may have been turned on or off while it rested.
+        if let playing { engineVolume(level(for: playing.entry.track)) }
+        ticks = g_timeout_add(500, { data in
             guard let data else { return 0 }
             let player = Unmanaged<AudioPlayer>.fromOpaque(data).takeUnretainedValue()
-            MainActor.assumeIsolated { player.tick() }
-            return 1
-        }, box)
+            return MainActor.assumeIsolated {
+                player.tick()
+                guard !player.isPlaying, !player.isBuffering, player.sleepDeadline == nil else { return 1 }
+                player.ticks = 0
+                return 0
+            }
+        }, Unmanaged.passUnretained(self).toOpaque())
+    }
+
+    override func setSleepTimer(_ choice: SleepChoice?, now: Date = Date()) {
+        super.setSleepTimer(choice, now: now)
+        if sleepDeadline != nil { startTicks() }
     }
 
     private func engineSaid(_ message: UnsafeMutablePointer<GstMessage>) {
@@ -411,6 +437,7 @@ final class AudioPlayer: PlayQueue {
         // Playing while waiting for the network too: the button shows Pause.
         showPlaying(playing != nil && (state == GST_STATE_PLAYING || (isBuffering && wantsToPlay)),
                     justStarted: justStarted)
+        startTicks()
     }
 
     private func tick() {

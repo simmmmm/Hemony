@@ -114,7 +114,7 @@ final class RemoteControl {
         commands = nil
         again?.cancel()
         keepAlive?.cancel()
-        reporting?.cancel()
+        stopReporting()
         socket?.received = nil
         socket?.close()
         socket = nil
@@ -167,12 +167,23 @@ final class RemoteControl {
                 socket.send(RemoteControlMessage.keepAlive)
             }
         }
+    }
+
+    /// The loop of `sayWhatPlays`, only from a controller's Play to its
+    /// end: a session nobody controls wakes nothing each second.
+    private func startReporting() {
+        guard reporting == nil else { return }
         reporting = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 self?.sayWhatPlays()
             }
         }
+    }
+
+    private func stopReporting() {
+        reporting?.cancel()
+        reporting = nil
     }
 
     private func offer() {
@@ -186,7 +197,7 @@ final class RemoteControl {
         commands?.cancel()
         commands = nil
         keepAlive?.cancel()
-        reporting?.cancel()
+        stopReporting()
         failures += 1
         let wait = min(60, 5 * pow(2, Double(min(failures - 1, 4))))
         again = Task { [weak self] in
@@ -243,6 +254,7 @@ final class RemoteControl {
         case .stop:
             player.stop()
             isControlled = false
+            stopReporting()
         case .next: player.next()
         case .previous: player.previous()
         case let .seek(seconds): player.seek(to: seconds)
@@ -291,6 +303,7 @@ final class RemoteControl {
         }
         guard !tracks.isEmpty else { return }
         isControlled = true
+        startReporting()
         lastSaid = nil
         switch placement {
         case .now:

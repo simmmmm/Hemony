@@ -547,6 +547,43 @@ enum QueueCheck {
                "and never in the stream")
         engineSettings.normalizeVolume = false
 
+        // Its clock runs while a song plays and rests while it is paused; a
+        // seek then still ends at the place the engine landed on. Four
+        // seconds of silence, played to nowhere.
+        func followed(_ done: () -> Bool) {
+            let end = Date().addingTimeInterval(5)
+            while !done(), Date() < end {
+                while g_main_context_iteration(nil, 0) != 0 {}
+                usleep(5_000)
+            }
+        }
+        // A WAV header: PCM, one channel, 8000 samples a second of 8 bits.
+        let length: UInt32 = 4 * 8000
+        var wave = Data()
+        func put(_ text: String) { wave.append(contentsOf: Array(text.utf8)) }
+        func put(_ value: UInt32) { withUnsafeBytes(of: value.littleEndian) { wave.append(contentsOf: Array($0)) } }
+        put("RIFF"); put(36 + length); put("WAVEfmt "); put(16); put(0x0001_0001)
+        put(8000); put(8000); put(0x0008_0001); put("data"); put(length)
+        wave.append(Data(repeating: 128, count: Int(length)))
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("jukebox-queue-check.wav")
+        defer { try? FileManager.default.removeItem(at: file) }
+        try? wave.write(to: file)
+        expect(!player.isTicking, "nothing played: the clock rests")
+        player.engineReplace(with: file, entry: QueueEntry(track: tracks[0]), playSessionID: "c", play: true)
+        player.engineStart(true)
+        followed { player.elapsed > 0.2 }
+        expect(player.elapsed > 0.2 && player.isTicking && abs(player.duration - 4) < 0.1, "a song that plays is followed")
+        player.enginePause()
+        followed { !player.isTicking }
+        expect(!player.isTicking, "paused, the clock rests")
+        player.engineSeek(to: 3)
+        followed { abs(player.elapsed - 3) < 0.1 && !player.isTicking }
+        expect(abs(player.elapsed - 3) < 0.1 && !player.isTicking, "a seek while paused is followed, then it rests again")
+        player.setSleepTimer(.minutes(15))
+        expect(player.isTicking, "and a sleep timer runs while paused")
+        player.setSleepTimer(nil)
+        player.engineHalt()
+
         for what in failed { print("queue check failed: \(what)") }
         print("queue rules: \(checks - failed.count) of \(checks) checks pass")
         return failed.isEmpty ? 0 : 1
