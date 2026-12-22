@@ -549,7 +549,7 @@ struct QueueView: View {
                 .desktopFont(Tokens.Size.body15.size, weight: .semibold, phone: .body.weight(.semibold), wide: inPanel)
                 .foregroundStyle(.primary)
                 .frame(width: 40, height: 32)
-                // A finger's 44 (QueueToggle).
+                // grid-ok: a finger's 44 (QueueToggle).
                 .contentShape(Rectangle().size(width: 44, height: 44).offset(x: -2, y: -6))
         }
         .menuStyle(.button)
@@ -713,6 +713,7 @@ private struct QueueToggle: View {
                 // Taken by a finger over 44 by 44, Apple's least, while
                 // the glyphs keep their places: 2 past each side, into the
                 // 8 between them, and 6 above and below.
+                // grid-ok: the finger's area, nothing drawn.
                 .contentShape(Rectangle().size(width: 44, height: 44).offset(x: -2, y: -6))
         }
         // Borderless: in a list row, only this button answers its tap.

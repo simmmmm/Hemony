@@ -200,6 +200,7 @@ struct MiniPlayer: View {
     static let fling: CGFloat = 140
     /// The words follow the finger at this part of its way, and no further
     /// than `slide`: they lean the way the song goes, and come back.
+    // grid-ok: a share of the way, not a distance.
     static let follow: CGFloat = 0.4
     static let slide: CGFloat = 36
 
@@ -747,6 +748,7 @@ struct TabRow: View {
                     .lineLimit(1)
             }
             .foregroundStyle(isShown ? AnyShapeStyle(Color(playingAccent.accent)) : AnyShapeStyle(.secondary))
+            // grid-ok: the system's own tab bar is 49 high.
             .frame(maxWidth: .infinity, minHeight: 49)
             .contentShape(.rect)
         }

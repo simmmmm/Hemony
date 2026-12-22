@@ -587,6 +587,7 @@ private struct SearchBesidePanelItems: ToolbarContent {
                 // Nothing to see or press: the panel's width, less the
                 // bar's own inset at its end.
                 Color.clear
+                    // grid-ok: clear, only its width counts.
                     .frame(width: CGFloat(DesktopMeasures.panel) - Theme.Space.s, height: 1)
                     .accessibilityHidden(true)
                     .allowsHitTesting(false)
