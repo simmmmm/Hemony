@@ -22,8 +22,8 @@
       on where it was.
     </p>
     <p>
-      Keep more than one account, a home server and a shared one, and switch between them
-      in Settings or the menu; each keeps its own library, downloads and radio.
+      Keep more than one account, a home server and a shared one, and turn on as many as you
+      like in Preferences or the menu: their music is one library.
     </p>
   </description>
   <launchable type="desktop-id">io.github.simmmmm.Jukebox.desktop</launchable>
