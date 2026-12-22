@@ -54,7 +54,36 @@ private final class Bench: PlayQueue {
     override var streamQuality: StreamQuality { .original }
 }
 
+/// The queue over plain http: the first `unclear` addresses asked for are
+/// not cleared at once (PlainHTTPGuard); `away`, the queue's own answer.
+private final class WaitingBench: PlayQueue {
+    var unclear = 0
+    var away = false
+    var loaded: UUID?
+    var halts = 0
+    var seeks: [TimeInterval] = []
+
+    override func address(of entry: QueueEntry, playSessionID: String) -> URL? {
+        if away { return super.address(of: entry, playSessionID: playSessionID) }
+        guard unclear == 0 else {
+            unclear -= 1
+            return nil
+        }
+        return URL(fileURLWithPath: "/dev/null")
+    }
+
+    override func engineReplace(with url: URL, entry: QueueEntry, playSessionID: String, play: Bool) { loaded = entry.id }
+    override func engineHalt() { halts += 1; loaded = nil }
+    override func engineSeek(to seconds: TimeInterval) { seeks.append(seconds) }
+}
+
 enum QueueCheck {
+    /// The main actor's tasks run until `done`, three seconds at most.
+    private static func settle(_ done: () -> Bool) {
+        let end = Date().addingTimeInterval(3)
+        while !done(), Date() < end { RunLoop.main.run(until: Date().addingTimeInterval(0.01)) }
+    }
+
     static func run() -> Int32 {
         // The settings in a suite of the check's own, wiped after. What the
         // queue and Stats keep in the machine's own defaults (the volume's
@@ -430,6 +459,42 @@ enum QueueCheck {
         r.retag(AccountStores.idMap(from: two, to: one))
         expect(r.currentIndex == 2 && ids(r.queue) == tracks.map(\.id) && r.elapsed == 73, "and back, bare")
         r.stop()
+
+        // A new queue whose first address waits on PlainHTTPGuard: the song
+        // before stops and the new one shows, with its player, at once. The
+        // server here is the loopback, cleared as soon as it is asked, or an
+        // address on no network of this machine, refused; neither is called.
+        func subsonic(_ host: String) -> any MusicServer {
+            MusicServers.open(ServerCredentials(kind: .subsonic(flavour: .navidrome), serverURL: URL(string: "http://\(host):4533")!, serverID: host,
+                                                serverName: host, userID: "anna", userName: "anna",
+                                                secret: .subsonicPassword("t")), identity: identity)
+        }
+        let w = WaitingBench(settings: AppSettings(defaults: suite), history: HistoryStore())
+        w.server = subsonic("127.0.0.1")
+        w.play(tracks, context: album)
+        expect(w.loaded == w.queue[0].id, "a clear address loads at once")
+        w.unclear = 1
+        w.play(tracks, startingAt: 2, context: album)
+        expect(w.current?.track.id == "t3" && w.playing == nil && w.halts == 1, "one that waits: the song before stops, the new one shows")
+        w.seek(to: 73)
+        w.pause()
+        settle { w.playing != nil }
+        expect(w.loaded == w.queue[2].id && !w.wantsToPlay && w.seeks == [73] && w.elapsed == 73,
+               "paused and sought while it waits: it loads paused, at that place")
+        w.unclear = 1
+        w.next()
+        expect(w.current?.track.id == "t3" && w.playing != nil, "a skip that waits leaves the song before playing")
+        settle { w.current?.track.id == "t4" }
+        expect(w.current?.track.id == "t4" && w.wantsToPlay, "and then goes on")
+        w.server = subsonic("192.168.213.77")
+        w.away = true
+        w.play(tracks, context: album)
+        settle { w.errorMessage != nil }
+        expect(w.current?.track.id == "t1" && w.playing == nil && w.errorMessage != nil, "refused: it stays, paused, and says why")
+        w.away = false
+        w.resume()
+        expect(w.loaded == w.queue[0].id && w.wantsToPlay, "and Play asks again")
+        w.stop()
 
         // Linux's engine (AudioPlayer.swift): the listener's volume is the
         // stream's, GNOME's per-app volume, both ways; the song's gain is
