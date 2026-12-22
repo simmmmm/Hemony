@@ -709,6 +709,7 @@ class PlayQueue {
             playing.entry = entry
             playing.copyID = playing.copyID.flatMap(map)
             playing.playlistID = playing.playlistID.map(mapped)
+            playing.stationID = playing.stationID.map { Station.retagged(id: $0, mapped) }
             self.playing = playing
         }
         if let context {
