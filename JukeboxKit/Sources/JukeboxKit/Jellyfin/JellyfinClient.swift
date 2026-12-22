@@ -870,8 +870,8 @@ extension JellyfinClient {
     }
 
     /// allTracks, with how many pages may be asked at once (the tests
-    /// measure 1 against 3).
-    func allTracks(pageSize: Int, concurrentPages: Int,
+    /// measure 1 against 3). `retryWaits`: PageRetry's, for the tests.
+    func allTracks(pageSize: Int, concurrentPages: Int, retryWaits: [Duration] = PageRetry.waits,
                    progress: (@Sendable (Int, Int) -> Void)?) async throws -> [Track] {
         let user = try requireUser()
         let size = max(1, pageSize)
@@ -891,8 +891,9 @@ extension JellyfinClient {
         var pages: [Int: [Track]] = [0: firstTracks]
         if size < total {
             let page = { @Sendable (start: Int) async throws -> (start: Int, tracks: [Track], isPastTheEnd: Bool) in
-                let result = try await self.items("/Items", query + Self.paging(start: start, limit: size),
-                                                  timeout: 120)
+                let result = try await PageRetry.run(waits: retryWaits) {
+                    try await self.items("/Items", query + Self.paging(start: start, limit: size), timeout: 120)
+                }
                 let items = result.items ?? []
                 return (start, items.compactMap { $0.asTrack() }, items.isEmpty)
             }

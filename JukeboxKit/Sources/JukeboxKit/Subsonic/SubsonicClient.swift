@@ -83,7 +83,8 @@ public struct SubsonicClient: MusicServer {
         try await allTracks(pageSize: 1000, progress: progress)
     }
 
-    func allTracks(pageSize: Int, progress: (@Sendable (Int, Int) -> Void)?) async throws -> [Track] {
+    func allTracks(pageSize: Int, retryWaits: [Duration] = PageRetry.waits,
+                   progress: (@Sendable (Int, Int) -> Void)?) async throws -> [Track] {
         let size = max(1, pageSize)
         let albums = try await albumAnswers()
         let expected = albums.reduce(0) { $0 + ($1.songCount ?? 0) }
@@ -108,13 +109,16 @@ public struct SubsonicClient: MusicServer {
         var offset = 0
         do {
             while true {
-                let body = try await call("search3", [
+                let query = [
                     URLQueryItem(name: "query", value: ""),
                     URLQueryItem(name: "artistCount", value: "0"),
                     URLQueryItem(name: "albumCount", value: "0"),
                     URLQueryItem(name: "songCount", value: String(size)),
                     URLQueryItem(name: "songOffset", value: String(offset)),
-                ], timeout: 120)
+                ]
+                let body = try await PageRetry.run(waits: offset > 0 ? retryWaits : []) {
+                    try await call("search3", query, timeout: 120)
+                }
                 let songs = body.searchResult3?.song ?? []
                 guard !songs.isEmpty else { break }
                 let added = add(songs)

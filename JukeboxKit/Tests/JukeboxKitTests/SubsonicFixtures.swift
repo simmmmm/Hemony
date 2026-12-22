@@ -193,6 +193,12 @@ final class SubsonicFake: HTTPTransport, @unchecked Sendable {
         return try route(parsed)
     }
 
+    /// What `endpoint`'s route answers, for a fake in front of this one.
+    func answer(_ request: Request) throws -> HTTPResponse {
+        guard let route = lock.withLock({ routes[request.endpoint] }) else { return HTTPResponse(status: 404, body: Data()) }
+        return try route(request)
+    }
+
     static func parse(_ request: URLRequest) -> Request {
         let url = request.url!
         var name = url.lastPathComponent

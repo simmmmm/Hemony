@@ -368,6 +368,61 @@ struct JellyfinClientTests {
         #expect(recorded.last?.0 == 250)
     }
 
+    /// Five tracks in pages of two; `failing` says what a page does instead,
+    /// by its start and how often it was asked before.
+    static func fiveTracks(_ failing: @escaping @Sendable (Int, Int) throws -> HTTPResponse?) -> JellyfinMockTransport {
+        let asked = JellyfinProgressRecorder()
+        return JellyfinMockTransport { request in
+            let start = Int(request.jellyfinQuery["StartIndex"] ?? "0") ?? 0
+            let before = asked.values.count { $0.0 == start }
+            asked.add(start, 0)
+            if let failed = try failing(start, before) { return failed }
+            let items = (start..<min(start + 2, 5)).map { JellyfinFixtures.track(id: "t\($0)", name: "x") }
+            return JellyfinMockTransport.respond(200, JellyfinFixtures.page(items, total: 5, start: start))
+        }
+    }
+
+    @Test("All tracks: a page lost on the way or to a gateway is asked again, twice at most")
+    func allTracksRetry() async throws {
+        let waits: [Duration] = [.milliseconds(1), .milliseconds(1)]
+        func ids(_ transport: JellyfinMockTransport) async throws -> [String] {
+            try await JellyfinFixtures.client(transport)
+                .allTracks(pageSize: 2, concurrentPages: 3, retryWaits: waits, progress: nil).map(\.id)
+        }
+        let gateway = Self.fiveTracks { start, before in start == 2 && before == 0 ? JellyfinMockTransport.respond(502) : nil }
+        #expect(try await ids(gateway) == ["t0", "t1", "t2", "t3", "t4"])
+        #expect(gateway.requests.count == 4)
+        let dropped = Self.fiveTracks { start, before in
+            if start == 4, before < 2 { throw URLError(.networkConnectionLost) }
+            return nil
+        }
+        #expect(try await ids(dropped) == ["t0", "t1", "t2", "t3", "t4"])
+
+        // The first page, a refusal and a timeout are told at once; a page
+        // that keeps failing after two more tries.
+        func requests(at page: Int, _ failing: @escaping @Sendable () throws -> HTTPResponse?) async -> Int {
+            let transport = Self.fiveTracks { start, _ in start == page ? try failing() : nil }
+            await #expect(throws: JellyfinError.self) { _ = try await ids(transport) }
+            return transport.requests.count { $0.jellyfinQuery["StartIndex"] == String(page) }
+        }
+        #expect(await requests(at: 0) { JellyfinMockTransport.respond(502) } == 1)
+        #expect(await requests(at: 2) { JellyfinMockTransport.respond(401) } == 1)
+        #expect(await requests(at: 2) { throw URLError(.timedOut) } == 1)
+        #expect(await requests(at: 2) { JellyfinMockTransport.respond(503) } == 3)
+    }
+
+    @Test("All tracks: cancelled while a page waits to be asked again")
+    func allTracksRetryCancelled() async throws {
+        let transport = Self.fiveTracks { start, _ in start == 2 ? JellyfinMockTransport.respond(502) : nil }
+        let load = Task {
+            try await JellyfinFixtures.client(transport)
+                .allTracks(pageSize: 2, concurrentPages: 1, retryWaits: [.seconds(60)], progress: nil)
+        }
+        while transport.requests.count < 2 { try await Task.sleep(for: .milliseconds(2)) }
+        load.cancel()
+        await #expect(throws: CancellationError.self) { _ = try await load.value }
+    }
+
     @Test("Search: four requests at once, one per kind")
     func search() async throws {
         let transport = JellyfinMockTransport { request in
